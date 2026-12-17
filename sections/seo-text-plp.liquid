@@ -1,0 +1,95 @@
+{{ 'custom-faq.css' | asset_url | stylesheet_tag }}
+{{ 'seo-text.css' | asset_url | stylesheet_tag }}
+
+<style>
+  #shopify-section-{{ section.id }} {
+      {%- if section.settings.text_color == 'rgba(0,0,0,0)' -%}
+      {%- assign heading_color = settings.heading_color -%}
+      {%- assign text_color = settings.text_color -%}
+      {%- else -%}
+      {%- assign heading_color = section.settings.text_color -%}
+      {%- assign text_color = section.settings.text_color -%}
+      {%- endif -%}
+
+      {%- if section.settings.background == 'rgba(0,0,0,0)' -%}
+      {%- assign section_background = settings.background -%}
+      {%- assign secondary_background = settings.secondary_background -%}
+      {%- else -%}
+      {%- assign section_background = section.settings.background -%}
+      {%- assign secondary_background = section.settings.background | color_mix: text_color, 85 -%}
+      {%- endif -%}
+
+      --secondary-background: {{ secondary_background.red }}, {{ secondary_background.green }}, {{ secondary_background.blue }};
+      --heading-color: {{ heading_color.red }}, {{ heading_color.green }}, {{ heading_color.blue }};
+      --text-color: {{ text_color.red }}, {{ text_color.green }}, {{ text_color.blue }};
+
+      --section-background: {{ section_background.red }}, {{ section_background.green }}, {{ section_background.blue }};
+      margin: 0;
+  }
+</style>
+<section class="seo-text__section section {% if collection.metafields.custom.seo_text.value == blank %} hidden{% endif %}">
+  <div class="section__color-wrapper">
+    <div class="container">
+      <div class="seo-text__container">
+        <div class="seo-text">
+          <div class="seo-text__wrapper seo-container">
+            {%- for seoText in collection.metafields.custom.seo_text.value limit: 5 -%}
+              <div class="seo-text__item faq__item">
+                <div class="seo-text__wrapper seo-container">
+                  <h2 class="seo-text__heading">{{ seoText.seo_heading }}</h2>
+                  <div class="seo-text__excerpt">
+                    <p
+                      id="seo_description-{{ forloop.index }}"
+                      data-collapsed-text="{{ seoText.seo_description | truncate: 200, '...' }}"
+                      data-expanded-text="{{ seoText.seo_description }}"
+                    >
+                      {{ seoText.seo_description | truncate: 200, '...' }}
+                      <span class="seo-text__button"
+                        ><button
+                          id="toggleButton-{{ forloop.index }}"
+                          class="collapsible-toggle custom__seo-button text--strong"
+                          aria-expanded="false"
+                          data-collapsed-label="Readmore"
+                          data-expanded-label="Readless"
+                        >
+                          Readmore
+                        </button></span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="{{ "seo-text.js" | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "SEO text",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "rgba(0,0,0,0)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SEO text"
+    }
+  ]
+}
+{% endschema %}

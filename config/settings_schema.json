@@ -1,0 +1,1347 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Focal",
+    "theme_author": "Maestrooo",
+    "theme_version": "9.0.0",
+    "theme_documentation_url": "https://support.maestrooo.com/",
+    "theme_support_url": "https://support.maestrooo.com/article/203-contact-us"
+  },
+  {
+    "name": "Appearance",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Adapt the theme to your brand style by changing rounded elements, spacing and icons style."
+      },
+      {
+        "type": "range",
+        "id": "icon_stroke_width",
+        "min": 1,
+        "max": 2,
+        "step": 0.1,
+        "unit": "px",
+        "label": "Icon thickness",
+        "default": 2
+      },
+      {
+        "type": "range",
+        "id": "button_border_radius",
+        "min": 0,
+        "max": 30,
+        "step": 2,
+        "unit": "px",
+        "label": "Button/input border radius",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "block_border_radius",
+        "label": "Block border radius",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "small",
+            "label": "Small"
+          },
+          {
+            "value": "medium",
+            "label": "Medium"
+          },
+          {
+            "value": "large",
+            "label": "Large"
+          }
+        ],
+        "default": "none"
+      },
+      {
+        "type": "select",
+        "id": "vertical_spacing",
+        "label": "Vertical spacing",
+        "info": "Impact the vertical spacing separating each section.",
+        "options": [
+          {
+            "value": "small",
+            "label": "Small"
+          },
+          {
+            "value": "medium",
+            "label": "Medium"
+          },
+          {
+            "value": "large",
+            "label": "Large"
+          }
+        ],
+        "default": "large"
+      }
+    ]
+  },
+  {
+    "name": "SnowFlakes",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_snowflex",
+        "label": "Show SnowFlakes",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "snow_time",
+        "label": "Snow Time",
+        "min": 1,
+        "max": 60,
+        "default": 10
+      },
+      {
+        "type": "text",
+        "id": "snow_effect",
+        "label": "Snow Effect svg CDN",
+        "info": "comma separated by CDN values"
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "General"
+      },
+      {
+        "type": "color",
+        "id": "heading_color",
+        "label": "Heading",
+        "default": "#1c1b1b"
+      },
+      {
+        "type": "color",
+        "id": "text_color",
+        "label": "Body text",
+        "default": "#677279"
+      },
+      {
+        "type": "color",
+        "id": "background",
+        "label": "Background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "secondary_background",
+        "label": "Secondary background",
+        "info": "Use a color close to the main background.",
+        "default": "#f7f8fd"
+      },
+      {
+        "type": "color",
+        "id": "success_color",
+        "label": "Success",
+        "default": "#168342"
+      },
+      {
+        "type": "color",
+        "id": "error_color",
+        "label": "Error",
+        "default": "#e00000"
+      },
+      {
+        "type": "header",
+        "content": "Header"
+      },
+      {
+        "type": "color",
+        "id": "header_background",
+        "label": "Background",
+        "default": "#1e316a"
+      },
+      {
+        "type": "color",
+        "id": "header_text_color",
+        "label": "Text",
+        "default": "#ffffff"
+      },
+      {
+        "type": "header",
+        "content": "Footer"
+      },
+      {
+        "type": "color",
+        "id": "footer_background",
+        "label": "Background",
+        "default": "#f3f5f6"
+      },
+      {
+        "type": "color",
+        "id": "footer_text_color",
+        "label": "Text",
+        "default": "#677279"
+      },
+      {
+        "type": "header",
+        "content": "Primary button"
+      },
+      {
+        "type": "color",
+        "id": "primary_button_background",
+        "label": "Background",
+        "default": "#00badb"
+      },
+      {
+        "type": "color",
+        "id": "primary_button_text_color",
+        "label": "Text",
+        "default": "#ffffff"
+      },
+      {
+        "type": "header",
+        "content": "Secondary button"
+      },
+      {
+        "type": "color",
+        "id": "secondary_button_background",
+        "label": "Background",
+        "default": "#1e2d7d"
+      },
+      {
+        "type": "color",
+        "id": "secondary_button_text_color",
+        "label": "Text",
+        "default": "#ffffff"
+      },
+      {
+        "type": "header",
+        "content": "Product"
+      },
+      {
+        "type": "color",
+        "id": "product_rating_color",
+        "label": "Star rating",
+        "default": "#f6a429"
+      },
+      {
+        "type": "color",
+        "id": "product_on_sale_accent",
+        "label": "On sale accent",
+        "default": "#e00000"
+      },
+      {
+        "type": "color",
+        "id": "product_sold_out_accent",
+        "label": "Sold out accent",
+        "default": "#6f719b"
+      },
+      {
+        "type": "color",
+        "id": "product_custom_label_background",
+        "label": "Custom label",
+        "info": "[Learn more](https://support.maestrooo.com/article/75-collection-displaying-custom-label)",
+        "default": "#1e316a"
+      },
+      {
+        "type": "color",
+        "id": "product_custom_label_2_background",
+        "label": "Custom label 2",
+        "info": "[Learn more](https://support.maestrooo.com/article/75-collection-displaying-custom-label)",
+        "default": "#1e316a"
+      },
+      {
+        "type": "color",
+        "id": "product_in_stock_text_color",
+        "label": "In stock accent",
+        "default": "#168342"
+      },
+      {
+        "type": "color",
+        "id": "product_low_stock_text_color",
+        "label": "Low stock accent",
+        "default": "#e00000"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Headings"
+      },
+      {
+        "type": "checkbox",
+        "id": "custom_font",
+        "label": "Use all custom fonts",
+        "info": "If selected - below google fonts wont work"
+      },
+      {
+        "type": "font_picker",
+        "id": "heading_font",
+        "label": "Font",
+        "info": "Selecting different fonts can affect the speed of your online store. Learn more about [system fonts.](https://help.shopify.com/en/manual/online-store/os/store-speed/improving-speed#fonts)",
+        "default": "helvetica_n4"
+      },
+      {
+        "type": "select",
+        "id": "heading_font_size",
+        "label": "Heading size",
+        "options": [
+          {
+            "value": "small",
+            "label": "Small"
+          },
+          {
+            "value": "medium",
+            "label": "Medium"
+          },
+          {
+            "value": "large",
+            "label": "Large"
+          }
+        ],
+        "default": "medium"
+      },
+      {
+        "type": "select",
+        "id": "heading_text_transform",
+        "label": "Heading style",
+        "options": [
+          {
+            "value": "normal",
+            "label": "Normal"
+          },
+          {
+            "value": "lowercase",
+            "label": "Lowercase"
+          },
+          {
+            "value": "uppercase",
+            "label": "Uppercase"
+          }
+        ],
+        "default": "uppercase"
+      },
+      {
+        "type": "header",
+        "content": "Body text"
+      },
+      {
+        "type": "font_picker",
+        "id": "text_font",
+        "label": "Font",
+        "info": "Selecting different fonts can affect the speed of your online store. Learn more about [system fonts.](https://help.shopify.com/en/manual/online-store/os/store-speed/improving-speed#fonts)",
+        "default": "helvetica_n4"
+      },
+      {
+        "type": "range",
+        "id": "text_font_size",
+        "label": "Base size",
+        "min": 12,
+        "max": 20,
+        "unit": "px",
+        "default": 15
+      }
+    ]
+  },
+  {
+    "name": "Currency format",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Currency codes"
+      },
+      {
+        "type": "paragraph",
+        "content": "Cart and checkout prices always show currency codes. Example: $1.00 USD."
+      },
+      {
+        "type": "checkbox",
+        "id": "currency_code_enabled",
+        "label": "Show currency codes",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "Animation",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Users who configured their preferences to minimize non-essential motion will automatically experience reduced animations."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_image_zoom",
+        "label": "Show image zoom",
+        "info": "Affect various images that are slowly zoomed on hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "stagger_products_apparition",
+        "label": "Reveal products one by one",
+        "info": "Affect any product grid listing",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "stagger_blog_posts_apparition",
+        "label": "Reveal blog posts one by one",
+        "info": "Affect any blog post listing",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "reveal_product_media",
+        "label": "Reveal product media",
+        "info": "Affect product pages and featured product section",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Color swatch",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "round_color_swatches",
+        "label": "Round color swatches",
+        "default": false
+      },
+      {
+        "type": "textarea",
+        "id": "color_swatch_config",
+        "label": "Configuration",
+        "placeholder": "Red:#ff0000\nGreen:#00ff00\nBlue:#0000ff",
+        "info": "Each rule must be in its own line. [Learn more](https://support.maestrooo.com/article/80-product-uploading-custom-color-for-color-swatch) about the exact naming convention."
+      }
+    ]
+  },
+  {
+    "name": "Products grid",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_vendor",
+        "label": "Show vendor",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "show_secondary_image",
+        "label": "Show secondary image on hover",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "product_add_to_cart",
+        "label": "Enable quick add to cart",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_product_price",
+        "label": "Show product Price",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "show_product_rating",
+        "label": "Show product rating",
+        "info": "To display a rating, add a product rating app. [Learn more](https://help.shopify.com/en/manual/products/product-reviews/installation)",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "show_discount",
+        "label": "Show discount label",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "tag1",
+        "label": "Product tag1"
+      },
+      {
+        "type": "image_picker",
+        "id": "tag_image1",
+        "label": "Image for tag1"
+      },
+      {
+        "type": "text",
+        "id": "tag2",
+        "label": "Product tag2"
+      },
+      {
+        "type": "image_picker",
+        "id": "tag_image2",
+        "label": "Image for tag2"
+      },
+      {
+        "type": "text",
+        "id": "tag3",
+        "label": "Product tag3"
+      },
+      {
+        "type": "image_picker",
+        "id": "tag_image3",
+        "label": "Image for tag3"
+      },
+      {
+        "type": "text",
+        "id": "tag4",
+        "label": "Product tag4"
+      },
+      {
+        "type": "image_picker",
+        "id": "tag_image4",
+        "label": "Image for tag4"
+      },
+      {
+        "type": "text",
+        "id": "tag5",
+        "label": "Product tag5"
+      },
+      {
+        "type": "image_picker",
+        "id": "tag_image5",
+        "label": "Image for tag5"
+      },
+      {
+        "type": "text",
+        "id": "tag6",
+        "label": "Product tag6"
+      },
+      {
+        "type": "image_picker",
+        "id": "tag_image6",
+        "label": "Image for tag6"
+      },
+      {
+        "type": "text",
+        "id": "tag7",
+        "label": "Product tag7"
+      },
+      {
+        "type": "image_picker",
+        "id": "tag_image7",
+        "label": "Image for tag7"
+      },
+      {
+        "type": "text",
+        "id": "tag8",
+        "label": "Product tag8"
+      },
+      {
+        "type": "image_picker",
+        "id": "tag_image8",
+        "label": "Image for tag8"
+      },
+      {
+        "type": "text",
+        "id": "tag9",
+        "label": "Product tag9"
+      },
+      {
+        "type": "image_picker",
+        "id": "tag_image9",
+        "label": "Image for tag9"
+      },
+      {
+        "type": "text",
+        "id": "tag10",
+        "label": "Product tag10"
+      },
+      {
+        "type": "image_picker",
+        "id": "tag_image10",
+        "label": "Image for tag10"
+      },
+      {
+        "type": "text",
+        "id": "tag11",
+        "label": "Product tag11"
+      },
+      {
+        "type": "image_picker",
+        "id": "tag_image11",
+        "label": "Image for tag11"
+      },
+      {
+        "type": "text",
+        "id": "tag12",
+        "label": "Product tag12"
+      },
+      {
+        "type": "image_picker",
+        "id": "tag_image12",
+        "label": "Image for tag12"
+      },
+      {
+        "type": "text",
+        "id": "tag13",
+        "label": "Product tag13"
+      },
+      {
+        "type": "image_picker",
+        "id": "tag_image13",
+        "label": "Image for tag13"
+      },
+      {
+        "type": "text",
+        "id": "tag14",
+        "label": "Product tag14"
+      },
+      {
+        "type": "image_picker",
+        "id": "tag_image14",
+        "label": "Image for tag14"
+      },
+      {
+        "type": "text",
+        "id": "tag15",
+        "label": "Product tag15"
+      },
+      {
+        "type": "image_picker",
+        "id": "tag_image15",
+        "label": "Image for tag15"
+      },
+      {
+        "type": "text",
+        "id": "color_tag1",
+        "label": "Product Color tag1"
+      },
+      {
+        "type": "text",
+        "id": "color_tag1_display",
+        "label": "Product Color tag1 Display"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_color1",
+        "label": "Color for tag1"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_text_color1",
+        "label": "Text Color for tag1"
+      },
+      {
+        "type": "text",
+        "id": "color_tag2",
+        "label": "Product Color tag2"
+      },
+      {
+        "type": "text",
+        "id": "color_tag2_display",
+        "label": "Product Color tag2 Display"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_color2",
+        "label": "Color for tag2"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_text_color2",
+        "label": "Text Color for tag2"
+      },
+      {
+        "type": "text",
+        "id": "color_tag3",
+        "label": "Product Color tag3"
+      },
+      {
+        "type": "text",
+        "id": "color_tag3_display",
+        "label": "Product Color tag3 Display"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_color3",
+        "label": "Color for tag3"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_text_color3",
+        "label": "Text Color for tag3"
+      },
+      {
+        "type": "text",
+        "id": "color_tag4",
+        "label": "Product Color tag4"
+      },
+      {
+        "type": "text",
+        "id": "color_tag4_display",
+        "label": "Product Color tag4 Display"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_color4",
+        "label": "Color for tag4"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_text_color4",
+        "label": "Text Color for tag4"
+      },
+      {
+        "type": "text",
+        "id": "color_tag5",
+        "label": "Product Color tag5"
+      },
+      {
+        "type": "text",
+        "id": "color_tag5_display",
+        "label": "Product Color tag5 Display"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_color5",
+        "label": "Color for tag5"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_text_color5",
+        "label": "Text Color for tag5"
+      },
+      {
+        "type": "text",
+        "id": "color_tag6",
+        "label": "Product Color tag6"
+      },
+      {
+        "type": "text",
+        "id": "color_tag6_display",
+        "label": "Product Color tag6 Display"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_color6",
+        "label": "Color for tag6"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_text_color6",
+        "label": "Text Color for tag6"
+      },
+      {
+        "type": "text",
+        "id": "color_tag7",
+        "label": "Product Color tag7"
+      },
+      {
+        "type": "text",
+        "id": "color_tag7_display",
+        "label": "Product Color tag7 Display"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_color7",
+        "label": "Color for tag7"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_text_color7",
+        "label": "Text Color for tag7"
+      },
+      {
+        "type": "text",
+        "id": "color_tag8",
+        "label": "Product Color tag8"
+      },
+      {
+        "type": "text",
+        "id": "color_tag8_display",
+        "label": "Product Color tag8 Display"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_color8",
+        "label": "Color for tag8"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_text_color8",
+        "label": "Text Color for tag8"
+      },
+      {
+        "type": "text",
+        "id": "color_tag9",
+        "label": "Product Color tag9"
+      },
+      {
+        "type": "text",
+        "id": "color_tag9_display",
+        "label": "Product Color tag9 Display"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_color9",
+        "label": "Color for tag9"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_text_color9",
+        "label": "Text Color for tag9"
+      },
+      {
+        "type": "text",
+        "id": "color_tag10",
+        "label": "Product Color tag10"
+      },
+      {
+        "type": "text",
+        "id": "color_tag10_display",
+        "label": "Product Color tag10 Display"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_color10",
+        "label": "Color for tag10"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_text_color10",
+        "label": "Text Color for tag10"
+      },
+      {
+        "type": "text",
+        "id": "color_tag11",
+        "label": "Product Color tag11"
+      },
+      {
+        "type": "text",
+        "id": "color_tag11_display",
+        "label": "Product Color tag11 Display"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_color11",
+        "label": "Color for tag11"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_text_color11",
+        "label": "Text Color for tag11"
+      },
+      {
+        "type": "text",
+        "id": "color_tag12",
+        "label": "Product Color tag12"
+      },
+      {
+        "type": "text",
+        "id": "color_tag12_display",
+        "label": "Product Color tag12 Display"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_color12",
+        "label": "Color for tag12"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_text_color12",
+        "label": "Text Color for tag12"
+      },
+      {
+        "type": "text",
+        "id": "color_tag13",
+        "label": "Product Color tag13"
+      },
+      {
+        "type": "text",
+        "id": "color_tag13_display",
+        "label": "Product Color tag13 Display"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_color13",
+        "label": "Color for tag13"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_text_color13",
+        "label": "Text Color for tag13"
+      },
+      {
+        "type": "text",
+        "id": "color_tag14",
+        "label": "Product Color tag14"
+      },
+      {
+        "type": "text",
+        "id": "color_tag14_display",
+        "label": "Product Color tag14 Display"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_color14",
+        "label": "Color for tag14"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_text_color14",
+        "label": "Text Color for tag14"
+      },
+      {
+        "type": "text",
+        "id": "color_tag15",
+        "label": "Product Color tag15"
+      },
+      {
+        "type": "text",
+        "id": "color_tag15_display",
+        "label": "Product Color tag15 Display"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_color15",
+        "label": "Color for tag15"
+      },
+      {
+        "type": "color",
+        "id": "color_tag_text_color15",
+        "label": "Text Color for tag15"
+      },
+      {
+        "type": "select",
+        "id": "discount_mode",
+        "label": "Show discount as...",
+        "options": [
+          {
+            "value": "percentage",
+            "label": "Percentage"
+          },
+          {
+            "value": "saving",
+            "label": "Saving"
+          }
+        ],
+        "default": "saving"
+      },
+      {
+        "type": "select",
+        "id": "product_color_display",
+        "label": "Color display mode",
+        "options": [
+          {
+            "value": "hide",
+            "label": "Hide"
+          },
+          {
+            "value": "count",
+            "label": "Count"
+          },
+          {
+            "value": "swatch",
+            "label": "Swatch"
+          }
+        ],
+        "default": "count"
+      },
+      {
+        "type": "select",
+        "id": "product_image_size",
+        "label": "Product image size",
+        "options": [
+          {
+            "value": "natural",
+            "label": "Natural"
+          },
+          {
+            "value": "short",
+            "label": "Short (4:3)"
+          },
+          {
+            "value": "square",
+            "label": "Square (1:1)"
+          },
+          {
+            "value": "tall",
+            "label": "Tall (2:3)"
+          }
+        ],
+        "default": "natural"
+      }
+    ]
+  },
+  {
+    "name": "Search",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Search for"
+      },
+      {
+        "type": "checkbox",
+        "id": "search_enable_products",
+        "label": "Products",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "search_enable_blog_posts",
+        "label": "Blog posts",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "search_enable_pages",
+        "label": "Pages",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "search_enable_collections",
+        "label": "Collections",
+        "info": "Collection results currently only show on predictive search.",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "search_unavailable_products",
+        "label": "Sold out products should...",
+        "options": [
+          {
+            "value": "show",
+            "label": "Always show"
+          },
+          {
+            "value": "hide",
+            "label": "Be hidden"
+          },
+          {
+            "value": "last",
+            "label": "Show last"
+          }
+        ],
+        "default": "last"
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart type",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Drawer"
+          },
+          {
+            "value": "message",
+            "label": "Message"
+          },
+          {
+            "value": "page",
+            "label": "Page"
+          }
+        ],
+        "default": "message"
+      },
+      {
+        "type": "select",
+        "id": "cart_icon",
+        "label": "Cart icon",
+        "options": [
+          {
+            "value": "shopping_bag",
+            "label": "Shopping bag"
+          },
+          {
+            "value": "shopping_cart",
+            "label": "Shopping cart"
+          },
+          {
+            "value": "tote_bag",
+            "label": "Tote bag"
+          }
+        ],
+        "default": "shopping_bag"
+      },
+      {
+        "type": "url",
+        "id": "cart_empty_button_link",
+        "label": "Empty button link",
+        "default": "/collections/all"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_free_shipping_threshold",
+        "label": "Show free shipping minimum amount",
+        "info": "Make sure that you have properly configured your [shipping rates](/admin/settings/shipping).",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "cart_free_shipping_threshold",
+        "label": "Free shipping minimum amount",
+        "info": "Enter amount using number only. If using multiple currencies, separate each currency code with its amount (eg.: USD:50,EUR:60,JPY:9000)",
+        "default": "50"
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Accounts"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter",
+        "label": "Twitter"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest",
+        "label": "Pinterest"
+      },
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "text",
+        "id": "social_vimeo",
+        "label": "Vimeo"
+      },
+      {
+        "type": "text",
+        "id": "social_tumblr",
+        "label": "Tumblr"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube",
+        "label": "YouTube"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok"
+      },
+      {
+        "type": "text",
+        "id": "social_linkedin",
+        "label": "LinkedIn"
+      },
+      {
+        "type": "text",
+        "id": "social_snapchat",
+        "label": "Snapchat"
+      },
+      {
+        "type": "text",
+        "id": "social_fancy",
+        "label": "Fancy"
+      },
+      {
+        "type": "text",
+        "id": "social_wechat",
+        "label": "WeChat"
+      },
+      {
+        "type": "text",
+        "id": "social_reddit",
+        "label": "Reddit"
+      },
+      {
+        "type": "text",
+        "id": "social_line",
+        "label": "LINE"
+      },
+      {
+        "type": "text",
+        "id": "social_spotify",
+        "label": "Spotify"
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Image",
+        "info": "96 x 96px .png recommended"
+      }
+    ]
+  },
+  {
+    "name": "Gokwik",
+    "settings": [
+      {
+        "type": "text",
+        "id": "mid",
+        "label": "Merchant Id"
+      },
+      {
+        "type": "header",
+        "content": "Select environment"
+      },
+      {
+        "type": "select",
+        "id": "envType",
+        "options": [
+          {
+            "value": "qa",
+            "label": "QA"
+          },
+          {
+            "value": "sandbox",
+            "label": "Sandbox"
+          },
+          {
+            "value": "production",
+            "label": "Production"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "hideFlow",
+        "label": "Button hide without disable",
+        "info": "To hide only button without disable Gokwik flow",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "Merchant Checkout Button"
+      },
+      {
+        "type": "checkbox",
+        "id": "btnTxt",
+        "label": "Merchant button title enable",
+        "info": "Merchant button text will be replaced by Gokwik text",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "gk-merchant-btnText",
+        "label": "Merchant button title"
+      },
+      {
+        "type": "text",
+        "id": "fbpixel",
+        "label": "FB Pixel "
+      },
+      {
+        "type": "header",
+        "content": "Color theme"
+      },
+      {
+        "type": "color",
+        "id": "priClr",
+        "label": "Primary Color"
+      },
+      {
+        "type": "color",
+        "id": "secClr",
+        "label": "Secondary Color"
+      },
+      {
+        "type": "header",
+        "content": "Checkout Button"
+      },
+      {
+        "type": "checkbox",
+        "id": "goEnable",
+        "label": "Enable Checkout Button",
+        "info": "To insert button use {% include 'gokwik-checkout'%}"
+      },
+      {
+        "type": "text",
+        "id": "main-titile",
+        "label": "Button Text",
+        "default": "Pay via UPI/COD"
+      },
+      {
+        "type": "text",
+        "id": "sub-titile",
+        "label": "Button Sub Text"
+      },
+      {
+        "type": "header",
+        "content": "Buy Now Button"
+      },
+      {
+        "type": "checkbox",
+        "id": "goBuynowEnable",
+        "label": "Enable Buynow Button",
+        "info": "To insert button use {% include 'gokwik-buy-now'%}"
+      },
+      {
+        "type": "text",
+        "id": "buynow-titile",
+        "label": "Button Text",
+        "default": "Gokwik Buy Now"
+      },
+      {
+        "type": "color",
+        "id": "btnBClr",
+        "label": "Background Color",
+        "default": "#45e8d8"
+      },
+      {
+        "type": "color",
+        "id": "btnTextClr",
+        "label": "Text Color",
+        "default": "#ffffff"
+      }
+    ]
+  },
+  {
+    "name": "PDP sale bar",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Bar under the variant picker on every product page. One place for all product templates."
+      },
+      {
+        "type": "checkbox",
+        "id": "psb_enable",
+        "label": "Show sale bar",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "psb_text",
+        "label": "Text",
+        "default": "*20% OFF* SITEWIDE",
+        "info": "Wrap words in *asterisks* for the gold highlight."
+      },
+      {
+        "type": "text",
+        "id": "psb_code",
+        "label": "Coupon code",
+        "default": "DIWALI20",
+        "info": "Tap copies it. Blank = no code button."
+      },
+      {
+        "type": "text",
+        "id": "psb_copied",
+        "label": "Copied label",
+        "default": "Copied!"
+      }
+    ]
+  }
+]

@@ -1,0 +1,220 @@
+{%- liquid
+  # content comes only from product metafield custom.tlpc_benefits (center image falls back to the product's featured image)
+  assign title = blank
+  assign title_mobile = blank
+  assign jar = blank
+  assign items = blank
+  if product
+    assign mo = product.metafields.custom.tlpc_benefits.value
+    if mo != blank
+      if mo.title.value != blank
+        assign title = mo.title | metafield_tag
+      endif
+      if mo.title_mobile.value != blank
+        assign title_mobile = mo.title_mobile | metafield_tag
+      endif
+      assign jar = mo.image.value
+      assign items = mo.items.value
+    endif
+  endif
+  assign has_content = false
+  if title != blank or title_mobile != blank or items.size > 0
+    assign has_content = true
+  endif
+-%}
+
+{%- if has_content or request.design_mode -%}
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --pad-t: {{ section.settings.padding_top }}px;
+    --pad-b: {{ section.settings.padding_bottom }}px;
+    --pad-t-m: {{ section.settings.mobile_padding_top }}px;
+    --pad-b-m: {{ section.settings.mobile_padding_bottom }}px;
+    {% if section.settings.color_text != blank %}--c-text: {{ section.settings.color_text }};{% endif %}
+    {% if section.settings.color_background != blank %}--c-bg: {{ section.settings.color_background }};{% endif %}
+    --tbrb-ben-circle: url('{{ 'tbrb-benefit-circle.svg' | asset_url }}');
+  }
+
+  .tbrb-ben { display: block; position: relative; overflow: clip; padding: var(--pad-t) 16px var(--pad-b); color: var(--c-text, #2a431c); background: var(--c-bg, transparent); }
+  .tbrb-ben * { box-sizing: border-box; }
+  .tbrb-ben__head { position: relative; z-index: 1; display: grid; justify-items: center; text-align: center; }
+  .tbrb-ben__title { margin: 0; font: 400 clamp(28px, 1rem + 2.1vw, 56px)/1.3 'Gotham Book', var(--heading-font-family), sans-serif; letter-spacing: -.03em; color: inherit; }
+  .tbrb-ben__title p { margin: 0; }
+  .tbrb-ben__title strong { font-family: 'Gotham Bold', var(--heading-font-family), sans-serif; font-weight: 700; }
+  .tbrb-ben__title--m { display: none; }
+  .tbrb-ben__underline { width: clamp(237px, 20vw, 385px); margin-top: clamp(4px, .5vw, 10px); translate: clamp(0px, 12vw, 205px) 0; }
+  .tbrb-ben__underline img { display: block; width: 100%; height: auto; }
+
+  .tbrb-ben__stage {
+    --jar: clamp(240px, 20.7vw, 397px);
+    --pw: clamp(180px, 14.5vw, 278px);
+    --ph: calc(var(--pw) * .5036);
+    --circle: calc(var(--ph) * .714);
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--jar) minmax(0, 1fr);
+    grid-template-rows: repeat(var(--n), var(--ph));
+    align-items: center;
+    max-width: 1320px;
+    margin: clamp(40px, 5.5vw, 105px) auto 0;
+  }
+  .tbrb-ben__jar { position: relative; z-index: 2; grid-area: 1 / 2 / -1 / 3; align-self: stretch; display: flex; align-items: flex-end; margin-block: calc(var(--ph) * -.35) calc(var(--ph) * -.26); }
+  .tbrb-ben__jar img { display: block; width: 100%; height: auto; }
+
+  .tbrb-ben__item { position: relative; z-index: 1; display: flex; align-items: center; gap: clamp(20px, 2vw, 40px); }
+  .tbrb-ben__item--l { grid-column: 1; justify-self: end; flex-direction: row-reverse; text-align: left; margin-inline-end: calc(var(--jar) * -.29); }
+  .tbrb-ben__item--r { grid-column: 3; justify-self: start; margin-inline-start: calc(var(--jar) * -.29); }
+
+  .tbrb-ben__pill { flex: none; display: flex; align-items: center; width: var(--pw); height: var(--ph); padding-inline: calc(var(--ph) * .143); border: 1px solid currentColor; border-radius: 800px 0 0 800px; border-right: 0; }
+  .tbrb-ben__item--r .tbrb-ben__pill { justify-content: flex-end; border-radius: 0 800px 800px 0; border-right: 1px solid currentColor; border-left: 0; }
+  .tbrb-ben__icon { flex: none; display: grid; place-items: center; width: var(--circle); aspect-ratio: 1; background: var(--tbrb-ben-circle) center / 100% no-repeat; }
+  .tbrb-ben__icon img { display: block; width: 55%; height: 55%; object-fit: contain; }
+  .tbrb-ben__text { max-width: 13em; font: 500 clamp(18px, .75rem + .85vw, 28px)/1.3 'Gotham Medium', var(--heading-font-family), sans-serif; letter-spacing: -.03em; }
+  .tbrb-ben__text p { margin: 0; }
+
+  /* hidden states only exist once JS adds --anim */
+  .tbrb-ben--anim [data-reveal] { opacity: 0; transform: translate(var(--x, 0), 24px); transition: opacity .6s ease, transform .6s ease; transition-delay: min(calc(var(--i, 0) * 120ms), 520ms); }
+  .tbrb-ben--anim .tbrb-ben__item--l { --x: -32px; }
+  .tbrb-ben--anim .tbrb-ben__item--r { --x: 32px; }
+  .tbrb-ben--anim.is-visible [data-reveal] { opacity: 1; transform: none; }
+
+  @media only screen and (max-width: 1024px) {
+    .tbrb-ben__stage { display: flex; flex-direction: column; gap: 16px; max-width: 420px; }
+    .tbrb-ben__jar { align-self: center; width: clamp(188px, 30vw, 260px); margin: 0 0 clamp(8px, 3vw, 48px); }
+    .tbrb-ben__jar::after { content: ''; position: absolute; z-index: -1; left: 3%; right: 3%; bottom: -6px; height: 12px; border-radius: 50%; background: radial-gradient(closest-side, rgba(21, 39, 12, .35), transparent); filter: blur(3px); }
+    .tbrb-ben__item, .tbrb-ben__item--l, .tbrb-ben__item--r {align-self: flex-start; width: 100%;flex-direction: row; justify-self: auto; gap: 12px; margin: 0; padding: 12px; border: 1px solid currentColor; border-radius: 800px; }
+    .tbrb-ben__pill, .tbrb-ben__item--r .tbrb-ben__pill { width: auto; height: auto; padding: 0; border: 0; }
+    .tbrb-ben__icon { width: 50px; }
+    .tbrb-ben__text { max-width: none; font-size: 16px; }
+    .tbrb-ben--anim .tbrb-ben__item--l, .tbrb-ben--anim .tbrb-ben__item--r { --x: 0px; }
+  }
+
+  @media only screen and (max-width: 767px) {
+    .tbrb-ben { padding-top: var(--pad-t-m); padding-bottom: var(--pad-b-m); }
+    .tbrb-ben__title strong { display: block; }
+    {%- if title_mobile != blank %}
+      .tbrb-ben__title--d { display: none; }
+      .tbrb-ben__title--m { display: block; }
+    {%- endif %}
+    .tbrb-ben__underline { translate: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tbrb-ben--anim [data-reveal] { transition: none; }
+  }
+{% endstyle %}
+
+<tbrb-benefits class="tbrb-ben">
+  {%- unless has_content -%}
+    <p style="text-align: center; opacity: .6;">Set product metafield custom.tlpc_benefits to show this section.</p>
+  {%- endunless -%}
+  {%- if title != blank or title_mobile != blank -%}
+    <div class="tbrb-ben__head" data-reveal>
+      {%- if title != blank -%}
+        <h2 class="tbrb-ben__title tbrb-ben__title--d">{{ title }}</h2>
+      {%- endif -%}
+      {%- if title_mobile != blank -%}
+        <h2 class="tbrb-ben__title tbrb-ben__title--m">{{ title_mobile }}</h2>
+      {%- endif -%}
+      {%- if section.settings.underline != blank -%}
+        <div class="tbrb-ben__underline" aria-hidden="true">
+          {{ section.settings.underline | image_url: width: 770 | image_tag: sizes: '(max-width: 767px) 237px, 385px', loading: 'lazy', alt: '' }}
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="tbrb-ben__stage" role="list" style="--n: {{ items.size | at_least: 1 }}">
+    <div class="tbrb-ben__jar" data-reveal style="--i: 1">
+      {%- liquid
+        if jar == blank
+          assign jar = product.featured_image
+        endif
+        # image_tag drops alt when it gets nil: always hand it a string
+        assign jar_alt = jar.alt | default: product.title | append: ''
+      -%}
+      {%- if jar != blank -%}
+        {{ jar | image_url: width: 800 | image_tag: sizes: '(max-width: 1024px) 260px, 397px', widths: '376, 520, 794, 800', loading: 'lazy', alt: jar_alt }}
+      {%- endif -%}
+    </div>
+
+    {%- for block in items -%}
+      {%- liquid
+        assign side = 'l'
+        assign odd = forloop.index | modulo: 2
+        if odd == 0
+          assign side = 'r'
+        endif
+        assign b_icon = block.icon.value
+        assign b_text = ''
+        if block.text.value != blank
+          assign b_text = block.text | metafield_tag
+        endif
+      -%}
+      <div
+        class="tbrb-ben__item tbrb-ben__item--{{ side }}"
+        role="listitem"
+        data-reveal
+        style="grid-row: {{ forloop.index }}; --i: {{ forloop.index | plus: 1 }}"
+      >
+        <div class="tbrb-ben__pill">
+          <span class="tbrb-ben__icon" aria-hidden="true">
+            {%- if b_icon != blank -%}
+              {{ b_icon | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}
+            {%- endif -%}
+          </span>
+        </div>
+        <div class="tbrb-ben__text">{{ b_text }}</div>
+      </div>
+    {%- endfor -%}
+  </div>
+</tbrb-benefits>
+
+<script>
+  (function () {
+    if (customElements.get('tbrb-benefits')) return;
+
+    class TbrbBenefits extends HTMLElement {
+      connectedCallback() {
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        this.classList.add('tbrb-ben--anim');
+        this.observer = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          this.classList.add('is-visible');
+          this.observer.disconnect();
+        }, { threshold: 0, rootMargin: '0px 0px -35% 0px' });
+        this.observer.observe(this);
+      }
+
+      disconnectedCallback() {
+        this.observer?.disconnect();
+      }
+    }
+
+    customElements.define('tbrb-benefits', TbrbBenefits);
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "TBRB Benefits",
+  "tag": "section",
+  "class": "tbrb-ben-section",
+  "settings": [
+    { "type": "paragraph", "content": "Content comes from product metafield custom.tlpc_benefits. The center image falls back to the product's featured image." },
+    { "type": "image_picker", "id": "underline", "label": "Heading underline image" },
+    { "type": "header", "content": "Spacing & colours" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 220, "step": 4, "unit": "px", "label": "Desktop Padding Top", "default": 100 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 220, "step": 4, "unit": "px", "label": "Desktop Padding Btm", "default": 100 },
+    { "type": "range", "id": "mobile_padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Mobile Padding Top", "default": 48 },
+    { "type": "range", "id": "mobile_padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Mobile Padding Btm", "default": 48 },
+    { "type": "color", "id": "color_text", "label": "Text Color", "default": "#2A431C" },
+    { "type": "color", "id": "color_background", "label": "Background Color", "default": "#F8F0DF" }
+  ],
+  "presets": [
+    { "name": "TBRB Benefits" }
+  ]
+}
+{% endschema %}

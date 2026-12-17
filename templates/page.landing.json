@@ -1,0 +1,231 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "6009f196-93ad-4096-b6dc-8c8c270500f5": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/May_2021-63_1_1_1_1.jpg",
+        "mobile_image": "shopify://shop_images/May_2021-63_1_1_81778513-e953-4963-be60-64cef6968980.jpg",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "show_title": false,
+        "page_width": "medium"
+      }
+    },
+    "5b935835-cad3-4516-9b75-6fc0b9d7c5e8": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/ganesh_chaturti_app_slider.jpg",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "27bd7828-6120-4f48-bee5-8118d894a6db": {
+      "type": "travel_section",
+      "blocks": {
+        "192df40e-c7fa-4c8c-8be3-ed4e6be2fb5c": {
+          "type": "brew",
+          "settings": {
+            "scroll_left_heading_number": "1",
+            "tab_label": "Item",
+            "scroll_left_heading": "<p>event</p>",
+            "scroll_date_heading": "DATE:",
+            "scroll_dateheading": "12TH SEPT",
+            "scroll_timeheading": "TIME: :",
+            "scroll_left_timeheading": "8:00PM",
+            "scroll_venueheading": "VENUE",
+            "scroll_left_venueheading": "USA"
+          }
+        },
+        "eedd7dcf-4947-4116-b143-924889b18514": {
+          "type": "brew",
+          "settings": {
+            "scroll_left_heading_number": "2",
+            "tab_label": "Item",
+            "scroll_left_heading": "",
+            "scroll_date_heading": "DATE:",
+            "scroll_dateheading": "12TH SEPT",
+            "scroll_timeheading": "TIME:",
+            "scroll_left_timeheading": "3:00PM",
+            "scroll_venueheading": "VENUE",
+            "scroll_left_venueheading": "USA"
+          }
+        },
+        "0165c753-f3e4-4729-af8c-7eca688588c9": {
+          "type": "brew",
+          "settings": {
+            "scroll_left_heading_number": "3",
+            "tab_label": "Item",
+            "scroll_left_heading": "",
+            "scroll_date_heading": "DATE",
+            "scroll_dateheading": "17th sept",
+            "scroll_timeheading": "TIME",
+            "scroll_left_timeheading": "9:00PM",
+            "scroll_venueheading": "VENUE",
+            "scroll_left_venueheading": "9TH SEPT"
+          }
+        },
+        "506c857f-faf6-4748-8d55-478e16af3f56": {
+          "type": "brew",
+          "settings": {
+            "scroll_left_heading_number": "4",
+            "tab_label": "Item",
+            "scroll_left_heading": "<p>tesy4</p>",
+            "scroll_date_heading": "DATE",
+            "scroll_dateheading": "6TH OCT",
+            "scroll_timeheading": "TIME",
+            "scroll_left_timeheading": "9PM",
+            "scroll_venueheading": "VENUE",
+            "scroll_left_venueheading": "USA"
+          }
+        },
+        "451540ec-61d0-4339-af35-9ec5c2eddb9e": {
+          "type": "brew",
+          "settings": {
+            "scroll_left_heading_number": "5",
+            "tab_label": "Item",
+            "scroll_left_heading": "",
+            "scroll_date_heading": "DATE",
+            "scroll_dateheading": "8TH SEPT",
+            "scroll_timeheading": "TIME",
+            "scroll_left_timeheading": "7PM",
+            "scroll_venueheading": "venue",
+            "scroll_left_venueheading": "usa"
+          }
+        },
+        "9fc1fe45-ab03-4a67-86a0-92cb9361e3d5": {
+          "type": "brew",
+          "settings": {
+            "scroll_left_heading_number": "6",
+            "tab_label": "Item",
+            "scroll_left_heading": "",
+            "scroll_date_heading": "DATE",
+            "scroll_dateheading": "5TH SEPT",
+            "scroll_timeheading": "time",
+            "scroll_left_timeheading": "8pm",
+            "scroll_venueheading": "venue",
+            "scroll_left_venueheading": "usa"
+          }
+        }
+      },
+      "block_order": [
+        "192df40e-c7fa-4c8c-8be3-ed4e6be2fb5c",
+        "eedd7dcf-4947-4116-b143-924889b18514",
+        "0165c753-f3e4-4729-af8c-7eca688588c9",
+        "506c857f-faf6-4748-8d55-478e16af3f56",
+        "451540ec-61d0-4339-af35-9ec5c2eddb9e",
+        "9fc1fe45-ab03-4a67-86a0-92cb9361e3d5"
+      ],
+      "disabled": true,
+      "settings": {
+        "scroll_left_heading": "EVENTS",
+        "button_text": "BOOK NOW",
+        "button_event_link": "",
+        "gradient": true,
+        "gradient_top": "#4f8165",
+        "img_border": false,
+        "gradient_bottom": "#282828"
+      }
+    },
+    "ff9c61fa-eb76-4c30-839d-cd877f7d90af": {
+      "type": "video",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "video_url": "https://youtu.be/oaE-lx3JBkU",
+        "image": "shopify://shop_images/bundle.png",
+        "background_type": "full_width",
+        "video_size": "auto",
+        "autoplay": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "3429ef5f-33c6-489b-b39a-526183dcc92e": {
+      "type": "featured-collections",
+      "blocks": {
+        "template--16121664471202__3429ef5f-33c6-489b-b39a-526183dcc92e-168121255195393380-0": {
+          "type": "collection",
+          "settings": {
+            "collection": "native-araku-valley-coffee",
+            "label": "",
+            "button_text": "",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16121664471202__3429ef5f-33c6-489b-b39a-526183dcc92e-168121255195393380-0"
+      ],
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "background_title": false,
+        "title": "Araku Valley Coffee",
+        "content": "",
+        "products_count": 8,
+        "products_per_row": 4,
+        "stack_products": true,
+        "show_cta": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "6009f196-93ad-4096-b6dc-8c8c270500f5",
+    "main",
+    "5b935835-cad3-4516-9b75-6fc0b9d7c5e8",
+    "27bd7828-6120-4f48-bee5-8118d894a6db",
+    "ff9c61fa-eb76-4c30-839d-cd877f7d90af",
+    "3429ef5f-33c6-489b-b39a-526183dcc92e"
+  ]
+}

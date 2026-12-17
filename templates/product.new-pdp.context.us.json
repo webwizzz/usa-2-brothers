@@ -1,0 +1,169 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "product.new-pdp.json",
+  "context": {
+    "market": "us"
+  },
+  "sections": {
+    "slideshow_tNzjb": {
+      "type": "slideshow",
+      "disabled": false,
+      "settings": {
+        "section_height": "auto",
+        "transition_type": "sweep",
+        "autoplay": true,
+        "cycle_speed": 5,
+        "background": "rgba(0,0,0,0)",
+        "image_token": null
+      },
+      "blocks": {
+        "image_NYHcA": {
+          "type": "image",
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/AOV_Strip_Banner-01.jpg",
+            "split_image": null,
+            "mobile_image": "shopify://shop_images/AOV_Strip_Banner_mobile_version.jpg",
+            "header-716f5827e12e6ea30e4bf57740cad7a2": null,
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "header-340de5caf0ffcad9825fde2852802acd": null,
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_NYHcA"
+      ],
+      "name": "Slideshow"
+    },
+    "slideshow_A9A4n": {
+      "type": "slideshow",
+      "disabled": true,
+      "settings": {
+        "section_height": "auto",
+        "transition_type": "sweep",
+        "autoplay": true,
+        "cycle_speed": 5,
+        "background": "rgba(0,0,0,0)",
+        "image_token": null
+      },
+      "blocks": {
+        "image_KkPMK": {
+          "type": "image",
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/website-khapli.jpg",
+            "split_image": null,
+            "mobile_image": "shopify://shop_images/mobile-khapli.jpg",
+            "header-5f4380835e29345f70dffda51ef14fc3": null,
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "header-34dec4fff07f324a27ad9e21d7a56fda": null,
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_KkPMK"
+      ],
+      "name": "Slideshow"
+    },
+    "custom_liquid_pNXfcy": {
+      "type": "custom-liquid",
+      "disabled": false,
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "liquid": "{% assign desktop_image = product.metafields.custom.aplusimage %}\n{% assign mobile_image  = product.metafields.custom.apluse_mobile %}\n\n{% if desktop_image != blank or mobile_image != blank %}\n\n<div class=\"aplus-meta-image-wrapper\">\n\n  {%- if desktop_image != blank -%}\n    <div class=\"desktop-only\">\n      <img \n        src=\"{{ desktop_image | image_url: width: 2000 }}\"\n        alt=\"Desktop Image\"\n        loading=\"lazy\">\n    </div>\n  {%- endif -%}\n\n  {%- if mobile_image != blank -%}\n    <div class=\"mobile-only\">\n      <img \n        src=\"{{ mobile_image | image_url: width: 1000 }}\"\n        alt=\"Mobile Image\"\n        loading=\"lazy\">\n    </div>\n  {%- elsif desktop_image != blank -%}\n    <div class=\"mobile-only\">\n      <img \n        src=\"{{ desktop_image | image_url: width: 1000 }}\"\n        alt=\"Desktop Image\"\n        loading=\"lazy\">\n    </div>\n  {%- endif -%}\n\n</div>\n\n<style>\n.aplus-meta-image-wrapper img {\n  width: 100%;\n  height: auto;\n  display: block;\n}\n\n/* Hide mobile version by default */\n.mobile-only {\n  display: none;\n}\n\n/* Mobile View */\n@media screen and (max-width: 749px) {\n  .desktop-only {\n    display: none;\n  }\n  .mobile-only {\n    display: block;\n  }\n}\n</style>\n\n{% endif %}",
+        "add_vertical_spacing": true,
+        "background_type": "full_width",
+        "header-560f6067aa085f30b6310ab1e1013302": null,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      },
+      "blocks": {},
+      "block_order": [],
+      "name": "A+ image D/M"
+    },
+    "main": {
+      "settings": {},
+      "blocks": {
+        "special_offer_ptnVNd": {
+          "disabled": true,
+          "settings": {}
+        },
+        "dis_code_t9BQUw": {
+          "disabled": true,
+          "settings": {
+            "c1t1": "GHEE OFFER",
+            "c1t2": "15% off on 16 fl oz ghee",
+            "c1t3": "REFILL15",
+            "c1t4": "",
+            "c2t1": "Pack Of GHEE",
+            "c2t2": "25% off on 16 fl oz*2 Packs",
+            "c2t3": "REFILL25",
+            "c3t1": "",
+            "c3t2": "",
+            "c3t3": ""
+          }
+        },
+        "trust_icons_HeEM4h": {
+          "settings": {
+            "c1t": "Free shipping<br>above USD 99"
+          }
+        }
+      }
+    },
+    "custom_liquid_fw8PFK": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    }
+  },
+  "order": [
+    "slideshow_tNzjb",
+    "main",
+    "slideshow_A9A4n",
+    "product-content",
+    "1736406506dd3356ba",
+    "custom_liquid_f6YezG",
+    "custom_liquid_fd7a6p",
+    "1740492368e06f1477",
+    "product_details_CQG4qb",
+    "custom_liquid_fw8PFK",
+    "custom_liquid_pNXfcy",
+    "product_video_3MdEWX",
+    "custom_liquid_BAzKD3",
+    "17404923947dfcda8d",
+    "product_faq_NKx3xr",
+    "product-recommendations",
+    "1722425335423b8a35"
+  ]
+}

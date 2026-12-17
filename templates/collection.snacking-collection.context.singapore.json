@@ -1,0 +1,32 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_dMBwQ7": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {
+        "image_cjCw7i": {
+          "disabled": true,
+          "settings": {}
+        }
+      }
+    },
+    "custom_collection_tile_7FgGm9": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    }
+  },
+  "context": {
+    "market": "singapore"
+  },
+  "parent": "collection.snacking-collection.json"
+}

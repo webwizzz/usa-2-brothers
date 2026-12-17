@@ -1,0 +1,1433 @@
+{%- comment -%}
+  IMPLEMENTATION NOTE: the header in Focal is pretty complex as it allows a lot of different layouts. In order to make
+    this code as efficient as possible and avoid as many reflows, we are using a lot of different CSS variables. If you
+    need to touch this code, make sure to do it with EXTRA CARE as it may have some unwanted side effects
+{%- endcomment -%}
+{% capture asyncLoad %}
+<style>
+  :root {
+    --enable-sticky-header: {% if section.settings.enable_sticky_header %}1{% else %}0{% endif %};
+    --enable-transparent-header: {% if request.page_type == 'index' and section.settings.enable_transparent_header %}1{% else %}0{% endif %};
+    --loading-bar-background: {{ settings.header_text_color.red }}, {{ settings.header_text_color.green }}, {{ settings.header_text_color.blue }}; /* Prevent the loading bar to be invisible */
+  }
+
+  #shopify-section-{{ section.id }} {
+    {%- assign header_border_color = settings.header_background | color_mix: settings.header_text_color, 85 -%}
+
+    --header-background: {{ settings.header_background.red }}, {{ settings.header_background.green }}, {{ settings.header_background.blue }};
+    --header-text-color: {{ settings.header_text_color.red }}, {{ settings.header_text_color.green }}, {{ settings.header_text_color.blue }};
+    --header-border-color: {{ header_border_color.red }}, {{ header_border_color.green }}, {{ header_border_color.blue }};
+    --reduce-header-padding: {% if section.settings.reduce_desktop_padding %}1{% else %}0{% endif %};
+
+    {%- if section.settings.enable_sticky_header -%}
+      position: -webkit-sticky;
+      position: sticky;
+    {%- else -%}
+      position: relative;
+    {%- endif -%}
+
+    top: {% if section.settings.enable_sticky_header %}calc(var(--enable-sticky-announcement-bar) * var(--announcement-bar-height, 0px)){% else %}0{% endif %};
+    z-index: 4;
+  }
+  /* --- Refactored Header Structure --- */
+  
+  /* Top Row: Green Background Image & Snow Animation Container */
+  #shopify-section-{{ section.id }} .header__top-row {
+    position: relative;
+    width: 100%;
+    background: white !important;
+    /* Moving usage of background image to a pseudo-element for better layering if needed, 
+       but keeping it simple for now as per previous working state, just adjusting pos. */
+    background-size: cover !important;
+    background-position: center bottom !important;
+    background-repeat: no-repeat !important;
+    
+    {%- if section.settings.header_bg_mobile != blank -%}
+      background-image: url({{ section.settings.header_bg_mobile | image_url: width: 800 }});
+    {%- endif -%}
+    
+    /* Flexbox for centering content vertically */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80px; /* Ensure enough height for elements */
+    overflow: hidden; /* For snow */
+  }
+  @media screen and (min-width: 741px) {
+    #shopify-section-{{ section.id }} .header__top-row {
+      {%- if section.settings.header_bg_desktop != blank -%}
+        background-image: url({{ section.settings.header_bg_desktop | image_url: width: 2000 }});
+      {%- endif -%}
+    }
+  }
+
+  /* Snow Animation */
+  .snow-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1; /* Behind content but above background */
+    overflow: hidden;
+  }
+
+  .snow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+      radial-gradient(3px 3px at 10% 10%, #fff 50%, transparent),
+      radial-gradient(2px 2px at 20% 40%, #fff 50%, transparent),
+      radial-gradient(3px 3px at 30% 20%, #fff 50%, transparent),
+      radial-gradient(2px 2px at 40% 60%, #fff 50%, transparent),
+      radial-gradient(2px 2px at 50% 30%, #fff 50%, transparent),
+      radial-gradient(3px 3px at 60% 80%, #fff 50%, transparent),
+      radial-gradient(2px 2px at 70% 50%, #fff 50%, transparent),
+      radial-gradient(3px 3px at 80% 20%, #fff 50%, transparent),
+      radial-gradient(2px 2px at 90% 70%, #fff 50%, transparent);
+    background-size: 50% 100%;
+    animation: snowfall 10s linear infinite;
+    opacity: 0.6;
+  }
+  
+  .snow:nth-child(2) {
+    background-image: 
+      radial-gradient(2px 2px at 5% 50%, #dbe2e0 50%, transparent),
+      radial-gradient(3px 3px at 25% 20%, #dbe2e0 50%, transparent),
+      radial-gradient(2px 2px at 45% 70%, #dbe2e0 50%, transparent),
+      radial-gradient(3px 3px at 65% 10%, #dbe2e0 50%, transparent),
+      radial-gradient(2px 2px at 85% 60%, #dbe2e0 50%, transparent);
+    background-size: 60% 100%;
+    animation: snowfall 15s linear infinite reverse;
+    opacity: 0.4;
+    left: 20%;
+  }
+
+  @keyframes snowfall {
+    0% { transform: translateY(-100%) translateX(0); }
+    25% { transform: translateY(-50%) translateX(10px); }
+    50% { transform: translateY(0%) translateX(-10px); }
+    75% { transform: translateY(50%) translateX(10px); }
+    100% { transform: translateY(100%) translateX(0); }
+  }
+
+
+  /* Bottom Row: White Background */
+  #shopify-section-{{ section.id }} .header__bottom-row {
+    background-color: #ffffff;
+    width: 100%;
+    position: relative;
+    z-index: 5;
+  }
+
+  /* Clean up old CSS */
+  #shopify-section-{{ section.id }} .header {
+    background: transparent !important; /* Let rows handle it */
+  }
+
+  /* Header Wrapper Layout - Centering */
+  #shopify-section-{{ section.id }} .header__wrapper {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: 100%;
+    position: relative;
+    z-index: 2; /* Above snow */
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  
+  .header__left-container {
+      grid-column: 1;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      justify-self: start;
+      gap: 15px; /* Space between nav and search */
+  }
+
+  /* Custom Search Bar Styling - Targeted for Wizzy Structure */
+  .st-search-autocomplete-desktop {
+    background: #ffffff !important;
+    padding: 0px !important;
+    display: flex; 
+    align-items: center;
+    max-width: 350px; /* Slightly tighter */
+    width: 100%;
+    margin: 0 !important; /* Remove specific margins, rely on flex gap */
+    box-shadow: none !important; /* Cleaner look like Figma */
+    overflow: hidden !important;
+  }
+
+  /* The form inside */
+  .main-search__form {
+    width: 100%;
+    height: 40px; /* Slightly more compact */
+    margin: 0;
+    display: flex;
+    align-items: center;
+  }
+  
+  /* The intermediate box */
+  .st-search-box-desktop {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    border: 1px solid #2a431c;
+    
+  }
+  
+  /* The input itself */
+  .st-search-input.wizzy-search-input,
+  input[type="search"].wizzy-search-input {
+    border: none !important;
+    padding: 0 15px !important;
+    font-size: 14px;
+    height: 100% !important;
+    width: 100% !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    order: 1; /* Input first */
+    position: relative !important;
+    z-index: 2;
+  }
+
+  /* Search Icon - Force Right Alignment */
+  .st-search-box-desktop svg,
+  .st-search-box-desktop .wizzy-search-glass,
+  .st-search-box-desktop .st-icon-search {
+    position: relative !important; /* Override Wizzy absolute positioning */
+    right: auto !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    margin: 0 15px 0 0 !important; /* Spacing on right */
+    fill: #000 !important;
+    width: 18px;
+    height: 18px;
+    display: block;
+    order: 2 !important; /* Move to right */
+    cursor: pointer;
+    z-index: 3;
+    pointer-events: none; /* Let clicks pass if needed, or remove if clickable */
+  }
+  .st-search-box-desktop input.st-search-input {
+    width: 100%;
+    border: 1px solid #2a431c;
+    height: 35px;
+    border-radius: 4px;
+    padding: 0 30px;
+    outline: none;
+}
+
+  /* Close button if present */
+  .input-close-btn {
+    display: none !important; /* Hide if disrupting, or order: 3 */
+  }
+
+  /* Header Layout Alignment */
+  .header__wrapper {
+     position: relative; /* For absolute logo centering */
+     padding-left: 0 !important; /* Remove excessive padding */
+     padding-right: 0 !important;
+  }
+
+  /* Fix navigation bar spacing balance */
+  .header__bottom-navigation {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Logo Centering - Static now */
+  .header__heading, 
+  .header__logo {
+    position: relative;
+    margin: 0 !important;
+    text-align: center;
+    width: auto;
+    z-index: 5;
+    grid-column: 2; /* Place in center grid cell */
+    display: flex;
+    justify-content: center;
+  }
+  @media screen and (max-width: 768px) {
+    .header__heading, 
+    .header__logo {
+ left: 50% !important; /* Ensure generic positioning is maintained */
+      transform: translateX(-50%) !important; /* Horizontal center only */
+      padding-left: 0 !important; /* Remove residual desktop padding */
+    }
+    .main-search__form{
+      height:30px;
+    }
+    .st-search-bar{
+      height:36px;
+    }
+  }
+  /* Ensure Search and Icons stay on sides */
+  .header__icons,
+  .header__secondary-links {
+     grid-column: 3;
+     justify-self: end;
+     display: flex;
+     align-items: center;
+     justify-content: flex-end;
+     width: 100%;
+  }
+
+  /* Header Icons - White Color */
+  .header__icon-wrapper, 
+  .header__icon-wrapper svg {
+    color: #2a431c !important;
+    fill: #2a431c !important;
+  }
+  
+  /* Specific styling for wishlist icon stroke if needed */
+  .header__icon-wrapper svg path {
+    stroke: #2a431c !important;
+  }
+  
+  .header__cart-count {
+    background-color: rgba(66, 2, 2, 1); /* Maroon badge */
+    color: #2a431c;
+  }
+
+  /* Force transparent background on inner elements so the parent white background shows through full width */
+  #shopify-section-{{ section.id }} .header__inline-navigation,
+  #shopify-section-{{ section.id }} .header__bottom-navigation {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+
+  /* Keep auto-complete white */
+  .st-search-autocomplete,
+  .st-search-autocomplete-desktop {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+  }
+
+  /* ... (Existing Media Queries and other styles preserved below) ... */
+
+  {%- if request.page_type == 'index' and section.settings.enable_transparent_header -%}
+    #shopify-section-{{ section.id }} {
+      margin-bottom: calc(-1 * (var(--header-height, 0px) + var(--enable-sticky-announcement-bar) * var(--announcement-bar-height, 0px)));
+    }
+
+    .js #shopify-section-{{ section.id }} .header--transparent {
+      {%- if settings.header_text_color == section.settings.transparent_header_text_color -%}
+        {%- assign header_bubble_text_color = settings.header_background -%}
+      {%- else -%}
+        {%- assign header_bubble_text_color = settings.header_text_color -%}
+      {%- endif -%}
+
+      --header-background: transparent;
+      --header-text-color: {{ section.settings.transparent_header_text_color.red }}, {{ section.settings.transparent_header_text_color.green }}, {{ section.settings.transparent_header_text_color.blue }};
+      --header-border-color: {{ section.settings.transparent_header_text_color.red }}, {{ section.settings.transparent_header_text_color.green }}, {{ section.settings.transparent_header_text_color.blue }}, 0.15;
+      --header-transparent-bubble-text-color: {{ header_bubble_text_color.red }}, {{ header_bubble_text_color.green }}, {{ header_bubble_text_color.blue }};
+    }
+  {%- endif -%}
+
+  #shopify-section-{{ section.id }} .header__logo-image {
+    max-width: {{ section.settings.mobile_logo_max_width }}px;
+  }
+
+  @media screen and (min-width: 741px) {
+    #shopify-section-{{ section.id }} .header__logo-image {
+      max-width: {{ section.settings.logo_max_width }}px;
+    }
+  }
+ 
+  /* (Preserving other styles) */
+  .header__linklist a {
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 500;
+  }
+  .header__linklist a:hover{
+    color:rgba(177, 149, 66, 1);
+      font-family: 'Gotham Bold';
+    text-decoration: none;
+  }
+  
+  /* Ensure SVG fills in icons are handled */
+  .header__icon-wrapper svg,
+  .header__icon-wrapper path {
+      fill: #ffffff;
+      stroke: #ffffff; /* Depending on icon type */
+  }
+  /* Fix for wishlist heart which might be stroke-based */
+  .h-wishlist-icon svg path {
+      stroke: #ffffff;
+  }
+  
+  /* Cart count */
+  .header__cart-count {
+      color: #ffffff !important;
+      background: #2a431c !important; /* Maroon */
+  }
+
+
+  @media screen and (min-width: 1200px) {
+    {%- if section.settings.header_layout == 'logo_left_navigation_inline' -%}
+      /* For this navigation we have to move the logo at the first and add a margin */
+      [dir="rtl"] .header__logo {
+        margin-left: 40px;
+      }
+
+      [dir="ltr"] .header__logo {
+        margin-right: 40px;
+      }
+
+      .header__logo {
+        order: -1;
+      }
+
+      @media screen and (min-width: 741px) {
+        .header__secondary-links {
+          max-width: max-content;
+          margin-inline-start: 48px;
+        }
+      }
+    {%- endif -%}
+
+    {%- if section.settings.header_layout == 'logo_left_navigation_center' -%}
+      /* For this navigation we have to move the logo and make sure the navigation takes the whole width */
+       .header__logo {
+        order: 2;
+        
+        margin: auto;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .header__inline-navigation {
+        flex: 1 1 auto;
+        justify-content: center;
+        max-width: max-content;
+        margin-inline: 48px;
+                margin-left: auto;
+        margin-right: auto;
+      }
+    {%- endif -%}
+  }
+
+  {%- if request.page_type == '404' -%}
+    .shopify-section--404 {
+      /* For the 404 page, we re-use the same colors as the header for design reason */
+      --background: {{ settings.header_background.red }}, {{ settings.header_background.green }}, {{ settings.header_background.blue }};
+      --heading-color: {{ settings.header_text_color.red }}, {{ settings.header_text_color.green }}, {{ settings.header_text_color.blue }};
+      --text-color: {{ settings.header_text_color.red }}, {{ settings.header_text_color.green }}, {{ settings.header_text_color.blue }};
+      --primary-button-background: {{ settings.header_text_color.red }}, {{ settings.header_text_color.green }}, {{ settings.header_text_color.blue }};
+      --primary-button-text-color: {{ settings.header_background.red }}, {{ settings.header_background.green }}, {{ settings.header_background.blue }};
+    }
+  {%- endif -%}
+</style>
+ <style>
+
+         .header__linklist a {
+          font-size: 15px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+          font-weight: 500;
+      }
+      .header__linklist a:hover{
+        color:rgba(177, 149, 66, 1);
+         font-family: 'Gotham Bold';
+        text-decoration: none;
+      }
+
+      /* Distribution Fix */
+      .header__bottom-navigation {
+        width: 100%;
+        justify-content: center !important; /* Center the nav list */
+      }
+      .header__linklist {
+        display: flex !important;
+        justify-content: center !important; /* Center items inside list */
+        width: auto !important; /* Let it shrink to fit content */
+        margin: 0 auto !important;
+        padding: 0 !important;
+        gap: 30px; /* Add gap for spacing since space-between is removed */
+      }
+
+      .sbc {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 50px;
+          padding-left:15px;
+          padding-right: 15px;
+
+      }
+           .sbyc-mm .sbc {
+          flex-direction: column;
+          gap: 25px;
+          align-items: start;
+          padding-left: 10px;
+          padding-right: 10px;
+      }
+            .sbc-i {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          font-size: 16px;
+          color: rgba(55, 119, 83, 1);
+        transition:all 0.2s ease;
+      }
+            .sbyc-mm .sbc .sbc-i{
+              flex-direction:row;
+              gap: 15px;
+            }
+
+            a.sbc-i span {
+          font-family: 'Gotham Medium';
+              text-align: center;
+      }
+      .lfirst span:hover{
+         font-family: 'Gotham Bold';
+      }
+     .first a.sbc-i span {
+    min-height: 52px;
+}
+      .first a.sbc-i svg {
+    min-height: 58px;
+}
+      .second a.sbc-i svg {
+    min-width: 50px;
+}
+      .third a.sbc svg {
+    min-width: 50px;
+}
+      .sbyc-mm .sbc.lfirst {
+    gap: 0px;
+}
+     .fl .sbc:not(.lfirst){
+       gap:11px;
+     }
+            .sbc-i path,.sbc-i ellipse{
+              transition:all 0.2s ease;
+            }
+      .sbc.lfirst .sbc-i {
+    font-size: 24px;
+}
+            .sbc-i:hover svg:not(.cus) path,.sbc-i:hover svg:not(.cus) ellipse,.frmlf:hover svg:not(.cus) path{
+              fill:#b19542;
+            }
+      .ayellow{
+        display:none;
+      }
+      .sbc-i:hover .agreen{
+        display:none;
+      }
+      .sbc-i:hover .ayellow{
+        display:block;
+      }
+            .nmm>img {
+          position: absolute;
+          bottom: 0;
+              width: 100%;
+      }.nmm .mega-menu__inner {
+          display: flex;
+          flex-direction: column;
+              max-height: unset;
+              gap:70px;
+      }
+            .nmm:before {
+          background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2246%22%20height%3D%2220%22%20viewBox%3D%220%200%2046%2020%22%20fill%3D%22none%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M21.9646%200.675177C22.4621%200.279873%2023.1664%200.279873%2023.6638%200.675177L44.8809%2017.5365C45.8932%2018.341%2045.3243%2019.9711%2044.0313%2019.9711H1.59718C0.304143%2019.9711-0.264716%2018.341%200.747584%2017.5365L21.9646%200.675177Z%22%20fill%3D%22white%22/%3E%3C/svg%3E");
+          background-repeat: no-repeat;
+          background-size: contain;
+          background-position: center;
+          content: "";
+          position: absolute;
+          top: -19px;
+              left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+          width: 58px;
+          height: 26px;
+      }
+            a.sbc-a {
+          background: rgba(55, 119, 83, 1);
+          width: max-content;
+          margin: auto;
+          padding: 5px 25px;
+          border-radius: 5px;
+          color: #fff !important;
+      }
+            .sbc-mm{
+              min-height: 300px;
+            }
+            .sbyc-mm{
+              min-height: 300px;
+            }
+            .cp.nmm .mega-menu__inner{
+             flex-direction: row;
+          gap: 20px;
+      }
+            .cp.nmm .mega-menu__inner img{
+              border-radius:6px;
+              align-self: center;
+            }
+      .fl .sbc {
+    padding: 0;
+}
+      .cp.nmm.fl .mega-menu__inner {
+    gap: 30px;
+}
+      .third .sbc {
+    gap: 15px;
+    padding-left: 10px;
+    padding-right: 15px;
+}
+      .nmm.first .mega-menu__inner{
+                gap: 15px;
+      }
+     .m-sbc {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;gap: 20px;
+}a.m-sbc-i {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    width: calc(100% / 3 - 40px / 3);
+    text-align: center;
+    gap: 8px;
+    line-height: 1.3;
+}
+
+.m-sbc span {
+    color: rgba(55, 119, 83, 1);
+    font-family: 'Gotham Bold';
+}
+  .m-1-sbc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    flex-direction: column;
+    align-items: start;
+}
+  .m-1-sbc .sbc-i {
+    flex-direction: row;
+    gap: 30px;
+}
+collapsible-content .sbc {
+    flex-wrap: wrap;
+    gap: 25px;
+    text-align: center;
+    align-items: start;
+    padding-left: 24px;
+    padding-right: 20px;
+      padding-bottom: 39px;
+    z-index: 2;
+    position: relative;
+}
+collapsible-content a.sbc-i {
+    width: 100%;
+    justify-content: start;
+    flex-direction: row;
+}collapsible-content {
+    position: relative;
+}collapsible-content>img {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+  left:0;
+}
+ collapsible-content .sbc.mfirst .sbc-i {
+    font-size: 16px;
+}
+ .heavywala  .sbc-i {
+    
+  }
+.heavywala  a.sbc-i span {
+    text-align: left;
+}
+  button.mobile-nav__link.heading.h5[aria-expanded="true"] svg path {
+    fill: rgba(177, 149, 66, 1);
+}
+.heavywala .sbc {
+    padding-left: 0;
+    padding-right: 0;
+    width: calc(50%  - 20px / 2);gap: 5px;padding-bottom: 0;
+}
+  collapsible-content.heavywala {
+    display: flex;
+    flex-wrap: wrap;
+    gap:20px;
+}
+  .heavywala {
+    padding-left: 30px;
+    padding-right: 20px;
+}
+  .getapp {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    gap:20px;
+}
+  .getapp img {
+    height: 40px;
+    width: auto;
+}
+  mobile-navigation .drawer__content {
+    padding-bottom: 19px;
+}
+  .mmf>a {
+    justify-content: start;
+    gap: 9px;
+    padding: 8px 0;
+}
+  .mmf {
+    padding-bottom: 20px;
+    padding-bottom: 30px;
+}
+  button.mobile-nav__link.heading.h5[aria-expanded="true"] {
+    color: rgba(177, 149, 66, 1);
+}
+  .heavywala .sbc:not(.mfirst) .sbc-i span {
+    font-family: 'Gotham book';
+    font-weight: 700;line-height: 1.3;font-size: 13px;
+}
+  .mobile-nav__link {
+    color: rgba(55, 119, 83, 1);
+  }
+  li.mobile-nav__item.cmi span {
+    font-family: 'Gotham Book';
+    font-size: 12px;
+}
+  button.mobile-nav__link.heading.h5 {
+    font-size: 15px;
+}
+  .mmf span {
+    color: rgba(133, 87, 13, 1);
+    font-size: 14px;
+    font-family: Gotham Book;
+}.mmf svg {
+    min-width: 21px;
+}
+  .mfirst a.sbc-i span {
+    font-family: 'Gotham Bold';
+}
+  @media screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+      .header__wrapper{      
+        padding-top: 12px;
+        padding-bottom: 4px;
+      }
+      .st-search-autocomplete{
+          border-bottom: none;
+      }
+    }
+    #shopify-section-{{ section.id }} .header__top-row {
+      min-height: auto; /* Ensure enough height for elements */
+    }
+  }
+    </style>
+<store-header {% if section.settings.enable_sticky_header %}sticky{% endif %} {% if request.page_type == 'index' and section.settings.enable_transparent_header %}transparent{% endif %} class="header {% if settings.background == settings.header_background %}header--bordered{% endif %} {% if request.page_type == 'index' and section.settings.enable_transparent_header %}header--transparent{% endif %}" role="banner">
+  {%- assign menu = section.settings.navigation_menu -%}
+
+  <div class="header__top-row">
+    <div class="snow-container">
+      <div class="snow"></div>
+      <div class="snow"></div>
+    </div>
+    <div class="container">
+    <div class="header__wrapper">
+      <!-- LEFT PART -->
+     <div class="header__left-container">
+       <nav class="header__inline-navigation" {% unless section.settings.header_layout == 'logo_center_search_open' %}role="navigation"{% endunless %}>
+         {%- comment -%} Menu moved to bottom row {%- endcomment -%}
+ 
+         <div class="header__icon-list {% if section.settings.header_layout == 'logo_center_search_open' %}hidden-desk{% endif %}">
+           {%- if menu.links.size > 0 -%}
+             <button is="toggle-button" class="header__icon-wrapper tap-area {% unless section.settings.header_layout == 'drawer' %}hidden-desk{% endunless %}" aria-controls="mobile-menu-drawer" aria-expanded="false">
+               <span class="visually-hidden">{{ 'header.general.navigation' | t }}</span>
+               {%- render 'icon' with 'header-hamburger' -%}
+             </button>
+           {%- endif -%}
+ 
+           {% comment %} Commented By ST Team
+           <a href="{{ routes.search_url }}" is="toggle-link" class="header__icon-wrapper tap-area {% if section.settings.header_layout == 'logo_center_search_open' %}hidden-lap{% endif %} hidden-desk" aria-controls="search-drawer" aria-expanded="false" aria-label="{{ 'search.general.title' | t | escape }}">
+             {%- render 'icon' with 'header-search' -%}
+           </a>
+           {% endcomment %}
+         </div>
+ 
+         {%- if section.settings.header_layout == 'logo_center_search_open' -%}
+           <div class="header__search-bar predictive-search hidden-pocket">
+             <form class="predictive-search__form" action="{{ routes.search_url }}" method="get" role="search">
+               <input type="hidden" name="type" value="product">
+               <input type="hidden" name="options[prefix]" value="last">
+               <input type="hidden" name="options[unavailable_products]" value="{{ settings.search_unavailable_products }}">
+ 
+               {%- render 'icon' with 'header-search' -%}
+               <input class="predictive-search__input" is="predictive-search-input" type="text" name="q" autocomplete="off" autocorrect="off" aria-controls="search-drawer" aria-expanded="false" aria-label="{{ 'search.general.title' | t }}" placeholder="{{ 'search.general.search_placeholder' | t }}">
+             </form>
+           </div>
+         {%- endif -%}
+       </nav>
+ 
+       <!-- LOGO PART -->
+       {%- capture logo -%}
+         <a class="header__logo-link" href="{{ routes.root_url }}">
+           {%- if section.settings.logo != blank -%}
+             {%- capture logo_size -%}{{ section.settings.logo_max_width | at_least: section.settings.mobile_logo_max_width | times: 2 | append: 'x' }}{%- endcapture -%}
+             <span class="visually-hidden">{{ shop.name }}</span>
+             <img class="header__logo-image" width="{{ section.settings.logo.width }}" height="{{ section.settings.logo.height }}" src="{{ section.settings.logo | img_url: logo_size }}" alt="{{ section.settings.logo.alt | escape }}">
+ 
+             {%- if request.page_type == 'index' and section.settings.enable_transparent_header and section.settings.transparent_logo != blank -%}
+               <img class="header__logo-image header__logo-image--transparent" width="{{ section.settings.transparent_logo.width }}" height="{{ section.settings.transparent_logo.height }}" src="{{ section.settings.transparent_logo | img_url: logo_size }}" alt="{{ section.settings.transparent_logo.alt | escape }}">
+             {%- endif -%}
+           {%- else -%}
+             <span class="header__logo-text heading h5">{{ shop.name }}</span>
+           {%- endif -%}
+         </a>
+       {%- endcapture -%}
+      {% render 'st-desktop-searchbox' %}
+     </div>
+       {%- if request.page_type == 'index' -%}
+        <span class="header__logo">{{ logo }}</span>
+      {%- else -%}
+        <span class="header__logo">{{ logo }}</span>
+      {%- endif -%}
+
+      <!-- SECONDARY LINKS PART -->
+      <div class="header__secondary-links">
+        <div class='buckscc-currency-box'>
+          
+        </div>
+        {%- if section.settings.show_country_selector and localization.available_countries.size > 1 -%}
+          {%- assign country_selector = true -%}
+        {%- endif -%}
+
+        {%- if section.settings.show_locale_selector and localization.available_languages.size > 1 -%}
+          {%- assign locale_selector = true -%}
+        {%- endif -%}
+
+        {%- if locale_selector or country_selector -%}
+          {%- form 'localization', id: 'header-localization-form', class: 'header__cross-border hidden-pocket' -%}
+            {%- if country_selector -%}
+              <div class="popover-container">
+                <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
+                <span class="visually-hidden">{{ 'header.general.country' | t }}</span>
+
+                <button type="button" is="toggle-button" class="popover-button text--small" aria-expanded="false" aria-controls="header-localization-form-currency">
+                  {{- localization.country.name }} ({{ localization.country.currency.iso_code }} {% if localization.country.currency.symbol %}{{ localization.country.currency.symbol }}
+              
+                    {%- endif -%})
+                  {%- render 'icon' with 'chevron', width: 9, height: 6, inline: true -%}
+                </button>
+
+                <popover-content id="header-localization-form-currency" class="popover">
+                  <span class="popover__overlay"></span>
+
+                  <header class="popover__header">
+                    <span class="popover__title heading h6">{{- 'header.general.country' | t -}}</span>
+
+                    <button type="button" class="popover__close-button tap-area tap-area--large" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}">
+                      {%- render 'icon' with 'close' -%}
+                    </button>
+
+              
+              
+                  </header>
+
+                  <div class="popover__content popover__content--restrict">
+                    <div class="popover__choice-list">
+                      {%- for country in localization.available_countries -%}
+                        <button type="submit" name="country_code" value="{{ country.iso_code }}" class="popover__choice-item">
+                          <span class="popover__choice-label" {% if country.iso_code == localization.country.iso_code %}aria-current="true"{% endif %}>
+                            {{- country.name }} ({{ country.currency.iso_code }} {% if country.currency.symbol %}{{ country.currency.symbol }}{%- endif -%})
+                          </span>
+                        </button>
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                </popover-content>
+              </div>
+            {%- endif -%}
+
+            {%- if locale_selector -%}
+              <div class="popover-container">
+                <input type="hidden" name="locale_code" value="{{ localization.language.iso_code }}">
+                <span class="visually-hidden">{{ 'header.general.language' | t }}</span>
+
+                <button type="button" is="toggle-button" class="popover-button text--small" aria-expanded="false" aria-controls="header-localization-form-locale">
+                  {{- localization.language.endonym_name | capitalize -}}
+                  {%- render 'icon' with 'chevron', width: 9, height: 6, inline: true -%}
+                </button>
+
+                <popover-content id="header-localization-form-locale" class="popover">
+                  <span class="popover__overlay"></span>
+
+                  <header class="popover__header">
+                    <span class="popover__title heading h6">{{- 'header.general.language' | t -}}</span>
+
+                    <button type="button" class="popover__close-button tap-area tap-area--large" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}">
+                      {%- render 'icon' with 'close' -%}
+                    </button>
+                  </header>
+
+                  <div class="popover__content">
+                    <div class="popover__choice-list">
+                      {%- for language in localization.available_languages -%}
+                        <button type="submit" name="locale_code" value="{{ language.iso_code }}" class="popover__choice-item">
+                          <span class="popover__choice-label" {% if language.iso_code == localization.language.iso_code %}aria-current="true"{% endif %}>
+                            {{- language.endonym_name | capitalize -}}
+                          </span>
+                        </button>
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                </popover-content>
+              </div>
+            {%- endif -%}
+          {%- endform -%}
+        {%- endif -%}
+
+        <div class="header__icon-list">
+          {%- comment -%}IMPLEMENTATION NOTE: this icon is hidden by the "popup" section if it is disabled{%- endcomment -%}
+          <button is="toggle-button" class="header__icon-wrapper tap-area hidden-phone {% unless section.settings.show_icons %}hidden-desk{% endunless %}" aria-controls="newsletter-popup" aria-expanded="false">
+            <span class="visually-hidden">{{ 'header.general.newsletter' | t }}</span>
+            {%- render 'icon' with 'header-email' -%}
+          </button>
+
+          {% comment %} Commented By ST Team
+          {%- if section.settings.header_layout != 'logo_center_search_open' -%}
+            <a href="{{ routes.search_url }}" is="toggle-link" class="header__icon-wrapper tap-area hidden-pocket hidden-lap {% unless section.settings.show_icons %}hidden-desk{% endunless %}" aria-label="{{ 'search.general.title' | t | escape }}" aria-controls="search-drawer" aria-expanded="false">
+              {%- render 'icon' with 'header-search' -%}
+            </a>
+          {%- endif -%}
+          {% endcomment %}
+         
+
+          {%- if shop.customer_accounts_enabled -%}
+            <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="header__icon-wrapper tap-area {% unless section.settings.show_icons %}hidden-desk{% endunless %}" aria-label="{% if customer %}{{ 'header.general.account' | t | escape }}{% else %}{{ 'header.general.login' | t | escape }}{% endif %}">
+              {%- render 'icon' with 'header-customer' -%}
+            </a>
+          {%- endif -%}
+          
+
+          
+
+          <a disable-rebuy href="{{ routes.cart_url }}" {% unless settings.cart_type == 'page' or request.page_type == 'cart' %}is="toggle-link" aria-controls="mini-cart" aria-expanded="false"{% endunless %} class="header__icon-wrapper tap-area {% unless section.settings.show_icons %}hidden-desk{% endunless %}" aria-label="{{ 'header.general.cart' | t | escape }}" data-no-instant>
+            {%- case settings.cart_icon -%}
+              {%- when 'shopping_bag' -%}
+                {%- render 'icon' with 'header-cart' -%}
+
+              {%- when 'shopping_cart' -%}
+                {%- render 'icon' with 'header-shopping-cart' -%}
+
+              {%- when 'tote_bag' -%}
+                {%- render 'icon' with 'header-tote-bag' -%}
+            {%- endcase -%}
+
+            <cart-count class="header__cart-count header__cart-count--floating bubble-count">{{ cart.item_count }}</cart-count>
+          </a>
+        </div>
+
+        {%- unless section.settings.show_icons -%}
+          <ul class="header__linklist list--unstyled hidden-pocket hidden-lap" role="list">
+            {%- comment -%}
+              <!-- NOTE: There is really not enough space to fit this, so this is commented by default in Liquid -->
+              <li  class="header__linklist-item">
+                <button is="toggle-button" aria-controls="newsletter-popup" aria-expanded="false">{{ 'header.general.newsletter' | t }}</button>
+              </li>
+            {%- endcomment -%}
+
+            {%- if section.settings.header_layout != 'logo_center_search_open' -%}
+              <li class="header__linklist-item">
+                <a href="{{ routes.search_url }}" is="toggle-link" aria-controls="search-drawer" aria-expanded="false">{{ 'search.general.title' | t | escape }}</a>
+              </li>
+            {%- endif -%}
+
+            {%- if shop.customer_accounts_enabled -%}
+              <li class="header__linklist-item">
+                <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">
+                  {%- if customer -%}
+                    {{ 'header.general.account' | t }}
+                  {%- else -%}
+                    {{ 'header.general.login' | t }}
+                  {%- endif -%}
+                </a>
+              </li>
+            {%- endif -%}
+
+            <li class="header__linklist-item">
+              <a disable-rebuy href="{{ routes.cart_url }}" {% unless settings.cart_type == 'page' or request.page_type == 'cart' %}is="toggle-link" aria-controls="mini-cart" aria-expanded="false"{% endunless %} data-no-instant>
+                {{- 'header.general.cart' | t | escape -}}
+                <cart-count class="header__cart-count bubble-count">{{ cart.item_count }}</cart-count>
+              </a>
+            </li>
+          </ul>
+        {%- endunless -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+      {%- if menu.links.size > 0 -%}
+        <div class="header__bottom-row">
+          <div class="container">
+            <nav class="header__bottom-navigation hidden-pocket hidden-lap" role="navigation">
+              {% render 'desktop-menu', menu: menu, bottom_navigation: true %}
+            </nav>
+          </div>
+        </div>
+      {%- endif -%}
+            {% include 'st-mobile-searchbox' %}
+</store-header>
+
+<!-- <div class="moving-image-section">
+  <div class="moving-image-wrapper">
+    <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/santa.png?v=1734681768"alt="Moving Image"  class="moving-image">
+  </div>  
+</div> -->
+
+{%- comment -%}
+------------------------------------------------------------------------------------
+  CART NOTIFICATION: it is used to show the notification when a product is added in message mode
+------------------------------------------------------------------------------------
+{%- endcomment -%}
+
+<cart-notification global hidden class="cart-notification {% unless section.settings.enable_sticky_header %}cart-notification--fixed{% endunless %}"></cart-notification>
+
+{%- comment -%}
+------------------------------------------------------------------------------------
+MOBILE MENU DRAWER
+------------------------------------------------------------------------------------
+{%- endcomment -%}
+
+{%- assign menu = section.settings.sidebar_navigation_menu | default: section.settings.navigation_menu -%}
+{%- render 'mobile-menu', menu: menu -%}
+
+{%- comment -%}
+------------------------------------------------------------------------------------
+SEARCH DRAWER
+------------------------------------------------------------------------------------
+{%- endcomment -%}
+
+{%- render 'predictive-search' -%}
+
+<script>
+  (() => {
+    // Structural refactor removed the need for complex resizing logic
+    // Keeping a minimal check for sticky state or other needs if they arise
+    const headerElement = document.getElementById('shopify-section-{{ section.id }}');
+    
+    // Optional: Add logic here if specific sticky behaviors (like shrinking logo) need re-tuning 
+    // for the new split structure. For now, CSS handles the layout.
+  })();
+</script>
+
+
+
+{% comment %} <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    {% if section.settings.logo %}
+      {% assign image_size = section.settings.logo.width | append: 'x' %}
+      "logo": {{ section.settings.logo | img_url: image_size | prepend: 'https:' | json }},
+    {% endif %}
+    "url": {{ shop.url | append: page.url | json }}
+  }
+</script> {% endcomment %}
+
+{% endcapture %}
+{{ asyncLoad }}
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "shopify-section--header",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_header",
+      "label": "Enable sticky header",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Background Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "header_bg_desktop",
+      "label": "Desktop Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "header_bg_mobile",
+      "label": "Mobile Background Image"
+    },
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Image",
+      "info": "280 x 80px .png recommended"
+    },
+    {
+      "type": "range",
+      "id": "logo_max_width",
+      "min": 40,
+      "max": 300,
+      "step": 5,
+      "unit": "px",
+      "label": "Image width",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "mobile_logo_max_width",
+      "min": 25,
+      "max": 170,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile image width",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "link_list",
+      "id": "navigation_menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "link_list",
+      "id": "sidebar_navigation_menu",
+      "label": "Mobile menu",
+      "info": "Select a different menu for mobile sidebar. If none is set the main menu is used."
+    },
+    {
+      "type": "url",
+      "id": "app_link1",
+      "label": "App Link 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "app_img1",
+      "label": "App Image 1"
+    },
+    {
+      "type": "url",
+      "id": "app_link2",
+      "label": "App Link 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "app_img2",
+      "label": "App Image 2"
+    },
+    {
+      "type": "header",
+      "content": "Desktop",
+      "info": "Those settings apply on large screen only"
+    },
+    {
+      "type": "select",
+      "id": "header_layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "logo_left_navigation_inline",
+          "label": "Logo left, navigation inline"
+        },
+        {
+          "value": "logo_left_navigation_center",
+          "label": "Logo left, navigation center"
+        },
+        {
+          "value": "logo_center_navigation_inline",
+          "label": "Logo center, navigation inline"
+        },
+        {
+          "value": "logo_center_search_open",
+          "label": "Logo center, search highlighted"
+        },
+        {
+          "value": "drawer",
+          "label": "Drawer"
+        }
+      ],
+      "default": "logo_left_navigation_inline"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icons",
+      "label": "Show icons",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "reduce_desktop_padding",
+      "label": "Reduce padding",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Language selector",
+      "info": "To add a language, go to your [language settings.](/admin/settings/languages)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_locale_selector",
+      "label": "Show language selector",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Country/region selector",
+      "info": "To add a country/region, go to your [currency settings.](/admin/settings/payments)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_country_selector",
+      "label": "Show country/region selector",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Transparent header",
+      "info": "Home page only. For best results, use an image section such as slideshow."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_transparent_header",
+      "label": "Enable",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "transparent_header_text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "image_picker",
+      "id": "transparent_logo",
+      "label": "Logo image",
+      "info": "Uses the dimensions set on your main logo."
+    },
+    {
+      "type": "header",
+      "content": "Search"
+    },
+    {
+      "type": "link_list",
+      "id": "search_menu",
+      "label": "Quick links menu",
+      "info": "Display quick links when empty. This menu has limited support for dropdown items."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mega_menu",
+      "name": "Mega menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_item",
+          "label": "Menu item",
+          "info": "Enter menu item to apply a mega menu dropdown. [Learn more](https://support.maestrooo.com/article/180-navigation-enabling-and-configuring-mega-navigation)."
+        },
+        {
+          "type": "select",
+          "id": "images_position",
+          "label": "Images position",
+          "info": "When featuring 4 images or more, we recommend to not use any dropdown links to keep the navigation easy to use.",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "right"
+        },
+        {
+          "type": "header",
+          "content": "Image 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_1",
+          "label": "Image",
+          "info": "560 x 420px .jpg recommended"
+        },
+        {
+          "type": "text",
+          "id": "image_1_heading",
+          "label": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "image_1_text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "image_1_link",
+          "label": "Link"
+        },
+        {
+          "type": "header",
+          "content": "Image 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "Image",
+          "info": "560 x 420px .jpg recommended"
+        },
+        {
+          "type": "text",
+          "id": "image_2_heading",
+          "label": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "image_2_text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "image_2_link",
+          "label": "Link"
+        },
+        {
+          "type": "header",
+          "content": "Image 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_3",
+          "label": "Image",
+          "info": "560 x 420px .jpg recommended"
+        },
+        {
+          "type": "text",
+          "id": "image_3_heading",
+          "label": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "image_3_text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "image_3_link",
+          "label": "Link"
+        },
+        {
+          "type": "header",
+          "content": "Image 4"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_4",
+          "label": "Image",
+          "info": "560 x 420px .jpg recommended"
+        },
+        {
+          "type": "text",
+          "id": "image_4_heading",
+          "label": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "image_4_text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "image_4_link",
+          "label": "Link"
+        },
+        {
+          "type": "header",
+          "content": "Image 5"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_5",
+          "label": "Image",
+          "info": "560 x 420px .jpg recommended"
+        },
+        {
+          "type": "text",
+          "id": "image_5_heading",
+          "label": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "image_5_text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "image_5_link",
+          "label": "Link"
+        },
+        {
+          "type": "header",
+          "content": "Image 6"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_6",
+          "label": "Image",
+          "info": "560 x 420px .jpg recommended"
+        },
+        {
+          "type": "text",
+          "id": "image_6_heading",
+          "label": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "image_6_text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "image_6_link",
+          "label": "Link"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

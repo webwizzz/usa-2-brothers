@@ -1,0 +1,60 @@
+{% render "blocks.custom_fields" with resource_type, resource_type: "articles", blocks: section.blocks %}
+{% schema %}
+  {
+    "name": {
+        "en": "Custom Fields"
+    },
+    "settings": [
+        {
+            "type": "paragraph",
+            "content": "[View Documentation](https:\/\/custom-fields.docs.bonify.io\/)"
+        },
+        {
+            "type": "paragraph",
+            "content": "[Edit Custom Fields](https:\/\/customfields.bonify.io\/dashboard\/two-brothers-organic-farms-amorearth.myshopify.com\/articles\/configure)"
+        }
+    ],
+    "templates": [
+        "article"
+    ],
+    "presets": [
+        {
+            "name": "Custom Fields",
+            "blocks": []
+        }
+    ],
+    "blocks": [
+        {
+            "type": "cf_f_txtl",
+            "name": {
+                "en": "Text (List)"
+            },
+            "settings": [
+                {
+                    "type": "select",
+                    "id": "key",
+                    "label": "Select a Field",
+                    "options": [
+                        {
+                            "value": "custom_fields.author",
+                            "label": "Author"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+{% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{% render "blocks.custom_fields" with resource_type: "articles", blocks:
+    section.blocks %}'
+  to: '{% render "blocks.custom_fields" with resource_type, resource_type: "articles",
+    blocks: section.blocks %}'
+  position: 0..105
+{% endcomment %}

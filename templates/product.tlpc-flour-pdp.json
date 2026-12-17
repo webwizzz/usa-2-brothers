@@ -1,0 +1,419 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "tbrb-main-product",
+      "blocks": {
+        "rating": {
+          "type": "rating",
+          "settings": {
+            "anchor": "judgeme_product_reviews"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "short_desc": {
+          "type": "short_desc",
+          "settings": {}
+        },
+        "usps": {
+          "type": "usps",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "opt1_heading": "Choose Your Size",
+            "opt2_heading": "Stock Up, Save More",
+            "tag_value": "Buy 2",
+            "tag_text": "Most Popular"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": false,
+            "atc_label": "Add To Cart",
+            "show_buy_now": true,
+            "buy_now_label": "Buy Now"
+          }
+        },
+        "offer_1": {
+          "type": "offer",
+          "settings": {}
+        },
+        "offer_2": {
+          "type": "offer",
+          "settings": {}
+        },
+        "trust": {
+          "type": "trust",
+          "settings": {
+            "text_1": "Free shipping\nover $99",
+            "text_2": "Secure\nPayments",
+            "text_3": "Quick\nTransport"
+          }
+        },
+        "acc_description": {
+          "type": "accordion",
+          "settings": {
+            "title": "Description",
+            "content": "",
+            "use_description": true,
+            "open": false
+          }
+        },
+        "acc_ingredients": {
+          "type": "accordion",
+          "settings": {
+            "title": "Ingredients",
+            "content": "<p>{{ product.metafields.custom.ingredients | metafield_tag }}</p>",
+            "use_description": false,
+            "open": false
+          }
+        },
+        "acc_usage": {
+          "type": "accordion",
+          "settings": {
+            "title": "Usage Info",
+            "content": "<p>{{ product.metafields.custom.usage_info | metafield_tag }}</p>",
+            "use_description": false,
+            "open": false
+          }
+        },
+        "acc_benefits": {
+          "type": "accordion",
+          "settings": {
+            "title": "Benefits",
+            "content": "<p>{{ product.metafields.custom.benefits | metafield_tag }}</p>",
+            "use_description": false,
+            "open": false
+          }
+        },
+        "acc_storage": {
+          "type": "accordion",
+          "settings": {
+            "title": "Storage Info",
+            "content": "<p>{{ product.metafields.custom.storage_info | metafield_tag }}</p>",
+            "use_description": false,
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "rating",
+        "title",
+        "short_desc",
+        "usps",
+        "variant_picker",
+        "buy_buttons",
+        "offer_1",
+        "offer_2",
+        "trust",
+        "acc_description",
+        "acc_ingredients",
+        "acc_usage",
+        "acc_benefits",
+        "acc_storage"
+      ],
+      "settings": {
+        "show_breadcrumb": true,
+        "show_sticky_atc": true,
+        "bg": "#f7f0de",
+        "padding_top": 24,
+        "padding_bottom": 60,
+        "mobile_padding_top": 24,
+        "mobile_padding_bottom": 60,
+        "offers_heading": "Exclusive Offers for you",
+        "offers_open": true
+      }
+    },
+    "tbrb_marquee_xjEMMG": {
+      "type": "tbrb-marquee",
+      "name": "TBRB Marquee",
+      "settings": {
+        "speed": 4,
+        "padding_top": 18,
+        "padding_bottom": 18,
+        "mobile_padding_top": 10,
+        "mobile_padding_bottom": 10,
+        "color_text": "#ffffff",
+        "color_background": "#2a431c"
+      }
+    },
+    "bought_together": {
+      "type": "tbrb-bought-together",
+      "settings": {
+        "title": "<p>People Who <strong>Love This Also Grab</strong></p>",
+        "underline": "shopify://shop_images/Vector_14.webp",
+        "leaf_left": "shopify://shop_images/Group_4.webp",
+        "leaf_right": "shopify://shop_images/Group_5.webp",
+        "limit": 2,
+        "include_current": true,
+        "total_label": "Total for [count] items",
+        "atc_label": "Add To Cart",
+        "padding_top": 80,
+        "padding_bottom": 88,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 72,
+        "color_text": "#422411",
+        "color_background": "#fbdf9a"
+      }
+    },
+    "tradition_steps": {
+      "type": "tbrb-tradition-steps",
+      "settings": {
+        "underline": "shopify://shop_images/Vector_15.webp",
+        "top_edge": "shopify://shop_images/Vector_11.webp",
+        "bottom_edge": "shopify://shop_images/Vector_13.webp",
+        "leaf": "shopify://shop_images/Group_3.webp",
+        "scroll_length": 60,
+        "mobile_scroll_length": 70,
+        "padding_top": 80,
+        "padding_bottom": 100,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 48,
+        "color_text": "#2a431c",
+        "color_background": "#f8efdc",
+        "color_blob": "#687757",
+        "color_line": "#3d6a21",
+        "color_dot": "#3d6a21"
+      }
+    },
+    "benefits": {
+      "type": "tbrb-benefits",
+      "settings": {
+        "underline": "shopify://shop_images/Vector_12.webp",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "mobile_padding_top": 48,
+        "mobile_padding_bottom": 48,
+        "color_text": "#2a431c",
+        "color_background": "#fbfaf8"
+      }
+    },
+    "cooks_banner": {
+      "type": "tbrb-cooks-banner",
+      "settings": {
+        "title": "<p>How <strong>Cooks With Khapli</strong></p>",
+        "underline": "shopify://shop_images/Vector_attaka.webp",
+        "top_edge": "shopify://shop_images/Vector_1.webp",
+        "padding_top": 100,
+        "padding_bottom": 0,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 0,
+        "color_text": "#2a431c",
+        "color_background": "#f7f0de",
+        "change": true,
+        "use_product_metafield": true
+      }
+    },
+    "1792063117db9779c0": {
+      "type": "apps",
+      "blocks": {
+        "reelv_reels_block_bVrHUz": {
+          "type": "shopify://apps/reelv/blocks/reels-block/3e1966d7-6699-4585-8e17-b6489cc8c055",
+          "settings": {
+            "playlistId": "",
+            "sectionName": "none",
+            "boxSize": 270,
+            "mobileBoxSize": 220,
+            "header": "",
+            "headerColor": "",
+            "headerFontFamily": "",
+            "headerFontWeight": 600,
+            "headerTopMargin": 0,
+            "headerBottomMargin": 0,
+            "reelsTopMargin": 24,
+            "reelsBottomMargin": 0,
+            "reelsPaddingBottom": 45,
+            "buttonColor": "#000000",
+            "buttonSecondaryColor": "#ffffff",
+            "fontFamily": "inherit",
+            "fontColor": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "reelv_reels_block_bVrHUz"
+      ],
+      "custom_css": [
+        "v27-reels {min-height: 593px;}",
+        "@media (max-width: 767px) {v27-reels {min-height: 504px; }}"
+      ],
+      "settings": {
+        "include_horizontal_margins": true,
+        "include_vertical_margins": false
+      }
+    },
+    "tbrb_checked_cards_TMgNDG": {
+      "type": "tbrb-checked-cards",
+      "custom_css": [
+        ".tbrb-ck-section {background: #f8efdc;}"
+      ],
+      "name": "TBRB Checked cards",
+      "settings": {
+        "underline": "shopify://shop_images/Vector_16.webp",
+        "scroll_length": 200,
+        "color_card_text": "#2a431c",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "mobile_padding_top": 32,
+        "mobile_padding_bottom": 40,
+        "color_text": "#fbfaf8",
+        "color_background": "#2a431c"
+      }
+    },
+    "compare": {
+      "type": "tbrb-compare",
+      "settings": {
+        "show_bee": true,
+        "underline": "shopify://shop_images/Vector_10.webp",
+        "flowers": "shopify://shop_images/Frame.webp",
+        "farmer": "shopify://shop_images/Group_2.webp",
+        "show_farmer": true,
+        "show_farmer_mobile": false,
+        "padding_top": 120,
+        "padding_bottom": 64,
+        "mobile_padding_top": 60,
+        "mobile_padding_bottom": 32,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "mobile_margin_top": 0,
+        "mobile_margin_bottom": 0,
+        "color_text": "#2a431c",
+        "color_background": "#f8f0df"
+      }
+    },
+    "testimonials": {
+      "type": "tbrb-testimonials",
+      "settings": {
+        "underline": "shopify://shop_images/Vector_9.webp",
+        "top_edge": "shopify://shop_images/Vector_8.webp",
+        "bottom_edge": "shopify://shop_images/Vector_7.webp",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "mobile_padding_top": 36,
+        "mobile_padding_bottom": 36,
+        "color_text": "#fbfaf8",
+        "color_background": "#2a431c"
+      }
+    },
+    "1722425335423b8a35": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_UtfMMz": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_UtfMMz"
+      ],
+      "settings": {
+        "include_horizontal_margins": true,
+        "include_vertical_margins": true
+      }
+    },
+    "faq": {
+      "type": "tbrb-faq",
+      "settings": {
+        "underline": "shopify://shop_images/Vector_3.webp",
+        "bg": "shopify://shop_images/Frame_1_425fd75d-b141-4ca7-be50-30621eb5d493.webp",
+        "bg_mobile": "shopify://shop_images/Frame_3_a2690b45-116d-463d-b482-a88422d857f5.webp",
+        "single_open": true,
+        "schema_markup": true,
+        "color_text": "#422411"
+      }
+    },
+    "recommendations": {
+      "type": "tbrb-recommendations",
+      "settings": {
+        "title": "<p>More From <strong>Our Farm</strong></p>",
+        "underline": "shopify://shop_images/Vector_6.webp",
+        "show_bee": true,
+        "source": "manual",
+        "products": [
+          "aliv-laddoo-for-hair-growth",
+          "almond-butter-with-jaggery",
+          "immunity-ehancing-herbal-mix-gooseberry",
+          "clean-fuel-stack-bundle",
+          "besan-flour-gram-flour-stoneground"
+        ],
+        "limit": 4,
+        "atc_label": "Add To Cart",
+        "padding_top": 100,
+        "padding_bottom": 80,
+        "mobile_padding_top": 64,
+        "mobile_padding_bottom": 40,
+        "color_text": "#2a431c",
+        "color_background": "#f7f0de"
+      }
+    },
+    "tbrb_cooks_banner_6cqf9h": {
+      "type": "tbrb-cooks-banner",
+      "settings": {
+        "title": "",
+        "grass": "shopify://shop_images/Frame.webp",
+        "farmer": "shopify://shop_images/Group.webp",
+        "ground": "shopify://shop_images/Vector_2.webp",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0,
+        "color_text": "#2a431c",
+        "color_background": "#f7f0de",
+        "change": true,
+        "use_product_metafield": false
+      }
+    },
+    "product-content": {
+      "type": "product-content",
+      "blocks": {
+        "description": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "description"
+      ],
+      "disabled": true,
+      "settings": {
+        "show_tag_tabs": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "tbrb_marquee_xjEMMG",
+    "bought_together",
+    "tradition_steps",
+    "benefits",
+    "cooks_banner",
+    "1792063117db9779c0",
+    "tbrb_checked_cards_TMgNDG",
+    "compare",
+    "testimonials",
+    "1722425335423b8a35",
+    "faq",
+    "recommendations",
+    "tbrb_cooks_banner_6cqf9h",
+    "product-content"
+  ]
+}

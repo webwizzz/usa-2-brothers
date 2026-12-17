@@ -1,0 +1,1416 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign form_id = 'tbrb-pdp-form-' | append: section.id
+  assign opt1 = product.options_with_values[0]
+  assign opt2 = product.options_with_values[1]
+-%}
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    {%- if section.settings.bg != blank and section.settings.bg.alpha != 0 -%}background: {{ section.settings.bg }};{%- endif -%}
+    --pt: {{ section.settings.padding_top }}px;
+    --pb: {{ section.settings.padding_bottom }}px;
+  }
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} {
+      --pt: {{ section.settings.mobile_padding_top }}px;
+      --pb: {{ section.settings.mobile_padding_bottom }}px;
+    }
+  }
+{% endstyle %}
+
+<style>
+  .tbrb-pdp { --green: #2a431c; --brown: #422411; --orange: #faa61a; --card: #fcf9f0; --line: rgba(80, 44, 30, .2); --ink: #151515;
+    --f-book: 'Gotham Book', var(--text-font-family), sans-serif; --f-med: 'Gotham Medium', var(--text-font-family), sans-serif; --f-bold: 'Gotham Bold', var(--text-font-family), sans-serif;
+    display: block; padding: var(--pt) 16px var(--pb); color: #000; font-family: var(--f-book); }
+  @media only screen and (min-width: 1024px) {
+    .tbrb-pdp{
+      padding: var(--pt) 50px var(--pb);
+    }
+  }
+  .tbrb-pdp * { box-sizing: border-box; }
+  .tbrb-pdp__wrap { max-width: 1520px; margin-inline: auto; }
+  .tbrb-pdp__crumb { margin: 0 0 clamp(12px, 2vw, 23px); font-size: clamp(14px, .8rem + .2vw, 16px); line-height: 1.3; }
+  .tbrb-pdp__crumb a { color: #9ea6ae; text-decoration: none; }
+  .tbrb-pdp__grid { display: grid; grid-template-columns: minmax(0, 800fr) minmax(0, 640fr); gap: clamp(32px, 4.2vw, 80px); align-items: start; }
+
+  .tbrb-pdp__gallery { position: relative; }
+  .tbrb-pdp__media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .tbrb-pdp__slide { position: relative; aspect-ratio: 1; border-radius: clamp(16px, 1.1vw, 20px); overflow: hidden; background: var(--card); }
+  .tbrb-pdp__slide:first-child { grid-column: 1 / -1; }
+  .tbrb-pdp__slide > img, .tbrb-pdp__slide > video, .tbrb-pdp__slide > iframe, .tbrb-pdp__slide > model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+  .tbrb-pdp__dots { display: none; }
+
+  /* zoom: slide → full-screen lightbox (3000px image), pinch / wheel / drag / double-tap / buttons */
+  .tbrb-pdp__slide[data-zoom] { cursor: zoom-in; }
+  .tbrb-pdp__zbtn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); color: var(--ink); box-shadow: 0 2px 10px rgba(0, 0, 0, .12); cursor: pointer; }
+  .tbrb-pdp__zbtn svg { width: 20px; height: 20px; }
+  .tbrb-pdp__zbtn:disabled { opacity: .35; cursor: default; }
+  .tbrb-pdp__zbtn[hidden] { display: none; }
+  .tbrb-pdp__slide > .tbrb-pdp__zbtn { position: absolute; right: 12px; bottom: 12px; z-index: 1; width: 40px; height: 40px; }
+  .tbrb-pdp__zoom { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; color: var(--ink); overflow: hidden; }
+  .tbrb-pdp__zoom::backdrop { background: rgba(0, 0, 0, .6); }
+  .tbrb-pdp__zoom-stage { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: zoom-in; }
+  .tbrb-pdp__zoom-stage.is-zoomed { cursor: grab; }
+  .tbrb-pdp__zoom-stage.is-drag { cursor: grabbing; }
+  .tbrb-pdp__zoom-img { width: 100%; height: 100%; object-fit: contain; transform-origin: center; user-select: none; -webkit-user-drag: none; transition: transform .2s ease; }
+  .tbrb-pdp__zoom-stage.is-drag .tbrb-pdp__zoom-img { transition: none; }
+  .tbrb-pdp__zoom-close { position: absolute; top: 16px; right: 16px; }
+  .tbrb-pdp__zoom-nav { position: absolute; top: 50%; translate: 0 -50%; }
+  .tbrb-pdp__zoom-nav--prev { left: 16px; }
+  .tbrb-pdp__zoom-nav--next { right: 16px; }
+  .tbrb-pdp__zoom-bar { position: absolute; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); translate: -50% 0; display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 999px; background: rgba(255, 255, 255, .92); box-shadow: 0 2px 10px rgba(0, 0, 0, .12); }
+  .tbrb-pdp__zoom-bar .tbrb-pdp__zbtn { box-shadow: none; background: transparent; }
+  .tbrb-pdp__zoom-pct { min-width: 52px; text-align: center; font: 500 14px/1 var(--f-med); }
+  @media (max-width: 767px) {
+    .tbrb-pdp__zoom-nav { top: auto; bottom: calc(20px + env(safe-area-inset-bottom)); translate: none; }
+  }
+
+  .tbrb-pdp__info { display: flex; flex-direction: column; min-width: 0; }
+  .tbrb-pdp__b + .tbrb-pdp__b { margin-top: var(--gap, 20px); }
+  .tbrb-pdp__b--title { --gap: 12px; }
+  .tbrb-pdp__b--short_desc { --gap: 16px; }
+  .tbrb-pdp__b--variant_picker { 
+    --gap: 20px;     
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .tbrb-pdp__b--buy_buttons, .tbrb-pdp__b--offers { --gap: 24px; }
+  .tbrb-pdp__b--accordion + .tbrb-pdp__b--accordion { --gap: 8px; }
+
+  .tbrb-pdp__rating { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--ink); font: 500 clamp(16px, .9375vw, 18px)/1.2 var(--f-med); text-decoration: none; }
+  .tbrb-pdp__rating-sep { color: rgba(0, 0, 0, .3); }
+  .tbrb-pdp__rating-n { font-family: var(--f-book); text-decoration: underline; text-underline-offset: 3px; }
+  .tbrb-pdp__rating:hover .tbrb-pdp__rating-n { color: var(--green); }
+  .tbrb-pdp__stars { --s: clamp(20px, 1.2vw, 23px); width: calc(var(--s) * 5); height: var(--s);
+    background: linear-gradient(90deg, #f4870c var(--pct), rgba(244, 135, 12, .25) var(--pct));
+    -webkit-mask: var(--star) 0 0 / var(--s) var(--s) repeat-x; mask: var(--star) 0 0 / var(--s) var(--s) repeat-x; }
+  .tbrb-pdp__title { margin: 0; font: 700 clamp(24px, 1rem + 1.25vw, 40px)/1.2 var(--f-bold); color: #000; text-wrap: pretty; }
+  .tbrb-pdp__desc { margin: 0; font-size: clamp(14px, .8rem + .35vw, 16px); line-height: 140%; color: var(--ink);    max-width: 620px; }
+
+  /* read more: mobile = button under 3 clamped lines; ≥768 = inline after "...." on line 3 (JS truncates) */
+  .tbrb-pdp__more { display: none; }
+  @media (min-width: 768px) {
+    .tbrb-pdp__desc { transition: height .35s ease; }
+    .tbrb-pdp__desc .tbrb-pdp__more { display: inline; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-family: var(--f-book) !important; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; cursor: pointer; }
+    .tbrb-pdp__desc .tbrb-pdp__more[hidden] { display: none; }
+  }
+
+  .tbrb-pdp__usps { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 16px clamp(30px, 4.4vw, 40px); max-width: 640px;margin: 0; padding: 16px 0 0px; 
+    border-top: 1px solid var(--line);
+  }
+
+  .tbrb-pdp__usp { display: flex; align-items: center; gap: 12px; font-size: clamp(14px, .75rem + .4vw, 18px); line-height: 1.3; }
+  .tbrb-pdp__usp-ic { display: grid; place-items: center; flex: none; width: clamp(36px, 2.5vw, 48px); aspect-ratio: 1; border-radius: 50%; background: var(--green); }
+  .tbrb-pdp__usp-ic img { width: 50%; height: 50%; object-fit: contain; }
+
+  .tbrb-pdp__group + .tbrb-pdp__group { margin-top: 24px; }
+  .tbrb-pdp__label { margin: 0 0 14px; font: 500 clamp(16px, .9rem + .2vw, 18px)/1.2 var(--f-med); color: var(--green); }
+  /* sizes: horizontal cards (image | name over price), auto width, wrap */
+  .tbrb-pdp__sizes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .tbrb-pdp__size { position: relative; display: flex; align-items: center; gap: clamp(10px, .83vw, 16px); min-width: 0; padding: 12px 16px 12px 12px; border: 1px solid rgba(90, 46, 26, .2); border-radius: 10px; background: var(--card); cursor: pointer; }
+  .tbrb-pdp__size img { flex: none; width: clamp(48px, 3.3333vw, 64px); height: clamp(48px, 3.3333vw, 64px); object-fit: contain; }
+  .tbrb-pdp__size-t { display: grid; gap: 4px; min-width: 0; }
+  .tbrb-pdp__size-n { font: 400 clamp(15px, .9375vw, 18px)/1.2 var(--f-book); overflow-wrap: anywhere; }
+  .tbrb-pdp__size .tbrb-pdp__price { font-size: clamp(15px, .9375vw, 18px); }
+  .tbrb-pdp__size-t b { font: 700 1em/1.2 var(--f-bold); }
+  .tbrb-pdp__packs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-top: 0px; }
+  .tbrb-pdp__pack { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px; aspect-ratio: 1; padding: 16px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); text-align: center; cursor: pointer; }
+  .tbrb-pdp__pack-n { font: 500 16px/1.2 var(--f-med); }
+  .tbrb-pdp__pack img { flex: 1; width: 100%; min-height: 0; max-height: 96px; object-fit: contain; }
+  /* full-bleed saving bar at the card bottom: grey, green on the selected pack */
+  .tbrb-pdp__save { align-self: stretch; margin: 0 -8px -16px; padding: 8px 6px; border-radius: 0 0 9px 9px; background: #ececec; font: 400 clamp(14px, .9375vw, 18px)/1.2 var(--f-book); color: #000; }
+  .tbrb-pdp__save[hidden] { display: none; }
+  .tbrb-pdp__pack:has(:checked) .tbrb-pdp__save { background: var(--green); color: #fff; }
+  .tbrb-pdp__price { display: inline-flex; align-items: baseline; gap: 6px; font: 500 16px/1.2 var(--f-med); }
+  .tbrb-pdp__price s { font: 400 12px/1 var(--f-book); color: rgba(0, 0, 0, .5); }
+  .tbrb-pdp__tag { position: absolute; bottom: 100%; left: 50%; translate: -50% 1px; padding: 6px 12px; border-radius: 10px 10px 0 0; background: var(--brown); color: #fff; font: 500 12px/1.1 var(--f-med); white-space: nowrap; }
+  .tbrb-pdp__size-badge { position: absolute; z-index: 1; top: 0; left: 50%; translate: -50% -50%; padding: 3px 8px; border-radius: 20px; background: var(--brown); color: #fff; font: 500 10px/1.1 var(--f-med); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+  .tbrb-pdp__size:has(:checked), .tbrb-pdp__pack:has(:checked) { border-color: var(--green); }
+  .tbrb-pdp__size:has(:checked) .tbrb-pdp__size-t { color: var(--green); }
+  .tbrb-pdp__size:has(:focus-visible), .tbrb-pdp__pack:has(:focus-visible) { outline: 2px solid var(--green); outline-offset: 2px; }
+  .tbrb-pdp .is-unavailable { opacity: .55; }
+
+  .tbrb-pdp__row { display: flex; gap: 12px; }
+  .tbrb-pdp__qty { display: flex; align-items: center; justify-content: space-between; flex: 0 0 clamp(113px, 9vw, 171px); height: clamp(48px, 3.4vw, 64px); padding: 0 10px; border: 1px solid var(--line); border-radius: 50px; background: var(--card); }
+  .tbrb-pdp__qty button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .tbrb-pdp__qty input { width: 3ch; padding: 0; border: 0; background: none; text-align: center; font: 500 18px/1 var(--f-med); color: var(--green); -moz-appearance: textfield; appearance: textfield; }
+  .tbrb-pdp__qty input::-webkit-inner-spin-button, .tbrb-pdp__qty input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .tbrb-pdp__btn { flex: 1; display: grid; place-items: center; width: 100%; height: clamp(48px, 3.4vw, 64px); padding: 0 24px; border: 0; border-radius: 50px; color: #fff; font: 700 clamp(16px, .9rem + .3vw, 20px)/1.2 var(--f-bold); cursor: pointer; transition: opacity .2s; }
+  .tbrb-pdp__btn--atc { background: var(--orange); }
+  .tbrb-pdp__btn--now { margin-top: clamp(16px, 1.1vw, 20px); background: var(--green); }
+  .tbrb-pdp__row .tbrb-pdp__btn--now { margin-top: 0; }
+  /* qty selector off: once the variant is in the cart, add to cart turns into a − qty + stepper (main + sticky) */
+  .tbrb-pdp__step { flex: 1; display: flex; align-items: center; justify-content: space-between; min-width: 0; height: clamp(48px, 3.4vw, 64px); padding: 0 6px; border: 2px solid var(--orange); border-radius: 50px; background: var(--card); }
+  .tbrb-pdp__step button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .tbrb-pdp__step span { font: 500 18px/1 var(--f-med); color: var(--green); }
+  .tbrb-pdp__step[aria-busy="true"] { opacity: .6; pointer-events: none; cursor: progress; }
+  .tbrb-pdp [data-atc][hidden], .tbrb-pdp__step[hidden], .tbrb-pdp.is-notify .tbrb-pdp__step { display: none; }
+  .tbrb-pdp__btn:disabled { opacity: .5; cursor: not-allowed; }
+  .tbrb-pdp__btn[aria-busy="true"] { opacity: .7; cursor: progress; }
+  /* sold-out variant + STOQ loaded → Notify me replaces qty, add to cart and buy now (main + sticky) */
+  .tbrb-pdp__btn--notify { background: var(--green); }
+  .tbrb-pdp:not(.is-notify) [data-notify], .tbrb-pdp.is-notify [data-atc], .tbrb-pdp.is-notify [data-buy-now], .tbrb-pdp.is-notify .tbrb-pdp__qty { display: none; }
+
+  .tbrb-pdp__box { border: 1px solid var(--line); border-radius: 8px; background: #fffaeb; }
+  .tbrb-pdp__box > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px; font: 500 16px/1.2 var(--f-med); color: var(--ink); list-style: none; cursor: pointer; }
+  .tbrb-pdp summary::-webkit-details-marker { display: none; }
+  .tbrb-pdp__box > summary img { width: 18px; height: 18px; rotate: -90deg; transition: rotate .2s; }
+  .tbrb-pdp__box[open] > summary { border-bottom: 1px solid var(--line); }
+  .tbrb-pdp__box[open] > summary img { rotate: 90deg; }
+  .tbrb-pdp__offers { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; padding: 16px; }
+  .tbrb-pdp__offer { display: grid; grid-template-columns: 30px 1fr; }
+  .tbrb-pdp__offer-tab { display: grid; place-items: center; background: var(--ticket) center / 100% 100% no-repeat; }
+  .tbrb-pdp__offer-tab span { writing-mode: vertical-rl; rotate: 180deg; color: #fff; font: 700 13px/1 var(--f-bold); letter-spacing: .04em; text-transform: uppercase; }
+  .tbrb-pdp__offer-card { display: flex; flex-direction: column; border-radius: 4px; background: #fff; }
+  .tbrb-pdp__offer-main { display: grid; gap: 2px; flex: 1; padding: 10px 12px 8px; border-bottom: 1px dashed rgba(0, 0, 0, .15); }
+  .tbrb-pdp__offer-main strong { font: 700 16px/1.2 var(--f-bold); }
+  .tbrb-pdp__offer-main p { margin: 0; font-size: 14px; line-height: 1.3; }
+  .tbrb-pdp__offer-main p b, .tbrb-pdp__offer-main p strong { font: 500 14px/1.3 var(--f-med); }
+  .tbrb-pdp__offer-code { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 12px; font-size: 14px; line-height: 1.5; }
+  .tbrb-pdp__offer-code b { font-family: var(--f-bold); }
+  .tbrb-pdp__copy { display: grid; place-items: center; width: 28px; height: 28px; margin: -7px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .tbrb-pdp__copy::after { content: attr(data-done); position: absolute; right: 36px; padding: 2px 8px; border-radius: 4px; background: var(--green); color: #fff; font-size: 12px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .tbrb-pdp__copy.is-copied::after { opacity: 1; }
+
+  .tbrb-pdp__trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+  .tbrb-pdp__trust-i { display: flex; align-items: center; justify-content: flex-start; gap: 8px; font-size: clamp(12px, .65rem + .53vw, 16px); line-height: 1.4; letter-spacing: .03em; color: var(--ink); }
+  .tbrb-pdp__trust-i + .tbrb-pdp__trust-i { border-left: 1px solid rgba(21, 21, 21, .1); }
+  .tbrb-pdp__trust-i img { flex: none; width: clamp(20px, 1.6vw, 30px); height: clamp(20px, 1.6vw, 30px); object-fit: contain; }
+  @media (min-width: 1024px) {
+    .tbrb-pdp__trust-i:nth-child(2) {padding-inline: 30px;}
+    .tbrb-pdp__trust-i:nth-child(3) {padding-left: 30px;}
+  }
+  @media (min-width: 1660px) {
+    .tbrb-pdp__trust-i:nth-child(2) {padding-inline: 40px;}
+    .tbrb-pdp__trust-i:nth-child(3) {padding-left: 40px;}
+    .tbrb-pdp__usps { 
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line); list-style: none; 
+    }
+  }
+  .tbrb-pdp__acc { border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+  .tbrb-pdp__acc > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: clamp(45px, 3.4vw, 64px); padding: 8px 20px; font: 500 clamp(15px, .8rem + .53vw, 18px)/1.2 var(--f-med); list-style: none; cursor: pointer; }
+  .tbrb-pdp__acc > summary img { width: clamp(17px, 1.3vw, 24px); height: auto; transition: rotate .2s; }
+  .tbrb-pdp__acc[open] > summary img { rotate: 180deg; }
+  .tbrb-pdp__acc-body { padding: 0 20px 20px; font-size: clamp(14px, .8rem + .52vw, 16px); line-height: 1.5; }
+  .tbrb-pdp__acc-body > :first-child { margin-top: 0; }
+  .tbrb-pdp__acc-body > :last-child { margin-bottom: 0; }
+
+  @media (min-width: 1024px) {
+    /* both columns stick; the taller one fills the grid so only the shorter actually pins.
+       A column taller than the viewport pins by its bottom edge (top goes negative) */
+    .tbrb-pdp__gallery, .tbrb-pdp__info {
+      position: sticky;
+      top: var(--stick-top, min(
+        calc(var(--header-height, 0px) * var(--enable-sticky-header, 0) + var(--announcement-bar-height, 0px) * var(--enable-sticky-announcement-bar, 0) + 20px),
+        calc(100vh - var(--col-h, 0px) - 20px)
+      ));
+    }
+  }
+  /* sticky add-to-cart: shown once the main buy buttons scroll above the screen */
+  .tbrb-pdp__satc { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--card); box-shadow: 0 -6px 20px rgba(0, 0, 0, .06); transition: transform .3s ease, visibility .3s; }
+  body { padding-bottom: var(--tbrb-satc-h, 0px); }
+  /* ghee/flour PDPs only (this section's CSS loads only here): hide Nector's floating rewards button */
+  .nector-websdk-widget .nector-btn-container, .restock-rocket-button-container-float-right { display: none !important; }
+  /* Verifast chatbot launcher sits above the sticky add-to-cart bar */
+  #verifast-react-chatbot-iframe { bottom: 80px !important; }
+  .tbrb-pdp__satc:not(.is-shown) { transform: translateY(105%); visibility: hidden; }
+  .tbrb-pdp__satc-in { display: flex; align-items: center; gap: 16px; max-width: 1520px; margin-inline: auto; }
+  .tbrb-pdp__satc-img { flex: 0 0 auto; width: 56px; height: 56px; border-radius: 8px; object-fit: cover; background: #fff; }
+  .tbrb-pdp__satc-info { display: grid; gap: 4px; min-width: 0; margin-right: auto; }
+  .tbrb-pdp__satc-title { overflow: hidden; font: 500 16px/1.2 var(--f-med); white-space: nowrap; text-overflow: ellipsis; }
+  .tbrb-pdp__satc-price { font: 500 16px/1.2 var(--f-med); color: var(--green); }
+  .tbrb-pdp__satc .tbrb-pdp__btn, .tbrb-pdp__satc .tbrb-pdp__step { flex: 0 0 clamp(200px, 18vw, 320px); height: 52px; }
+  @media (prefers-reduced-motion: reduce) { .tbrb-pdp__satc { transition: none; } }
+
+  /* laptop (1024–1660): tighter vertical rhythm so Add to cart / Buy now land in the first screen */
+  @media (min-width: 1024px) and (max-width: 1660px) {
+    .tbrb-pdp { padding-top: min(var(--pt), 12px); }
+    .tbrb-pdp__crumb { margin-bottom: 12px; font-size: 14px; }
+    .tbrb-pdp__b + .tbrb-pdp__b { margin-top: min(var(--gap, 20px), 16px); }
+    .tbrb-pdp__b--title { --gap: 8px; }
+    .tbrb-pdp__b--short_desc { --gap: 12px; }
+    .tbrb-pdp__b--variant_picker { gap: 16px; }
+    .tbrb-pdp__usps { gap: 10px clamp(30px, 4.4vw, 40px); padding-top: 12px; }
+    .tbrb-pdp__label { margin-bottom: 10px; }
+    .tbrb-pdp__sizes { gap: 10px; }
+    .tbrb-pdp__size { padding-block: 8px; }
+  }
+  @media (max-width: 1023px) {
+    .tbrb-pdp__grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  }
+  @media (max-width: 767px) {
+    .tbrb-pdp__rating { gap: 4px 8px; font-size: 14px; }
+    .tbrb-pdp__stars { --s: 16px; }
+    .tbrb-pdp__media { display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 16px; }
+    .tbrb-pdp__media::-webkit-scrollbar { display: none; }
+    .tbrb-pdp__slide { flex: 0 0 100%; scroll-snap-align: start; border-radius: 0; }
+    .tbrb-pdp__dots { display: flex; justify-content: center; gap: 4px; margin-top: 12px; }
+    .tbrb-pdp__dots button { width: 12px; height: 3px; padding: 0; border: 0; border-radius: 2px; background: rgba(42, 67, 28, .2); transition: width .2s, background .2s; }
+    .tbrb-pdp__dots button[aria-current="true"] { width: 24px; background: var(--green); }
+    .tbrb-pdp__b--short_desc { --gap: 12px; }
+    .tbrb-pdp__b--usps { margin-inline: -16px; padding: 0 16px 20px; border-bottom: 1px solid var(--line); }
+    .tbrb-pdp__b--variant_picker { --gap: 20px; }
+    .tbrb-pdp__satc-in { gap: 12px; }
+    .tbrb-pdp__satc-img { width: 44px; height: 44px; }
+    .tbrb-pdp__satc-title, .tbrb-pdp__satc-price { font-size: 14px; }
+    .tbrb-pdp__satc .tbrb-pdp__btn { flex-basis: 46%; height: 48px; padding: 0 12px; font-size: 16px; }
+    .tbrb-pdp__satc .tbrb-pdp__step { flex-basis: 46%; height: 48px; }
+    .tbrb-pdp__b--buy_buttons, .tbrb-pdp__b--offers, .tbrb-pdp__b--trust, .tbrb-pdp__b--accordion { --gap: 16px; }
+    .tbrb-pdp__b--accordion + .tbrb-pdp__b--accordion { --gap: 6px; }
+    .tbrb-pdp__usps { gap: 16px 30px; }
+    .tbrb-pdp__group + .tbrb-pdp__group { margin-top: 20px; }
+    .tbrb-pdp__sizes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .tbrb-pdp__size { gap: 10px; padding: 10px 12px 10px 10px; }
+    .tbrb-pdp__size img { width: 40px; height: 40px; }
+    .tbrb-pdp__size-n { font-size: 14px; overflow-wrap: anywhere; }
+    .tbrb-pdp__packs { padding-top: 16px; }
+    .tbrb-pdp__pack { aspect-ratio: auto; min-height: 134px; padding: 12px 6px; border-radius: 5px; }
+    .tbrb-pdp__pack-n { font-size: 14px; }
+    .tbrb-pdp__save { margin: 0 -6px -12px; padding: 6px 4px; border-radius: 0 0 4px 4px; font-size: 12px; }
+    .tbrb-pdp__pack img { max-height: 50px; }
+    .tbrb-pdp__tag { padding: 4px 8px; border-radius: 6px 6px 0 0; font-size: 8px; }
+    .tbrb-pdp__size-badge { padding: 2px 6px; font-size: 10px; height: 16px; }
+    .tbrb-pdp__qty { padding: 0 6px; }
+    .tbrb-pdp__box { background: var(--card); }
+    .tbrb-pdp__box > summary { padding: 14px 16px; font-size: 14px; }
+    /* offers scroll sideways; next card peeks so the swipe is obvious */
+    .tbrb-pdp__offers { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(82%, 300px); gap: 10px; padding: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 12px; scrollbar-width: none; }
+    .tbrb-pdp__offers::-webkit-scrollbar { display: none; }
+    .tbrb-pdp__offers:has(> :only-child) { grid-auto-columns: 100%; }
+    .tbrb-pdp__offer { scroll-snap-align: start; }
+    .tbrb-pdp__trust { padding: 13px 8px; }
+    .tbrb-pdp__trust-i { justify-content: center; gap: 4px; }
+
+    .tbrb-pdp__acc > summary { padding: 8px 16px; }
+    .tbrb-pdp__acc-body { padding: 0 16px 16px; }
+    .tbrb-pdp__label{ margin: 0 0 12px;}
+
+    /* short description: 3 lines + ... and smooth Read more / Read less */
+    .tbrb-pdp__desc { transition: height .35s ease; }
+    .tbrb-pdp__desc.is-clamped {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      overflow: hidden;
+    }
+    .tbrb-pdp__more {
+      display: inline-block;
+      margin: 4px 0 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--green);
+      font: 500 14px/1.4 var(--f-med);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .tbrb-pdp__more[hidden] { display: none; }
+  }
+  @media (max-width: 385px) {
+    .tbrb-pdp__size-n { font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tbrb-pdp *, .tbrb-pdp__media { transition: none !important; scroll-behavior: auto !important; }
+  }
+
+  /* 4 trust badges, one row. ≥1660: icon beside text (design). Below: icon above text. */
+  .tbrb-pdp__b--trust:has(.tbrb-pdp__trust--4) { container-type: inline-size; }
+  .tbrb-pdp__trust.tbrb-pdp__trust--4 { display: flex; padding-inline: 8px; }
+  .tbrb-pdp__trust--4 .tbrb-pdp__trust-i:nth-child(n) { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: flex-start; gap: 6px; padding-inline: 2px; text-align: center; letter-spacing: 0; font-size: clamp(10px, 3.1cqw, 13px); }
+  @media (min-width: 1660px) {
+    .tbrb-pdp__trust.tbrb-pdp__trust--4 { padding-inline: 12px; }
+    .tbrb-pdp__trust--4 .tbrb-pdp__trust-i:nth-child(n) { flex: 1 1 auto; flex-direction: row; justify-content: center; gap: 8px; padding-inline: 10px; text-align: left; letter-spacing: 0; font-size: clamp(12px, 2.25cqw, 14px); }
+    .tbrb-pdp__trust--4 .tbrb-pdp__trust-i img { width: clamp(20px, 3.5cqw, 24px); height: clamp(20px, 3.5cqw, 24px); }
+    .tbrb-pdp__trust--4 .tbrb-pdp__trust-i span { white-space: nowrap; }
+  }
+</style>
+
+<tbrb-pdp
+  class="tbrb-pdp"
+  data-section="{{ section.id }}"
+  data-handle="{{ product.handle }}"
+  style="--star: url('{{ 'tbrb-pdp-star.svg' | asset_url }}'); --ticket: url('{{ 'tbrb-pdp-ticket.svg' | asset_url }}');"
+>
+  <div class="tbrb-pdp__wrap">
+    {%- if section.settings.show_breadcrumb -%}
+      <nav class="tbrb-pdp__crumb" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">Home /</a> <span aria-current="page">{{ product.title }}</span>
+      </nav>
+    {%- endif -%}
+
+    <div class="tbrb-pdp__grid">
+      <div class="tbrb-pdp__gallery">
+        {%- render 'tbrb-media-badge', product: product -%}
+        <div class="tbrb-pdp__media" data-track>
+          {%- for media in product.media -%}
+            {%- liquid
+              if forloop.first
+                assign sizes = '(min-width: 1560px) 800px, (min-width: 1024px) 52vw, 100vw'
+                assign loading = 'eager'
+                assign fp = 'high'
+              else
+                assign sizes = '(min-width: 1560px) 392px, (min-width: 768px) 26vw, 100vw'
+                assign loading = 'lazy'
+                assign fp = 'auto'
+              endif
+            -%}
+            <div class="tbrb-pdp__slide" data-media-id="{{ media.id }}"{% if media.media_type == 'image' %} data-zoom="{{ media | image_url: width: 3000 }}"{% endif %}>
+              {%- case media.media_type -%}
+                {%- when 'image' -%}
+                  {{ media | image_url: width: 2400 | image_tag: widths: '600, 800, 1000, 1200, 1600, 2000, 2400', sizes: sizes, loading: loading, fetchpriority: fp, alt: media.alt }}
+                  <button type="button" class="tbrb-pdp__zbtn" data-zoom-open aria-label="Zoom image {{ forloop.index }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg>
+                  </button>
+                {%- when 'video' -%}
+                  {{ media | video_tag: controls: true, playsinline: true, preload: 'metadata', image_size: '1200x' }}
+                {%- when 'external_video' -%}
+                  {{ media | external_video_tag: loading: 'lazy' }}
+                {%- when 'model' -%}
+                  {{ media | model_viewer_tag: camera-controls: true, reveal: 'interaction' }}
+              {%- endcase -%}
+            </div>
+          {%- else -%}
+            <div class="tbrb-pdp__slide">{{ 'product-1' | placeholder_svg_tag }}</div>
+          {%- endfor -%}
+        </div>
+        {%- if product.media.size > 1 -%}
+          <div class="tbrb-pdp__dots" role="tablist" aria-label="Product images">
+            {%- for media in product.media -%}
+              <button type="button" data-dot="{{ forloop.index0 }}" aria-label="Image {{ forloop.index }}" {% if forloop.first %}aria-current="true"{% endif %}></button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        <dialog class="tbrb-pdp__zoom" data-zoom-dialog aria-label="Product image zoom">
+          <div class="tbrb-pdp__zoom-stage" data-zoom-stage><img class="tbrb-pdp__zoom-img" data-zoom-img alt="" draggable="false"></div>
+          <button type="button" class="tbrb-pdp__zbtn tbrb-pdp__zoom-close" data-zoom-close aria-label="Close zoom">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+          <button type="button" class="tbrb-pdp__zbtn tbrb-pdp__zoom-nav tbrb-pdp__zoom-nav--prev" data-zoom-nav="-1" aria-label="Previous image">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+          </button>
+          <button type="button" class="tbrb-pdp__zbtn tbrb-pdp__zoom-nav tbrb-pdp__zoom-nav--next" data-zoom-nav="1" aria-label="Next image">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+          <div class="tbrb-pdp__zoom-bar">
+            <button type="button" class="tbrb-pdp__zbtn" data-zoom-step="-1" aria-label="Zoom out">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>
+            </button>
+            <span class="tbrb-pdp__zoom-pct" data-zoom-pct aria-live="polite">100%</span>
+            <button type="button" class="tbrb-pdp__zbtn" data-zoom-step="1" aria-label="Zoom in">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>
+            </button>
+          </div>
+        </dialog>
+      </div>
+
+      <div class="tbrb-pdp__info">
+        {%- assign offers_done = false -%}
+        {%- assign mf_offers = nil -%}
+        {%- if product -%}{%- assign mf_offers = product.metafields.custom.tlpc_offers.value -%}{%- endif -%}
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              <div class="tbrb-pdp__b tbrb-pdp__b--app">{% render block %}</div>
+
+            {%- when 'rating' -%}
+              {%- liquid
+                # Judge.me badge first (same numbers as the reviews widget + product cards); reviews.* metafields as fallback
+                assign rating_value = 0
+                assign rating_count = 0
+                assign jm_badge = product.metafields.judgeme.badge | append: ''
+                if jm_badge contains 'data-number-of-reviews='
+                  assign rating_value = jm_badge | split: "data-average-rating='" | last | split: "'" | first | plus: 0
+                  assign rating_count = jm_badge | split: "data-number-of-reviews='" | last | split: "'" | first | plus: 0
+                endif
+                if rating_count < 1 and product.metafields.reviews.rating.value != blank
+                  assign rating_value = product.metafields.reviews.rating.value.rating | divided_by: product.metafields.reviews.rating.value.scale_max | times: 5.0
+                  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+                endif
+              -%}
+              {%- if rating_value > 0 -%}
+                {%- assign pct = rating_value | divided_by: 5.0 | times: 100 -%}
+                <div class="tbrb-pdp__b tbrb-pdp__b--rating" {{ block.shopify_attributes }}>
+                  <a class="tbrb-pdp__rating" href="#{{ block.settings.anchor | default: 'judgeme_product_reviews' }}" data-to-reviews aria-label="{{ rating_value | round: 1 }} out of 5 stars{% if rating_count > 0 %}, {{ rating_count }} reviews{% endif %}. Go to reviews">
+                    <span class="tbrb-pdp__stars" style="--pct: {{ pct }}%;" aria-hidden="true"></span>
+                    <span>{{ rating_value | round: 1 }}/5</span>
+                    {%- if rating_count > 0 -%}
+                      <span class="tbrb-pdp__rating-sep" aria-hidden="true">|</span>
+                      <span class="tbrb-pdp__rating-n">{{ rating_count }} {% if rating_count == 1 %}review{% else %}reviews{% endif %}</span>
+                    {%- endif -%}
+                  </a>
+                </div>
+              {%- endif -%}
+
+            {%- when 'title' -%}
+              <div class="tbrb-pdp__b tbrb-pdp__b--title" {{ block.shopify_attributes }}>
+                <h1 class="tbrb-pdp__title">{{ product.title }}</h1>
+              </div>
+
+            {%- when 'short_desc' -%}
+              {%- assign short = product.metafields.custom.short_description.value -%}
+              {%- if short != blank -%}
+                <div class="tbrb-pdp__b tbrb-pdp__b--short_desc" {{ block.shopify_attributes }}>
+                  <p class="tbrb-pdp__desc" data-desc>{{ short | newline_to_br }}</p>
+                  <button type="button" class="tbrb-pdp__more" data-more aria-expanded="false" hidden>Read more</button>
+                </div>
+              {%- endif -%}
+
+            {%- when 'usps' -%}
+              {%- assign usps = product.metafields.custom.key_usps.value -%}
+              {%- if usps != blank -%}
+                <div class="tbrb-pdp__b tbrb-pdp__b--usps" {{ block.shopify_attributes }}>
+                  <ul class="tbrb-pdp__usps">
+                    {%- for usp in usps limit: 4 -%}
+                      <li class="tbrb-pdp__usp">
+                        <span class="tbrb-pdp__usp-ic">
+                          {%- if usp.icon.value != blank -%}
+                            {{ usp.icon.value | image_url: width: 72 | image_tag: alt: '', loading: 'lazy' }}
+                          {%- endif -%}
+                        </span>
+                        {{ usp.title.value }}
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              {%- endif -%}
+
+            {%- when 'variant_picker' -%}
+              {%- unless product.has_only_default_variant -%}
+                <div class="tbrb-pdp__b tbrb-pdp__b--variant_picker" {{ block.shopify_attributes }}>
+                  <fieldset class="tbrb-pdp__group" style="border:0;margin:0;padding:0;min-width:0">
+                    <legend class="tbrb-pdp__label">{{ block.settings.opt1_heading | default: opt1.name }}</legend>
+                    <div class="tbrb-pdp__sizes">
+                      {%- for value in opt1.values -%}
+                        {%- liquid
+                          # size cards never follow the pack choice: show the size at the first pack; unavailable only if no pack of it is in stock
+                          assign v = value.variant | default: current
+                          assign size_ok = value.available
+                          # badge: variant metafield custom.swatch_badge (text), else custom.is_best_seller → Bestseller (same source as the old PDP)
+                          assign size_badge = ''
+                          for x in product.variants
+                            if x.option1 == value.name and size_badge == blank
+                              if x.metafields.custom.swatch_badge != blank
+                                assign size_badge = x.metafields.custom.swatch_badge.value
+                              elsif x.metafields.custom.is_best_seller.value
+                                assign size_badge = 'Bestseller'
+                              endif
+                            endif
+                          endfor
+                          if opt2
+                            assign size_ok = false
+                            for x in product.variants
+                              if x.option1 == value.name
+                                if x.available
+                                  assign size_ok = true
+                                endif
+                                if x.option2 == opt2.values.first.name
+                                  assign v = x
+                                endif
+                              endif
+                            endfor
+                          endif
+                        -%}
+                        {%- assign v_img = v.metafields.custom.variant_image.value | default: v.featured_image | default: product.featured_image -%}
+                        <label class="tbrb-pdp__size{% unless size_ok %} is-unavailable{% endunless %}" data-card="0" data-value="{{ value | escape }}">
+                          <input class="visually-hidden" type="radio" name="tbrb-opt0-{{ section.id }}" value="{{ value | escape }}" data-opt="0" {% if value.selected %}checked{% endif %}>
+                          {%- if size_badge != blank -%}<span class="tbrb-pdp__size-badge">{{ size_badge }}</span>{%- endif -%}
+                          {{ v_img | image_url: width: 240 | image_tag: alt: '', loading: 'lazy', data-img: '' }}
+                          <span class="tbrb-pdp__size-t">
+                            <span class="tbrb-pdp__size-n">{{ value }}</span>
+                            <span class="tbrb-pdp__price"><b data-price>{{ v.price | money }}</b></span>
+                          </span>
+                        </label>
+                      {%- endfor -%}
+                    </div>
+                  </fieldset>
+
+                  {%- if opt2 -%}
+                    {%- assign tag_value = block.settings.tag_value | strip | downcase -%}
+                    <fieldset class="tbrb-pdp__group" style="border:0;margin:0;padding:0;min-width:0">
+                      <legend class="tbrb-pdp__label">{{ block.settings.opt2_heading | default: opt2.name }}</legend>
+                      <div class="tbrb-pdp__packs">
+                        {%- for value in opt2.values -%}
+                          {%- assign v = value.variant | default: current -%}
+                          {%- assign v_img = v.metafields.custom.variant_image.value | default: v.featured_image | default: product.featured_image -%}
+                          {%- assign value_key = value | strip | downcase -%}
+                          <label class="tbrb-pdp__pack{% unless value.available %} is-unavailable{% endunless %}" data-card="1" data-value="{{ value | escape }}">
+                            <input class="visually-hidden" type="radio" name="tbrb-opt1-{{ section.id }}" value="{{ value | escape }}" data-opt="1" {% if value.selected %}checked{% endif %}>
+                            {%- if block.settings.tag_text != blank and tag_value != blank and value_key == tag_value -%}
+                              <span class="tbrb-pdp__tag">{{ block.settings.tag_text }}</span>
+                            {%- endif -%}
+                            <span class="tbrb-pdp__pack-n">{{ value }}</span>
+                            {{ v_img | image_url: width: 300 | image_tag: alt: '', loading: 'lazy', data-img: '' }}
+                            <span class="tbrb-pdp__price">
+                              <b data-price>{{ v.price | money }}</b>
+                              <s data-compare {% unless v.compare_at_price > v.price %}hidden{% endunless %}>{{ v.compare_at_price | money }}</s>
+                            </span>
+                            {%- liquid
+                              assign save = 0
+                              if v.compare_at_price > v.price
+                                assign save = v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round
+                              endif
+                            -%}
+                            <span class="tbrb-pdp__save" data-save {% if save == 0 %}hidden{% endif %}>Save <span data-save-n>{{ save }}</span>% off</span>
+                          </label>
+                        {%- endfor -%}
+                      </div>
+                    </fieldset>
+                  {%- endif -%}
+
+                  <script type="application/json" data-variants>
+                    [
+                      {%- for v in product.variants -%}
+                        {
+                          "id": {{ v.id }},
+                          "available": {{ v.available | json }},
+                          "options": {{ v.options | json }},
+                          "price": {{ v.price | money | json }},
+                          "compare": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}""{% endif %},
+                          "save": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round }}{% else %}0{% endif %},
+                          "media": {{ v.featured_media.id | default: 0 }},
+                          "img": {{ v.metafields.custom.variant_image.value | default: v.featured_image | default: product.featured_image | image_url: width: 300 | json }}
+                        }{% unless forloop.last %},{% endunless %}
+                      {%- endfor -%}
+                    ]
+                  </script>
+                </div>
+              {%- endunless -%}
+
+            {%- when 'buy_buttons' -%}
+              <div class="tbrb-pdp__b tbrb-pdp__b--buy_buttons" {{ block.shopify_attributes }}>
+                {%- form 'product', product, is: 'product-form', id: form_id, novalidate: 'novalidate' -%}
+                  <input type="hidden" name="id" value="{{ current.id }}">
+                  <input type="hidden" name="return_to" value="/checkout" disabled data-return>
+                  {%- liquid
+                    assign in_cart = 0
+                    for item in cart.items
+                      if item.variant_id == current.id
+                        assign in_cart = in_cart | plus: item.quantity
+                      endif
+                    endfor
+                  -%}
+                  {%- capture stepper -%}
+                    {%- unless block.settings.show_quantity -%}
+                      <div class="tbrb-pdp__step" data-step {% if in_cart < 1 or current.available == false %}hidden{% endif %}>
+                        <button type="button" data-step-by="-1" aria-label="Decrease quantity"><img src="{{ 'tbrb-pdp-plus.svg' | asset_url }}" alt="" width="12" height="12"></button>
+                        <span data-step-n aria-live="polite">{{ in_cart }}</span>
+                        <button type="button" data-step-by="1" aria-label="Increase quantity"><img src="{{ 'tbrb-pdp-minus.svg' | asset_url }}" alt="" width="12" height="12"></button>
+                      </div>
+                    {%- endunless -%}
+                  {%- endcapture -%}
+                  {%- capture buy_now -%}
+                    {%- if block.settings.show_buy_now -%}
+                      <button type="submit" class="tbrb-pdp__btn tbrb-pdp__btn--now" data-buy-now {% unless current.available %}disabled{% endunless %}>
+                        {{- block.settings.buy_now_label -}}
+                      </button>
+                    {%- endif -%}
+                  {%- endcapture -%}
+                  {%- comment -%} Qty on → Buy now stacked under the row; qty off → ATC | Buy now side by side {%- endcomment -%}
+                  <div class="tbrb-pdp__row">
+                    {%- if block.settings.show_quantity -%}
+                      <div class="tbrb-pdp__qty">
+                        <button type="button" data-qty="-1" aria-label="Decrease quantity"><img src="{{ 'tbrb-pdp-plus.svg' | asset_url }}" alt="" width="12" height="12"></button>
+                        <input type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="{{ 'product.form.quantity' | t }}">
+                        <button type="button" data-qty="1" aria-label="Increase quantity"><img src="{{ 'tbrb-pdp-minus.svg' | asset_url }}" alt="" width="12" height="12"></button>
+                      </div>
+                    {%- endif -%}
+                    <button type="submit" class="tbrb-pdp__btn tbrb-pdp__btn--atc" data-atc data-label="{{ block.settings.atc_label | escape }}" {% unless current.available %}disabled{% endunless %}{% if stepper != blank and in_cart > 0 and current.available %} hidden{% endif %}>
+                      {%- if current.available -%}{{ block.settings.atc_label }}{%- else -%}{{ 'product.form.sold_out' | t }}{%- endif -%}
+                    </button>
+                    {{ stepper }}
+                    <button type="button" class="tbrb-pdp__btn tbrb-pdp__btn--notify" data-notify aria-haspopup="dialog">Notify me</button>
+                    {%- unless block.settings.show_quantity -%}{{ buy_now }}{%- endunless -%}
+                  </div>
+                  {%- if block.settings.show_quantity -%}{{ buy_now }}{%- endif -%}
+                {%- endform -%}
+              </div>
+
+            {%- when 'offer' -%}
+              {%- unless offers_done -%}
+                {%- assign offers_done = true -%}
+                {%- if mf_offers.size > 0 -%}
+                <div class="tbrb-pdp__b tbrb-pdp__b--offers" {{ block.shopify_attributes }}>
+                  <details class="tbrb-pdp__box" {% if section.settings.offers_open %}open{% endif %}>
+                    <summary>
+                      {{ section.settings.offers_heading }}
+                      <img src="{{ 'tbrb-pdp-offer-chevron.svg' | asset_url }}" alt="" width="18" height="18">
+                    </summary>
+                    <div class="tbrb-pdp__offers">
+                      {%- for o in mf_offers -%}
+                        <div class="tbrb-pdp__offer">
+                          <div class="tbrb-pdp__offer-tab"><span>{{ o.tab_label.value }}</span></div>
+                          <div class="tbrb-pdp__offer-card">
+                            <div class="tbrb-pdp__offer-main">
+                              {%- if o.title.value != blank -%}<strong>{{ o.title.value }}</strong>{%- endif -%}
+                              {%- if o.text.value != blank -%}{{ o.text | metafield_tag }}{%- endif -%}
+                            </div>
+                            {%- if o.code.value != blank -%}
+                              <div class="tbrb-pdp__offer-code">
+                                <span>Code: <b>{{ o.code.value }}</b></span>
+                                <button type="button" class="tbrb-pdp__copy" data-copy="{{ o.code.value | escape }}" data-done="Copied!" aria-label="Copy code {{ o.code.value | escape }}">
+                                  <img src="{{ 'tbrb-pdp-copy.svg' | asset_url }}" alt="" width="13" height="14">
+                                </button>
+                              </div>
+                            {%- endif -%}
+                          </div>
+                        </div>
+                      {%- endfor -%}
+                    </div>
+                  </details>
+                </div>
+                {%- elsif request.design_mode -%}
+                <div class="tbrb-pdp__b tbrb-pdp__b--offers" {{ block.shopify_attributes }}>
+                  <p style="margin:0;font-size:13px;opacity:.6">Set product metafield custom.tlpc_offers to show offers.</p>
+                </div>
+                {%- endif -%}
+              {%- endunless -%}
+
+            {%- when 'trust' -%}
+              <div class="tbrb-pdp__b tbrb-pdp__b--trust" {{ block.shopify_attributes }}>
+                {%- liquid
+                  assign trust_count = 0
+                  for i in (1..4)
+                    assign text_key = 'text_' | append: i
+                    if block.settings[text_key] != blank
+                      assign trust_count = trust_count | plus: 1
+                    endif
+                  endfor
+                -%}
+                <ul class="tbrb-pdp__trust{% if trust_count == 4 %} tbrb-pdp__trust--4{% endif %}" style="margin:0;list-style:none">
+                  {%- for i in (1..4) -%}
+                    {%- liquid
+                      assign icon_key = 'icon_' | append: i
+                      assign text_key = 'text_' | append: i
+                      assign icon = block.settings[icon_key]
+                      assign text = block.settings[text_key]
+                      case i
+                        when 1
+                          assign fallback = 'tbrb-pdp-ship.svg'
+                        when 2
+                          assign fallback = 'tbrb-pdp-secure.svg'
+                        when 4
+                          assign fallback = 'tbrb-pdp-farmer.svg'
+                        else
+                          assign fallback = 'tbrb-pdp-delivery.svg'
+                      endcase
+                    -%}
+                    {%- if text != blank -%}
+                      <li class="tbrb-pdp__trust-i">
+                        {%- if icon != blank -%}
+                          {{ icon | image_url: width: 60 | image_tag: alt: '', loading: 'lazy' }}
+                        {%- else -%}
+                          <img src="{{ fallback | asset_url }}" alt="" width="30" height="30" loading="lazy">
+                        {%- endif -%}
+                        <span>{{ text | newline_to_br }}</span>
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              </div>
+
+            {%- when 'accordion' -%}
+              {%- liquid
+                assign body = block.settings.content
+                if body == blank and block.settings.use_description
+                  assign body = product.description
+                endif
+              -%}
+              {%- if body != blank -%}
+                <div class="tbrb-pdp__b tbrb-pdp__b--accordion" {{ block.shopify_attributes }}>
+                  <details class="tbrb-pdp__acc" name="tbrb-acc-{{ section.id }}" {% if block.settings.open %}open{% endif %}>
+                    <summary>
+                      {{ block.settings.title }}
+                      <img src="{{ 'tbrb-pdp-acc-chevron.svg' | asset_url }}" alt="" width="26" height="26">
+                    </summary>
+                    <div class="tbrb-pdp__acc-body rte">{{ body }}</div>
+                  </details>
+                </div>
+              {%- endif -%}
+
+            {%- when 'liquid' -%}
+              <div class="tbrb-pdp__b tbrb-pdp__b--liquid" {{ block.shopify_attributes }}>{{ block.settings.liquid }}</div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+  {%- liquid
+    assign buy_block = section.blocks | where: 'type', 'buy_buttons' | first
+    assign satc_img = current.metafields.custom.variant_image.value | default: current.featured_image | default: product.featured_image
+  -%}
+  {%- if section.settings.show_sticky_atc and buy_block != blank -%}
+    <div class="tbrb-pdp__satc" data-satc inert>
+      <div class="tbrb-pdp__satc-in">
+        {%- if satc_img != blank -%}
+          {{ satc_img | image_url: width: 300 | image_tag: class: 'tbrb-pdp__satc-img', sizes: '56px', widths: '112, 168', loading: 'lazy', alt: '', data-satc-img: '' }}
+        {%- endif -%}
+        <div class="tbrb-pdp__satc-info">
+          <span class="tbrb-pdp__satc-title">{{ product.title }}</span>
+          <span class="tbrb-pdp__satc-price" data-satc-price>{{ current.price | money }}</span>
+        </div>
+        <button type="submit" form="{{ form_id }}" class="tbrb-pdp__btn tbrb-pdp__btn--atc" data-atc data-label="{{ buy_block.settings.atc_label | escape }}" {% unless current.available %}disabled{% endunless %}{% if stepper != blank and in_cart > 0 and current.available %} hidden{% endif %}>
+          {%- if current.available -%}{{ buy_block.settings.atc_label }}{%- else -%}{{ 'product.form.sold_out' | t }}{%- endif -%}
+        </button>
+        {{ stepper }}
+        <button type="button" class="tbrb-pdp__btn tbrb-pdp__btn--notify" data-notify aria-haspopup="dialog">Notify me</button>
+      </div>
+    </div>
+  {%- endif -%}
+</tbrb-pdp>
+
+<script>
+  if (!customElements.get('tbrb-pdp')) {
+    class TbrbPdp extends HTMLElement {
+      connectedCallback() {
+        this.ac = new AbortController();
+        const on = (el, type, fn, opts) => el && el.addEventListener(type, fn, { ...opts, signal: this.ac.signal });
+        const json = this.querySelector('[data-variants]');
+        this.variants = json ? JSON.parse(json.textContent) : [];
+        this.basePack = this.querySelector('[data-card="1"]')?.dataset.value;
+        this.form = this.querySelector('form[is="product-form"]');
+        this.idInput = this.form?.querySelector('[name="id"]');
+        this.current = this.variants.find((v) => String(v.id) === this.idInput?.value) || null;
+        this.track = this.querySelector('[data-track]');
+        this.dots = [...this.querySelectorAll('[data-dot]')];
+        this.leadMedia(this.current, false);
+
+        on(this, 'change', (e) => { if (e.target.matches('[data-opt]')) this.onOption(+e.target.dataset.opt); });
+        on(this, 'click', (e) => this.onClick(e));
+        // one accordion open at a time (native `name` does this too; this covers older browsers)
+        this.addEventListener('toggle', (e) => {
+          if (!e.target.matches('.tbrb-pdp__acc') || !e.target.open) return;
+          this.querySelectorAll('.tbrb-pdp__acc[open]').forEach((d) => { if (d !== e.target) d.open = false; });
+        }, { capture: true, signal: this.ac.signal });
+
+        // sticky columns follow the scroll direction: a column taller than the screen scrolls with the page
+        // both ways and pins only at its bottom (going down) or top (going up)
+        this.cols = [...this.querySelectorAll('.tbrb-pdp__gallery, .tbrb-pdp__info')];
+        this.desk = window.matchMedia('(min-width: 1024px)');
+        this.lastY = window.scrollY;
+        this.stickTops = this.cols.map(() => null);
+        on(window, 'scroll', () => { if (!this.stickRaf) this.stickRaf = requestAnimationFrame(() => { this.stickRaf = 0; this.stick(); }); }, { passive: true });
+        on(window, 'resize', () => this.stick());
+        on(this.desk, 'change', () => this.stick());
+        this.setupSatc();
+        this.setupDesc();
+        this.setupZoom();
+        this.waitStoq();
+
+        // feeds --col-h so a column taller than the viewport sticks by its bottom
+        this.ro = new ResizeObserver((entries) => { entries.forEach(({ target }) => target.style.setProperty('--col-h', `${target.offsetHeight}px`)); this.stick(); });
+        this.querySelectorAll('.tbrb-pdp__gallery, .tbrb-pdp__info').forEach((col) => this.ro.observe(col));
+        on(this.track, 'scroll', () => { cancelAnimationFrame(this.raf); this.raf = requestAnimationFrame(() => this.syncDots()); }, { passive: true });
+        on(this.form, 'variant:added', () => { if (this.buyNow) window.location.href = this.form.querySelector('[data-return]').value; });
+        on(this.form, 'cart-notification:show', (e) => { if (e.detail?.status === 'error') this.setBuyNow(false); });
+        // stepper mode: any cart write (this form, drawer, pick cards) carries the cart → re-sync
+        if (this.querySelector('[data-step]')) {
+          const onCart = (e) => { if (e.detail?.cart?.items) { this.cart = e.detail.cart; this.syncStep(); } };
+          on(document.documentElement, 'cart:updated', onCart);
+          on(document.documentElement, 'cart:refresh', onCart);
+        }
+      }
+
+      disconnectedCallback() {
+        this.ac?.abort();
+        this.ro?.disconnect();
+        this.io?.disconnect();
+        cancelAnimationFrame(this.raf);
+        cancelAnimationFrame(this.stickRaf);
+        clearTimeout(this.descTimer);
+        document.documentElement.style.removeProperty('--cart-notification-offset');
+        document.documentElement.style.removeProperty('--tbrb-satc-h');
+        clearTimeout(this.copyTimer);
+        clearInterval(this.stoqTimer);
+        document.documentElement.style.removeProperty('overflow');
+        this.zoomDlg?.close();
+      }
+
+      // zoom lightbox: opens the clicked slide's 3000px image (shows the already-loaded one until it arrives).
+      // scale 1–5; wheel / pinch / +− zoom toward the pointer, drag pans when zoomed, double-tap toggles 1 ↔ 2.5
+      setupZoom() {
+        const dlg = this.zoomDlg = this.querySelector('[data-zoom-dialog]');
+        const slides = [...this.querySelectorAll('.tbrb-pdp__slide[data-zoom]')];
+        if (!dlg || !slides.length) return;
+        const stage = dlg.querySelector('[data-zoom-stage]');
+        const img = dlg.querySelector('[data-zoom-img]');
+        const pct = dlg.querySelector('[data-zoom-pct]');
+        const outBtn = dlg.querySelector('[data-zoom-step="-1"]');
+        const inBtn = dlg.querySelector('[data-zoom-step="1"]');
+        const MAX = 5;
+        const sig = { signal: this.ac.signal };
+        const pts = new Map();
+        let i = 0, s = 1, x = 0, y = 0, pinch = null, drag = null, lastTap = 0, moved = false;
+        dlg.querySelectorAll('[data-zoom-nav]').forEach((b) => { b.hidden = slides.length < 2; });
+
+        const clamp = () => {
+          const W = stage.clientWidth, H = stage.clientHeight;
+          const r = (img.naturalWidth || 1) / (img.naturalHeight || 1);
+          const cw = Math.min(W, H * r), ch = cw / r;
+          const mx = Math.max(0, (cw * s - W) / 2), my = Math.max(0, (ch * s - H) / 2);
+          x = Math.min(mx, Math.max(-mx, x));
+          y = Math.min(my, Math.max(-my, y));
+        };
+        const apply = () => {
+          clamp();
+          img.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+          stage.classList.toggle('is-zoomed', s > 1);
+          pct.textContent = `${Math.round(s * 100)}%`;
+          outBtn.disabled = s <= 1;
+          inBtn.disabled = s >= MAX;
+        };
+        // keeps the point (cx, cy) — relative to the stage centre — fixed while scaling
+        const zoomTo = (next, cx = 0, cy = 0) => {
+          next = Math.min(MAX, Math.max(1, next));
+          x = cx - (cx - x) * (next / s);
+          y = cy - (cy - y) * (next / s);
+          s = next;
+          if (s === 1) { x = 0; y = 0; }
+          apply();
+        };
+        const rel = (e) => { const b = stage.getBoundingClientRect(); return [e.clientX - b.left - b.width / 2, e.clientY - b.top - b.height / 2]; };
+        const show = (n) => {
+          i = (n + slides.length) % slides.length;
+          const slide = slides[i];
+          const low = slide.querySelector('img');
+          s = 1; x = 0; y = 0;
+          img.src = low?.currentSrc || low?.src || slide.dataset.zoom;
+          img.alt = low?.alt || '';
+          const hi = new Image();
+          hi.onload = () => { if (slides[i] === slide) { img.src = hi.src; apply(); } };
+          hi.src = slide.dataset.zoom;
+          apply();
+        };
+        const open = (slide) => {
+          slides.splice(0, slides.length, ...this.querySelectorAll('.tbrb-pdp__slide[data-zoom]'));
+          show(slides.indexOf(slide));
+          document.documentElement.style.overflow = 'hidden';
+          dlg.showModal();
+        };
+
+        this.track.addEventListener('click', (e) => {
+          const slide = e.target.closest('.tbrb-pdp__slide[data-zoom]');
+          if (slide) open(slide);
+        }, sig);
+        dlg.addEventListener('close', () => { document.documentElement.style.removeProperty('overflow'); pts.clear(); }, sig);
+        dlg.addEventListener('click', (e) => {
+          const b = e.target.closest('button');
+          if (!b) return;
+          if (b.matches('[data-zoom-close]')) dlg.close();
+          else if (b.dataset.zoomNav) show(i + +b.dataset.zoomNav);
+          else if (b.dataset.zoomStep) zoomTo(+b.dataset.zoomStep > 0 ? s * 1.5 : s / 1.5);
+        }, sig);
+        dlg.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' && slides.length > 1) show(i + 1);
+          else if (e.key === 'ArrowLeft' && slides.length > 1) show(i - 1);
+          else if (e.key === '+' || e.key === '=') zoomTo(s * 1.5);
+          else if (e.key === '-') zoomTo(s / 1.5);
+          else return;
+          e.preventDefault();
+        }, sig);
+        stage.addEventListener('wheel', (e) => { e.preventDefault(); zoomTo(s * Math.exp(-e.deltaY * 0.0025), ...rel(e)); }, { passive: false, signal: this.ac.signal });
+
+        stage.addEventListener('pointerdown', (e) => {
+          stage.setPointerCapture(e.pointerId);
+          pts.set(e.pointerId, e);
+          moved = false;
+          if (pts.size === 2) {
+            const [a, b] = [...pts.values()];
+            pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), s };
+            drag = null;
+          } else if (pts.size === 1) {
+            drag = { px: e.clientX, py: e.clientY, x, y };
+          }
+        }, sig);
+        stage.addEventListener('pointermove', (e) => {
+          if (!pts.has(e.pointerId)) return;
+          pts.set(e.pointerId, e);
+          if (pinch && pts.size === 2) {
+            const [a, b] = [...pts.values()];
+            const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+            const [cx, cy] = rel({ clientX: (a.clientX + b.clientX) / 2, clientY: (a.clientY + b.clientY) / 2 });
+            stage.classList.add('is-drag');
+            zoomTo(pinch.s * (d / pinch.d), cx, cy);
+            moved = true;
+          } else if (drag) {
+            const dx = e.clientX - drag.px, dy = e.clientY - drag.py;
+            if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+            if (s > 1 && moved) { stage.classList.add('is-drag'); x = drag.x + dx; y = drag.y + dy; apply(); }
+          }
+        }, sig);
+        const up = (e) => {
+          if (!pts.delete(e.pointerId)) return;
+          if (pts.size < 2) pinch = null;
+          if (pts.size === 1) { const p = [...pts.values()][0]; drag = { px: p.clientX, py: p.clientY, x, y }; return; }
+          stage.classList.remove('is-drag');
+          drag = null;
+          if (moved || e.type === 'pointercancel') return;
+          const now = e.timeStamp;
+          if (now - lastTap < 300) { lastTap = 0; s > 1 ? zoomTo(1) : zoomTo(2.5, ...rel(e)); }
+          else lastTap = now;
+        };
+        stage.addEventListener('pointerup', up, sig);
+        stage.addEventListener('pointercancel', up, sig);
+        window.addEventListener('resize', () => { if (dlg.open) apply(); }, sig);
+      }
+
+      // STOQ (Restock Rocket) API: checked after window load, every 250ms, max 12 tries (3s), then gives up →
+      // sold-out variants keep the disabled Sold Out button.
+      waitStoq() {
+        const ok = () => typeof window._RestockRocket?.openModal === 'function';
+        const done = () => { this.stoq = ok(); this.updateNotify(); };
+        const poll = () => {
+          let tries = 0;
+          this.stoqTimer = setInterval(() => { if (ok() || ++tries >= 12) { clearInterval(this.stoqTimer); done(); } }, 250);
+        };
+        if (ok()) return done();
+        if (document.readyState === 'complete') poll();
+        else window.addEventListener('load', poll, { once: true, signal: this.ac.signal });
+      }
+
+      updateNotify() {
+        this.classList.toggle('is-notify', !!(this.stoq && this.current && !this.current.available));
+      }
+
+      async onNotify(btn) {
+        btn.setAttribute('aria-busy', 'true');
+        try {
+          this.productJs ||= await fetch(`${window.Shopify?.routes?.root || '/'}products/${this.dataset.handle}.js`).then((r) => {
+            if (!r.ok) throw new Error(`products/${this.dataset.handle}.js ${r.status}`);
+            return r.json();
+          });
+          window._RestockRocket.openModal(this.productJs, this.current.id);
+        } catch (err) {
+          console.error(err);
+        } finally {
+          btn.removeAttribute('aria-busy');
+        }
+      }
+
+      headerOffset() {
+        const css = getComputedStyle(document.documentElement);
+        const n = (name) => parseInt(css.getPropertyValue(name) || 0, 10) || 0;
+        return n('--header-height') * n('--enable-sticky-header') + n('--announcement-bar-height') * n('--enable-sticky-announcement-bar');
+      }
+
+      stick() {
+        const y = window.scrollY;
+        const dy = y - this.lastY;
+        this.lastY = y;
+        if (!this.desk.matches) {
+          this.cols.forEach((col, i) => { col.style.removeProperty('--stick-top'); this.stickTops[i] = null; });
+          return;
+        }
+        const max = this.headerOffset() + 20;
+        const vh = window.innerHeight;
+        this.cols.forEach((col, i) => {
+          const min = Math.min(max, vh - col.offsetHeight - 20);
+          const prev = this.stickTops[i] ?? max;
+          const top = Math.min(max, Math.max(min, prev - dy));
+          this.stickTops[i] = top;
+          col.style.setProperty('--stick-top', `${top}px`);
+        });
+      }
+
+      // short description, 3 lines. Mobile: CSS clamp + button below. ≥768: text cut to fit "...." + inline Read More.
+      setupDesc() {
+        const desc = this.querySelector('[data-desc]');
+        const btn = this.querySelector('[data-more]');
+        if (!desc || !btn) return;
+        const home = btn.parentNode;
+        const fullHTML = desc.innerHTML;
+        const words = desc.textContent.trim().split(/\s+/);
+        const mq = window.matchMedia('(max-width: 767px)');
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let open = false;
+        let busy = false;
+
+        const clearInline = () => { desc.style.height = ''; desc.style.overflow = ''; };
+
+        const restore = () => { desc.innerHTML = fullHTML; home.append(btn); };
+
+        // ≥768: largest word count where text + "...." + Read More stays within 3 lines
+        const desktopRender = () => {
+          desc.classList.remove('is-clamped');
+          if (open) { desc.innerHTML = fullHTML + ' '; desc.append(btn); btn.hidden = false; return; }
+          restore();
+          const max = parseFloat(getComputedStyle(desc).lineHeight) * 3 + 2;
+          if (desc.offsetHeight <= max) { btn.hidden = true; return; }
+          btn.hidden = false;
+          btn.textContent = 'Read More';
+          const fits = (n) => {
+            desc.textContent = words.slice(0, n).join(' ').replace(/[\s.,;:!?-]+$/, '') + '.... ';
+            desc.append(btn);
+            return desc.offsetHeight <= max;
+          };
+          let lo = 1, hi = words.length - 1, best = 1;
+          while (lo <= hi) { const m = (lo + hi) >> 1; if (fits(m)) { best = m; lo = m + 1; } else hi = m - 1; }
+          fits(best);
+        };
+
+        // measure whether the text needs more than 3 lines
+        const measure = () => {
+          if (!mq.matches) { clearInline(); if (!busy) desktopRender(); return; }
+          if (busy) return;
+          if (open) { btn.hidden = false; return; }
+          desc.classList.add('is-clamped');
+          const overflows = desc.scrollHeight > desc.clientHeight + 1;
+          btn.hidden = !overflows;
+        };
+
+        const animate = (from, to, done) => {
+          if (reduce.matches) { clearInline(); done(); return; }
+          busy = true;
+          desc.style.overflow = 'hidden';
+          desc.style.height = from + 'px';
+          void desc.offsetHeight; // force reflow so the transition starts from `from`
+          desc.style.height = to + 'px';
+          let finished = false;
+          const end = () => {
+            if (finished) return;
+            finished = true;
+            clearTimeout(this.descTimer);
+            desc.removeEventListener('transitionend', onEnd);
+            clearInline();
+            busy = false;
+            done();
+          };
+          const onEnd = (e) => { if (e.target === desc && e.propertyName === 'height') end(); };
+          desc.addEventListener('transitionend', onEnd);
+          this.descTimer = setTimeout(end, 450); // safety net
+        };
+
+        const expand = () => {
+          const from = desc.offsetHeight;
+          desc.classList.remove('is-clamped');
+          const to = desc.scrollHeight;
+          open = true;
+          btn.textContent = 'Read less';
+          btn.setAttribute('aria-expanded', 'true');
+          animate(from, to, () => {});
+        };
+
+        const collapse = () => {
+          const from = desc.offsetHeight;
+          desc.classList.add('is-clamped');
+          const to = desc.offsetHeight; // height of exactly 3 lines
+          desc.classList.remove('is-clamped'); // keep full text visible while it shrinks
+          open = false;
+          btn.textContent = 'Read more';
+          btn.setAttribute('aria-expanded', 'false');
+          animate(from, to, () => { desc.classList.add('is-clamped'); });
+        };
+
+        const toggleDesktop = () => {
+          const from = desc.offsetHeight;
+          open = !open;
+          btn.setAttribute('aria-expanded', String(open));
+          desktopRender();
+          if (open) btn.textContent = 'Read Less';
+          animate(from, desc.offsetHeight, () => {});
+        };
+
+        btn.addEventListener('click', () => {
+          if (busy) return;
+          if (!mq.matches) { toggleDesktop(); return; }
+          open ? collapse() : expand();
+        }, { signal: this.ac.signal });
+
+        mq.addEventListener('change', () => { open = false; busy = false; clearInline(); restore(); btn.textContent = 'Read more'; btn.setAttribute('aria-expanded', 'false'); measure(); }, { signal: this.ac.signal });
+        window.addEventListener('resize', measure, { signal: this.ac.signal });
+        if (document.fonts?.ready) document.fonts.ready.then(measure);
+        measure();
+      }
+
+      // shown once the main form scrolls above the screen, hidden again over the footer
+      setupSatc() {
+        this.satc = this.querySelector('[data-satc]');
+        if (!this.satc || !this.form) return;
+        // exactly one add to cart on screen: the sticky bar shows whenever the main buy buttons are off screen
+        // (above or below, footer included); the page reserves its height at the bottom so it never covers the footer
+        const setH = () => document.documentElement.style.setProperty('--tbrb-satc-h', `${this.satc.offsetHeight}px`);
+        setH();
+        window.addEventListener('resize', setH, { signal: this.ac.signal });
+        this.io = new IntersectionObserver(([entry]) => {
+          const show = !entry.isIntersecting;
+          this.satc.classList.toggle('is-shown', show);
+          this.satc.inert = !show;
+          if (show) document.documentElement.style.setProperty('--cart-notification-offset', `${this.satc.offsetHeight}px`);
+          else document.documentElement.style.removeProperty('--cart-notification-offset');
+        }, { threshold: 0 });
+        this.io.observe(this.form);
+      }
+
+      onClick(e) {
+        const qty = e.target.closest('[data-qty]');
+        if (qty) {
+          const input = this.form.querySelector('[name="quantity"]');
+          input.value = Math.max(1, (parseInt(input.value, 10) || 1) + +qty.dataset.qty);
+          return;
+        }
+        const toReviews = e.target.closest('[data-to-reviews]');
+        if (toReviews) return this.toReviews(e, toReviews);
+        const notify = e.target.closest('[data-notify]');
+        if (notify) return this.onNotify(notify);
+        const step = e.target.closest('[data-step-by]');
+        if (step) return this.onStep(step);
+        if (e.target.closest('[data-buy-now]')) return this.setBuyNow(true);
+        if (e.target.closest('[data-atc]')) return this.setBuyNow(false);
+        const dot = e.target.closest('[data-dot]');
+        if (dot) return this.goTo(+dot.dataset.dot);
+        const copy = e.target.closest('[data-copy]');
+        if (copy) this.copy(copy);
+      }
+
+      // rating → reviews widget, landing below the sticky header (native #hash jump would hide it under the header)
+      toReviews(e, link) {
+        const id = decodeURIComponent(link.hash.slice(1));
+        const target = document.getElementById(id) || document.querySelector('.jdgm-review-widget, .jdgm-widget.jdgm-review-widget');
+        if (!target) return;
+        e.preventDefault();
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - this.headerOffset() - 16, behavior: reduce ? 'auto' : 'smooth' });
+      }
+
+      // cart snapshot from the last cart event; cart.js only when none seen yet
+      async getCart() {
+        if (!this.cart) this.cart = await (await fetch(`${window.Shopify?.routes?.root || '/'}cart.js`)).json();
+        return this.cart;
+      }
+
+      // stepper replaces add to cart (main + sticky) while the selected, available variant is in the cart
+      syncStep() {
+        if (!this.cart || !this.current) return;
+        const qty = this.cart.items.filter((i) => i.variant_id === this.current.id).reduce((n, i) => n + i.quantity, 0);
+        const show = qty > 0 && this.current.available;
+        this.querySelectorAll('[data-step]').forEach((box) => {
+          box.hidden = !show;
+          box.querySelector('[data-step-n]').textContent = qty;
+          box.previousElementSibling?.matches('[data-atc]') && (box.previousElementSibling.hidden = show);
+        });
+      }
+
+      async onStep(btn) {
+        const boxes = this.querySelectorAll('[data-step]');
+        boxes.forEach((b) => b.setAttribute('aria-busy', 'true'));
+        try {
+          const cart = await this.getCart();
+          const line = cart.items.filter((i) => i.variant_id === this.current.id).pop();
+          if (!line) return this.syncStep();
+          const res = await fetch(`${window.Shopify?.routes?.root || '/'}cart/change.js`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ id: line.key, quantity: Math.max(0, line.quantity + +btn.dataset.stepBy) }),
+          });
+          if (!res.ok) { this.cart = null; await this.getCart(); return this.syncStep(); }
+          // drawer + pick cards + this PDP all sync from this event
+          document.documentElement.dispatchEvent(new CustomEvent('cart:updated', { bubbles: true, detail: { cart: await res.json() } }));
+        } catch (err) {
+          console.error(err);
+        } finally {
+          boxes.forEach((b) => b.removeAttribute('aria-busy'));
+        }
+      }
+
+      setBuyNow(state) {
+        this.buyNow = state;
+        const ret = this.form?.querySelector('[data-return]');
+        if (ret) ret.disabled = !state;
+      }
+
+      onOption(pos) {
+        const picked = [...this.querySelectorAll('[data-opt]:checked')].map((i) => i.value);
+        const match = (v) => picked.every((val, i) => v.options[i] === val);
+        const variant = this.variants.find(match)
+          || this.variants.find((v) => v.options[pos] === picked[pos] && v.available)
+          || this.variants.find((v) => v.options[pos] === picked[pos]);
+        if (variant) this.setVariant(variant);
+      }
+
+      setVariant(variant) {
+        const previousVariant = this.current;
+        this.current = variant;
+        this.querySelectorAll('[data-opt]').forEach((input) => { input.checked = variant.options[+input.dataset.opt] === input.value; });
+
+        this.querySelectorAll('[data-card]').forEach((card) => {
+          const pos = +card.dataset.card;
+          const opts = variant.options.slice();
+          opts[pos] = card.dataset.value;
+          // size cards are independent of the pack: always the first pack's price/image
+          if (pos === 0 && this.basePack) opts[1] = this.basePack;
+          const v = this.variants.find((x) => x.options.every((o, i) => o === opts[i]));
+          const ok = pos === 0 && this.basePack ? this.variants.some((x) => x.options[0] === card.dataset.value && x.available) : v && v.available;
+          card.classList.toggle('is-unavailable', !ok);
+          if (!v) return;
+          card.querySelector('[data-price]').textContent = v.price;
+          const compare = card.querySelector('[data-compare]');
+          if (compare) { compare.textContent = v.compare; compare.hidden = !v.compare; }
+          const save = card.querySelector('[data-save]');
+          if (save) { save.querySelector('[data-save-n]').textContent = v.save; save.hidden = !v.save; }
+          const img = card.querySelector('[data-img]');
+          if (img && v.img && !img.src.includes(v.img.split('?')[0])) { img.removeAttribute('srcset'); img.src = v.img; }
+        });
+
+        if (this.form) {
+          this.idInput.value = variant.id;
+          this.querySelectorAll('[data-atc], [data-buy-now]').forEach((b) => { b.disabled = !variant.available; });
+          this.querySelectorAll('[data-atc]').forEach((atc) => { atc.textContent = variant.available ? atc.dataset.label : {{ 'product.form.sold_out' | t | json }}; });
+          this.updateNotify();
+          if (this.querySelector('[data-step]')) this.getCart().then(() => this.syncStep()).catch(() => {});
+          if (this.satc) {
+            this.satc.querySelector('[data-satc-price]').textContent = variant.price;
+            const img = this.satc.querySelector('[data-satc-img]');
+            if (img && variant.img) img.src = variant.img;
+          }
+          this.form.dispatchEvent(new CustomEvent('variant:change', { bubbles: true, detail: { formId: this.form.id, variant, previousVariant } }));
+        }
+
+        const url = new URL(window.location.href);
+        url.searchParams.set('variant', variant.id);
+        window.history.replaceState({}, '', url);
+
+        this.leadMedia(variant, true);
+      }
+
+      // variant image → first (hero) slide on every viewport; mobile slider returns to it
+      leadMedia(variant, scroll) {
+        if (!variant?.media || !this.track) return;
+        const slide = this.track.querySelector(`[data-media-id="${variant.media}"]`);
+        const first = this.track.firstElementChild;
+        if (slide && slide !== first) {
+          const a = first.querySelector('img'), b = slide.querySelector('img');
+          if (a && b) { const sz = a.sizes; a.sizes = b.sizes; b.sizes = sz; b.loading = 'eager'; }
+          this.track.prepend(slide);
+        }
+        if (slide && scroll) this.goTo(0);
+      }
+
+      goTo(index) {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.track.scrollTo({ left: this.track.clientWidth * index, behavior: reduce ? 'auto' : 'smooth' });
+      }
+
+      syncDots() {
+        const index = Math.round(this.track.scrollLeft / Math.max(1, this.track.clientWidth));
+        this.dots.forEach((d, i) => d.setAttribute('aria-current', String(i === index)));
+      }
+
+      async copy(btn) {
+        try { await navigator.clipboard.writeText(btn.dataset.copy); } catch (err) { return; }
+        btn.classList.add('is-copied');
+        clearTimeout(this.copyTimer);
+        this.copyTimer = setTimeout(() => btn.classList.remove('is-copied'), 1500);
+      }
+    }
+    customElements.define('tbrb-pdp', TbrbPdp);
+  }
+</script>
+
+{% schema %}
+{
+  "name": "TBRB Product top",
+  "tag": "section",
+  "class": "tbrb-pdp-section",
+  "settings": [
+    { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true },
+    { "type": "checkbox", "id": "show_sticky_atc", "label": "Show sticky add to cart", "info": "Appears once the main add to cart button scrolls off screen. Needs the Buy buttons block.", "default": true },
+    { "type": "color", "id": "bg", "label": "Background" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 60 },
+    { "type": "range", "id": "mobile_padding_top", "label": "Mobile padding top", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "mobile_padding_bottom", "label": "Mobile padding bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 60 },
+    { "type": "header", "content": "Offers" },
+    { "type": "text", "id": "offers_heading", "label": "Offers heading", "default": "Exclusive Offers for you" },
+    { "type": "checkbox", "id": "offers_open", "label": "Offers open by default", "default": true }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "rating", "name": "Rating", "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Uses Judge.me badge data (same numbers as the reviews widget); falls back to the reviews.rating metafield. Hidden when the product has no rating." },
+        { "type": "text", "id": "anchor", "label": "Reviews section ID to scroll to", "default": "judgeme_product_reviews" }
+      ]
+    },
+    { "type": "title", "name": "Title", "limit": 1, "settings": [] },
+    {
+      "type": "short_desc", "name": "Short description", "limit": 1,
+      "settings": [{ "type": "paragraph", "content": "Product metafield custom.short_description (multi-line text)." }]
+    },
+    {
+      "type": "usps", "name": "Key USPs (4)", "limit": 1,
+      "settings": [{ "type": "paragraph", "content": "Product metafield custom.key_usps → list of 'Product USP' metaobjects (icon + title). First 4 shown." }]
+    },
+    {
+      "type": "variant_picker", "name": "Variant picker", "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Card images: variant metafield custom.variant_image (file → image). Falls back to the variant's image, then the product's featured image." },
+        { "type": "text", "id": "opt1_heading", "label": "Option 1 heading", "default": "Choose Your Size", "info": "Blank = option name" },
+        { "type": "text", "id": "opt2_heading", "label": "Option 2 heading", "default": "Stock Up, Save More", "info": "Blank = option name" },
+        { "type": "text", "id": "tag_value", "label": "Tag on option 2 value", "default": "Buy 2", "info": "Exact option value name, e.g. Buy 2" },
+        { "type": "text", "id": "tag_text", "label": "Tag text", "default": "Most Popular" }
+      ]
+    },
+    {
+      "type": "buy_buttons", "name": "Buy buttons", "limit": 1,
+      "settings": [
+        { "type": "checkbox", "id": "show_quantity", "label": "Show quantity selector", "default": true },
+        { "type": "text", "id": "atc_label", "label": "Add to cart label", "default": "Add To Cart" },
+        { "type": "checkbox", "id": "show_buy_now", "label": "Show Buy Now", "default": true },
+        { "type": "text", "id": "buy_now_label", "label": "Buy Now label", "default": "Buy Now" }
+      ]
+    },
+    {
+      "type": "offer", "name": "Offer",
+      "settings": [
+        { "type": "paragraph", "content": "Position anchor only. Shows offers from product metafield custom.tlpc_offers (hidden when empty). Only the first offer block renders the box." }
+      ]
+    },
+    {
+      "type": "trust", "name": "Trust badges (4)", "limit": 1,
+      "settings": [
+        { "type": "image_picker", "id": "icon_1", "label": "Icon 1" },
+        { "type": "textarea", "id": "text_1", "label": "Text 1", "default": "Free shipping\nover $99" },
+        { "type": "image_picker", "id": "icon_2", "label": "Icon 2" },
+        { "type": "textarea", "id": "text_2", "label": "Text 2", "default": "Secure\nPayments" },
+        { "type": "image_picker", "id": "icon_3", "label": "Icon 3" },
+        { "type": "textarea", "id": "text_3", "label": "Text 3", "default": "2-5 days\ndelivery" },
+        { "type": "image_picker", "id": "icon_4", "label": "Icon 4" },
+        { "type": "textarea", "id": "text_4", "label": "Text 4", "default": "Farmer\nEmpowerment" }
+      ]
+    },
+    {
+      "type": "accordion", "name": "Accordion",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Description" },
+        { "type": "richtext", "id": "content", "label": "Content", "info": "Connect a product metafield with the dynamic source button" },
+        { "type": "checkbox", "id": "use_description", "label": "Use product description when content is empty", "default": false },
+        { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+      ]
+    },
+    {
+      "type": "liquid", "name": "Custom liquid",
+      "settings": [{ "type": "liquid", "id": "liquid", "label": "Liquid" }]
+    }
+  ],
+  "presets": [
+    {
+      "name": "TBRB Product top",
+      "blocks": [
+        { "type": "rating" }, { "type": "title" }, { "type": "short_desc" }, { "type": "usps" },
+        { "type": "variant_picker" }, { "type": "buy_buttons" },
+        { "type": "offer" },
+        { "type": "trust" },
+        { "type": "accordion", "settings": { "title": "Description", "use_description": true } },
+        { "type": "accordion", "settings": { "title": "Ingredients" } },
+        { "type": "accordion", "settings": { "title": "Usage Info" } },
+        { "type": "accordion", "settings": { "title": "Benefits" } },
+        { "type": "accordion", "settings": { "title": "Storage Info" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,284 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+
+
+ */
+
+
+{
+  "sections": {
+    "khapli_header_t3mbWy": {
+      "type": "khapli-header",
+      "settings": {
+        "bgc": "#66442d",
+        "t": "KHAPLI ATTA MONEYBACK GUARANTEE OFFER",
+        "bt": "TRY NOW"
+      }
+    },
+    "khapli-atta-top": {
+      "type": "khapli-atta-top",
+      "settings": {}
+    },
+    "featured_product_YLFV4q": {
+      "type": "featured-product",
+      "blocks": {
+        "text_nV7jWH": {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li>50% high in fiber, which relieves constipation and keeps you full for long. </li><li>50% low in gluten, which makes digestion super easy </li><li>Very low glycemic index (~36) means a very low blood sugar spike</li></ul>"
+          }
+        },
+        "variant_picker_tpQNxW": {
+          "type": "variant_picker",
+          "settings": {
+            "hide_sold_out_variants": false,
+            "selector_mode": "dropdown",
+            "color_mode": "color",
+            "size_chart_page": ""
+          }
+        },
+        "quantity_selector_64PehX": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons_Fek7Cb": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": true,
+            "atc_button_background": "rgba(0,0,0,0)",
+            "atc_button_text_color": "rgba(0,0,0,0)",
+            "buy_now_button_background": "rgba(0,0,0,0)",
+            "buy_now_button_text_color": "rgba(0,0,0,0)"
+          }
+        },
+        "liquid_pwKc9E": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "<div class=\"product-usp-icons\">\n          \n            <img src=\"//twobrothersfood.com/cdn/shop/files/Easily_Digestible_Khapli_Wheat_Flour.png?v=1732874118\" width=\"200\" height=\"200\">\n          \n            <img src=\"//twobrothersfood.com/cdn/shop/files/Heirloom_Wheat_Variety_Khapli_Wheat_Flour.png?v=1732874118\" width=\"200\" height=\"200\">\n          \n            <img src=\"//twobrothersfood.com/cdn/shop/files/Khapli_Wheat_Flour_50_Less_Gluten_1.png?v=1732874118\" width=\"200\" height=\"200\">\n          \n            <img src=\"//twobrothersfood.com/cdn/shop/files/USP_Website_Icons_50_more_fibre-01.png?v=1732874118\" width=\"200\" height=\"200\">\n          \n        </div>"
+          }
+        }
+      },
+      "block_order": [
+        "text_nV7jWH",
+        "variant_picker_tpQNxW",
+        "quantity_selector_64PehX",
+        "buy_buttons_Fek7Cb",
+        "liquid_pwKc9E"
+      ],
+      "custom_css": [
+        ".section__color-wrapper {background: transparent; max-width: 1280px; margin: 100px auto;}",
+        ".product {gap: 50px;}",
+        ".product-offers {display: none;}",
+        "@media (max-width: 768px) {.section__color-wrapper {margin: 30px auto; } .product {gap: 20px; }}"
+      ],
+      "settings": {
+        "product": "khapli-wheat-flour-khapli-atta-6-61lb",
+        "subheading": "",
+        "title": "",
+        "show_vendor": false,
+        "show_sku": false,
+        "show_taxes_included": false,
+        "show_product_rating": true,
+        "show_share_buttons": false,
+        "help_page": "",
+        "enable_video_autoplay": true,
+        "enable_video_looping": false,
+        "enable_image_zoom": true,
+        "show_thumbnails_on_mobile": false,
+        "desktop_thumbnails_position": "bottom",
+        "transition_effect": "slide",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "khapli_atta_middle_Wt78aD": {
+      "type": "khapli-atta-middle",
+      "settings": {
+        "h1": "Diseases",
+        "t1": "Refined atta lacks fiber which causes blood sugar to spike rapidly. This is a major concern and can lead to risks like diabetes.",
+        "h2": "Weight gain",
+        "t2": "Due to its high glycemic index, refined atta makes you feel hungry soon after eating. This can lead to overeating and wild cravings.",
+        "h3": "Gut Health",
+        "t3": "The low fiber and high gluten content in refined atta can lead to constipation and disrupt the balance of healthy gut bacteria."
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "ff9c61fa-eb76-4c30-839d-cd877f7d90af": {
+      "type": "video",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "video_url": "https://youtu.be/oaE-lx3JBkU",
+        "background_type": "full_width",
+        "video_size": "auto",
+        "autoplay": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "custom_faq_4zMAfC": {
+      "type": "custom-faq",
+      "blocks": {
+        "question_tJki6Q": {
+          "type": "question",
+          "settings": {
+            "title": "1. How does this money-back offer work?",
+            "answer": "<p>We believe in the superior quality of our Khapli Atta, and we want you to experience it with complete confidence. That’s why we’re offering a 100% cashback guarantee!</p><p>If you’re not fully satisfied with your purchase within 30 days, you are eligible for a full refund in the form of a coupon code worth the exact amount you paid. This coupon can be redeemed anytime within the next one month on any product from our website: <a href=\"http://www.twobrothersfood.com\"><span style=\"text-decoration:underline\">www.twobrothersfood.com</span></a> </p><p>Try our authentic, stone-ground Khapli Atta, and if it doesn’t meet your expectations, we’ve got you covered!</p>"
+          }
+        },
+        "question_pFJT38": {
+          "type": "question",
+          "settings": {
+            "title": "2. How to Claim Your 100% Cashback?",
+            "answer": "<p>You can reach out to our customer care team through any of the following channels:</p><p>📧 Email: care@twobrothersfood.com</p><p>📞 Phone/WhatsApp: +1 (341) 217-2425</p><p><strong>📅 Important Details:</strong></p><p>✔️ This cashback offer is only applicable to the 3kg pack of Khapli Atta.</p><p>✔️ The request must be raised within 30 days from the date of delivery.</p><p>✔️ The coupon code is valid for one month from the date of issuance.</p>"
+          }
+        },
+        "question_TwYWY8": {
+          "type": "question",
+          "settings": {
+            "title": "3. Do I have to pay for shipping on my next purchase?",
+            "answer": "<p>We strive to provide the best shopping experience, and here’s how our shipping charges work:</p><ul><li>First-time customers: Free shipping on orders above $49.</li><li>Repeat customers: Free shipping on orders above $99.</li></ul><p>Since your cashback coupon makes you a repeat customer, your cart value must be above $99 to qualify for free shipping. If your order total is below $99, a standard shipping charge of $19 will apply.</p>"
+          }
+        },
+        "question_AeVLpd": {
+          "type": "question",
+          "settings": {
+            "title": "4. Who should use this Khapli Atta?",
+            "answer": "<p>Khapli Atta is for those who refuse to settle for the ordinary. It’s for the health-conscious, the traditionalists, and the modern eaters who want more from their food. It isn’t just another flour—it’s a return to purity, taste, and health. If you are the kind of person who wants the best of the best, then this atta is for you! </p>"
+          }
+        },
+        "question_qHE8We": {
+          "type": "question",
+          "settings": {
+            "title": "5. Who should not use this Khapli Atta?",
+            "answer": "<p>While Khapli wheat has lower gluten than modern wheat, it still contains gluten. If you have celiac disease or a severe gluten intolerance, it's best to avoid it.</p><p>If you have a wheat allergy, Khapli Atta is still wheat and can trigger allergic reactions.</p><p>While Khapli has a lower glycemic index, it is still a source of carbs. If your blood sugar is highly unstable or poorly managed, consult your doctor before adding it to your diet.</p>"
+          }
+        },
+        "question_ByY3La": {
+          "type": "question",
+          "settings": {
+            "title": "6. How long does it take to receive the cashback coupon code?",
+            "answer": "<p>Once we verify your request, you will receive your cashback coupon code via email within 5 business days.</p>"
+          }
+        },
+        "question_wjLAxg": {
+          "type": "question",
+          "settings": {
+            "title": "7. Can I use the cashback coupon on any product?",
+            "answer": "<p>Yes! The coupon can be used to purchase any product available on our website, www.twobrothersfood.com, within 1 month from the date of issue.</p>"
+          }
+        },
+        "question_HAwREq": {
+          "type": "question",
+          "settings": {
+            "title": "8. Can I return the product and get a cash refund instead?",
+            "answer": "<p>No, this is a cashback program where the refund is provided in the form of a coupon code that can be redeemed for future purchases.</p>"
+          }
+        },
+        "question_WHNn6N": {
+          "type": "question",
+          "settings": {
+            "title": "9. Do I need to return the product to claim the cashback?",
+            "answer": "<p>We want you to shop with complete confidence, which is why you don’t need to return the product to claim your 100% cashback. However, we truly value your experience and would appreciate your feedback on why the product didn’t meet your expectations. Your insights help us continuously improve our quality and serve you better!</p>"
+          }
+        },
+        "question_VCYrtg": {
+          "type": "question",
+          "settings": {
+            "title": "10. Can I claim cashback in more than 1 order?",
+            "answer": "<p>This cashback offer is limited to one order per customer, so be sure to maximize its value when you redeem your coupon. Since your cashback coupon is worth $49, we recommend ensuring your cart value is at least $49 when placing your next order. This way, you can use the full amount of your coupon and enjoy your favorite products without leaving any value unused!</p>"
+          }
+        },
+        "question_yVh8J3": {
+          "type": "question",
+          "settings": {
+            "title": "11. Is this offer valid for international customers?",
+            "answer": "<p>Currently, this offer is only valid for customers within the USA.</p>"
+          }
+        },
+        "question_kLnrFd": {
+          "type": "question",
+          "settings": {
+            "title": "12. Can I combine the cashback coupon with other discounts or offers?",
+            "answer": "<p>No, the cashback coupon cannot be combined with any other ongoing discounts or promotional offers.</p>"
+          }
+        },
+        "question_agbaxQ": {
+          "type": "question",
+          "settings": {
+            "title": "13. What if I forget to use my cashback coupon within 1 month?",
+            "answer": "<p>The coupon is valid for 1 month from the date of issue. Unfortunately, once it expires, it cannot be reactivated or extended.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_tJki6Q",
+        "question_pFJT38",
+        "question_TwYWY8",
+        "question_AeVLpd",
+        "question_qHE8We",
+        "question_ByY3La",
+        "question_wjLAxg",
+        "question_HAwREq",
+        "question_WHNn6N",
+        "question_VCYrtg",
+        "question_yVh8J3",
+        "question_kLnrFd",
+        "question_agbaxQ"
+      ],
+      "settings": {
+        "show_navigation": false,
+        "title": "FAQ",
+        "content": "",
+        "background": "#fffff2",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "product_faq_new_yTHA8z": {
+      "type": "Product-FAQ-new",
+      "disabled": true,
+      "settings": {
+        "product": "high-fibre-low-gluten-flour",
+        "section_background": "#fffff2",
+        "section_heading": "FAQ"
+      }
+    },
+    "custom_liquid_TbK8VV": {
+      "type": "custom-liquid",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "liquid": "<div class=\"ele11\">\n    <img src=\"https://cdn.shopify.com/s/files/1/0662/0073/1832/files/image_76.png?v=1740161572\">\n  </div>",
+        "add_vertical_spacing": false,
+        "background_type": "full_width",
+        "background": "#2a431b",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "khapli_header_t3mbWy",
+    "khapli-atta-top",
+    "featured_product_YLFV4q",
+    "khapli_atta_middle_Wt78aD",
+    "main",
+    "ff9c61fa-eb76-4c30-839d-cd877f7d90af",
+    "custom_faq_4zMAfC",
+    "product_faq_new_yTHA8z",
+    "custom_liquid_TbK8VV"
+  ]
+}

@@ -1,0 +1,99 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "header-group.json",
+  "context": {
+    "market": "us"
+  },
+  "sections": {
+    "popup": {
+      "disabled": true,
+      "settings": {
+        "enable": true,
+        "image": "shopify://shop_images/2-Ghee-pop-up-_Recovered.png"
+      },
+      "blocks": {}
+    },
+    "announcement-bar": {
+      "settings": {},
+      "blocks": {
+        "message_n66RV": {
+          "type": "message",
+          "disabled": false,
+          "settings": {
+            "text": "🎁 Spend $100: Get 1 SURPRISE GIFT | $150: Get 3 SURPRISE GIFT | $200: Get 4 SURPRISE GIFT!",
+            "learn_more_text": "",
+            "header-c47693a8e59e227c895f93278ae42108": null,
+            "image": null,
+            "title": "",
+            "content": "",
+            "button_text": "",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        "message_JVjUzt": {
+          "disabled": false,
+          "settings": {
+            "text": "🌾Get 15% OFF on Small Variants & 20% OFF on Big Variants of Khapli & Multigrain Atta!",
+            "button_link": "shopify://collections/atta-festival"
+          }
+        },
+        "message_WQP3c": {
+          "type": "message",
+          "disabled": true,
+          "settings": {
+            "text": "🪔 GO BIG ON DIWALI PREP! BUY BIG VARIANTS OF DESI, NATIVE INGREDIENTS TODAY! 🌿",
+            "learn_more_text": "",
+            "header-7adaed08f0066a5358b1b31c694cb9f1": null,
+            "image": null,
+            "title": "",
+            "content": "",
+            "button_text": "",
+            "button_link": "shopify://collections/diwali-special"
+          }
+        },
+        "message_iGaYK": {
+          "type": "message",
+          "disabled": true,
+          "settings": {
+            "text": "IT'S OFFICIAL! NO MORE TARIFFS! Get Ghar Jaisa Khana In USA 🧡",
+            "learn_more_text": "",
+            "header-4f71da30ec1d114df0537c4ba7e708bf": null,
+            "image": null,
+            "title": "",
+            "content": "",
+            "button_text": "",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        "f3e2fd70-3dac-499b-afc4-9f4864652779": {
+          "disabled": true,
+          "settings": {
+            "text": "🚚 Enjoy FREE Shipping on all orders above $99!"
+          }
+        }
+      },
+      "block_order": [
+        "message_n66RV",
+        "message_JVjUzt",
+        "message_WQP3c",
+        "message_iGaYK",
+        "f3e2fd70-3dac-499b-afc4-9f4864652779"
+      ]
+    },
+    "header": {
+      "settings": {
+        "logo_max_width": 135,
+        "mobile_logo_max_width": 85
+      },
+      "blocks": {}
+    }
+  }
+}

@@ -1,0 +1,419 @@
+{%- liquid
+  assign s = section.settings
+  assign uid = section.id
+
+  assign vis = s.visibility | default: 'both'
+  assign show_d = true
+  assign show_m = true
+  if vis == 'desktop'
+    assign show_m = false
+  elsif vis == 'mobile'
+    assign show_d = false
+  endif
+
+  assign img_d = s.img_d | default: s.img_m
+  assign img_m = s.img_m | default: s.img_d
+  unless show_d
+    assign img_d = nil
+  endunless
+  unless show_m
+    assign img_m = nil
+  endunless
+
+  assign blank_px = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+  assign cdn_widths = '400,600,750,900,1100,1300,1500,1800,2100,2400,2800,3200,3800,4400,5000,5760' | split: ','
+-%}
+
+{%- capture srcset_d -%}
+  {%- if img_d != blank -%}
+    {%- for w in cdn_widths -%}
+      {%- assign wn = w | plus: 0 -%}
+      {%- if wn < img_d.width -%}{{ img_d | image_url: width: wn }} {{ wn }}w, {% endif -%}
+    {%- endfor -%}
+    {{ img_d | image_url }} {{ img_d.width }}w
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture srcset_m -%}
+  {%- if img_m != blank -%}
+    {%- for w in cdn_widths -%}
+      {%- assign wn = w | plus: 0 -%}
+      {%- if wn < img_m.width -%}{{ img_m | image_url: width: wn }} {{ wn }}w, {% endif -%}
+    {%- endfor -%}
+    {{ img_m | image_url }} {{ img_m.width }}w
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture sizes_attr -%}
+  {%- if show_m -%}
+    {%- if s.full_m -%}(max-width: 767px) 100vw, {%- else -%}(max-width: 767px) min(100vw, {{ s.maxw_m }}px), {%- endif -%}
+  {%- endif -%}
+  {%- if s.full_d -%}100vw{%- else -%}min(100vw, {{ s.maxw_d }}px){%- endif -%}
+{%- endcapture -%}
+
+<style>
+  .cbnr-{{ uid }} {
+    padding: {{ s.pt_d }}px {{ s.pr_d }}px {{ s.pb_d }}px {{ s.pl_d }}px;
+  }
+  .cbnr-{{ uid }} .cbnr-i {
+    {% if s.full_d %}max-width: 100%;{% else %}max-width: {{ s.maxw_d }}px;{% endif %}
+    {% if s.ml_d == 0 and s.mr_d == 0 %}
+      margin: {{ s.mt_d }}px auto {{ s.mb_d }}px auto;
+    {% else %}
+      margin: {{ s.mt_d }}px {{ s.mr_d }}px {{ s.mb_d }}px {{ s.ml_d }}px;
+    {% endif %}
+  }
+  .cbnr-{{ uid }} .cbnr-i,
+  .cbnr-{{ uid }} .cbnr-i > * {
+    display: block;
+  }
+  .cbnr-{{ uid }} img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+  {%- unless show_m %}
+  @media (max-width: 767px) {
+    .cbnr-{{ uid }} {
+      display: none !important;
+    }
+  }
+  {%- endunless %}
+  {%- unless show_d %}
+  @media (min-width: 768px) {
+    .cbnr-{{ uid }} {
+      display: none !important;
+    }
+  }
+  {%- endunless %}
+  @media (max-width: 767px) {
+    .cbnr-{{ uid }} {
+      padding: {{ s.pt_m }}px {{ s.pr_m }}px {{ s.pb_m }}px {{ s.pl_m }}px;
+    }
+    .cbnr-{{ uid }} .cbnr-i {
+      {% if s.full_m %}max-width: 100%;{% else %}max-width: {{ s.maxw_m }}px;{% endif %}
+      {% if s.ml_m == 0 and s.mr_m == 0 %}
+        margin: {{ s.mt_m }}px auto {{ s.mb_m }}px auto;
+      {% else %}
+        margin: {{ s.mt_m }}px {{ s.mr_m }}px {{ s.mb_m }}px {{ s.ml_m }}px;
+      {% endif %}
+    }
+  }
+</style>
+
+{%- if img_d != blank or img_m != blank -%}
+  {%- assign alt_text = s.alt | default: img_d.alt | default: img_m.alt | default: shop.name | escape -%}
+  <div class="cbnr cbnr-{{ uid }}">
+    <div class="cbnr-i">
+      {%- if s.link != blank -%}<a href="{{ s.link }}">{%- endif -%}
+      <picture>
+        {%- if img_m != blank -%}
+          <source
+            media="(max-width: 767px)"
+            srcset="{{ srcset_m | strip_newlines | strip }}"
+            width="{{ img_m.width }}"
+            height="{{ img_m.height }}"
+          >
+        {%- endif -%}
+        {%- if img_d != blank -%}
+          <source
+            {% unless show_m %}media="(min-width: 768px)"{% endunless %}
+            srcset="{{ srcset_d | strip_newlines | strip }}"
+            width="{{ img_d.width }}"
+            height="{{ img_d.height }}"
+          >
+        {%- endif -%}
+        <img
+          src="{% if show_d and show_m %}{{ img_d | default: img_m | image_url: width: 1800 }}{% else %}{{ blank_px }}{% endif %}"
+          sizes="{{ sizes_attr | strip_newlines | strip }}"
+          width="{{ img_d.width | default: img_m.width }}"
+          height="{{ img_d.height | default: img_m.height }}"
+          alt="{{ alt_text }}"
+          {% if s.eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy" fetchpriority="auto"{% endif %}
+          decoding="async"
+        >
+      </picture>
+      {%- if s.link != blank -%}</a>{%- endif -%}
+    </div>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="cbnr cbnr-{{ uid }}"><div class="cbnr-i">{{ 'image' | placeholder_svg_tag }}</div></div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Custom banner",
+  "settings": [
+    {
+      "type": "select",
+      "id": "visibility",
+      "label": "Show on",
+      "options": [
+        { "value": "both", "label": "Desktop and mobile" },
+        { "value": "desktop", "label": "Desktop only" },
+        { "value": "mobile", "label": "Mobile only" }
+      ],
+      "default": "both",
+      "info": "Switches at 767px. The hidden version downloads no image at all. A mobile-only banner looks empty in the desktop editor preview — use the editor's mobile view to see it."
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "img_d",
+      "label": "Desktop image",
+      "info": "Shown above 767px. Upload at the real size you want it seen — it is served untouched at full resolution, plus smaller copies for small screens."
+    },
+    {
+      "type": "image_picker",
+      "id": "img_m",
+      "label": "Mobile image",
+      "info": "Shown at 767px and below. Leave empty to reuse the desktop image."
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Banner link"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Alt text",
+      "info": "Leave empty to use the image's own alt text."
+    },
+    {
+      "type": "checkbox",
+      "id": "eager",
+      "label": "Load immediately (high priority)",
+      "default": true,
+      "info": "Keep on when this banner is at the top of the page. Turn off for banners further down."
+    },
+    {
+      "type": "header",
+      "content": "Desktop — size"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_d",
+      "label": "Full width (edge to edge)",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "maxw_d",
+      "label": "Max width",
+      "unit": "px",
+      "min": 400,
+      "max": 2000,
+      "step": 20,
+      "default": 1700
+    },
+    {
+      "type": "header",
+      "content": "Desktop — padding (inside)"
+    },
+    {
+      "type": "range",
+      "id": "pt_d",
+      "label": "Padding top",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pb_d",
+      "label": "Padding bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pl_d",
+      "label": "Padding left",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pr_d",
+      "label": "Padding right",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Desktop — margin (outside)",
+      "info": "Left and right both at 0 keeps the banner centred."
+    },
+    {
+      "type": "range",
+      "id": "mt_d",
+      "label": "Margin top",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "mb_d",
+      "label": "Margin bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "ml_d",
+      "label": "Margin left",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mr_d",
+      "label": "Margin right",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile — size"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_m",
+      "label": "Full width (edge to edge)",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "maxw_m",
+      "label": "Max width",
+      "unit": "px",
+      "min": 240,
+      "max": 800,
+      "step": 10,
+      "default": 500
+    },
+    {
+      "type": "header",
+      "content": "Mobile — padding (inside)"
+    },
+    {
+      "type": "range",
+      "id": "pt_m",
+      "label": "Padding top",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pb_m",
+      "label": "Padding bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pl_m",
+      "label": "Padding left",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pr_m",
+      "label": "Padding right",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile — margin (outside)",
+      "info": "Left and right both at 0 keeps the banner centred."
+    },
+    {
+      "type": "range",
+      "id": "mt_m",
+      "label": "Margin top",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mb_m",
+      "label": "Margin bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "ml_m",
+      "label": "Margin left",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mr_m",
+      "label": "Margin right",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom banner"
+    }
+  ]
+}
+{% endschema %}

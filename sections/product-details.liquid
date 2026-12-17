@@ -1,0 +1,85 @@
+{{ 'product-details.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .section--{{ section.id }}{
+    background: {{ section.settings.section_background }};
+    padding-top: 36px;
+    padding-bottom: 36px;
+    max-width: 100%
+  }
+
+  @media screen and (min-width: 768px){
+    .section--{{ section.id }}{
+      padding-top: 48px;
+      padding-bottom: 64px;
+    }
+  }
+</style>
+
+<section class="container section--{{ section.id }}">
+  <div class="product-detail--container">
+    {% for block in section.blocks %}
+      {% if block.settings.details != '' %}
+        <details class="product-detail">
+          <summary>
+            <span>{{ block.settings.summary }}</span>
+            <span>
+              {% render 'icon' with 'icon-plus' %}
+              {% render 'icon' with 'icon-minus' %}
+            </span>
+          </summary>
+          <div class="product-detail--content">
+            {% if block.settings.summary == 'Description' %}
+              {{ product.description }}
+            {% else %}
+              {{ block.settings.details }}
+            {% endif %}
+          </div>
+        </details>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Details",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "color",
+      "id": "section_background",
+      "label": "Background",
+      "default": "#FFFFF2"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Accordion",
+      "type": "accordion",
+      "settings": [
+        {
+          "type": "text",
+          "default": "Summary",
+          "id": "summary",
+          "label": "Summary"
+        },
+        {
+          "type": "richtext",
+          "default": "<p>Details</p>",
+          "id": "details",
+          "label": "Details"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Details"
+    }
+  ]
+}
+{% endschema %}

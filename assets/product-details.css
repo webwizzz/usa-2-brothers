@@ -1,0 +1,52 @@
+.product-detail:first-child {
+    border-top: 1px solid #D1D1D1;
+  }
+  
+  .product-detail {
+    border-bottom: 1px solid #D1D1D1;
+  }
+  
+  .product-detail[open] .icon-plus,.product-detail .icon-minus {
+    display: none;
+  }
+  
+  .product-detail[open] .icon-minus,.product-detail .icon-plus{
+    display: block;
+  }
+  
+  .product-detail summary {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    text-transform: uppercase;
+    color: #2A431C;
+    font-weight: bold;
+    padding: 18px 16px;
+    font-family: 'Gotham Bold';
+  }
+  
+  .product-detail:not([open]) summary {
+    background: #FDFDF5;
+  }
+  
+  .product-detail--content {
+    padding: 16px;
+    font-size: 12px;
+    font-family: 'Gotham Book';
+  }
+  
+  .product-detail--content *{
+    width: 100%;
+  }
+  
+  @media screen and (min-width: 768px) {
+    .product-detail summary {
+      font-size: 16px;
+    }
+  
+    .product-detail--content {
+      font-size: 14px;
+    }
+  }

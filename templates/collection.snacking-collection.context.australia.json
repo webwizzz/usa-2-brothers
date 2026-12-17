@@ -1,0 +1,35 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "collection.snacking-collection.json",
+  "context": {
+    "market": "australia"
+  },
+  "sections": {
+    "slideshow_dMBwQ7": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {
+        "image_cjCw7i": {
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/Freeship_banner_1920x654_7ac2bd32-c94c-4925-a87b-4699c34e3d02.jpg",
+            "mobile_image": "shopify://shop_images/Freeship_banner_1360x680_4b3ed8ec-1e03-4537-bf65-06f401f9e97e.jpg"
+          }
+        }
+      }
+    },
+    "custom_collection_tile_7FgGm9": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    }
+  }
+}

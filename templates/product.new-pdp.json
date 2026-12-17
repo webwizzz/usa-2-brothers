@@ -1,0 +1,563 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_HAM98V": {
+      "type": "slideshow",
+      "blocks": {
+        "image_RhwpQg": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Website_Strip_1920x150_7a348a77-34f4-4e57-844f-99013c7d040c.jpg",
+            "mobile_image": "shopify://shop_images/Website_Strip_1080x200_d359b0b6-bcab-4282-a254-80d771297099.jpg",
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_RhwpQg"
+      ],
+      "disabled": true,
+      "name": "Slideshow",
+      "settings": {
+        "section_height": "auto",
+        "transition_type": "sweep",
+        "autoplay": true,
+        "cycle_speed": 5,
+        "background": "rgba(0,0,0,0)"
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "nector_loyalty_rewards_earn_coins_ftANMk": {
+          "type": "shopify://apps/nector-loyalty-rewards/blocks/earn_coins/1c1144ea-67f0-4232-93c6-0d8fbb8c8d3a",
+          "settings": {
+            "type": "product",
+            "redirect_url": "",
+            "view_type": "default",
+            "background_color": "",
+            "text_color": "",
+            "earn_coins_classes": "",
+            "custom_text": ""
+          }
+        },
+        "judge_me_reviews_preview_badge_pfM3xP": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "disabled": true,
+          "settings": {}
+        },
+        "seal_subscriptions_subscription_widget_VcTiew": {
+          "type": "shopify://apps/seal-subscriptions/blocks/subscription-widget/13b25004-a140-4ab7-b5fe-29918f759699",
+          "disabled": true,
+          "settings": {
+            "product": ""
+          }
+        },
+        "special_offer_ptnVNd": {
+          "type": "special_offer",
+          "disabled": true,
+          "settings": {
+            "offer_heading": "Special Offer",
+            "offer": "APP7$Get 7% off for App Users Download now"
+          }
+        },
+        "product_usp_8nWb6k": {
+          "type": "product_usp",
+          "settings": {
+            "desk_image_width": 120,
+            "tab_image_width": 75,
+            "mob_image_width": 80,
+            "s_mob_image_width": 65
+          }
+        },
+        "variant_picker_new_FYxdjt": {
+          "type": "variant_picker_new",
+          "settings": {
+            "hide_sold_out_variants": false,
+            "selector_mode": "block",
+            "color_mode": "color",
+            "variant_image_options": "",
+            "size_chart_page": ""
+          }
+        },
+        "text_kfgHa6": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<h3>Ships in 2 -3 days</h3>"
+          }
+        },
+        "dis_code_t9BQUw": {
+          "type": "dis_code",
+          "disabled": true,
+          "settings": {
+            "c1t1": "APP7",
+            "c1t2": "Get 7% off for App Users",
+            "c1t3": "APP7",
+            "c1t4": "https://onelink.to/xdpk7w",
+            "c2t1": "Value Combos",
+            "c2t2": "Save Extra 5% OFF",
+            "c2t3": "NOCODE",
+            "c2t4": "",
+            "c3t1": "",
+            "c3t2": "",
+            "c3t3": "",
+            "c3t4": "",
+            "c4t1": "",
+            "c4t2": "",
+            "c4t3": "",
+            "c4t4": ""
+          }
+        },
+        "liquid_VLmExx": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "liquid": "<div class=\"pdp-info-box\">\n  <div class=\"pdp-info-icon\">ℹ️</div>\n  <div class=\"pdp-info-text\">\n    We pack every batch fresh before it leaves our farm. Quality checks and shipping can take a few weeks. \n    So if you see an older date on the pack, rest assured—your food was in transit.\n  </div>\n</div>\n\n<style>\n.pdp-info-box {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  background: #f8f8f8;\n  padding: 12px 14px;\n  border-radius: 8px;\n  margin-top: 12px;\n  font-size: 14px;\n  line-height: 1.5;\n}\n\n.pdp-info-icon {\n  font-size: 16px;\n}\n\n.pdp-info-text {\n  color: #333;\n}\n</style>"
+          }
+        },
+        "tbrb_addons": {
+          "type": "tbrb_addons",
+          "settings": {
+            "title": "Customers Also Purchased",
+            "products": [
+              "women-wellness-shatavari-ghee",
+              "nachni-satva-calcium-rich-flour",
+              "rajgira-atta",
+              "truemato-ketchup",
+              "amorearth-desi-cow-a2-ghee",
+              "protein-laddoos",
+              "colostrum-powder",
+              "antioxdant-moringa-powder",
+              "two-brothers-organic-farms-amorearth-jaggery",
+              "cold-pressed-peanut-oil"
+            ],
+            "limit": 2,
+            "total_label": "Total Price:"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": false,
+            "show_gift_card_recipient": true,
+            "atc_button_background": "rgba(0,0,0,0)",
+            "atc_button_text_color": "rgba(0,0,0,0)",
+            "buy_now_button_background": "rgba(0,0,0,0)",
+            "buy_now_button_text_color": "rgba(0,0,0,0)",
+            "custom-offers": ""
+          }
+        },
+        "trust_icons_HeEM4h": {
+          "type": "trust_icons",
+          "settings": {
+            "c1img": "shopify://shop_images/icons_-03.webp",
+            "c1t": "Free shipping<br>above USD 99",
+            "c2img": "shopify://shop_images/icons_-04.webp",
+            "c2t": "Secure<br>Payments",
+            "c3img": "shopify://shop_images/icons_-05_1.webp",
+            "c3t": "Farmers<br>Empowerment",
+            "c4img": "shopify://shop_images/icons_-06_1.webp",
+            "c4t": "Easy Help<br>& Support"
+          }
+        }
+      },
+      "block_order": [
+        "nector_loyalty_rewards_earn_coins_ftANMk",
+        "judge_me_reviews_preview_badge_pfM3xP",
+        "seal_subscriptions_subscription_widget_VcTiew",
+        "special_offer_ptnVNd",
+        "product_usp_8nWb6k",
+        "variant_picker_new_FYxdjt",
+        "text_kfgHa6",
+        "dis_code_t9BQUw",
+        "liquid_VLmExx",
+        "tbrb_addons",
+        "buy_buttons",
+        "trust_icons_HeEM4h"
+      ],
+      "settings": {
+        "show_vendor": false,
+        "show_sku": false,
+        "show_taxes_included": false,
+        "show_product_rating": true,
+        "show_sticky_add_to_cart": false,
+        "show_share_buttons": false,
+        "show_quantity_selector": true,
+        "help_page": "",
+        "enable_video_autoplay": true,
+        "enable_video_looping": false,
+        "enable_image_zoom": true,
+        "show_thumbnails_on_mobile": false,
+        "desktop_thumbnails_position": "bottom",
+        "transition_effect": "slide"
+      }
+    },
+    "slideshow_VfK8N9": {
+      "type": "slideshow",
+      "blocks": {
+        "image_Ac44gB": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Website_Strip_1920x150_7a348a77-34f4-4e57-844f-99013c7d040c.jpg",
+            "mobile_image": "shopify://shop_images/Website_Strip_1080x200_d359b0b6-bcab-4282-a254-80d771297099.jpg",
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_Ac44gB"
+      ],
+      "disabled": true,
+      "name": "Slideshow",
+      "settings": {
+        "section_height": "auto",
+        "transition_type": "sweep",
+        "autoplay": true,
+        "cycle_speed": 5,
+        "background": "rgba(0,0,0,0)"
+      }
+    },
+    "product-content": {
+      "type": "product-content",
+      "blocks": {
+        "description": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "description"
+      ],
+      "disabled": true,
+      "settings": {
+        "show_tag_tabs": false
+      }
+    },
+    "1736406506dd3356ba": {
+      "type": "apps",
+      "disabled": true,
+      "settings": {
+        "include_horizontal_margins": false,
+        "include_vertical_margins": false
+      }
+    },
+    "custom_liquid_f6YezG": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "{{ product.metafields.custom.recipe_story_videoit.value }}",
+        "liquid": "",
+        "add_vertical_spacing": false,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "custom_liquid_fd7a6p": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "{{ product.metafields.custom.know_more_videoit.value }}",
+        "liquid": "",
+        "add_vertical_spacing": false,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "1740492368e06f1477": {
+      "type": "apps",
+      "blocks": {
+        "reelv_reels_block_MtzMhF": {
+          "type": "shopify://apps/reelv/blocks/reels-block/3e1966d7-6699-4585-8e17-b6489cc8c055",
+          "settings": {
+            "playlistId": "",
+            "sectionName": "none",
+            "boxSize": 250,
+            "mobileBoxSize": 198,
+            "header": "",
+            "headerColor": "",
+            "headerFontFamily": "",
+            "headerFontWeight": 600,
+            "headerTopMargin": 10,
+            "headerBottomMargin": 16,
+            "reelsTopMargin": 0,
+            "reelsBottomMargin": 0,
+            "reelsPaddingBottom": 35,
+            "buttonColor": "#000000",
+            "buttonSecondaryColor": "#ffffff",
+            "fontFamily": "inherit",
+            "fontColor": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "reelv_reels_block_MtzMhF"
+      ],
+      "settings": {
+        "include_horizontal_margins": false,
+        "include_vertical_margins": false
+      }
+    },
+    "product_details_CQG4qb": {
+      "type": "product-details",
+      "blocks": {
+        "accordion_myaCJh": {
+          "type": "accordion",
+          "settings": {
+            "summary": "Description",
+            "details": "<p>description</p>"
+          }
+        },
+        "accordion_UVdM9A": {
+          "type": "accordion",
+          "settings": {
+            "summary": "Ingredients",
+            "details": "<p>{{ product.metafields.custom.ingredients | metafield_tag }}</p>"
+          }
+        },
+        "accordion_QnEPkN": {
+          "type": "accordion",
+          "settings": {
+            "summary": "Usage Info",
+            "details": "<p>{{ product.metafields.custom.usage_info | metafield_tag }}</p>"
+          }
+        },
+        "accordion_TwNLeX": {
+          "type": "accordion",
+          "settings": {
+            "summary": "Benefits",
+            "details": "<p>{{ product.metafields.custom.benefits | metafield_tag }}</p>"
+          }
+        },
+        "accordion_mKTrL4": {
+          "type": "accordion",
+          "settings": {
+            "summary": "Storage Info",
+            "details": "<p>{{ product.metafields.custom.storage_info | metafield_tag }}</p>"
+          }
+        }
+      },
+      "block_order": [
+        "accordion_myaCJh",
+        "accordion_UVdM9A",
+        "accordion_QnEPkN",
+        "accordion_TwNLeX",
+        "accordion_mKTrL4"
+      ],
+      "settings": {
+        "section_background": "#fffff2"
+      }
+    },
+    "product_video_3MdEWX": {
+      "type": "product-video",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "video_url": "{{ product.metafields.custom.product_feature_video.value }}",
+        "background_type": "full_width",
+        "video_size": "auto",
+        "autoplay": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "custom_liquid_BAzKD3": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "{{ product.metafields.custom.recipe_videos_videoit.value }}",
+        "liquid": "",
+        "add_vertical_spacing": false,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "1779537778543dab0e": {
+      "type": "apps",
+      "disabled": true,
+      "settings": {
+        "include_horizontal_margins": true,
+        "include_vertical_margins": true
+      }
+    },
+    "custom_liquid_fw8PFK": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "a+ image",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "liquid": "{% if product and product.metafields.custom.a_image.value != blank %}\n  <div class=\"a-plus-wrapper\">\n    <img \n      src=\"{{ product.metafields.custom.a_image | image_url }}\" \n      alt=\"A+ Content\" \n      class=\"a-plus-img\">\n  </div>\n{% endif %}\n\n<style>\n.a-plus-wrapper {\n  width: 100%;\n  margin: 20px 0;\n}\n.a-plus-img {\n  width: 100%;\n  height: auto;\n  display: block;\n}\n</style>",
+        "add_vertical_spacing": true,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "17404923947dfcda8d": {
+      "type": "apps",
+      "blocks": {
+        "reelv_reels_block_eefxHn": {
+          "type": "shopify://apps/reelv/blocks/reels-block/3e1966d7-6699-4585-8e17-b6489cc8c055",
+          "settings": {
+            "playlistId": "",
+            "sectionName": "Section2",
+            "boxSize": 250,
+            "mobileBoxSize": 200,
+            "header": "",
+            "headerColor": "",
+            "headerFontFamily": "",
+            "headerFontWeight": 600,
+            "headerTopMargin": 10,
+            "headerBottomMargin": 20,
+            "reelsTopMargin": 0,
+            "reelsBottomMargin": 0,
+            "reelsPaddingBottom": 35,
+            "buttonColor": "#000000",
+            "buttonSecondaryColor": "#ffffff",
+            "fontFamily": "inherit",
+            "fontColor": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "reelv_reels_block_eefxHn"
+      ],
+      "settings": {
+        "include_horizontal_margins": false,
+        "include_vertical_margins": false
+      }
+    },
+    "176544171083ef2155": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_5fc0a5c_HUnjCt": {
+          "type": "ai_gen_block_5fc0a5c",
+          "settings": {
+            "image": "{{ closest.product.metafields.custom.a_image.value }}"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_5fc0a5c_HUnjCt"
+      ],
+      "disabled": true,
+      "settings": {}
+    },
+    "custom_liquid_ANY6Va": {
+      "type": "custom-liquid",
+      "custom_css": [
+        ".container {padding: 0 !important;}",
+        ".aplus-meta-image-wrapper img {padding: 20px 35px;}",
+        "@media (max-width: 767px) {.aplus-meta-image-wrapper img {padding: 10px; }}"
+      ],
+      "name": "A+ image D/M",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "liquid": "{% assign desktop_image = product.metafields.custom.aplusimage %}\n{% assign mobile_image  = product.metafields.custom.apluse_mobile %}\n\n{% if desktop_image != blank or mobile_image != blank %}\n\n<div class=\"aplus-meta-image-wrapper\">\n\n  {%- if desktop_image != blank -%}\n    <div class=\"desktop-only\">\n      <img \n        src=\"{{ desktop_image | image_url: width: 2000 }}\"\n        alt=\"Desktop Image\"\n        loading=\"lazy\">\n    </div>\n  {%- endif -%}\n\n  {%- if mobile_image != blank -%}\n    <div class=\"mobile-only\">\n      <img \n        src=\"{{ mobile_image | image_url: width: 1000 }}\"\n        alt=\"Mobile Image\"\n        loading=\"lazy\">\n    </div>\n  {%- elsif desktop_image != blank -%}\n    <div class=\"mobile-only\">\n      <img \n        src=\"{{ desktop_image | image_url: width: 1000 }}\"\n        alt=\"Desktop Image\"\n        loading=\"lazy\">\n    </div>\n  {%- endif -%}\n\n</div>\n\n<style>\n.aplus-meta-image-wrapper img {\n  width: 100%;\n  height: auto;\n  display: block;\n}\n\n/* Hide mobile version by default */\n.mobile-only {\n  display: none;\n}\n\n/* Mobile View */\n@media screen and (max-width: 749px) {\n  .desktop-only {\n    display: none;\n  }\n  .mobile-only {\n    display: block;\n  }\n}\n</style>\n\n{% endif %}",
+        "add_vertical_spacing": true,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "product_faq_NKx3xr": {
+      "type": "product-faq",
+      "settings": {
+        "section_background": "#f9f3f3",
+        "section_heading": "FAQ"
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "subheading": "",
+        "title": "RECOMMENDED",
+        "recommendations_count": 10,
+        "show_cta": true,
+        "background": "#fdf3eb",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "1722425335423b8a35": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_UtfMMz": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_UtfMMz"
+      ],
+      "settings": {
+        "include_horizontal_margins": true,
+        "include_vertical_margins": true
+      }
+    }
+  },
+  "order": [
+    "slideshow_HAM98V",
+    "main",
+    "slideshow_VfK8N9",
+    "product-content",
+    "1736406506dd3356ba",
+    "custom_liquid_f6YezG",
+    "custom_liquid_fd7a6p",
+    "1740492368e06f1477",
+    "product_details_CQG4qb",
+    "product_video_3MdEWX",
+    "custom_liquid_BAzKD3",
+    "1779537778543dab0e",
+    "custom_liquid_fw8PFK",
+    "17404923947dfcda8d",
+    "176544171083ef2155",
+    "custom_liquid_ANY6Va",
+    "product_faq_NKx3xr",
+    "product-recommendations",
+    "1722425335423b8a35"
+  ]
+}

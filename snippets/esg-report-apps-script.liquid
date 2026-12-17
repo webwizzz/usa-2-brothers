@@ -1,0 +1,104 @@
+{% comment %}
+/**
+ * Setup (once, on the Google account the emails should come from):
+ *  1. Create a Google Sheet → Extensions → Apps Script → replace Code.gs with this file.
+ *  2. Set PDF_URL below (Shopify Content > Files link).
+ *  3. Deploy → New deployment → Web app · Execute as: Me · Who has access: Anyone → Deploy, allow access.
+ *  4. Paste the /exec URL into the section setting "Google Apps Script web app URL".
+ *  After editing this code: Deploy → Manage deployments → Edit → Version: New version (the URL stays the same).
+ *
+ * Each request appends to the FIRST tab of the sheet: Timestamp · Email · Tag · Page · Status
+ * (pending → sent / repeat / skipped). Accepts JSON (fetch, text/plain) or a normal form post.
+ * The report is emailed at most once per address per 24h so the form can't be used to spam someone.
+ * File → Download → Microsoft Excel (.xlsx) whenever an Excel copy is needed.
+ */
+
+// Paste the ID from your sheet's URL: docs.google.com/spreadsheets/d/<THIS PART>/edit
+// Leave '' only if this script was created from that sheet via Extensions → Apps Script.
+const SPREADSHEET_ID = '1gHTC4U30vwk7ONr5jd1SQe2E5MgfEW6ocKI_EkCMKZY';
+const PDF_URL = 'https://cdn.shopify.com/s/files/1/2598/1404/files/Final_ESG_report__compressed_1.pdf?v=1790659887';
+const FROM_NAME = 'Two Brothers Organic Farms';
+const SUBJECT = 'Your Two Brothers Sustainability Report 2026';
+const RESEND_AFTER_MS = 24 * 60 * 60 * 1000;
+
+function doPost(e) {
+  const p = params_(e);
+  const email = String(p.email || '').trim().toLowerCase();
+  if (p.company || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) return reply_();
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sheet = sheet_();
+    const repeat = recentlySent_(sheet, email);
+    sheet.appendRow([new Date(), email, clean_(p.tags), clean_(p.source), repeat ? 'repeat' : 'pending']);
+    SpreadsheetApp.flush();
+    if (!repeat) sheet.getRange(sheet.getLastRow(), 5).setValue(send_(email));
+  } finally {
+    lock.releaseLock();
+  }
+  return reply_();
+}
+
+function doGet() {
+  return reply_();
+}
+
+function send_(email) {
+  if (MailApp.getRemainingDailyQuota() < 1) return 'skipped (quota)';
+  MailApp.sendEmail({
+    to: email,
+    name: FROM_NAME,
+    subject: SUBJECT,
+    htmlBody:
+      '<p>Hi,</p>' +
+      '<p>Thank you for your interest in how we farm. Here is the full Two Brothers Sustainability Report 2026:</p>' +
+      '<p><a href="' + PDF_URL + '" style="display:inline-block;padding:12px 22px;background:#6a5933;color:#ffffff;border-radius:8px;text-decoration:none">Download the report (PDF)</a></p>' +
+      '<p>Team Two Brothers</p>'
+  });
+  return 'sent';
+}
+
+function recentlySent_(sheet, email) {
+  const last = sheet.getLastRow();
+  if (last < 2) return false;
+  const start = Math.max(2, last - 499);
+  const rows = sheet.getRange(start, 1, last - start + 1, 5).getValues();
+  const now = Date.now();
+  return rows.some(function (r) {
+    return r[1] === email && r[4] === 'sent' && now - new Date(r[0]).getTime() < RESEND_AFTER_MS;
+  });
+}
+
+function sheet_() {
+  const ss = SPREADSHEET_ID ? SpreadsheetApp.openById(SPREADSHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw new Error('No spreadsheet: set SPREADSHEET_ID at the top of the script.');
+  const sheet = ss.getSheets()[0];
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(['Timestamp', 'Email', 'Tag', 'Page', 'Status']);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function params_(e) {
+  if (e && e.postData && e.postData.contents) {
+    try {
+      const data = JSON.parse(e.postData.contents);
+      if (data && typeof data === 'object') return data;
+    } catch (err) {}
+  }
+  return (e && e.parameter) || {};
+}
+
+function clean_(v) {
+  const s = String(v || '').slice(0, 200);
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
+
+function reply_() {
+  return ContentService.createTextOutput('ok');
+}
+
+  ------------------------------------------------------------------------------------------------
+{% endcomment %}

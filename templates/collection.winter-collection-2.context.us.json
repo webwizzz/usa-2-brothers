@@ -1,0 +1,54 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "context": {
+    "market": "us"
+  },
+  "parent": "collection.winter-collection-2.json",
+  "sections": {
+    "slideshow_dMBwQ7": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {
+        "image_nQ7WC": {
+          "type": "image",
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/Holi-Opening-Banner-web_1.jpg",
+            "split_image": null,
+            "mobile_image": "shopify://shop_images/Holi-Opening-Banner-whatsapp.jpg",
+            "header-f6b7258ed9f4cbb9781f770358b9131b": null,
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "header-457a95f22fe63b91f9de1a45ad4474e7": null,
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "rgba(0,0,0,0)",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_nQ7WC"
+      ]
+    },
+    "custom_collection_tile_7FgGm9": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    }
+  }
+}

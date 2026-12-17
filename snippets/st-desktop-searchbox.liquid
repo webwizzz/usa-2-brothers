@@ -1,0 +1,157 @@
+<div class="st-search-autocomplete-desktop site-nav__link">
+  <form class="main-search__form" id="wizzySearchForm-Mobile" action="/search" method="get" autocomplete="off">
+    <div class="st-search-box-desktop st-searchbox">
+        <span class="st-icon-search">
+          <svg data-icon="search" viewBox="0 0 512 512" width="20px" height="20px"> <path d="M495,466.2L377.2,348.4c29.2-35.6,46.8-81.2,46.8-130.9C424,103.5,331.5,11,217.5,11C103.4,11,11,103.5,11,217.5   S103.4,424,217.5,424c49.7,0,95.2-17.5,130.8-46.7L466.1,495c8,8,20.9,8,28.9,0C503,487.1,503,474.1,495,466.2z M217.5,382.9   C126.2,382.9,52,308.7,52,217.5S126.2,52,217.5,52C308.7,52,383,126.3,383,217.5S308.7,382.9,217.5,382.9z"></path></svg></span>
+        <input class="st-search-input wizzy-search-input" name="st" autocomplete="off" placeholder="" type="text">
+        <span class="input-close-btn"> <svg height="12px" style="enable-background:new 0 0 512.001 512.001;" viewBox="0 0 512.001 512.001" width="12px" x="0px" xml:space="preserve" y="0px"> <path class="active-path" d="M284.286,256.002L506.143,34.144c7.811-7.811,7.811-20.475,0-28.285c-7.811-7.81-20.475-7.811-28.285,0L256,227.717 L34.143,5.859c-7.811-7.811-20.475-7.811-28.285,0c-7.81,7.811-7.811,20.475,0,28.285l221.857,221.857L5.858,477.859 c-7.811,7.811-7.811,20.475,0,28.285c3.905,3.905,9.024,5.857,14.143,5.857c5.119,0,10.237-1.952,14.143-5.857L256,284.287 l221.857,221.857c3.905,3.905,9.024,5.857,14.143,5.857s10.237-1.952,14.143-5.857c7.811-7.811,7.811-20.475,0-28.285 L284.286,256.002z" data-old_color="#000000" data-original="#000000" fill="#4E3830"></path></svg>
+        </span>
+    </div>
+  </form>
+</div>
+
+<style>
+    @media (max-width: 1200px) {
+        .st-search-autocomplete-desktop  {
+            display: none !important;
+        }
+    }
+
+  
+    .st-search-box-desktop {
+        position: relative;
+        margin-right: 10px;
+    }
+    .st-search-box-desktop input.st-search-input {
+        width: 100%;
+        border: 1px solid currentColor;
+        height: 35px;
+        border-radius: 4px;
+        padding: 0 30px;
+        outline: none;
+        /*     padding-right: 20px;
+        padding-left: 10px; */
+    }
+  .st-search-box-desktop input.st-search-input::placeholder {
+    color: currentColor;
+    opacity: 1;
+}
+  .st-search-box-desktop span.st-icon-search svg {
+    fill: currentColor;
+    width: 15px;
+    height: 15px;
+}
+    .st-search-box-desktop span.st-icon-search {
+        position: absolute;
+        margin-top: 9px;
+        margin-left: 10px;
+    }
+    .st-search-box-desktop span.input-close-btn {
+        position: absolute;
+        right: 10px;
+        top: 9px;
+        cursor: pointer;
+      /*margin-top: -26px; */
+        display: none;
+    }
+    .st-search-box-desktop span.input-close-btn svg {
+        width: 12px;
+        height: 12px
+    }
+
+    @media (min-width: 1200px) {
+        .header__icons {
+            justify-self: left;
+        }
+     
+    }
+body.searchtap #searchModalContainer #searchModal #stMainContent #right #result-info-brand-sort {
+  border: none !important;
+}
+
+</style>
+
+<script>
+
+  function waitForDOMRendered(callback) {
+  if (document.readyState === 'complete') {
+    // If the DOM is already fully rendered, execute the callback immediately.
+    callback();
+  } else {
+    // Otherwise, schedule the callback to run on the next frame render.
+    requestAnimationFrame(function() {
+      waitForDOMRendered(callback);
+    });
+  }
+}
+
+// Usage:
+waitForDOMRendered(function() {
+
+  let searchInputBoxSelector = document.querySelectorAll(".st-searchbox input");
+
+  searchInputBoxSelector.forEach((searchInputBox) => {
+    if (searchInputBox) {
+      searchInputBox.setAttribute("placeholder", "");
+      const placeHolderPhrases = [
+                "Search For Ghee",
+                "Search For Laddoo",
+                "Search For Oil",
+                "Search For Jaggery",
+                "Search For Atta"
+      ];
+
+      let index = 0;
+      let typingTimer;
+      const updatePlaceHolder = function () {
+        const phrase = placeHolderPhrases[index];
+        const length = phrase.length;
+        let queryIndex = 0;
+        typingTimer = setInterval(function () {
+          if (queryIndex === length) {
+            setTimeout(erasePlaceHolder, 1000);
+
+            clearInterval(typingTimer);
+          } else {
+            const currentPlaceholderValue =
+              searchInputBox.getAttribute("placeholder");
+
+            searchInputBox.setAttribute(
+              "placeholder",
+              currentPlaceholderValue + phrase.charAt(queryIndex)
+            );
+
+            queryIndex++;
+          }
+        }, 100);
+      };
+
+      const erasePlaceHolder = function () {
+        const currentPlaceholderValue =
+          searchInputBox.getAttribute("placeholder");
+        const length = currentPlaceholderValue.length;
+        let queryIndex = length - 1;
+        typingTimer = setInterval(function () {
+          if (queryIndex === -1) {
+            clearInterval(typingTimer);
+            index++;
+            if (index === placeHolderPhrases.length) {
+              index = 0;
+            }
+            setTimeout(updatePlaceHolder, 1000);
+          } else {
+            const newPlaceholderValue = currentPlaceholderValue.slice(
+              0,
+              queryIndex
+            );
+            searchInputBox.setAttribute("placeholder", newPlaceholderValue);
+            queryIndex--;
+          }
+        }, 50);
+      };
+      updatePlaceHolder();
+    }
+  });  
+});
+  
+</script>

@@ -1,0 +1,86 @@
+{%- comment -%}
+  UTM → discount code. Visitors landing with a matching UTM value get the code applied
+  (same as opening /discount/CODE); it then shows at checkout automatically.
+  Static section rendered in layout/theme.liquid — no visible output.
+{%- endcomment -%}
+{%- if section.settings.enable and section.settings.code != blank and section.settings.utm_value != blank -%}
+  <tbrb-utm-discount
+    hidden
+    data-code="{{ section.settings.code | strip | escape }}"
+    data-param="{{ section.settings.utm_param }}"
+    data-values="{{ section.settings.utm_value | downcase | escape }}"
+    {% if request.design_mode %}data-design-mode{% endif %}
+  ></tbrb-utm-discount>
+  <script>
+    if (!customElements.get('tbrb-utm-discount')) {
+      customElements.define('tbrb-utm-discount', class extends HTMLElement {
+        connectedCallback() {
+          if (this.hasAttribute('data-design-mode')) return;
+          const { code, param, values } = this.dataset;
+          const value = (new URLSearchParams(location.search).get(param) || '').trim().toLowerCase();
+          const allowed = values.split(',').map((v) => v.trim()).filter(Boolean);
+          if (!value || !allowed.includes(value)) return;
+
+          const key = 'tbrb-utm-discount:' + code;
+          try { if (sessionStorage.getItem(key)) return; } catch (e) {}
+
+          this.controller = new AbortController();
+          fetch('/discount/' + encodeURIComponent(code) + '?redirect=/cart.js', {
+            credentials: 'same-origin',
+            signal: this.controller.signal
+          })
+            .then((res) => {
+              if (!res.ok) return;
+              try { sessionStorage.setItem(key, '1'); } catch (e) {}
+              document.dispatchEvent(new CustomEvent('tbrb:discount-applied', { detail: { code } }));
+            })
+            .catch(() => {});
+        }
+
+        disconnectedCallback() {
+          this.controller?.abort();
+        }
+      });
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "UTM discount",
+  "class": "tbrb-utm-discount-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable",
+      "label": "Enable",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "code",
+      "label": "Discount code",
+      "info": "Must be an active discount code (Discounts → Discount code method).",
+      "default": "CRM5"
+    },
+    {
+      "type": "select",
+      "id": "utm_param",
+      "label": "UTM parameter to match",
+      "options": [
+        { "value": "utm_source", "label": "utm_source" },
+        { "value": "utm_medium", "label": "utm_medium" },
+        { "value": "utm_campaign", "label": "utm_campaign" }
+      ],
+      "default": "utm_source"
+    },
+    {
+      "type": "text",
+      "id": "utm_value",
+      "label": "UTM value(s)",
+      "info": "Not case-sensitive. Separate several with commas, e.g. csm, crm",
+      "default": "csm"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,84 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "index.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "new_index_hero_GHfRw4": {
+      "settings": {
+        "timg": "shopify://shop_images/Homepage_banners_Range_3.jpg",
+        "tl": "shopify://collections/all"
+      },
+      "blocks": {
+        "slide_pGfrG": {
+          "type": "slide",
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/wesbite-new-Canada.jpg",
+            "img_m": null,
+            "l": "shopify://products/desi-gir-cow-cultured-ghee-copy"
+          }
+        }
+      },
+      "block_order": [
+        "slide_pGfrG",
+        "slide_CKq4nb",
+        "slide_6qnkFt",
+        "slide_YBtwme"
+      ]
+    },
+    "new_index_hero_eDhCUF": {
+      "settings": {},
+      "blocks": {
+        "slide_ieYr9q": {
+          "disabled": false,
+          "settings": {
+            "l": "shopify://collections/winter-collection"
+          }
+        },
+        "slide_zyQL6": {
+          "type": "slide",
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/website-CTA_55.jpg",
+            "img_m": "shopify://shop_images/whatsapp-CTA_18.jpg",
+            "l": "shopify://collections/flours"
+          }
+        },
+        "slide_DU3eW": {
+          "type": "slide",
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/website-CTA_57.jpg",
+            "img_m": "shopify://shop_images/whatsapp-CTA_20.jpg",
+            "l": "shopify://products/immunity-ehancing-herbal-mix-gooseberry"
+          }
+        },
+        "slide_npjwEa": {
+          "disabled": true,
+          "settings": {
+            "img": "shopify://shop_images/website-Canada.jpg",
+            "img_m": "shopify://shop_images/wesbite-new-Canada_c3263d5b-4cd3-49d0-8f3f-6d386a600715.jpg",
+            "l": "shopify://products/desi-gir-cow-cultured-ghee-copy"
+          }
+        }
+      },
+      "block_order": [
+        "slide_ieYr9q",
+        "slide_zyQL6",
+        "slide_DU3eW",
+        "slide_npjwEa",
+        "slide_9xQjYc"
+      ]
+    }
+  }
+}

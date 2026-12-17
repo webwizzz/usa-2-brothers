@@ -1,0 +1,607 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "1487a358-0e35-4b10-ad64-a4ce3ba4520e": {
+      "type": "image-with-text-overlay",
+      "custom_css": [
+        "@media (min-width: 720px) {h3 {font-size: 35px; line-height: 1; }}"
+      ],
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Website_Banners_Careers_Page-01.jpg",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 16
+      }
+    },
+    "058a4966-e8ea-4372-8f32-f100f2669c89": {
+      "type": "custom_naturalworld",
+      "disabled": true,
+      "settings": {
+        "bottom_wave": true,
+        "background": "rgba(0,0,0,0)",
+        "margin_top": -50,
+        "mobile_margin_top": -30,
+        "title": "OUR TEAM",
+        "right_img": "shopify://shop_images/Group_1033.png",
+        "button_text": "",
+        "button_link": ""
+      }
+    },
+    "1e17199a-260a-43f9-a680-b04ac165d558": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>It all began in 2012 when the'Two Brothers' returned to their village to take up farming full-time.With purposeful steps in pursuit of Soil-health, today the Two Brothers India Farms is a biodiverse, self-sustaining food system, certified byECOCERT, located in Bhodani village, Maharashtra. </p><p>Our work is inspired by the simplicity and stillness of the village life and guided by principles of Regenerative Agriculture. While securing Rural livelihoods and employment, we harness the power of Community to offer solutions to Public Health and Climate Change. </p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "87a83eee-1023-4b88-8a5d-1de58ea41d71": {
+      "type": "multi-column",
+      "blocks": {
+        "template--16025236144290__87a83eee-1023-4b88-8a5d-1de58ea41d71-1669287137dd6283e3-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/May_2021-18-2-2_4b512907-a4bd-4e95-a28b-9f26d92db53f.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "AJINKYA HANGE",
+            "content": "<p>Ajinkya, the farmer's son, completed his MBA at Indira College in Pune and graduated with a degree in computer science. He has nearly four years of experience working for banks like HSBC and HDFC. At Two Brothers India Farm, Ajinkya is a co-founder farmer who manages the day-to-day operations of the farm.</p>",
+            "link_text": "EMAIL NOW",
+            "link_url": "mailto:ajinkya@twobrothersindia.com",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16025236144290__87a83eee-1023-4b88-8a5d-1de58ea41d71-1669287137dd6283e3-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/DSC00036-2_-_Copy-2-2_ce0e6278-248d-41e9-844c-c5b6f8f0fe06.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "SATYAJIT HANGE",
+            "content": "<p>Satyajit, the farmer's son, completed his MBA program in Pune after earning a degree in economics. He has ten years of experience working in the financial industry for organizations including DBS, Citicorp Finance, and Kotak Life Insurance. At Two Brothers India Farm, Satyajit is the co-founder and manager of the farm operations alongside Ajinkya.</p>",
+            "link_text": "EMAIL NOW",
+            "link_url": "mailto:satyajit@twobrothersindia.com",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "template--16025236144290__87a83eee-1023-4b88-8a5d-1de58ea41d71-1669287137dd6283e3-0",
+        "template--16025236144290__87a83eee-1023-4b88-8a5d-1de58ea41d71-1669287137dd6283e3-1"
+      ],
+      "custom_css": [
+        ".custom_gotham_mediumh5 {font-size: 15px;}"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "mobile_reverse": false,
+        "stack_items": true,
+        "content_small": false,
+        "subheading": "",
+        "title": "FOUNDING FARMERS",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "medium",
+        "desktop_item_size": "large",
+        "spacing": "tight",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "#2a431c",
+        "button_text_color": "#ffffff"
+      }
+    },
+    "f462ab2d-bd71-49ac-ac6a-a70ea1ab2015": {
+      "type": "multi-column",
+      "blocks": {
+        "ef0ffc4b-9eba-43ae-90f0-df4ce6649f3b": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Yash_Maheshwari_fde81237-3a2b-4666-9c77-762520de8653.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "YASH MAHESHWARI",
+            "content": "<p>AVP Revenue</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "f90b99b8-9e0c-4277-bcdb-9ab24126fa1a": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Kapil_varghal-1.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "KAPIL VARGHAL",
+            "content": "<p>Manager - Offline Sales </p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "e3667acb-d75c-44eb-a2b3-430e0f6227d2": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "Pradeep Gutte",
+            "content": "<p>Manager - Warehouse & Purchase</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16025236144290__f462ab2d-bd71-49ac-ac6a-a70ea1ab2015-1669287723d57dce62-1": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Shiva.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "SHIVA CHANDRA NISHTALA",
+            "content": "<p>Team Lead - Customer Delight</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "21ad892e-131a-4889-90f3-ccb1d80c4fa9": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "SAGAR KATHANE",
+            "content": "<p>Business Partner - Finance</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "6e94b7b2-8b48-4424-b8d3-6d7708ef7539": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/ASIM_SHAIKH-1.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "ASIM SHAIKH",
+            "content": "<p>Farmer Relationship Manager</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "3e3df18b-15d1-4c36-8b5d-38b905239da5": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Ashwin_Shetty.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "ASHWIN SHETTY",
+            "content": "<p>Manager Marketing Communications</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "2feeb089-0942-401c-96ef-39ede281c577": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Dhirendraraje_Nimbalkar.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "DHIRENDRA RAJE",
+            "content": "<p>Manager - International Business</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "bb2872bb-5c1d-4c1a-8ebe-f5058862d040": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "PRIYANKA SOMANI",
+            "content": "<p>Manager - Finance</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "796f0b57-91b2-490e-b9b9-c39279afc7a8": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Vishruti_Patil.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "VISHRUTI PATIL",
+            "content": "<p>Head - Quality Assurance</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16025236144290__f462ab2d-bd71-49ac-ac6a-a70ea1ab2015-1669287723d57dce62-3": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Bhargav.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "BHARGAV DHAMELIYA",
+            "content": "<p>Manager - NPD & Content Planning</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16025236144290__f462ab2d-bd71-49ac-ac6a-a70ea1ab2015-1669287723d57dce62-0": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/DIVYA_JANARDHANAN-1_c3097259-50ca-42ed-a249-6132741a0074.png",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "DIVYA NAIR",
+            "content": "<p>Head - Content & Marketing communication</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "ce706740-cc64-4cdf-8e95-50aaa0b91ac8": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "SAILY SAWANT",
+            "content": "<p>Manager- NPD & Creative Planning</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "66b653db-0e0e-42df-9404-f3cf2b80878e": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Rashmi_Deshpande.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "RASHMI DESHPANDE",
+            "content": "<p>Manager - Quick Commerce</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16025236144290__f462ab2d-bd71-49ac-ac6a-a70ea1ab2015-1669287723d57dce62-2": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Parag_Patil-2.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "PARAG PATIL",
+            "content": "<p>Plant Manager</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "6d6a2dfa-57d8-455a-af4a-5d76c564dbfc": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Amol_Khedkar.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "AMOL KHEDKAR",
+            "content": "<p>Deputy Manager - Market Place Analysis</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "058f0539-933f-41a7-930f-98366b12ca63": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Ashlesha.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "ASHLESHA PHALKE",
+            "content": "<p>Sr. Executive - Team Customer Delight </p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "0f704961-6c6b-45a3-b38a-e3b2b603e7ad": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/rushikesh_kshirsagar.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "RUSHIKESH KSHIRSAGAR",
+            "content": "<p>Jr Executive- Accounts</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "a85a292e-10de-46bb-bbed-cee6b8f6aef6": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Faisal_Shaikh_1.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "FAISAL SHAIKH",
+            "content": "<p>Operation Executive</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "e18f6fd6-df58-485c-a11e-d0ce13d40bed": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Vitthal.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "VITTHAL THAWAL",
+            "content": "<p>Executive QC</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "ee48f5ca-cb14-486b-80b3-c07dd7bd510e": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Akash_Hange.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "AAKASH HANGE",
+            "content": "<p>Odoo Executive</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "71535b9e-9067-4504-999f-7a3b3585fc5a": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/20221021_143933.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "GAURAV KAWALKAR",
+            "content": "<p>Purchase Executive</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "ef0ffc4b-9eba-43ae-90f0-df4ce6649f3b",
+        "f90b99b8-9e0c-4277-bcdb-9ab24126fa1a",
+        "e3667acb-d75c-44eb-a2b3-430e0f6227d2",
+        "template--16025236144290__f462ab2d-bd71-49ac-ac6a-a70ea1ab2015-1669287723d57dce62-1",
+        "21ad892e-131a-4889-90f3-ccb1d80c4fa9",
+        "6e94b7b2-8b48-4424-b8d3-6d7708ef7539",
+        "3e3df18b-15d1-4c36-8b5d-38b905239da5",
+        "2feeb089-0942-401c-96ef-39ede281c577",
+        "bb2872bb-5c1d-4c1a-8ebe-f5058862d040",
+        "796f0b57-91b2-490e-b9b9-c39279afc7a8",
+        "template--16025236144290__f462ab2d-bd71-49ac-ac6a-a70ea1ab2015-1669287723d57dce62-3",
+        "template--16025236144290__f462ab2d-bd71-49ac-ac6a-a70ea1ab2015-1669287723d57dce62-0",
+        "ce706740-cc64-4cdf-8e95-50aaa0b91ac8",
+        "66b653db-0e0e-42df-9404-f3cf2b80878e",
+        "template--16025236144290__f462ab2d-bd71-49ac-ac6a-a70ea1ab2015-1669287723d57dce62-2",
+        "6d6a2dfa-57d8-455a-af4a-5d76c564dbfc",
+        "058f0539-933f-41a7-930f-98366b12ca63",
+        "0f704961-6c6b-45a3-b38a-e3b2b603e7ad",
+        "a85a292e-10de-46bb-bbed-cee6b8f6aef6",
+        "e18f6fd6-df58-485c-a11e-d0ce13d40bed",
+        "ee48f5ca-cb14-486b-80b3-c07dd7bd510e",
+        "71535b9e-9067-4504-999f-7a3b3585fc5a"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".custom_gotham_mediumh5 {font-size: 15px;}"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "mobile_reverse": false,
+        "stack_items": true,
+        "content_small": false,
+        "subheading": "",
+        "title": "THE TEAM",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "medium",
+        "desktop_item_size": "xlarge",
+        "spacing": "normal",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "rich_text_8cY49H": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "",
+        "title": "Corporate Information and Investor Relations",
+        "content": "<p>The company is called TBOF Foods Private Limited.<br/><br/>CIN (Corporate Identifier): U01110PN2019PTC182942<br/><br/>Main Business Office: 295 PIERSON AVE<br/>EDISON , NEW JERSEY 08837<br/><br/><strong>Telephone:</strong> <a href=\"tel:+91 90031 06592\" target=\"_blank\" title=\"tel:+91 90031 06592\">+91 90031 06592</a><br/><strong>Toll Free</strong> <strong>& WhatsApp</strong>: <a href=\"tel:+1%20(341)%20217-2425\">+1 (341) 217-2425<br/></a><br/><strong>Email id - </strong><a href=\"mailto:international@twobrothersindia.com\">international@twobrothersindia.com</a>&nbsp;</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "boxed",
+        "text_width": "medium",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "rich_text_xfPkPw": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "",
+        "title": "Contact for Complaints or Inquiries:",
+        "content": "<p>Please use the number or email provided to contact Dhirendra Raje with any questions or concerns.<br/></p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1487a358-0e35-4b10-ad64-a4ce3ba4520e",
+    "058a4966-e8ea-4372-8f32-f100f2669c89",
+    "1e17199a-260a-43f9-a680-b04ac165d558",
+    "87a83eee-1023-4b88-8a5d-1de58ea41d71",
+    "f462ab2d-bd71-49ac-ac6a-a70ea1ab2015",
+    "rich_text_8cY49H",
+    "rich_text_xfPkPw"
+  ]
+}

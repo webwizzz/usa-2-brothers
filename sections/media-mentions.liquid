@@ -1,0 +1,268 @@
+{% style %}
+      .media-mentions-section .swiper-slide .swiper-slide-i {
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff;
+        height: inherit;
+        margin:0 10px;
+            box-shadow: 0px 10px 15px 0px rgba(0, 0, 0, 0.1);
+
+    display: flex;
+    flex-direction: column;
+
+      }
+    .media-mentions-section {
+        padding-top: 40px;
+    }
+      .media-mentions-section .slide-image { width: 100%; height: auto; }
+      .media-mentions-section .content-container {
+        padding: 20px;
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+      }
+      .media-mentions-section .logoc {
+        margin-bottom: 10px;
+        background: rgba(227, 240, 232, 1);
+        padding: 5px 10px;
+        border-radius: 25px;
+        max-width:120px;
+        text-align:center;
+     }
+
+.logoc .logo {
+    max-height: 30px;
+    margin: auto;
+    width: auto;
+}
+     .media-mentions-section .read-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: rgba(22, 163, 74, 1);
+    text-decoration: none;
+    font-family: poppins;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;padding-top: 10px;
+    margin-top: auto;
+}
+.read-link svg{
+    transition:all 0.3s ease;
+}
+.read-link:hover svg{
+    transform:translatex(5px);
+}
+     .media-mentions-section h2{
+        color:rgba(137, 3, 3, 1);text-align:center; font-size:50px;margin-bottom:20px;font-family: 'Gotham Bold';
+      }
+  .fora{
+      position:relative;
+  }
+       .media-mentions-section .swiper-button-prev {
+      left: -43px;
+  }
+    .media-mentions-section .swiper-button-next {
+      right: -40px;
+  }
+    .media-mentions-section .swiper-button-next:after{
+      display:none;
+    }
+    .media-mentions-section .swiper-button-next svg,.media-mentions-section .swiper-button-prev svg {
+      height: auto;
+      width: auto;
+  }
+.media-mentions-section .swiper:not(.swiper-initialized ) .swiper-slide {
+    max-width: 25%;
+}
+    .media-mentions-section .swiper-button-prev,.media-mentions-section .swiper-button-next {
+      height: 17px;
+      width: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+  }
+  .media-mentions-section h3 {
+    font-size: 15px;
+    line-height: 18px;
+    font-family: 'Gotham Bold';
+        margin-bottom: 10px;
+}
+  .media-mentions-section p {
+    font-size: 13px;
+    line-height: 16px;
+    font-family:'Gotham Book';
+    color:rgba(75, 85, 99, 1);
+}
+.media-mentions-section .swiper .swiper-wrapper{
+    padding: 20px 0;
+}
+.medmen{
+    position:relative;
+}
+svg.mmsvg1 {
+    position: absolute;
+    right: 0;
+    max-width: 300px;
+    height: auto;
+    top: 90px;
+}
+svg.mmsvg2 {
+    position: absolute;
+    top: 119px;
+    left: 22%;
+    max-width: 175px;
+    height: auto;
+}
+svg.mmsvg3 {
+    position: absolute;
+    left: 0;
+    bottom: -44px;
+}
+@media(max-width:999px){
+    .media-mentions-section .swiper:not(.swiper-initialized ) .swiper-slide {
+    max-width: 100%;
+}
+    .media-mentions-section .swiper-button-prev,.media-mentions-section .swiper-button-next {
+    height: 7px;
+    width: 4px;
+   }
+   
+     .media-mentions-section .swiper-button-prev {
+    left: -17px;
+}
+  .media-mentions-section .swiper-button-next {
+    right: -17px;
+}
+.media-mentions-section h2 {
+    font-size: 19px;
+    margin-bottom: 0;
+}svg.mmsvg3 {
+    max-width: 73px;
+    height: auto;
+}svg.mmsvg1 {
+    max-width: 100px;
+    top: 15px;
+}
+#media-mentions-{{ section.id| split:'_' | last }}{
+    padding-top: 25px;
+}svg.mmsvg2 {
+    left: -5px;
+    top: 21px;
+    max-width: 110px;
+    height: auto;
+}.media-mentions-section h3 {
+    font-size: 13px;
+    line-height: 16px;
+}
+.media-mentions-section p {
+    font-size: 12px;
+}.media-mentions-section .read-link {
+    padding-top: 5px;
+}
+  }
+{% endstyle %}
+
+<section id="media-mentions-{{ section.id| split:'_' | last }}" class="media-mentions-section anc-container">
+  <h2 style="">{{ section.settings.heading }}</h2>
+  <svg class="mmsvg1" width="352" height="338" viewBox="0 0 352 338" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M167.366 103.468C180.759 95.5763 191.924 85.3235 202.696 74.1432C225.371 50.5854 248.319 27.0107 277.706 11.1594C312.728 -7.72732 345.404 -1.36988 376.624 20.6871C385.495 26.9602 391.985 34.8858 397.328 44.0088C399.109 51.2431 399.075 58.5785 399.075 65.9646C399.024 120.5 399.075 175.019 398.973 229.554C398.973 232.505 400.291 235.81 397.62 238.424C393.561 244.022 387.19 243.517 381.419 244.039C373.233 244.781 364.961 243.938 356.758 244.663C348.521 244.562 340.198 242.859 332.097 245.759C323.843 243.533 315.383 244.14 306.957 244.022C304.046 243.989 301.288 244.14 299.439 246.788C297.606 247.901 296.134 246.822 294.695 245.979C289.335 242.825 285.516 244.377 282.553 249.469C281.183 251.83 279.967 254.798 276.131 253.887C268.784 242.96 257.909 242.184 245.853 242.387C214.153 242.926 182.42 242.859 150.703 242.488C123.028 242.168 95.422 240.431 68.1067 235.675C51.8032 232.825 36.0818 228.019 21.9361 219.436C1.23133 206.856 -5.22497 195.119 4.31397 167.481C11.3868 155.677 21.7306 147.312 33.6671 140.668C50.6557 131.242 69.0485 125.728 88.0408 122.001C112.308 117.229 136.643 112.794 159.865 103.991C162.297 103.063 164.798 102.389 167.384 103.485L167.366 103.468Z" fill="#E9D7C8" fill-opacity="0.86"/> <path d="M398.613 338C390.65 336.381 387.293 329.282 382.447 324.223C377.001 318.523 372.736 311.744 367.941 305.454C365.475 302.216 362.033 301.559 358.077 301.238C335.368 299.366 317.01 287.9 299.473 274.797C298.874 274.358 292.417 269.805 292.092 269.03C295.14 263.802 302.915 258.979 305.964 253.752C308.978 253.094 312.317 258.322 314.253 259.907C324.151 268.052 335.163 274.375 347.202 279.569C342.681 267.596 334.632 257.462 331.823 245.084C339.427 238.339 347.733 241.981 355.902 243.516C359.173 244.005 360.543 246.534 361.862 249.03C370.681 265.792 381.864 281.002 393.818 295.657C395.702 297.967 396.421 300.581 397.243 303.245C397.688 314.83 398.151 326.415 398.596 338H398.613Z" fill="#E9D7C8" fill-opacity="0.86"/> <path d="M299.01 246.721C301.339 249.065 303.651 251.409 305.98 253.736C302.316 259.672 297.897 264.95 292.109 269.014C287.776 263.634 280.994 260.414 278.271 253.635C279.23 251.628 280.172 249.604 281.131 247.598C284.762 239.975 291.115 239.655 299.027 246.721H299.01Z" fill="#E9D7C8" fill-opacity="0.86"/> <path d="M145.6 67.9041C154.54 67.8198 160.362 73.2497 160.517 81.833C160.671 89.7587 154.095 96.0318 145.686 95.9981C137.449 95.9643 130.941 89.4552 131.061 81.3946C131.181 73.4689 137.089 67.9715 145.6 67.9041Z" fill="#E9D7C8" fill-opacity="0.86"/> </svg>
+  <svg class="mmsvg2" width="281" height="74" viewBox="0 0 281 74" fill="none" xmlns="http://www.w3.org/2000/svg"> <path opacity="0.68" d="M5.32467 73.2553C-0.16937 72.8436 -0.904556 67.0735 4.35524 65.6128C10.7353 64.1689 15.9331 61.2087 21.0526 58.1509C34.4153 50.145 52.2086 47.364 67.9315 51.3934C66.0212 29.6156 112.687 22.4839 125.468 39.8923C110.079 -22.7446 231.364 -3.36014 191.539 47.6436C208.701 38.6578 235.699 42.739 232.901 61.6065C282.491 53.023 306.276 70.5655 237.426 72.3842C160.289 63.8276 82.5749 59.5867 5.32704 73.2463L5.32467 73.2553Z" fill="#E9D7C8" fill-opacity="0.46"/> </svg>
+  <svg class="mmsvg3" width="179" height="179" viewBox="0 0 179 179" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M85.9483 54.7819C78.5026 50.6035 72.2947 45.1751 66.3057 39.2556C53.6994 26.7828 40.9407 14.301 24.602 5.90841C5.13072 -4.09128 -13.0361 -0.725292 -30.3936 10.9529C-35.3257 14.2742 -38.9343 18.4705 -41.905 23.3007C-42.8952 27.131 -42.8762 31.0148 -42.8762 34.9254C-42.8476 63.7995 -42.8762 92.6647 -42.8191 121.539C-42.8191 123.101 -43.5522 124.851 -42.0669 126.235C-39.8103 129.199 -36.2684 128.931 -33.0597 129.208C-28.5084 129.601 -23.9096 129.155 -19.3488 129.538C-14.769 129.485 -10.1416 128.583 -5.63799 130.119C-1.04868 128.94 3.65483 129.262 8.33936 129.199C9.95799 129.181 11.491 129.262 12.5193 130.663C13.5381 131.253 14.3569 130.681 15.1567 130.235C18.1369 128.565 20.2602 129.387 21.9074 132.083C22.6691 133.333 23.3451 134.904 25.4779 134.422C29.5626 128.637 35.6087 128.226 42.3118 128.333C59.9359 128.619 77.579 128.583 95.2126 128.387C110.599 128.217 125.948 127.297 141.134 124.78C150.199 123.271 158.939 120.726 166.804 116.182C178.315 109.521 181.905 103.307 176.602 88.6737C172.669 82.4239 166.918 77.9955 160.282 74.4777C150.837 69.4868 140.611 66.5672 130.051 64.5941C116.56 62.0674 103.03 59.7193 90.1187 55.0587C88.7667 54.5676 87.3765 54.2105 85.9388 54.7908L85.9483 54.7819Z" fill="#E9D7C8" fill-opacity="0.86"/> <path d="M-42.6192 178.956C-38.1917 178.099 -36.3256 174.34 -33.631 171.662C-30.6032 168.644 -28.2324 165.055 -25.5664 161.725C-24.1953 160.01 -22.2815 159.662 -20.0821 159.493C-7.45672 158.501 2.75019 152.43 12.5001 145.493C12.8334 145.261 16.423 142.85 16.6039 142.439C14.9091 139.672 10.5864 137.118 8.89157 134.35C7.21581 134.002 5.35905 136.77 4.28313 137.609C-1.22024 141.922 -7.34249 145.27 -14.036 148.02C-11.5224 141.681 -7.04722 136.315 -5.48572 129.761C-9.71321 126.19 -14.3312 128.119 -18.8729 128.931C-20.6914 129.19 -21.4531 130.529 -22.1863 131.851C-27.0898 140.725 -33.3073 148.779 -39.9532 156.537C-41.0006 157.76 -41.4005 159.144 -41.8575 160.555C-42.1051 166.689 -42.3622 172.823 -42.6098 178.956H-42.6192Z" fill="#E9D7C8" fill-opacity="0.86"/> <path d="M12.7574 130.628C11.4625 131.869 10.1771 133.11 8.88223 134.342C10.9198 137.485 13.3763 140.279 16.5945 142.431C19.0034 139.583 22.7739 137.878 24.2878 134.288C23.7546 133.226 23.231 132.155 22.6978 131.092C20.6792 127.057 17.1468 126.887 12.7479 130.628H12.7574Z" fill="#E9D7C8" fill-opacity="0.86"/> <path d="M98.0498 35.9522C93.0797 35.9076 89.8424 38.7825 89.7567 43.327C89.671 47.5233 93.3272 50.8446 98.0022 50.8268C102.582 50.8089 106.2 47.3626 106.133 43.0949C106.067 38.8986 102.782 35.9879 98.0498 35.9522Z" fill="#E9D7C8" fill-opacity="0.86"/> </svg>
+  
+  <div class="fora">
+    <div class="swiper swiper-{{ section.id| split:'_' | last }}">
+      <div class="swiper-wrapper">
+        {% for block in section.blocks %}
+          <div class="swiper-slide">
+          <div class="swiper-slide-i">
+            <img class="slide-image" src="{{ block.settings.image | image_url }}" alt="">
+            <div class="content-container">
+              {% if block.settings.logo_image %}
+                <div class="logoc">
+                <img class="logo" src="{{ block.settings.logo_image | image_url }}" alt="">
+                </div>
+              {% endif %}
+              
+              <h3>{{ block.settings.heading }}</h3>
+              <p>{{ block.settings.paragraph }}</p>
+              {% if block.settings.link %}
+                <a class="read-link" href="{{ block.settings.link }}"><span>Read Full Article</span> <svg width="13" height="14" viewBox="0 0 13 14" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_4_729)"> <path d="M11.993 7.61798C12.3348 7.27618 12.3348 6.7211 11.993 6.3793L7.61797 2.0043C7.27617 1.66251 6.72109 1.66251 6.3793 2.0043C6.0375 2.3461 6.0375 2.90118 6.3793 3.24297L9.26406 6.12501H0.875C0.391016 6.12501 0 6.51602 0 7.00001C0 7.48399 0.391016 7.87501 0.875 7.87501H9.26133L6.38203 10.757C6.04023 11.0988 6.04023 11.6539 6.38203 11.9957C6.72383 12.3375 7.27891 12.3375 7.6207 11.9957L11.9957 7.62071L11.993 7.61798Z" fill="#16A34A"/> </g> <defs> <clipPath id="clip0_4_729"> <path d="M0 0H12.25V14H0V0Z" fill="white"/> </clipPath> </defs> </svg></a>
+              {% endif %}
+            </div>
+          </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="swiper-button-prev custom-prev-{{ section.id | split:'_' | last }}"><svg width="10" height="17" viewBox="0 0 10 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M9.21297 16.6836C8.81465 17.1055 8.09766 17.1055 7.69933 16.6836L0.688753 9.25931C0.688753 9.25931 0.290425 8.16253 0.688753 7.74069L7.69933 0.316377C8.09766 -0.105459 8.81465 -0.105459 9.21297 0.316377C9.6113 0.738213 9.6113 1.49752 9.21297 1.91935L3.07872 8.41563L9.21297 14.9119C9.6113 15.3337 9.6113 16.0931 9.21297 16.5149V16.6836Z" fill="#6E4921"/> </svg></div>
+<div class="swiper-button-next custom-next-{{ section.id | split:'_' | last }}"><svg width="10" height="17" viewBox="0 0 10 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0.809976 16.6836C1.2083 17.1055 1.92529 17.1055 2.32362 16.6836L9.3342 9.25931C9.3342 9.25931 9.73252 8.16253 9.3342 7.74069L2.32362 0.316377C1.92529 -0.105459 1.2083 -0.105459 0.809976 0.316377C0.411648 0.738213 0.411648 1.49752 0.809976 1.91935L6.94423 8.41563L0.809976 14.9119C0.411648 15.3337 0.411648 16.0931 0.809976 16.5149V16.6836Z" fill="#6E4921"/> </svg></div>
+</div>
+</section>
+
+<script>
+   document.addEventListener('DOMContentLoaded', function () {
+     function equalizeProductCardHeightstp() {
+  const cards = document.querySelectorAll('.swiper-{{ section.id| split:'_' | last }} .swiper-slide .swiper-slide-i');
+  let maxHeight = 0;
+  cards.forEach(card => {
+    card.style.height = 'auto';
+  });
+  cards.forEach(card => {
+    const height = card.offsetHeight;
+    if (height > maxHeight) maxHeight = height;
+  });
+  cards.forEach(card => {
+    card.style.height = maxHeight + 'px';
+  });
+}
+    new Swiper('.swiper-{{ section.id| split:'_' | last }}', {
+      slidesPerView: 1,
+      spaceBetween: 0,
+      navigation: {
+        nextEl: '.custom-next-{{ section.id  | split:'_' | last}}',
+        prevEl: '.custom-prev-{{ section.id | split:'_' | last }}',
+      },on: {
+      init: equalizeProductCardHeightstp,
+      resize: equalizeProductCardHeightstp,
+    },
+      breakpoints: {
+        480: { slidesPerView: 1 },
+        768: { slidesPerView: 2 },
+        1024: { slidesPerView: 3 },
+        1280: { slidesPerView: 4 },
+      },
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Media Mentions",
+  "class": "medmen",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Media Mentions"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mention",
+      "name": "Media",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Background Image" },
+        { "type": "image_picker", "id": "logo_image", "label": "Logo Image" },
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "textarea", "id": "paragraph", "label": "Paragraph" },
+        { "type": "url", "id": "link", "label": "Read Article Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Media Mentions", "category": "Custom", "blocks": [{ "type": "mention" }] }]
+}
+{% endschema %}
+

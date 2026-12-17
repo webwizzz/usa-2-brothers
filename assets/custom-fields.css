@@ -1,0 +1,273 @@
+/**
+ * Base CSS file for Custom Fields widget styles.
+ */
+.custom-fields-widgets-wrapper {
+  margin-top: 2rem;
+}
+.custom-fields-widgets-wrapper > div {
+  margin-bottom: 2rem;
+}
+.custom-fields-widgets-wrapper > div:last-child {
+  margin-bottom: 0;
+}
+
+.custom-fields-wrapper > [class*=cf-widget-] {
+  margin-bottom: 2rem;
+}
+
+.custom-fields-section {
+  margin-top: 6rem;
+}
+.custom-fields-section a:empty, .custom-fields-section div:empty, .custom-fields-section section:empty, .custom-fields-section article:empty {
+  display: block;
+}
+.custom-fields-section .custom-field {
+  margin: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  max-width: 1200px;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+.custom-fields-section .cf-widget-items-wrapper {
+  margin: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  max-width: 1200px;
+}
+.custom-fields-section .custom-fields-section__item > div:not(.custom-field) {
+  margin-bottom: 8rem;
+}
+@media screen and (min-width: 749px) {
+  .custom-fields-section .custom-field {
+    padding-left: 5rem;
+    padding-right: 5rem;
+  }
+  .custom-fields-section .cf-widget-items-wrapper {
+    padding-left: 5rem;
+    padding-right: 5rem;
+  }
+}
+
+/** START V2 **/
+.custom-fields-section.v2 {
+  width: 100%;
+  margin-top: 0;
+}
+.custom-fields-section.v2 > div {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.custom-fields-section.v2 .cf-widget-section-title {
+  text-align: center;
+}
+.custom-fields-section.v2 .custom-fields-section__item {
+  width: 100%;
+}
+.custom-fields-section.v2 .custom-fields-section__item.cf-width-1-of-12 {
+  width: calc(100% / 12 * 1);
+}
+.custom-fields-section.v2 .custom-fields-section__item.cf-width-2-of-12 {
+  width: calc(100% / 12 * 2);
+}
+.custom-fields-section.v2 .custom-fields-section__item.cf-width-3-of-12 {
+  width: calc(100% / 12 * 3);
+}
+.custom-fields-section.v2 .custom-fields-section__item.cf-width-4-of-12 {
+  width: calc(100% / 12 * 4);
+}
+.custom-fields-section.v2 .custom-fields-section__item.cf-width-5-of-12 {
+  width: calc(100% / 12 * 5);
+}
+.custom-fields-section.v2 .custom-fields-section__item.cf-width-6-of-12 {
+  width: calc(100% / 12 * 6);
+}
+.custom-fields-section.v2 .custom-fields-section__item.cf-width-7-of-12 {
+  width: calc(100% / 12 * 7);
+}
+.custom-fields-section.v2 .custom-fields-section__item.cf-width-8-of-12 {
+  width: calc(100% / 12 * 8);
+}
+.custom-fields-section.v2 .custom-fields-section__item.cf-width-9-of-12 {
+  width: calc(100% / 12 * 9);
+}
+.custom-fields-section.v2 .custom-fields-section__item.cf-width-10-of-12 {
+  width: calc(100% / 12 * 10);
+}
+.custom-fields-section.v2 .custom-fields-section__item.cf-width-11-of-12 {
+  width: calc(100% / 12 * 11);
+}
+.custom-fields-section.v2 .custom-fields-section__item.cf-width-12-of-12 {
+  width: calc(100% / 12 * 12);
+}
+.custom-fields-section.v2 .custom-fields-section__item:not(.cf-width-12-of-12) {
+  padding-right: 1.5rem;
+}
+.custom-fields-section.v2 .custom-fields-section__item:not(.cf-width-12-of-12):last-child {
+  padding-right: 0;
+}
+@media screen and (max-width: 768px) {
+  .custom-fields-section.v2 .custom-fields-section__item.cf-width-1-of-12 {
+    width: 100%;
+  }
+  .custom-fields-section.v2 .custom-fields-section__item.cf-width-2-of-12 {
+    width: 100%;
+  }
+  .custom-fields-section.v2 .custom-fields-section__item.cf-width-3-of-12 {
+    width: 100%;
+  }
+  .custom-fields-section.v2 .custom-fields-section__item.cf-width-4-of-12 {
+    width: 100%;
+  }
+  .custom-fields-section.v2 .custom-fields-section__item.cf-width-5-of-12 {
+    width: 100%;
+  }
+  .custom-fields-section.v2 .custom-fields-section__item.cf-width-6-of-12 {
+    width: 100%;
+  }
+  .custom-fields-section.v2 .custom-fields-section__item.cf-width-7-of-12 {
+    width: 100%;
+  }
+  .custom-fields-section.v2 .custom-fields-section__item.cf-width-8-of-12 {
+    width: 100%;
+  }
+  .custom-fields-section.v2 .custom-fields-section__item.cf-width-9-of-12 {
+    width: 100%;
+  }
+  .custom-fields-section.v2 .custom-fields-section__item.cf-width-10-of-12 {
+    width: 100%;
+  }
+  .custom-fields-section.v2 .custom-fields-section__item.cf-width-11-of-12 {
+    width: 100%;
+  }
+  .custom-fields-section.v2 .custom-fields-section__item.cf-width-12-of-12 {
+    width: 100%;
+  }
+}
+.custom-fields-section.v2 .custom-fields-section__item > div:not(.custom-field) {
+  margin-bottom: 0;
+}
+
+/** END V2 **/
+
+/* custom css by BT */
+div#inventoryLocationInformation {
+    display: none !important;
+}
+.shopify-app-block .jdgm-preview-badge .jdgm-star{
+  color: #f5df5d !important;
+}
+span.price.price--large{
+    font-size: 20px !important;
+    font-family: Gotham Bold!important;
+    font-display: swap;
+}
+span.price{
+  font-size: 16px !important;
+    font-family: Gotham Bold!important;
+    font-display: swap;
+}
+input,textarea,select{
+  font-size: 16px;
+}
+/* textarea.input__field.input__field--textarea.is-filled:focus{
+  background: white;
+} */
+/* input:focus, select:focus, textarea:focus{
+  background: white;
+} */
+input:focus,
+textarea:focus,
+select:focus{
+  background: #eee;
+}
+.grecaptcha-badge {
+    box-shadow: none !important;
+    display: none !important;
+}
+.image-overlay__content-wrapper .image-overlay__content.content-box .custom_gotham_mediumh5 split-lines{
+  font-weight: normal;
+}
+.accordion--open:after,
+.footer__item p, .footer__item li a,
+.footer .footer__inner .footer__item-list .footer__item .footer__item-content h2,
+.section__color-wrapper.multi_column_main .section__header--center .text-container h2,
+  .image-with-text__content-wrapper .image-with-text__content-list .text-container .image-with-text__text-wrapper strong,
+.section__color-wrapper .container .image-with-text .container .image-with-text__wrapper .image-with-text__content-wrapper .heading--small split-lines span,
+.shopify-section--blog-post-banner .article__header .article__header-content .article__category,
+.shopify-section--main-article .article__main-part .container .article__inner .article__info .article__tags .article__tags-label,
+.article__comment-box .container .article__comment-list .article-comment .article-comment__meta .article-comment__meta-inner .article-comment__author,
+.shopify-section--main-page .container .page-content.page-content--medium.rte p b,
+.shopify-section--main-page .container .page-header .page-header__text-wrapper p strong,
+.shopify-section--rich-text .section__color-wrapper .container .content-box h2.custom_gotham_mediumh5,
+.shopify-section--video .section--flush .video-section .video-wrapper .video-wrapper__poster .video-wrapper__poster-content h2,
+.shopify-section--custom-html .section__color-wrapper .vertical-breather .html h2,
+.shopify-section--image-with-text-block .section--flush .image-with-text-block .container--flush .image-with-text-block__content .image-with-text-block__text-container p strong,
+.shopify-section--custom-liquid .section__color-wrapper .container .liquid .section-header .section-header__title,
+.shopify-policy__container .shopify-policy__body .rte p b,
+.page-content.page-content--medium.rte .table-wrapper p strong,
+.cart .line-item-table__header-group.hidden-phone tr th span,
+.account__address-title.heading.heading--small,
+.product-facet__filter-item .collapsible-toggle,
+.shopify-section--collection-banner .breadcrumb__link.breadcrumb_color,
+.article__nav-wrapper .article__nav-item--current .article__nav-item-label,
+.container .image-overlay__content-wrapper .image-overlay__content .image-overlay__text-container .custom_gotham_medium_content p strong,
+.content-box .custom_medium_para p strong,
+.article-item__content .article-item__title a,
+.contact__form.form h4,
+.contact__form.form h4 strong,
+.shopify-section--blog-posts .section__header .heading,
+.page-content--fluid .custom_list_collections .list-collections__item .list-collections__item-info h2,
+.mega-menu .mega-menu__inner .mega-menu__columns-wrapper .mega-menu__column .mega-menu__title,
+.mega-menu .mega-menu__inner .mega-menu__images-wrapper .mega-menu__image-push .mega-menu__heading,
+.product__info .product-meta .product-meta__title,
+.shopify-app-block .jdgm-rev-widg .jdgm-rev-widg__header .jdgm-rev-widg__title,
+.shopify-app-block .jdgm-rev-widg .jdgm-rev-widg__header .jdgm-row-stars .jdgm-widget-actions-wrapper .jdgm-write-rev-link,
+.shopify-section--mini-cart .mini-cart .mini-cart__order-note .mini-cart__order-note-title,
+.shopify-section--mini-cart .mini-cart .mini-cart__recommendations .mini-cart__recommendations-inner .mini-cart__recommendations-heading,
+.sort-wrapper .sort-item span,
+#searchModalContainer .container #stMainContent .st-row .st-results-end .result-ends span,
+#searchModalContainer .container #stBlogsContent .st-main-content-wrap .st-col-lg-12 #results-end #noBlogsResults .no-result-label,
+.pagination .pagination__nav .pagination__nav-item{
+  font-weight: normal;
+}
+.sort-wrapper .sort-inner .sort-items .sort-item .selected,
+.side-filter-inner .filter-inner .filter-bottom-body .filter-wrapper .filter-head .st-filter-title,
+.filter-wrapper .filter-content .filter-titles .filter-items .filter-item-head .filter-item-head-label{
+  font-weight: normal !important;
+}
+ body,html{
+   padding-bottom: 0 !important;
+ }
+.jdgm-rev-widg__summary-average{
+  text-decoration: underline !important;
+}
+.shopify-section--main-customers-login #login-form-container .page-content--small .account__block-list .account__block-item form .MOheader p #subtextArea{
+  font-weight: 400;  
+}
+.yotpo-widget-loyalty-floater-widget.yotpo-widget-override-css{
+  display: none !important;
+}
+button#AddToCart{
+  background-color: #fbbc05;color: #000;
+}
+.shopify-section--main-product .container .product.product--thumbnails-left {
+    justify-content: center;
+    gap: 50px;
+}
+#smile-ui-lite-container #smile-ui-lite-launcher-frame-container,
+#smile-ui-container .smile-launcher-frame-container{
+  bottom: 45px !important;
+}
+@media screen and (max-width:1000px ) {
+   .popHidden #smile-ui-lite-container {
+      display: none;
+  }
+}
+
+
+.product-item__info .price{
+  width:max-content;
+}

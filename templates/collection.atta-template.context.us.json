@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "context": {
+    "market": "us"
+  },
+  "parent": "collection.atta-template.json",
+  "sections": {
+    "slideshow_dMBwQ7": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {
+        "image_tLY4D": {
+          "type": "image",
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/website_77.jpg",
+            "split_image": null,
+            "mobile_image": "shopify://shop_images/whatsapp_68.jpg",
+            "header-16557b24101bd81990e0e5d2dbadebd8": null,
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "header-aa2d4c86741a3d9d5b0715c332db0146": null,
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "image_cjCw7i": {
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Khapli_BIS_1920x654_9dbc9d06-1d8a-4070-8038-ec82a21a7a10.jpg",
+            "mobile_image": "shopify://shop_images/Khapli_BIS_1360x680_e7b5e727-cd22-4c17-afcd-cad961dd5d3a.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_tLY4D",
+        "image_cjCw7i"
+      ]
+    },
+    "custom_collection_tile_7FgGm9": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {
+        "logo_hK9dx4": {
+          "disabled": true,
+          "settings": {}
+        }
+      }
+    }
+  }
+}

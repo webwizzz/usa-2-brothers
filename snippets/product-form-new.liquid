@@ -1,0 +1,2999 @@
+{%- assign color_label_list = 'general.label.color' | t | replace: ', ', ',' | downcase | split: ',' -%}
+{%- assign color_white_label = 'general.label.white' | t | downcase -%}
+{%- assign size_label_list = 'general.label.size' | t | replace: ', ', ',' | downcase | split: ',' -%}
+
+<div class="product-form">
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+        {%- comment -%}
+          ----------------------------------------------------------------------------------------------------------------
+          APP BLOCK TYPE
+          ----------------------------------------------------------------------------------------------------------------
+        {%- endcomment -%}
+      {%- when '@app' -%}
+        {%- render block -%}
+
+      {%- when 'tbrb_addons' -%}
+        {%- render 'tbrb-pdp-addons', block: block, product: product, product_form_id: product_form_id, context: context -%}
+
+        {%- comment -%}
+          ----------------------------------------------------------------------------------------------------------------
+          VARIANT PICKER BLOCK TYPE
+          ----------------------------------------------------------------------------------------------------------------
+        {%- endcomment -%}
+      {%- when 'variant_picker' -%}
+        {%- unless product.has_only_default_variant -%}
+          {%- assign size_chart_page = block.settings.size_chart_page -%}
+          {%- assign found_size_option = false -%}
+
+          <variant-picker
+            data-block-type="variant-picker"
+            data-block-id="{{ section.id }}"
+            handle="{{ product.handle }}"
+            section-id="{{ section.id }}"
+            form-id="{{ product_form_id }}"
+            {% if update_url %}
+              update-url
+            {% endif %}
+            {% if block.settings.hide_sold_out_variants %}
+              hide-sold-out-variants
+            {% endif %}
+            class="product-form__variants"
+            {{ block.shopify_attributes }}
+          >
+            {%- comment -%}
+              The variant data is outputted as a JSON, which allows the theme to emit an event with the data when the variant changes. This must not be removed.
+            {%- endcomment -%}
+            <script data-variant type="application/json">
+              {{- product.selected_or_first_available_variant | json -}}
+            </script>
+
+            {%- for option in product.options_with_values -%}
+              {%- assign option_downcase = option.name | downcase -%}
+              {%- capture option_id -%}option-{{ section.id }}-{{ template.suffix }}-{{ product.id }}-{{ forloop.index }}{%- endcapture -%}
+
+              {%- assign selector_type = block.settings.selector_mode -%}
+              {%- assign variant_image_options = block.settings.variant_image_options
+                | replace: ', ', ','
+                | downcase
+                | split: ','
+              -%}
+
+              {%- assign swatch_count = option.values | map: 'swatch' | compact | size -%}
+
+              {%- if swatch_count > 0 and block.settings.color_mode == 'swatch' %}
+                {%- assign selector_type = 'swatch' -%}
+              {%- endif -%}
+
+              {% if swatch_count == 0
+                and color_label_list contains option_downcase
+                and block.settings.color_mode != 'none'
+              %}
+                {%- assign selector_type = 'swatch' -%}
+              {%- endif -%}
+
+              {%- if variant_image_options contains option_downcase -%}
+                {%- assign selector_type = 'variant_image' -%}
+              {%- endif -%}
+
+              <div
+                class="product-form__option-selector"
+                data-selector-type="{{ selector_type | replace: '_', '-' | escape }}"
+              >
+                <div class="product-form__option-info">
+                  <span class="product-form__option-name">{{ option.name }}:</span>
+
+                  {%- if selector_type != 'dropdown' -%}
+                    <span id="{{ option_id }}-value" class="product-form__option-value">
+                      {{- option.selected_value -}}
+                    </span>
+                  {%- endif -%}
+
+                  {%- if size_chart_page != blank and size_label_list contains option_downcase -%}
+                    {%- assign found_size_option = true -%}
+                    <button
+                      type="button"
+                      is="toggle-button"
+                      class="product-form__option-link link text--subdued hidden-phone"
+                      aria-controls="product-{{ section.id }}-{{ product.id }}-size-chart-drawer"
+                      aria-expanded="false"
+                    >
+                      {{ 'product.general.size_chart' | t }}
+                    </button>
+                    <button
+                      type="button"
+                      is="toggle-button"
+                      class="product-form__option-link link text--subdued hidden-tablet-and-up"
+                      aria-controls="product-{{ section.id }}-{{ product.id }}-size-chart-popover"
+                      aria-expanded="false"
+                    >
+                      {{ 'product.general.size_chart' | t }}
+                    </button>
+                  {%- endif -%}
+                </div>
+
+                {%- case selector_type -%}
+                  {%- when 'variant_image' -%}
+                    <div class="variant-swatch-list">
+                      {%- for value in option.values -%}
+                        {%- assign image = value.variant.featured_media
+                          | default: value.variant.product.featured_media
+                          | default: product.featured_media
+                        -%}
+
+                        <div class="variant-swatch {% unless value.available %}is-disabled{% endunless %}">
+                          {%- if value.product_url != blank -%}
+                            {%- if value == option.selected_value -%}
+                              <input
+                                type="hidden"
+                                form="{{ product_form_id }}"
+                                data-option-position="{{ option.position }}"
+                                name="option{{ option.position }}"
+                                value="{{ value.id }}"
+                              >
+                            {%- endif -%}
+
+                            <a
+                              href="{{ value.product_url }}"
+                              class="variant-swatch__item {% if value == option.selected_value %}is-selected{% endif %}"
+                            >
+                              <span class="visually-hidden">{{ value }}</span>
+
+                              {{-
+                                image
+                                | image_url: width: image.width
+                                | image_tag:
+                                  loading: 'lazy',
+                                  sizes: '(max-width: 740px) 64px, 72px',
+                                  sizes: '64,72,128,144,192,216',
+                                  class: 'variant-swatch__image'
+                              -}}
+                            </a>
+                          {%- else -%}
+                            <input
+                              class="variant-swatch__radio visually-hidden"
+                              type="radio"
+                              data-option-position="{{ option.position }}"
+                              name="option{{ option.position }}"
+                              form="{{ product_form_id }}"
+                              id="{{ option_id }}-{{ forloop.index }}"
+                              value="{{ value.id }}"
+                              {% if value == option.selected_value %}
+                                checked="checked"
+                              {% endif %}
+                              aria-label="{{ value | escape }}"
+                            >
+                            <label class="variant-swatch__item" for="{{ option_id }}-{{ forloop.index }}">
+                              <span class="visually-hidden">{{ value }}</span>
+
+                              {{-
+                                image
+                                | image_url: width: image.width
+                                | image_tag:
+                                  loading: 'lazy',
+                                  sizes: '(max-width: 740px) 64px, 72px',
+                                  sizes: '64,72,128,144,192,216',
+                                  class: 'variant-swatch__image'
+                              -}}
+                            </label>
+                          {%- endif -%}
+                        </div>
+                      {%- endfor -%}
+                    </div>
+
+                  {%- when 'swatch' -%}
+                    <div class="color-swatch-list">
+                      {%- assign color_swatch_config = settings.color_swatch_config
+                        | newline_to_br
+                        | split: '<br />'
+                      -%}
+
+                      {%- for value in option.values -%}
+                        {%- assign color_value_downcase = value | downcase -%}
+
+                        <div class="color-swatch {% if color_white_label == color_value_downcase %}color-swatch--white{% endif %} {% unless value.available %}is-disabled{% endunless %}">
+                          {%- if value.product_url != blank -%}
+                            {%- if value == option.selected_value -%}
+                              <input
+                                type="hidden"
+                                form="{{ product_form_id }}"
+                                data-option-position="{{ option.position }}"
+                                name="option{{ option.position }}"
+                                value="{{ value.id }}"
+                              >
+                            {%- endif -%}
+
+                            <a
+                              href="{{ value.product_url }}"
+                              class="color-swatch__item {% if value == option.selected_value %}is-selected{% endif %}"
+                              style="{% render 'color-swatch-style', swatch: value.swatch, color_swatch_config: color_swatch_config, value: value %}"
+                            >
+                              <span class="visually-hidden">{{ value }}</span>
+                            </a>
+                          {%- else -%}
+                            <input
+                              class="color-swatch__radio visually-hidden"
+                              type="radio"
+                              data-option-position="{{ option.position }}"
+                              name="option{{ option.position }}"
+                              form="{{ product_form_id }}"
+                              id="{{ option_id }}-{{ forloop.index }}"
+                              value="{{ value.id }}"
+                              {% if value == option.selected_value %}
+                                checked="checked"
+                              {% endif %}
+                            >
+                            <label
+                              class="color-swatch__item"
+                              for="{{ option_id }}-{{ forloop.index }}"
+                              style="{% render 'color-swatch-style', swatch: value.swatch, color_swatch_config: color_swatch_config, value: value %}"
+                            >
+                              <span class="visually-hidden">{{ value }}</span>
+                            </label>
+                          {%- endif -%}
+                        </div>
+                      {%- endfor -%}
+                    </div>
+
+                  {%- when 'block' -%}
+                    <div class="block-swatch-list{% if option.name == 'Media' %} block-swatch-list-media{% endif %}">
+                      {%- for value in option.values -%}
+                        {%- assign image = value.variant.featured_media
+                          | default: value.variant.product.featured_media
+                          | default: product.featured_media
+                        -%}
+                      <div class="block-swatch{% unless value.available %} is-disabled{% endunless %}{% if option.name == 'Media' %} block-swatch-media{% endif %}" {% if option.name == 'Media' %}style="background-image: url('{{ image | image_url }}');"{% endif %}>
+                          {%- if value.product_url != blank -%}
+                            {%- if value == option.selected_value -%}
+                              <input
+                                type="hidden"
+                                form="{{ product_form_id }}"
+                                data-option-position="{{ option.position }}"
+                                name="option{{ option.position }}"
+                                value="{{ value.id }}"
+                              >
+                            {%- endif -%}
+                            
+                            <a
+                              href="{{ value.product_url }}"
+                              class="block-swatch__item {% if value == option.selected_value %}is-selected{% endif %}"
+                            >
+                              {{- value -}}
+                            </a>
+                          {%- else -%}
+                            <input
+                              class="block-swatch__radio visually-hidden"
+                              type="radio"
+                              data-option-position="{{ option.position }}"
+                              name="option{{ option.position }}"
+                              form="{{ product_form_id }}"
+                              id="{{ option_id }}-{{ forloop.index }}"
+                              value="{{ value.id }}"
+                              {% if value == option.selected_value %}
+                                checked="checked"
+                              {% endif %}
+                            >
+                            <label class="block-swatch__item{% if option.name == "Media" %} block-swatch__item-media{% endif %}" for="{{ option_id }}-{{ forloop.index }}">
+                              <span class="block-swatch__item--value{% if option.name == "Media" %} block-swatch__item--value-media{% endif %}">{{ value }}</span>
+                               
+                                {% for variant in product.variants %}
+                                  {% if variant.option1 == value %}
+                                    <span class="block-swatch__item--price-container">
+                                      <span class="block-swatch__item--price aa">
+                                        {{- variant.price | money_without_trailing_zeros -}}
+                                      </span>
+
+                                      <span class="block-swatch__item--unit-price">
+                                        {{- variant.metafields.custom.cost_per_unit -}}
+                                      </span>
+                                    </span>
+                                  {% endif %}
+                                {% endfor %}
+                              
+                            </label>
+                          {%- endif -%}
+                        </div>
+                      {%- endfor -%}
+                    </div>
+
+                  {%- when 'dropdown' -%}
+                    <div class="select-wrapper">
+                      <combo-box
+                        initial-focus-selector="[aria-selected='true']"
+                        id="{{ option_id }}-combo-box"
+                        class="combo-box"
+                      >
+                        <span class="combo-box__overlay"></span>
+
+                        <header class="combo-box__header">
+                          <p class="combo-box__title heading h6">{{ option.name }}</p>
+
+                          <button
+                            type="button"
+                            class="combo-box__close-button tap-area"
+                            data-action="close"
+                            title="{{ 'general.accessibility.close' | t | escape }}"
+                          >
+                            {%- render 'icon' with 'close' -%}
+                          </button>
+                        </header>
+
+                        <div class="combo-box__option-list" role="listbox">
+                          {%- for value in option.values -%}
+                            {%- if value.product_url != blank -%}
+                              {%- if value == option.selected_value -%}
+                                <input
+                                  type="hidden"
+                                  form="{{ product_form_id }}"
+                                  data-option-position="{{ option.position }}"
+                                  name="option{{ option.position }}"
+                                  value="{{ value.id }}"
+                                >
+                              {%- endif -%}
+
+                              <a
+                                href="{{ value.product_url }}"
+                                aria-selected="{% if value == option.selected_value %}true{% else %}false{% endif %}"
+                                class="combo-box__option-item"
+                              >
+                                {{- value -}}
+                              </a>
+                            {%- else -%}
+                              {% assign vp = "" %}
+                              {% if template contains 'khapli' %}
+                              {% for var in  product.variants %}
+                            {% if var.title contains value %}
+        {% assign vp = var.price | money %}
+        {% assign vid = var.id %}
+                              {% endif %}
+                              {% endfor %}  
+    {% endif %}
+                                <button
+                                type="button"
+                                role="option"
+                                {% if vp != blank %}pp="{{ vp }}" vid="{{ vid }}"{% endif %}
+                                class="combo-box__option-item"
+                                value="{{ value.id }}"
+                                aria-selected="{% if value == option.selected_value %}true{% else %}false{% endif %}"
+                              >
+                                {{ value }}
+                              </button>
+                            {%- endif -%}
+                          {%- endfor -%}
+                        </div>
+
+                        <input
+                          type="hidden"
+                          data-option-position="{{ option.position }}"
+                          name="option{{ option.position }}"
+                          form="{{ product_form_id }}"
+                          value="{{ option.selected_value.id }}"
+                          aria-label="{{ option.name | escape }}"
+                        >
+                      </combo-box>
+
+                      <button
+                        type="button"
+                        is="toggle-button"
+                        class="select"
+                        aria-expanded="false"
+                        aria-haspopup="listbox"
+                        aria-controls="{{ option_id }}-combo-box"
+                      >
+                        <span id="{{ option_id }}-value" class="select__selected-value">
+                          {{- option.selected_value -}}
+                        </span>
+                        {%- render 'icon' with 'chevron' -%}
+                      </button>
+                    </div>
+                {%- endcase -%}
+              </div>
+            {%- endfor -%}
+
+            <noscript>
+              <label class="input__block-label" for="product-select-{{ section.id }}-{{ product.id }}">
+                {{- 'product.form.variant' | t -}}
+              </label>
+
+              <div class="select-wrapper">
+                <select
+                  class="select"
+                  autocomplete="off"
+                  id="product-select-{{ section.id }}-{{ product.id }}"
+                  name="id"
+                  form="{{ product_form_id }}"
+                >
+                  {%- for variant in product.variants -%}
+                    <option
+                      {% if variant == product.selected_or_first_available_variant %}
+                        selected="selected"
+                      {% endif %}
+                      {% unless variant.available %}
+                        disabled="disabled"
+                      {% endunless %}
+                      value="{{ variant.id }}"
+                      data-sku="{{ variant.sku }}"
+                    >
+                      {{ variant.title }} - {{ variant.price | money }}
+                    </option>
+                  {%- endfor -%}
+                </select>
+
+                {%- render 'icon' with 'chevron' -%}
+              </div>
+            </noscript>
+          </variant-picker>
+        {%- endunless -%}
+
+        {%- comment -%}
+          ----------------------------------------------------------------------------------------------------------------
+          LINE ITEM PROPERTY
+          ----------------------------------------------------------------------------------------------------------------
+        {%- endcomment -%}
+      {%- when 'line_item_property' -%}
+        {%- if block.settings.label != blank -%}
+          {%- case block.settings.type -%}
+            {%- when 'text' -%}
+              {%- if block.settings.allow_long_text -%}
+                <div class="product-form__line-item-property" {{ block.shopify_attributes }}>
+                  <label class="input__block-label" for="line-item-{{ section.id }}-{{ block.id }}">
+                    {{- block.settings.label | escape }}:</label
+                  >
+                  <textarea
+                    {% if block.settings.required %}
+                      required
+                    {% endif %}
+                    id="line-item-{{ section.id }}-{{ block.id }}"
+                    form="{{ product_form_id }}"
+                    class="input__field input__field--textarea"
+                    name="properties[{{ block.settings.label | escape }}]"
+                  ></textarea>
+                </div>
+              {% else %}
+                <div class="product-form__line-item-property" {{ block.shopify_attributes }}>
+                  <label class="input__block-label" for="line-item-{{ section.id }}-{{ block.id }}">
+                    {{- block.settings.label | escape }}:</label
+                  >
+                  <input
+                    {% if block.settings.required %}
+                      required
+                    {% endif %}
+                    id="line-item-{{ section.id }}-{{ block.id }}"
+                    form="{{ product_form_id }}"
+                    type="text"
+                    class="input__field"
+                    name="properties[{{ block.settings.label | escape }}]"
+                  >
+                </div>
+              {%- endif -%}
+
+            {%- when 'checkbox' -%}
+              <div class="product-form__line-item-property" {{ block.shopify_attributes }}>
+                <div class="checkbox-container">
+                  <input
+                    type="hidden"
+                    form="{{ product_form_id }}"
+                    class="checkbox"
+                    name="properties[{{ block.settings.label | escape }}]"
+                    value="{{ block.settings.unchecked_value | escape }}"
+                  >
+                  <input
+                    type="checkbox"
+                    form="{{ product_form_id }}"
+                    class="checkbox"
+                    name="properties[{{ block.settings.label | escape }}]"
+                    id="line-item-{{ section.id }}-{{ block.id }}"
+                    value="{{ block.settings.checked_value | escape }}"
+                  >
+                  <label for="line-item-{{ section.id }}-{{ block.id }}">{{ block.settings.label | escape }}</label>
+                </div>
+              </div>
+          {%- endcase -%}
+        {%- endif -%}
+
+        {%- comment -%}
+          ----------------------------------------------------------------------------------------------------------------
+          TEXT
+          ----------------------------------------------------------------------------------------------------------------
+        {%- endcomment -%}
+      {%- when 'text' -%}
+        {% if block.settings.text != blank %}
+          <div class="product-form__text" {{ block.shopify_attributes }}>
+            {{- block.settings.text -}}
+          </div>
+        {%- endif -%}
+
+        {%- comment -%}
+          ----------------------------------------------------------------------------------------------------------------
+          IMAGE
+          ----------------------------------------------------------------------------------------------------------------
+        {%- endcomment -%}
+      {%- when 'image' -%}
+        {% if block.settings.image != blank and context != 'quick-buy' %}
+          <div
+            class="product-form__image product-form__image--{{ block.settings.image_alignment }}"
+            {{ block.shopify_attributes }}
+          >
+            {%- capture image_sizes -%}{{ block.settings.image_width }}, {{ block.settings.image_width | times: 2 }}, {{ block.settings.image_width | times: 3 }}{%- endcapture -%}
+            {%- capture sizes_attribute -%}{{ block.settings.image_width }}px{%- endcapture -%}
+            {%- capture style_attribute -%}max-width: {{ block.settings.image_width }}px{%- endcapture -%}
+            {{-
+              block.settings.image
+              | image_url: width: block.settings.image.width
+              | image_tag: loading: 'lazy', sizes: sizes_attribute, widths: image_sizes, style: style_attribute
+            -}}
+          </div>
+        {%- endif -%}
+
+        {%- comment -%}
+          ----------------------------------------------------------------------------------------------------------------
+          BUTTON
+          ----------------------------------------------------------------------------------------------------------------
+        {%- endcomment -%}
+      {%- when 'button' -%}
+        {% if block.settings.link != blank and block.settings.text != blank and context != 'quick-buy' %}
+          <div class="product-form__button" {{ block.shopify_attributes }}>
+            {%- if block.settings.background == 'rgba(0,0,0,0)' -%}
+              {%- assign button_background = settings.primary_button_background -%}
+            {%- else -%}
+              {%- assign button_background = block.settings.background -%}
+            {%- endif -%}
+
+            {%- if block.settings.text_color == 'rgba(0,0,0,0)' -%}
+              {%- assign button_text_color = settings.primary_button_text_color -%}
+            {%- else -%}
+              {%- assign button_text_color = block.settings.text_color -%}
+            {%- endif -%}
+
+            {%- capture button_background_rgb -%}{{ button_background.red }}, {{ button_background.green }}, {{ button_background.blue }}{%- endcapture -%}
+            {%- capture button_text_color_rgb -%}{{ button_text_color.red }}, {{ button_text_color.green }}, {{ button_text_color.blue }}{%- endcapture -%}
+
+            <a
+              href="{{ block.settings.link }}"
+              class="button button--primary {% if block.settings.stretch %}button--full{% endif %}"
+              style="--primary-button-background: {{ button_background_rgb }}; --primary-button-text-color: {{ button_text_color_rgb }}"
+            >
+              {{- block.settings.text | escape -}}
+            </a>
+          </div>
+        {%- endif -%}
+
+        {%- comment -%}
+          ----------------------------------------------------------------------------------------------------------------
+          CUSTOM LIQUID
+          ----------------------------------------------------------------------------------------------------------------
+        {%- endcomment -%}
+      {%- when 'liquid' -%}
+        <div data-block-type="liquid" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
+          {% if block.settings.liquid != blank %}
+            <div class="product-form__custom-liquid">
+              {{- block.settings.liquid -}}
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%}
+          ----------------------------------------------------------------------------------------------------------------
+          QUANTITY SELECTOR
+          ----------------------------------------------------------------------------------------------------------------
+        {%- endcomment -%}
+      {%- when 'quantity_selector' -%}
+        {%- if request.page_type != 'password' and product.available -%}
+          <div class="product-form__quantity" {{ block.shopify_attributes }}>
+            <quantity-selector class="quantity-selector">
+              <button type="button" class="quantity-selector__button">
+                <span class="visually-hidden">{{ 'cart.general.decrease_quantity' | t }}</span>
+                {%- render 'icon' with 'minus-big' -%}
+              </button>
+
+              <input
+                type="text"
+                form="{{ product_form_id }}"
+                is="input-number"
+                class="quantity-selector__input"
+                inputmode="numeric"
+                name="quantity"
+                autocomplete="off"
+                min="1"
+                value="1"
+                size="2"
+                aria-label="{{ 'product.form.quantity' | t | escape }}"
+              >
+
+              <button type="button" class="quantity-selector__button">
+                <span class="visually-hidden">{{ 'cart.general.increase_quantity' | t }}</span>
+                {%- render 'icon' with 'plus-big' -%}
+              </button>
+            </quantity-selector>
+          </div>
+        {%- endif -%}
+
+        {%- comment -%}
+          ----------------------------------------------------------------------------------------------------------------
+          PRODUCT DESCRIPTION
+          ----------------------------------------------------------------------------------------------------------------
+        {%- endcomment -%}
+      {%- when 'description' -%}
+        {%- if product.description != blank and context != 'quick-buy' -%}
+          <div class="product-form__description rte" {{ block.shopify_attributes }}>
+            {{- product.description -}}
+          </div>
+        {%- endif -%}
+
+        {%- comment -%}
+          ----------------------------------------------------------------------------------------------------------------
+          INVENTORY
+          ----------------------------------------------------------------------------------------------------------------
+        {%- endcomment -%}
+      {%- when 'inventory' -%}
+        {%- if product.template_suffix != 'pre-order' -%}
+          <div data-block-type="inventory" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
+            {%- if product.selected_or_first_available_variant.available
+              or product.selected_or_first_available_variant.incoming
+            -%}
+              <product-inventory class="product-form__inventory-wrapper">
+                {%- if product.selected_or_first_available_variant.available -%}
+                  {%- if product.selected_or_first_available_variant.inventory_management
+                    and product.selected_or_first_available_variant.inventory_policy == 'deny'
+                    and product.selected_or_first_available_variant.inventory_quantity
+                      <= block.settings.low_inventory_threshold
+                    and block.settings.low_inventory_threshold > 0
+                  -%}
+                    <span class="inventory inventory--low">
+                      {{-
+                        'product.form.low_stock_with_quantity_count'
+                        | t: count: product.selected_or_first_available_variant.inventory_quantity
+                      -}}
+                    </span>
+                  {%- else -%}
+                    {%- if product.selected_or_first_available_variant.inventory_policy == 'continue'
+                      and product.selected_or_first_available_variant.inventory_quantity <= 0
+                      and product.selected_or_first_available_variant.requires_shipping
+                    -%}
+                      {%- if product.selected_or_first_available_variant.incoming
+                        and product.selected_or_first_available_variant.next_incoming_date
+                      -%}
+                        {%- capture next_incoming_date -%}{{ product.selected_or_first_available_variant.next_incoming_date | date: format: 'date' }}{%- endcapture -%}
+                        <span class="inventory inventory--low">
+                          {{- 'product.form.incoming_stock' | t: next_incoming_date: next_incoming_date -}}
+                        </span>
+                      {%- else -%}
+                        <span class="inventory inventory--low">{{ 'product.form.oversell_stock' | t }}</span>
+                      {%- endif -%}
+                    {%- else -%}
+                      <span class="inventory inventory--high">{{ 'product.form.in_stock' | t }}</span>
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- elsif product.selected_or_first_available_variant.incoming -%}
+                  {%- if product.selected_or_first_available_variant.next_incoming_date -%}
+                    {%- capture next_incoming_date -%}{{ product.selected_or_first_available_variant.next_incoming_date | date: format: 'date' }}{%- endcapture -%}
+                    <span class="inventory inventory--low">
+                      {{- 'product.form.incoming_stock' | t: next_incoming_date: next_incoming_date -}}
+                    </span>
+                  {%- else -%}
+                    <span class="inventory inventory--low">{{ 'product.form.oversell_stock' | t }}</span>
+                  {%- endif -%}
+                {%- endif -%}
+              </product-inventory>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+{%- when 'variant_picker_new' -%}
+       
+
+        {%- unless product.has_only_default_variant -%}
+          {%- assign size_chart_page = block.settings.size_chart_page -%}
+          {%- assign found_size_option = false -%}
+
+          <variant-picker
+            data-block-type="variant-picker"
+            data-block-id="{{ section.id }}"
+            handle="{{ product.handle }}"
+            section-id="{{ section.id }}"
+            form-id="{{ product_form_id }}"
+            {% if update_url %}
+              update-url
+            {% endif %}
+            {% if block.settings.hide_sold_out_variants %}
+              hide-sold-out-variants
+            {% endif %}
+            class="product-form__variants"
+            {{ block.shopify_attributes }}
+          >
+            {%- comment -%}
+              The variant data is outputted as a JSON, which allows the theme to emit an event with the data when the variant changes. This must not be removed.
+            {%- endcomment -%}
+            <script data-variant type="application/json">
+              {{- product.selected_or_first_available_variant | json -}}
+            </script>
+
+            {%- for option in product.options_with_values -%}
+              {%- assign option_downcase = option.name | downcase -%}
+              {%- capture option_id -%}option-{{ section.id }}-{{ template.suffix }}-{{ product.id }}-{{ forloop.index }}{%- endcapture -%}
+
+              {%- assign selector_type = block.settings.selector_mode -%}
+              {%- assign variant_image_options = block.settings.variant_image_options
+                | replace: ', ', ','
+                | downcase
+                | split: ','
+              -%}
+
+              {%- assign swatch_count = option.values | map: 'swatch' | compact | size -%}
+
+              {%- if swatch_count > 0 and block.settings.color_mode == 'swatch' %}
+                {%- assign selector_type = 'swatch' -%}
+              {%- endif -%}
+
+              {% if swatch_count == 0
+                and color_label_list contains option_downcase
+                and block.settings.color_mode != 'none'
+              %}
+                {%- assign selector_type = 'swatch' -%}
+              {%- endif -%}
+
+              {%- if variant_image_options contains option_downcase -%}
+                {%- assign selector_type = 'variant_image' -%}
+              {%- endif -%}
+
+              <div
+                class="product-form__option-selector"
+                data-selector-type="{{ selector_type | replace: '_', '-' | escape }}"
+              >
+                {%- case selector_type -%}
+                  {%- when 'variant_image' -%}
+                    <div class="variant-swatch-list">
+                      {%- for value in option.values -%}
+                        {%- assign image = value.variant.featured_media
+                          | default: value.variant.product.featured_media
+                          | default: product.featured_media
+                        -%}
+
+                        <div class="variant-swatch {% unless value.available %}is-disabled{% endunless %}">
+                          {%- if value.product_url != blank -%}
+                            {%- if value == option.selected_value -%}
+                              <input
+                                type="hidden"
+                                form="{{ product_form_id }}"
+                                data-option-position="{{ option.position }}"
+                                name="option{{ option.position }}"
+                                value="{{ value.id }}"
+                              >
+                            {%- endif -%}
+
+                            <a
+                              href="{{ value.product_url }}"
+                              class="variant-swatch__item {% if value == option.selected_value %}is-selected{% endif %}"
+                            >
+                              <span class="visually-hidden">{{ value }}</span>
+
+                              {{-
+                                image
+                                | image_url: width: image.width
+                                | image_tag:
+                                  loading: 'lazy',
+                                  sizes: '(max-width: 740px) 64px, 72px',
+                                  sizes: '64,72,128,144,192,216',
+                                  class: 'variant-swatch__image'
+                              -}}
+                            </a>
+                          {%- else -%}
+                            <input
+                              class="variant-swatch__radio visually-hidden"
+                              type="radio"
+                              data-option-position="{{ option.position }}"
+                              name="option{{ option.position }}"
+                              form="{{ product_form_id }}"
+                              id="{{ option_id }}-{{ forloop.index }}"
+                              value="{{ value.id }}"
+                              {% if value == option.selected_value %}
+                                checked="checked"
+                              {% endif %}
+                              aria-label="{{ value | escape }}"
+                            >
+                            <label class="variant-swatch__item" for="{{ option_id }}-{{ forloop.index }}">
+                              <span class="visually-hidden">{{ value }}</span>
+
+                              {{-
+                                image
+                                | image_url: width: image.width
+                                | image_tag:
+                                  loading: 'lazy',
+                                  sizes: '(max-width: 740px) 64px, 72px',
+                                  sizes: '64,72,128,144,192,216',
+                                  class: 'variant-swatch__image'
+                              -}}
+                            </label>
+                          {%- endif -%}
+                        </div>
+                      {%- endfor -%}
+                    </div>
+
+                  {%- when 'swatch' -%}
+                    <div class="color-swatch-list">
+                      {%- assign color_swatch_config = settings.color_swatch_config
+                        | newline_to_br
+                        | split: '<br />'
+                      -%}
+
+                      {%- for value in option.values -%}
+                        {%- assign color_value_downcase = value | downcase -%}
+
+                        <div class="color-swatch {% if color_white_label == color_value_downcase %}color-swatch--white{% endif %} {% unless value.available %}is-disabled{% endunless %}">
+                          {%- if value.product_url != blank -%}
+                            {%- if value == option.selected_value -%}
+                              <input
+                                type="hidden"
+                                form="{{ product_form_id }}"
+                                data-option-position="{{ option.position }}"
+                                name="option{{ option.position }}"
+                                value="{{ value.id }}"
+                              >
+                            {%- endif -%}
+
+                            <a
+                              href="{{ value.product_url }}"
+                              class="color-swatch__item {% if value == option.selected_value %}is-selected{% endif %}"
+                              style="{% render 'color-swatch-style', swatch: value.swatch, color_swatch_config: color_swatch_config, value: value %}"
+                            >
+                              <span class="visually-hidden">{{ value }}</span>
+                            </a>
+                          {%- else -%}
+                            <input
+                              class="color-swatch__radio visually-hidden"
+                              type="radio"
+                              data-option-position="{{ option.position }}"
+                              name="option{{ option.position }}"
+                              form="{{ product_form_id }}"
+                              id="{{ option_id }}-{{ forloop.index }}"
+                              value="{{ value.id }}"
+                              {% if value == option.selected_value %}
+                                checked="checked"
+                              {% endif %}
+                            >
+                            <label
+                              class="color-swatch__item"
+                              for="{{ option_id }}-{{ forloop.index }}"
+                              style="{% render 'color-swatch-style', swatch: value.swatch, color_swatch_config: color_swatch_config, value: value %}"
+                            >
+                              <span class="visually-hidden">{{ value }}</span>
+                            </label>
+                          {%- endif -%}
+                        </div>
+                      {%- endfor -%}
+                    </div>
+
+                  {%- when 'block' -%}
+                    <div class="block-swatch-list{% if option.name == 'Media' %} block-swatch-list-media{% endif %}">
+                      {%- for value in option.values -%}
+                        {%- assign image = value.variant.featured_media
+                          | default: value.variant.product.featured_media
+                          | default: product.featured_media
+                        -%}
+                        <div
+                          class="block-swatch{% unless value.available %} is-disabled{% endunless %}{% if option.name == 'Media' %} block-swatch-media{% endif %}"
+                          {% if option.name == 'Media' %}
+                            style="background-image: url('{{ image | image_url }}');"
+                          {% endif %}
+                        >
+                          {%- if value.product_url != blank -%}
+                            {%- if value == option.selected_value -%}
+                              <input
+                                type="hidden"
+                                form="{{ product_form_id }}"
+                                data-option-position="{{ option.position }}"
+                                name="option{{ option.position }}"
+                                value="{{ value.id }}"
+                              >
+                            {%- endif -%}
+
+                            <a
+                              href="{{ value.product_url }}"
+                              class="block-swatch__item {% if value == option.selected_value %}is-selected{% endif %}"
+                            >
+                              {{- value -}}
+                            </a>
+                          {%- else -%}
+                            <input
+                              class="block-swatch__radio visually-hidden"
+                              type="radio"
+                              data-option-position="{{ option.position }}"
+                              name="option{{ option.position }}"
+                              form="{{ product_form_id }}"
+                              id="{{ option_id }}-{{ forloop.index }}"
+                              value="{{ value.id }}"
+                              {% if value == option.selected_value %}
+                                checked="checked"
+                              {% endif %}
+                            >
+                            {% assign isbests = false %}
+                            {% assign swatchbadge = '' %}
+                            <label
+                              class="block-swatch__item{% if option.name == "Media" %} block-swatch__item-media{% endif %}"
+                              for="{{ option_id }}-{{ forloop.index }}"
+                            >
+                              <span class="block-swatch__item--value{% if option.name == "Media" %} block-swatch__item--value-media{% endif %}">
+                                {{- value -}}
+                              </span>
+                                                             
+                                  {% for variant in product.variants %}
+                                    {% if variant.option1 == value %}
+                                      {% if variant.metafields.custom.is_best_seller -%}
+                                        {%- assign isbests = true -%}
+                                      {%- endif %}
+                                      {% if variant.metafields.custom.swatch_badge != blank -%}
+                                        {%- assign swatchbadge = variant.metafields.custom.swatch_badge -%}
+                                      {%- endif %}
+                                      <span class="block-swatch__item--price-container">
+                                        <span class="block-swatch__item--price aa">
+                                          {{- variant.price | money_without_trailing_zeros -}}
+                                        </span>
+
+                                        <span class="block-swatch__item--unit-price">
+                                          {{- variant.metafields.custom.cost_per_unit -}}
+                                         
+                                        </span>
+                                        <span
+                                          class="block-swatch__item--price_comparepp productV_compareprice"
+                                          style="display: none"
+                                        >
+                                          {{- variant.compare_at_price | money_without_trailing_zeros -}}
+                                        </span>
+                                      </span>
+                                    {% endif %}
+                                  {% endfor %}
+                             
+                              
+                              {% if swatchbadge != blank %}
+                                <span class="isbest swatch-badge">{{ swatchbadge }}</span>
+                              {% elsif isbests %}
+                                <span class="isbest">BESTSELLER</span>
+                              {% endif %}
+                            </label>
+                          {%- endif -%}
+                        </div>
+                      {%- endfor -%}
+                    </div>
+
+                  {%- when 'variant_picker' -%}
+                    {% assign isMembership = 0 %}
+                    {% if customer %}
+                      {% for tag in customer.tags %}
+                        {% assign customersTagsDowncased = tag | downcase %}
+                        {% if customersTagsDowncased contains '600-every-3-months'
+                          or customersTagsDowncased contains '1100-every-6-months'
+                          or customersTagsDowncased contains '1800-every-12-months'
+                        %}
+                          {% assign isMembership = 1 %}
+                        {% endif %}
+                      {% endfor %}
+                    {% endif %}
+
+                    {% assign formemberavail = 0 %}
+                    {% if isMembership == 1 %}
+                      {% assign formemberavail = 1 %}
+                    {% endif %}
+
+                    {% comment %} NotMemberTag {% endcomment %}
+                    {% assign NotMemberTag = false %}
+
+                    {%- assign configured_tags_string = settings.not_member_tags | downcase -%}
+                    {%- assign configured_tags = configured_tags_string | split: ',' -%}
+
+                    {%- for tag in product.tags -%}
+                      {%- assign tag_downcase = tag | downcase | strip -%}
+                      {%- if configured_tags contains tag_downcase -%}
+                        {% assign NotMemberTag = true %}
+                        {% break %}
+                      {%- endif -%}
+                    {%- endfor -%}
+
+                    <!-- JavaScript Output -->
+                    <script>
+                      var NotMemberTag = {{ NotMemberTag | json }};
+                    </script>
+                    {% comment %} NotMemberTag {% endcomment %}
+
+                    {%- assign discounted_price = product.selected_or_first_available_variant.price | times: 0.88 -%}
+                    {% unless NotMemberTag == true %}
+                      <div class="productmeta_ratingandmembership aitmembership_secproductpage aitmem_locationIN_inlineb">
+                        <div class="aitmem_collcollectivewrap aitmem_locationIN_flex">
+                          <div class="collective_memprwrap">
+                            <img
+                              class="aitmem_collcollectiveimg"
+                              src="{{ 'collective_productimg.svg' | asset_url }}"
+                              alt=""
+                            >
+                            <span class="aitmem_collcollective_get">
+                              {%- if isMembership == 1 %}Member Saving {% else %}Members Price{% endif -%}
+                            </span>
+                          </div>
+                          <div class="aitmem_collcollective_ibtn help-tip aitmem_secpropage_price">
+                            <span class="{% if formemberavail == 1 %} is-hidden {% endif %} membersave_pricePD aitmem_collcollective_price_proprice aitmem_locationIN_inlineb">
+                              {{- discounted_price | money | round }}
+                            </span>
+
+                            <span class="{% if formemberavail == 1 %} {% else %} is-hidden {% endif %} membersave_amountPD aitmem_collcollective_price_proprice aitmem_locationIN_inlineb">
+                              {{- discounted_price | money | round }}
+                            </span>
+
+                            <a
+                              class="membership_hidejoinbtn aitmembership_secpropage_linkbtn {% if formemberavail == 1 %} is-hidden {% endif %}"
+                              href="/pages/membership"
+                            >
+                              Join Now
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="8"
+                                height="15"
+                                viewBox="0 0 8 15"
+                                fill="none"
+                              >
+                                <path d="M7.61766 7.01556C7.59737 6.86004 7.523 6.7112 7.41481 6.59625L1.33594 0.267183C1.06546 -0.0506225 0.585362 -0.0911968 0.267556 0.179276C-0.0502502 0.449749 -0.0908245 0.929892 0.179649 1.2477C0.199934 1.26798 0.220238 1.29501 0.240523 1.3153L5.81903 7.12369L0.240523 12.9322C-0.063759 13.2162 -0.0840775 13.703 0.206681 14.0073C0.490678 14.3115 0.977548 14.3318 1.28183 14.041C1.30212 14.0207 1.32238 14.0005 1.34266 13.9734L7.42158 7.64436C7.58387 7.47532 7.65824 7.24538 7.62443 7.02224L7.61766 7.01556Z" fill="#9B7538"/>
+                              </svg>
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    {% endunless %}
+
+                    <style>
+                        {% if isMembership == 1 %}
+                      .product-meta__price-list-container .label--discount{
+                        display: none;
+                      }
+                      span.block-swatch__item--price.aa{
+                        display: none;
+                      }
+                        {% endif %}
+
+                        span.aitmem_collcollective_price, .aitmem_collcollective_price_mem, span.aitmem_collcollective_price_proprice {
+                          color: #127748;
+                          font-size: 17px;
+                          font-family: Gotham Medium !important;
+                          vertical-align: top;
+                          display: inline-block;
+                          padding: 0 5px;
+                      }
+                        span.aitmem_collcollective_price, .aitmem_collcollective_price_mem, span.aitmem_collcollective_price_proprice {
+                          color: #127748;
+                          font-size: 17px;
+                          font-family: Gotham Medium !important;
+                          vertical-align: top;
+                          display: inline-block;
+                          padding: 0 5px;
+                      }
+                    </style>
+                    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+                    <script>
+                      $(document).ready(function () {
+                        function updateDiscountedPrice() {
+                          const selectedVariantPriceText = $('.block-swatch__radio:checked')
+                            .closest('.block-swatch')
+                            .find('.block-swatch__item--price')
+                            .text()
+                            .replace('₹', '')
+                            .replace(',', '')
+                            .replace('Rs.', '')
+                            .trim();
+                          if (isNaN(selectedVariantPriceText)) {
+                            selectedVariantPriceText = $('.block-swatch__radio:checked')
+                              .closest('.block-swatch')
+                              .find('.block-swatch__item--price .money')
+                              .text()
+                              .replace('₹', '')
+                              .replace('Rs.', '')
+                              .replace(',', '')
+                              .trim();
+                          }
+                          const selectedVariantComparePriceText = $('.block-swatch__radio:checked')
+                            .closest('.block-swatch')
+                            .find('.block-swatch__item--price_comparepp')
+                            .text()
+                            .replace('₹', '')
+                            .replace('Rs.', '')
+                            .replace(',', '')
+                            .trim();
+                          if (isNaN(selectedVariantComparePriceText)) {
+                            selectedVariantComparePriceText = $('.block-swatch__radio:checked')
+                              .closest('.block-swatch')
+                              .find('.block-swatch__item--price_comparepp .money')
+                              .text()
+                              .replace('₹', '')
+                              .replace('Rs.', '')
+                              .replace(',', '')
+                              .trim();
+                          }
+                          const originalPrice = parseFloat(selectedVariantPriceText);
+                          console.log('savedAmount', originalPrice);
+                          if (!isNaN(originalPrice)) {
+                            const discountedPrice = originalPrice - (originalPrice * 12) / 100;
+                            const savedAmount = originalPrice - discountedPrice;
+                            const ComparePrice = parseFloat(selectedVariantComparePriceText);
+
+                            if (!isNaN(ComparePrice)) {
+                              const ComparesavedAmount = ComparePrice - discountedPrice;
+                              $(
+                                '.aitmem_collcollective_price_proprice, .aitmem_collcollective_price,.aitmem_collcollective_price_mem strike'
+                              ).text(`₹ ${discountedPrice.toFixed()}`);
+
+                              $('.membersave_amountPD').text(`₹ ${ComparesavedAmount.toFixed()}`);
+                            } else {
+                              $(
+                                '.aitmem_collcollective_price_proprice, .aitmem_collcollective_price,.aitmem_collcollective_price_mem strike'
+                              ).text(`₹ ${discountedPrice.toFixed()}`);
+                              $('.membersave_amountPD').text(`₹ ${savedAmount.toFixed()}`);
+                            }
+                          }
+                        }
+
+                        $(document).on('change', '.block-swatch__radio', function () {
+                          updateDiscountedPrice();
+                        });
+                        updateDiscountedPrice();
+                      });
+                    </script>
+
+                    {%- unless product.has_only_default_variant -%}
+                      {%- assign size_chart_page = block.settings.size_chart_page -%}
+                      {%- assign found_size_option = false -%}
+
+                      <variant-picker
+                        data-block-type="variant-picker"
+                        data-block-id="{{ section.id }}"
+                        handle="{{ product.handle }}"
+                        section-id="{{ section.id }}"
+                        form-id="{{ product_form_id }}"
+                        {% if update_url %}
+                          update-url
+                        {% endif %}
+                        {% if block.settings.hide_sold_out_variants %}
+                          hide-sold-out-variants
+                        {% endif %}
+                        class="product-form__variants"
+                        {{ block.shopify_attributes }}
+                      >
+                        {%- comment -%}
+                          The variant data is outputted as a JSON, which allows the theme to emit an event with the data when the variant changes. This must not be removed.
+                        {%- endcomment -%}
+                        <script data-variant type="application/json">
+                          {{- product.selected_or_first_available_variant | json -}}
+                        </script>
+
+                        {%- for option in product.options_with_values -%}
+                          {%- assign option_downcase = option.name | downcase -%}
+                          {%- capture option_id -%}option-{{ section.id }}-{{ template.suffix }}-{{ product.id }}-{{ forloop.index }}{%- endcapture -%}
+
+                          {%- assign selector_type = block.settings.selector_mode -%}
+                          {%- assign variant_image_options = block.settings.variant_image_options
+                            | replace: ', ', ','
+                            | downcase
+                            | split: ','
+                          -%}
+
+                          {%- assign swatch_count = option.values | map: 'swatch' | compact | size -%}
+
+                          {%- if swatch_count > 0 and block.settings.color_mode == 'swatch' %}
+                            {%- assign selector_type = 'swatch' -%}
+                          {%- endif -%}
+
+                          {% if swatch_count == 0
+                            and color_label_list contains option_downcase
+                            and block.settings.color_mode != 'none'
+                          %}
+                            {%- assign selector_type = 'swatch' -%}
+                          {%- endif -%}
+
+                          {%- if variant_image_options contains option_downcase -%}
+                            {%- assign selector_type = 'variant_image' -%}
+                          {%- endif -%}
+
+                          <div
+                            class="product-form__option-selector"
+                            data-selector-type="{{ selector_type | replace: '_', '-' | escape }}"
+                          >
+                           
+                            {%- case selector_type -%}
+                              {%- when 'variant_image' -%}
+                                <div class="variant-swatch-list">
+                                  {%- for value in option.values -%}
+                                    {%- assign image = value.variant.featured_media
+                                      | default: value.variant.product.featured_media
+                                      | default: product.featured_media
+                                    -%}
+
+                                    <div class="variant-swatch {% unless value.available %}is-disabled{% endunless %}">
+                                      {%- if value.product_url != blank -%}
+                                        {%- if value == option.selected_value -%}
+                                          <input
+                                            type="hidden"
+                                            form="{{ product_form_id }}"
+                                            data-option-position="{{ option.position }}"
+                                            name="option{{ option.position }}"
+                                            value="{{ value.id }}"
+                                          >
+                                        {%- endif -%}
+
+                                        <a
+                                          href="{{ value.product_url }}"
+                                          class="variant-swatch__item {% if value == option.selected_value %}is-selected{% endif %}"
+                                        >
+                                          <span class="visually-hidden">{{ value }}</span>
+
+                                          {{-
+                                            image
+                                            | image_url: width: image.width
+                                            | image_tag:
+                                              loading: 'lazy',
+                                              sizes: '(max-width: 740px) 64px, 72px',
+                                              sizes: '64,72,128,144,192,216',
+                                              class: 'variant-swatch__image'
+                                          -}}
+                                        </a>
+                                      {%- else -%}
+                                        <input
+                                          class="variant-swatch__radio visually-hidden"
+                                          type="radio"
+                                          data-option-position="{{ option.position }}"
+                                          name="option{{ option.position }}"
+                                          form="{{ product_form_id }}"
+                                          id="{{ option_id }}-{{ forloop.index }}"
+                                          value="{{ value.id }}"
+                                          {% if value == option.selected_value %}
+                                            checked="checked"
+                                          {% endif %}
+                                          aria-label="{{ value | escape }}"
+                                        >
+                                        <label class="variant-swatch__item" for="{{ option_id }}-{{ forloop.index }}">
+                                          <span class="visually-hidden">{{ value }}</span>
+
+                                          {{-
+                                            image
+                                            | image_url: width: image.width
+                                            | image_tag:
+                                              loading: 'lazy',
+                                              sizes: '(max-width: 740px) 64px, 72px',
+                                              sizes: '64,72,128,144,192,216',
+                                              class: 'variant-swatch__image'
+                                          -}}
+                                        </label>
+                                      {%- endif -%}
+                                    </div>
+                                  {%- endfor -%}
+                                </div>
+
+                              {%- when 'swatch' -%}
+                                <div class="color-swatch-list">
+                                  {%- assign color_swatch_config = settings.color_swatch_config
+                                    | newline_to_br
+                                    | split: '<br />'
+                                  -%}
+
+                                  {%- for value in option.values -%}
+                                    {%- assign color_value_downcase = value | downcase -%}
+
+                                    <div class="color-swatch {% if color_white_label == color_value_downcase %}color-swatch--white{% endif %} {% unless value.available %}is-disabled{% endunless %}">
+                                      {%- if value.product_url != blank -%}
+                                        {%- if value == option.selected_value -%}
+                                          <input
+                                            type="hidden"
+                                            form="{{ product_form_id }}"
+                                            data-option-position="{{ option.position }}"
+                                            name="option{{ option.position }}"
+                                            value="{{ value.id }}"
+                                          >
+                                        {%- endif -%}
+
+                                        <a
+                                          href="{{ value.product_url }}"
+                                          class="color-swatch__item {% if value == option.selected_value %}is-selected{% endif %}"
+                                          style="{% render 'color-swatch-style', swatch: value.swatch, color_swatch_config: color_swatch_config, value: value %}"
+                                        >
+                                          <span class="visually-hidden">{{ value }}</span>
+                                        </a>
+                                      {%- else -%}
+                                        <input
+                                          class="color-swatch__radio visually-hidden"
+                                          type="radio"
+                                          data-option-position="{{ option.position }}"
+                                          name="option{{ option.position }}"
+                                          form="{{ product_form_id }}"
+                                          id="{{ option_id }}-{{ forloop.index }}"
+                                          value="{{ value.id }}"
+                                          {% if value == option.selected_value %}
+                                            checked="checked"
+                                          {% endif %}
+                                        >
+                                        <label
+                                          class="color-swatch__item"
+                                          for="{{ option_id }}-{{ forloop.index }}"
+                                          style="{% render 'color-swatch-style', swatch: value.swatch, color_swatch_config: color_swatch_config, value: value %}"
+                                        >
+                                          <span class="visually-hidden">{{ value }}</span>
+                                        </label>
+                                      {%- endif -%}
+                                    </div>
+                                  {%- endfor -%}
+                                </div>
+
+                              {%- when 'block' -%}
+                                <div class="block-swatch-list{% if option.name == 'Media' %} block-swatch-list-media{% endif %}">
+                                  {%- for value in option.values -%}
+                                    {%- assign image = value.variant.featured_media
+                                      | default: value.variant.product.featured_media
+                                      | default: product.featured_media
+                                    -%}
+                                    <div
+                                      class="block-swatch{% unless value.available %} is-disabled{% endunless %}{% if option.name == 'Media' %} block-swatch-media{% endif %}"
+                                      {% if option.name == 'Media' %}
+                                        style="background-image: url('{{ image | image_url }}');"
+                                      {% endif %}
+                                    >
+                                      {%- if value.product_url != blank -%}
+                                        {%- if value == option.selected_value -%}
+                                          <input
+                                            type="hidden"
+                                            form="{{ product_form_id }}"
+                                            data-option-position="{{ option.position }}"
+                                            name="option{{ option.position }}"
+                                            value="{{ value.id }}"
+                                          >
+                                        {%- endif -%}
+
+                                        <a
+                                          href="{{ value.product_url }}"
+                                          class="block-swatch__item {% if value == option.selected_value %}is-selected{% endif %}"
+                                        >
+                                          {{- value -}}
+                                        </a>
+                                      {%- else -%}
+                                        <input
+                                          class="block-swatch__radio visually-hidden"
+                                          type="radio"
+                                          data-option-position="{{ option.position }}"
+                                          name="option{{ option.position }}"
+                                          form="{{ product_form_id }}"
+                                          id="{{ option_id }}-{{ forloop.index }}"
+                                          value="{{ value.id }}"
+                                          {% if value == option.selected_value %}
+                                            checked="checked"
+                                          {% endif %}
+                                        >
+                                        <label
+                                          class="block-swatch__item{% if option.name == "Media" %} block-swatch__item-media{% endif %}"
+                                          for="{{ option_id }}-{{ forloop.index }}"
+                                        >
+                                          <span class="block-swatch__item--value{% if option.name == "Media" %} block-swatch__item--value-media{% endif %}">
+                                            {{- value -}}
+                                          </span>
+                                         
+                                            {% for variant in product.variants %}
+                                              {% if variant.option1 == value %}
+                                                <span class="block-swatch__item--price-container">
+                                                  <span class="block-swatch__item--price aa">
+                                                    {{- variant.price | money_without_trailing_zeros -}}
+                                                  </span>
+
+                                                  <span class="block-swatch__item--unit-price">
+                                                    {{- variant.metafields.custom.cost_per_unit -}}
+                                                  </span>
+                                                  <span
+                                                    class="block-swatch__item--price_comparepp productV_compareprice"
+                                                    style="display: none"
+                                                  >
+                                                    {{- variant.compare_at_price | money_without_trailing_zeros -}}
+                                                  </span>
+                                                </span>
+                                              {% endif %}
+                                            {% endfor %}
+                                        
+                                        </label>
+                                      {%- endif -%}
+                                    </div>
+                                  {%- endfor -%}
+                                </div>
+
+                              {%- when 'dropdown' -%}
+                                <div class="select-wrapper">
+                                  <combo-box
+                                    initial-focus-selector="[aria-selected='true']"
+                                    id="{{ option_id }}-combo-box"
+                                    class="combo-box"
+                                  >
+                                    <span class="combo-box__overlay"></span>
+
+                                    <header class="combo-box__header">
+                                      <p class="combo-box__title heading h6">{{ option.name }}</p>
+
+                                      <button
+                                        type="button"
+                                        class="combo-box__close-button tap-area"
+                                        data-action="close"
+                                        title="{{ 'general.accessibility.close' | t | escape }}"
+                                      >
+                                        {%- render 'icon' with 'close' -%}
+                                      </button>
+                                    </header>
+
+                                    <div class="combo-box__option-list" role="listbox">
+                                      {%- for value in option.values -%}
+                                        {%- if value.product_url != blank -%}
+                                          {%- if value == option.selected_value -%}
+                                            <input
+                                              type="hidden"
+                                              form="{{ product_form_id }}"
+                                              data-option-position="{{ option.position }}"
+                                              name="option{{ option.position }}"
+                                              value="{{ value.id }}"
+                                            >
+                                          {%- endif -%}
+
+                                          <a
+                                            href="{{ value.product_url }}"
+                                            aria-selected="{% if value == option.selected_value %}true{% else %}false{% endif %}"
+                                            class="combo-box__option-item"
+                                          >
+                                            {{- value -}}
+                                          </a>
+                                        {%- else -%}
+                                          <button
+                                            type="button"
+                                            role="option"
+                                            class="combo-box__option-item"
+                                            value="{{ value.id }}"
+                                            aria-selected="{% if value == option.selected_value %}true{% else %}false{% endif %}"
+                                          >
+                                            {{ value }}
+                                          </button>
+                                        {%- endif -%}
+                                      {%- endfor -%}
+                                    </div>
+
+                                    <input
+                                      type="hidden"
+                                      data-option-position="{{ option.position }}"
+                                      name="option{{ option.position }}"
+                                      form="{{ product_form_id }}"
+                                      value="{{ option.selected_value.id }}"
+                                      aria-label="{{ option.name | escape }}"
+                                    >
+                                  </combo-box>
+
+                                  <button
+                                    type="button"
+                                    is="toggle-button"
+                                    class="select"
+                                    aria-expanded="false"
+                                    aria-haspopup="listbox"
+                                    aria-controls="{{ option_id }}-combo-box"
+                                  >
+                                    <span id="{{ option_id }}-value" class="select__selected-value">
+                                      {{- option.selected_value -}}
+                                    </span>
+                                    {%- render 'icon' with 'chevron' -%}
+                                  </button>
+                                </div>
+                            {%- endcase -%}
+                          </div>
+                        {%- endfor -%}
+
+                        <noscript>
+                          <label class="input__block-label" for="product-select-{{ section.id }}-{{ product.id }}">
+                            {{- 'product.form.variant' | t -}}
+                          </label>
+
+                          <div class="select-wrapper">
+                            <select
+                              class="select"
+                              autocomplete="off"
+                              id="product-select-{{ section.id }}-{{ product.id }}"
+                              name="id"
+                              form="{{ product_form_id }}"
+                            >
+                              {%- for variant in product.variants -%}
+                                <option
+                                  {% if variant == product.selected_or_first_available_variant %}
+                                    selected="selected"
+                                  {% endif %}
+                                  {% unless variant.available %}
+                                    disabled="disabled"
+                                  {% endunless %}
+                                  value="{{ variant.id }}"
+                                  data-sku="{{ variant.sku }}"
+                                >
+                                  {{ variant.title }} - {{ variant.price | money }}
+                                </option>
+                              {%- endfor -%}
+                            </select>
+
+                            {%- render 'icon' with 'chevron' -%}
+                          </div>
+                        </noscript>
+                      </variant-picker>
+                    {%- endunless -%}
+                  {%- when 'dropdown' -%}
+                    <div class="select-wrapper">
+                      <combo-box
+                        initial-focus-selector="[aria-selected='true']"
+                        id="{{ option_id }}-combo-box"
+                        class="combo-box"
+                      >
+                        <span class="combo-box__overlay"></span>
+
+                        <header class="combo-box__header">
+                          <p class="combo-box__title heading h6">{{ option.name }}</p>
+
+                          <button
+                            type="button"
+                            class="combo-box__close-button tap-area"
+                            data-action="close"
+                            title="{{ 'general.accessibility.close' | t | escape }}"
+                          >
+                            {%- render 'icon' with 'close' -%}
+                          </button>
+                        </header>
+
+                        <div class="combo-box__option-list" role="listbox">
+                          {%- for value in option.values -%}
+                            {%- if value.product_url != blank -%}
+                              {%- if value == option.selected_value -%}
+                                <input
+                                  type="hidden"
+                                  form="{{ product_form_id }}"
+                                  data-option-position="{{ option.position }}"
+                                  name="option{{ option.position }}"
+                                  value="{{ value.id }}"
+                                >
+                              {%- endif -%}
+
+                              <a
+                                href="{{ value.product_url }}"
+                                aria-selected="{% if value == option.selected_value %}true{% else %}false{% endif %}"
+                                class="combo-box__option-item"
+                              >
+                                {{- value -}}
+                              </a>
+                            {%- else -%}
+                              <button
+                                type="button"
+                                role="option"
+                                class="combo-box__option-item"
+                                value="{{ value.id }}"
+                                aria-selected="{% if value == option.selected_value %}true{% else %}false{% endif %}"
+                              >
+                                {{ value }}
+                              </button>
+                            {%- endif -%}
+                          {%- endfor -%}
+                        </div>
+
+                        <input
+                          type="hidden"
+                          data-option-position="{{ option.position }}"
+                          name="option{{ option.position }}"
+                          form="{{ product_form_id }}"
+                          value="{{ option.selected_value.id }}"
+                          aria-label="{{ option.name | escape }}"
+                        >
+                      </combo-box>
+
+                      <button
+                        type="button"
+                        is="toggle-button"
+                        class="select"
+                        aria-expanded="false"
+                        aria-haspopup="listbox"
+                        aria-controls="{{ option_id }}-combo-box"
+                      >
+                        <span id="{{ option_id }}-value" class="select__selected-value">
+                          {{- option.selected_value -}}
+                        </span>
+                        {%- render 'icon' with 'chevron' -%}
+                      </button>
+                    </div>
+                {%- endcase -%}
+              </div>
+            {%- endfor -%}
+
+            <noscript>
+              <label class="input__block-label" for="product-select-{{ section.id }}-{{ product.id }}">
+                {{- 'product.form.variant' | t -}}
+              </label>
+
+              <div class="select-wrapper">
+                <select
+                  class="select"
+                  autocomplete="off"
+                  id="product-select-{{ section.id }}-{{ product.id }}"
+                  name="id"
+                  form="{{ product_form_id }}"
+                >
+                  {%- for variant in product.variants -%}
+                    <option
+                      {% if variant == product.selected_or_first_available_variant %}
+                        selected="selected"
+                      {% endif %}
+                      {% unless variant.available %}
+                        disabled="disabled"
+                      {% endunless %}
+                      value="{{ variant.id }}"
+                      data-sku="{{ variant.sku }}"
+                    >
+                      {{ variant.title }} - {{ variant.price | money }}
+                    </option>
+                  {%- endfor -%}
+                </select>
+
+                {%- render 'icon' with 'chevron' -%}
+              </div>
+            </noscript>
+          </variant-picker>
+        {%- endunless -%}
+
+        {%- comment -%}
+          ----------------------------------------------------------------------------------------------------------------
+          DISCOUNT
+          ----------------------------------------------------------------------------------------------------------------
+        {%- endcomment -%}
+ {%- when 'discount' -%}
+        <div class="coupancodemothersday" style="display:none;">
+          <div class="mothersdaycoupan">
+            {%- render 'icon' with 'discount' -%}
+            <p>Get <strong>12% Off </strong>. Use Code: <strong id="discountcode">MAA12</strong></p>
+            <button id="copycoupon">{%- render 'icon' with 'copy' -%}</button>
+            <span class="tooltiptext" id="myTooltip">Copy to clipboard</span>
+          </div>
+        </div>
+
+        {%- if block.settings.discount1 != blank
+          and block.settings.dcode1 != blank
+          and localization.country.iso_code == 'IN'
+        -%}
+          {% if block.settings.url1 %}
+            <a class="discount_wrapper" href="{{ block.settings.url1 }}">
+              <div class="discount_line" data-copy="true">
+                {%- render 'icon' with 'discount' -%}
+                <input type="text" class="form-control visually-hidden" value="{{ block.settings.dcode1 }}">
+                <p>{{ block.settings.discount1 }}</p>
+                <button>{%- render 'icon' with 'copy' -%}</button>
+              </div>
+            </a>
+          {% else %}
+            <form class="discount_line" data-copy="true">
+              {%- render 'icon' with 'discount' -%}
+              <input type="text" class="form-control visually-hidden" value="{{ block.settings.dcode1 }}">
+              <p>{{ block.settings.discount1 }}</p>
+              <button type="submit" class="copy_button">{%- render 'icon' with 'copy' -%}</button>
+            </form>
+          {% endif %}
+        {% endif %}
+
+        {%- if block.settings.discount2 != blank and block.settings.dcode2 != blank -%}
+          {% if block.settings.url2 %}
+            <a href="{{ block.settings.url2 }}">
+              <div class="discount_line" data-copy="true">
+                {%- render 'icon' with 'discount' -%}
+                <input type="text" class="form-control visually-hidden" value="{{ block.settings.dcode2 }}">
+                <p>{{ block.settings.discount2 }}</p>
+                <button>{%- render 'icon' with 'copy' -%}</button>
+              </div>
+            </a>
+          {% else %}
+            <form class="discount_line" data-copy="true">
+              {%- render 'icon' with 'discount' -%}
+              <input type="text" class="form-control visually-hidden" value="{{ block.settings.dcode2 }}">
+              <p>{{ block.settings.discount2 }}</p>
+              <button type="submit" class="copy_button">{%- render 'icon' with 'copy' -%}</button>
+            </form>
+          {% endif %}
+        {% endif %}
+
+        {%- if block.settings.discount3 != blank and block.settings.dcode3 != blank -%}
+          {% if block.settings.url3 %}
+            <a href="{{ block.settings.url3 }}">
+              <div class="discount_line" data-copy="true">
+                {%- render 'icon' with 'discount' -%}
+                <input type="text" class="form-control visually-hidden" value="{{ block.settings.dcode3 }}">
+                <p>{{ block.settings.discount3 }}</p>
+                <button>{%- render 'icon' with 'copy' -%}</button>
+              </div>
+            </a>
+          {% else %}
+            <form class="discount_line" data-copy="true">
+              {%- render 'icon' with 'discount' -%}
+              <input type="text" class="form-control visually-hidden" value="{{ block.settings.dcode3 }}">
+              <p>{{ block.settings.discount3 }}</p>
+              <button type="submit" class="copy_button">{%- render 'icon' with 'copy' -%}</button>
+            </form>
+          {% endif %}
+        {% endif %}
+
+        {%- if block.settings.discount1 != blank
+          and block.settings.dcode1 != blank
+          or block.settings.discount2 != blank
+          and block.settings.dcode2 != blank
+          or block.settings.discount3 != blank
+          and block.settings.dcode3 != blank
+        -%}
+          </div>
+        {% endif %}
+
+        <div class="product_tag_container">
+          {% for t in product.tags %}
+            {% if settings.tag1 != '' %}
+              {% if t == tag1 %}
+                {% if settings.tag_image1 != '' %}
+                  <div class="product__label--img">
+                    <img src="{{ settings.tag_image1 | img_url: 'thumb' }}" alt="Image" height="50px" width="50px">
+                  </div>
+                {% endif %}
+              {% endif %}
+            {% endif %}
+
+            {% if settings.tag2 != '' %}
+              {% if t == tag2 %}
+                {% if settings.tag_image2 != '' %}
+                  <div class="product__label--img">
+                    <img src="{{ settings.tag_image2 | img_url: 'thumb' }}" alt="Image" height="50px" width="50px">
+                  </div>
+                {% endif %}
+              {% endif %}
+            {% endif %}
+
+            {% if settings.tag3 != '' %}
+              {% if t == tag3 %}
+                {% if settings.tag_image3 != '' %}
+                  <div class="product__label--img">
+                    <img src="{{ settings.tag_image3 | img_url: 'thumb' }}" alt="Image" height="50px" width="50px">
+                  </div>
+                {% endif %}
+              {% endif %}
+            {% endif %}
+
+            {% if settings.tag4 != '' %}
+              {% if t == tag4 %}
+                {% if settings.tag_image4 != '' %}
+                  <div class="product__label--img">
+                    <img src="{{ settings.tag_image4 | img_url: 'thumb' }}" alt="Image" height="50px" width="50px">
+                  </div>
+                {% endif %}
+              {% endif %}
+            {% endif %}
+
+            {% if settings.tag5 != '' %}
+              {% if t == tag5 %}
+                {% if settings.tag_image5 != '' %}
+                  <div class="product__label--img">
+                    <img src="{{ settings.tag_image5 | img_url: 'thumb' }}" alt="Image" height="50px" width="50px">
+                  </div>
+                {% endif %}
+              {% endif %}
+            {% endif %}
+
+            {% if settings.tag6 != '' %}
+              {% if t == tag6 %}
+                {% if settings.tag_image6 != '' %}
+                  <div class="product__label--img">
+                    <img src="{{ settings.tag_image6 | img_url: 'thumb' }}" alt="Image" height="50px" width="50px">
+                  </div>
+                {% endif %}
+              {% endif %}
+            {% endif %}
+
+            {% if settings.tag7 != '' %}
+              {% if t == tag7 %}
+                {% if settings.tag_image7 != '' %}
+                  <div class="product__label--img">
+                    <img src="{{ settings.tag_image7 | img_url: 'thumb' }}" alt="Image" height="50px" width="50px">
+                  </div>
+                {% endif %}
+              {% endif %}
+            {% endif %}
+
+            {% if settings.tag8 != '' %}
+              {% if t == tag8 %}
+                {% if settings.tag_image8 != '' %}
+                  <div class="product__label--img">
+                    <img src="{{ settings.tag_image8 | img_url: 'thumb' }}" alt="Image" height="50px" width="50px">
+                  </div>
+                {% endif %}
+              {% endif %}
+            {% endif %}
+
+            {% if settings.tag9 != '' %}
+              {% if t == tag9 %}
+                {% if settings.tag_image9 != '' %}
+                  <div class="product__label--img">
+                    <img src="{{ settings.tag_image9 | img_url: 'thumb' }}" alt="Image" height="50px" width="50px">
+                  </div>
+                {% endif %}
+              {% endif %}
+            {% endif %}
+
+            {% if settings.tag10 != '' %}
+              {% if t == tag10 %}
+                {% if settings.tag_image10 != '' %}
+                  <div class="product__label--img">
+                    <img src="{{ settings.tag_image10 | img_url: 'thumb' }}" alt="Image" height="50px" width="50px">
+                  </div>
+                {% endif %}
+              {% endif %}
+            {% endif %}
+
+            {% if settings.tag11 != '' %}
+              {% if t == tag11 %}
+                {% if settings.tag_image11 != '' %}
+                  <div class="product__label--img">
+                    <img src="{{ settings.tag_image11 | img_url: 'thumb' }}" alt="Image" height="50px" width="50px">
+                  </div>
+                {% endif %}
+              {% endif %}
+            {% endif %}
+
+            {% if settings.tag12 != '' %}
+              {% if t == tag12 %}
+                {% if settings.tag_image12 != '' %}
+                  <div class="product__label--img">
+                    <img src="{{ settings.tag_image12 | img_url: 'thumb' }}" alt="Image" height="50px" width="50px">
+                  </div>
+                {% endif %}
+              {% endif %}
+            {% endif %}
+
+            {% if settings.tag13 != '' %}
+              {% if t == tag13 %}
+                {% if settings.tag_image13 != '' %}
+                  <div class="product__label--img">
+                    <img src="{{ settings.tag_image13 | img_url: 'thumb' }}" alt="Image" height="50px" width="50px">
+                  </div>
+                {% endif %}
+              {% endif %}
+            {% endif %}
+
+            {% if settings.tag14 != '' %}
+              {% if t == tag14 %}
+                {% if settings.tag_image14 != '' %}
+                  <div class="product__label--img">
+                    <img src="{{ settings.tag_image14 | img_url: 'thumb' }}" alt="Image" height="50px" width="50px">
+                  </div>
+                {% endif %}
+              {% endif %}
+            {% endif %}
+
+            {% if settings.tag15 != '' %}
+              {% if t == tag15 %}
+                {% if settings.tag_image15 != '' %}
+                  <div class="product__label--img">
+                    <img src="{{ settings.tag_image15 | img_url: 'thumb' }}" alt="Image" height="50px" width="50px">
+                  </div>
+                {% endif %}
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        {%- comment -%}
+          ----------------------------------------------------------------------------------------------------------------
+          BUY BUTTONS
+          ----------------------------------------------------------------------------------------------------------------
+        {%- endcomment -%}
+      {%- when 'dis_code' -%}
+       <style>
+                                                  .offcode img {
+                                            height: 100%;
+                                            width: auto;
+                                        }.offcode {
+                                            display: flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            width: max-content;
+                                                border: 1.5px solid rgba(251, 188, 5, 0.41);
+    border-radius: 10px;
+    overflow: hidden;
+                                        }
+                                        .offcode-i {
+                                            background: rgba(255, 244, 211, 1);
+                                                min-width: 350px;
+                                            padding: 5px 16px;
+                                        }
+                                        .oc-top,.oc-bot {
+                                            display: flex;
+                                            align-items: center;
+                                            justify-content: space-between;
+                                        }
+                                        .oc-top-l h3 {
+                                            color: rgba(118, 70, 3, 1);
+                                            font-size: 22px;
+                                            margin:0;
+                                            line-height:1.1;
+    font-family: 'Gotham Bold';
+                                        }.oc-top-l p {
+                                            color: rgba(118, 70, 3, 1);
+                                            font-size: 16px;
+                                            line-height: 1.4;
+                                            margin:0;
+                                            font-family: 'Gotham Book';
+                                        }.oc-hr {
+                                            background: rgba(250, 172, 24, 0.32);
+                                            border-color:rgba(250, 172, 24, 0.32);
+                                            margin: 6px 0;
+                                            height: 1.3px;
+                                        }
+                                        .oc-bot-l {
+                                            color: rgba(118, 70, 3, 1);
+                                            font-size: 18px;
+                                            font-family: 'Gotham Book';
+                                        }
+                                        .oc-bot-l span {
+                                            font-family: 'Gotham Bold';
+                                        }
+                                        .oc-bot-r #copy {
+                                            width: 30px;
+                                            height: auto;
+                                        }.oc-bot-r {
+                                          cursor:pointer;
+                                            display: flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            gap: 6px;
+                                            font-size: 16px;
+                                            font-family: 'Gotham Bold';
+                                            color: rgba(118, 70, 3, 1);
+                                        }
+                                        .ctctext {
+                                  min-width: 63px;
+                                  margin-right: -15px;
+                              }
+                              /* When a link is set on the card, hide the Copy button */
+                              .offcode[data-link] .oc-bot-r {
+                                  display: none;
+                              }
+                              .offcs {
+                        min-width: 100%;
+                    }
+                    .offcodeSwiper,.offcodeSwiper .swiper-wrapper{
+                      width: 100%;
+                    }
+                    .offcodeSwiper .swiper-wrapper.noleft{
+                      transform:none !important;
+                    }
+                    .offcs .swiper-button-prev:after,.offcs .swiper-button-next:after{
+                    display:none;
+
+                    }
+                    .custom-next,.custom-prev{
+                    display:none !important;
+
+                    }
+                    .offcodeSwiper.swiper-coverflow,.swiper-coverflow:not(.swiper-initialized){
+                    ffilter: blur(6px);
+                    }
+                    .offcodeSwiper.swiper-3d .swiper-wrapper{
+                    transform-style: unset;
+                    }
+                    @media(min-width:768px){
+                    /* desktop/tablet: slidesPerView 'auto' -> each slide hugs its card
+                       so cards sit next to each other with only the gap between them */
+                    .offcodeSwiper .swiper-slide{
+                    width: auto;
+                    }
+                    }
+                    @media(max-width:1600px){
+                    .offcode-i{
+                      min-width: 237px;
+                      padding: 5px 7px;
+                    }
+                    .oc-top-l h3 {
+              font-size: 19px;
+          }
+          .oc-top-l p{
+           font-size: 14px;
+          }
+          .oc-bot-l{
+          font-size: 14px;
+          }
+          .oc-bot-r #copy {
+              width: 22px;
+          }
+          .ctctext {
+              min-width: 70px;
+          }
+                  }
+                    @media(max-width:1300px){
+                    .offcode-i{
+                    min-width: 100%;
+                    padding: 5px 8px;
+                    }.oc-top-l h3 {
+                        font-size: 15px;
+                    }.oc-top-l p {
+                        font-size: 12px;
+                    }.oc-bot-l {
+                        font-size: 13px;
+                    }.oc-bot-r {
+                        font-size: 12px;
+                    }.oc-bot-r #copy {
+                        width: 14px;
+                    }
+                    .oc-top>svg {
+                        width: 25px;
+                        height: auto;
+                    }ddd.offcodeSwiper .swiper-wrapper {
+                      padding-left: 15px;
+                    }
+
+                    }
+
+                    @media(max-width:768px){
+                    .offcode-i{
+                    min-width: 100%;padding: 5px 10px;
+                    }.oc-top-l h3 {
+                        font-size: 17px;
+                    }.oc-top-l p {
+                        font-size: 13px;
+                    }.oc-bot-l {
+                        font-size: 15px;
+                    }.oc-bot-r {
+                        font-size: 14px;
+                    }.oc-bot-r #copy {
+                        width: 17px;
+                    }.offcode{
+                    width: 100%;
+                    }
+                    .oc-top>svg {
+                        width: 25px;
+                        height: auto;
+                    }ddd.offcodeSwiper .swiper-wrapper {
+                      padding-left: 15px;
+                    }
+
+                    }
+
+                    @media(max-width:400px){
+                    .oc-top-l h3 {
+                        font-size: 15px;
+                    }.oc-top-l p {
+                        font-size: 11px;
+                    }.oc-bot-l {
+                        font-size: 12px;
+                    }.oc-bot-r {
+                        font-size: 12px;
+                    }.oc-bot-r #copy {
+                        width: 15px;
+                    }.offcode-i {
+                        padding: 3px 7px;
+                    }
+                    }
+        </style>
+        <div class="offcs">
+          <div class="swiper-container offcodeSwiper">
+            <div class="swiper-wrapper noleft">
+              {% if block.settings.c1t1 != blank and block.settings.c1t2 != blank and block.settings.c1t3 != blank %}
+                <div class="swiper-slide">
+                  <div class="offcode"{% if block.settings.c1t4 != blank %} data-link="{{ block.settings.c1t4 }}"{% endif %}>
+                    <div class="offcode-i">
+                      <div class="oc-top">
+                        <div class="oc-top-l">
+                          <h3>{{ block.settings.c1t1 }}</h3>
+                          <p>{{ block.settings.c1t2 }}</p>
+                        </div>
+                        <svg width="35" height="33" viewBox="0 0 35 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M8.73673 15.7501C4.74504 15.2696 2.43345 11.8238 2.89972 7.95069L2.90924 7.87165C3.38027 3.959 6.52742 1.13032 10.5191 1.61088C14.5108 2.09143 16.8224 5.53718 16.3561 9.4103L16.3466 9.48934C15.8756 13.402 12.7284 16.2307 8.73673 15.7501ZM10.0071 5.19783C8.30766 4.99324 7.29215 6.43467 7.06853 8.29219L7.05901 8.37123C6.83539 10.2287 7.66788 11.9728 9.24874 12.1632C10.9482 12.3677 11.9732 10.8473 12.1873 9.0688L12.1968 8.98976C12.4205 7.13224 11.588 5.38815 10.0071 5.19783ZM16.0186 15.5442L26.6849 3.8778L31.388 4.44399L18.5282 18.0114L7.86189 29.6779L3.15881 29.1117L16.0186 15.5442ZM24.0277 31.9448C20.036 31.4642 17.7244 28.0185 18.1907 24.1454L18.2002 24.0663C18.6712 20.1537 21.8184 17.325 25.8101 17.8055C29.8018 18.2861 32.1134 21.7318 31.6471 25.605L31.6376 25.684C31.1665 29.5966 28.0194 32.4253 24.0277 31.9448ZM24.5397 28.3578C26.2392 28.5624 27.2642 27.0419 27.4783 25.2635L27.4878 25.1844C27.7114 23.3269 26.8789 21.5828 25.2981 21.3925C23.5986 21.1879 22.5831 22.6293 22.3595 24.4868L22.35 24.5659C22.1264 26.4234 22.9589 28.1675 24.5397 28.3578Z" fill="#C98C30" fill-opacity="0.11"/>
+                        </svg>
+                      </div>
+                      <hr class="oc-hr">
+                      <div class="oc-bot">
+                        <div class="oc-bot-l">
+                          CODE: <span class="codet">{{ block.settings.c1t3 }}</span>
+                        </div>
+                        <div class="oc-bot-r ctc">
+                          {% comment %} <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="96"
+                            height="96"
+                            fill="none"
+                            viewBox="0 0 96 96"
+                            id="copy"
+                          >
+                            <path stroke="#000" stroke-width="5" d="M55 31L20 31C14.4772 31 10 35.4772 10 41L10 76C10 81.5229 14.4772 86 20 86L55 86C60.5228 86 65 81.5228 65 76L65 41C65 35.4771 60.5228 31 55 31Z"></path> <path stroke="#000" stroke-linecap="round" stroke-width="5" d="M28 20.15L28 20C28 14.4772 32.4772 10 38 10L76 10C81.5228 9.99999 86 14.4771 86 20L86 58C86 63.5228 81.5228 68 76 68L75.6083 68"></path>
+                          </svg> {% endcomment %}
+                          {% comment %} <span class="ctctext">Copy</span> {% endcomment %}
+                          <span class="ctctext" style="padding-right: 17px;">Copy</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+
+              {% if block.settings.c2t1 != blank and block.settings.c2t2 != blank and block.settings.c2t3 != blank %}
+                <div class="swiper-slide">
+                  <div class="offcode"{% if block.settings.c2t4 != blank %} data-link="{{ block.settings.c2t4 }}"{% endif %}>
+                    <div class="offcode-i">
+                      <div class="oc-top">
+                        <div class="oc-top-l">
+                          <h3>{{ block.settings.c2t1 }}</h3>
+                          <p>{{ block.settings.c2t2 }}</p>
+                        </div>
+                        <svg width="35" height="33" viewBox="0 0 35 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M8.73673 15.7501C4.74504 15.2696 2.43345 11.8238 2.89972 7.95069L2.90924 7.87165C3.38027 3.959 6.52742 1.13032 10.5191 1.61088C14.5108 2.09143 16.8224 5.53718 16.3561 9.4103L16.3466 9.48934C15.8756 13.402 12.7284 16.2307 8.73673 15.7501ZM10.0071 5.19783C8.30766 4.99324 7.29215 6.43467 7.06853 8.29219L7.05901 8.37123C6.83539 10.2287 7.66788 11.9728 9.24874 12.1632C10.9482 12.3677 11.9732 10.8473 12.1873 9.0688L12.1968 8.98976C12.4205 7.13224 11.588 5.38815 10.0071 5.19783ZM16.0186 15.5442L26.6849 3.8778L31.388 4.44399L18.5282 18.0114L7.86189 29.6779L3.15881 29.1117L16.0186 15.5442ZM24.0277 31.9448C20.036 31.4642 17.7244 28.0185 18.1907 24.1454L18.2002 24.0663C18.6712 20.1537 21.8184 17.325 25.8101 17.8055C29.8018 18.2861 32.1134 21.7318 31.6471 25.605L31.6376 25.684C31.1665 29.5966 28.0194 32.4253 24.0277 31.9448ZM24.5397 28.3578C26.2392 28.5624 27.2642 27.0419 27.4783 25.2635L27.4878 25.1844C27.7114 23.3269 26.8789 21.5828 25.2981 21.3925C23.5986 21.1879 22.5831 22.6293 22.3595 24.4868L22.35 24.5659C22.1264 26.4234 22.9589 28.1675 24.5397 28.3578Z" fill="#C98C30" fill-opacity="0.11"/>
+                        </svg>
+                      </div>
+                      <hr class="oc-hr">
+                      <div class="oc-bot">
+                        <div class="oc-bot-l">
+                          CODE: <span class="codet">{{ block.settings.c2t3 }}</span>
+                        </div>
+                        <div class="oc-bot-r ctc">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="96"
+                            height="96"
+                            fill="none"
+                            viewBox="0 0 96 96"
+                            id="copy"
+                          >
+                            <path stroke="#000" stroke-width="5" d="M55 31L20 31C14.4772 31 10 35.4772 10 41L10 76C10 81.5229 14.4772 86 20 86L55 86C60.5228 86 65 81.5228 65 76L65 41C65 35.4771 60.5228 31 55 31Z"></path> <path stroke="#000" stroke-linecap="round" stroke-width="5" d="M28 20.15L28 20C28 14.4772 32.4772 10 38 10L76 10C81.5228 9.99999 86 14.4771 86 20L86 58C86 63.5228 81.5228 68 76 68L75.6083 68"></path>
+                          </svg>
+                          <span class="ctctext">Copy</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+
+              {% if block.settings.c3t1 != blank and block.settings.c3t2 != blank and block.settings.c3t3 != blank %}
+                <div class="swiper-slide">
+                  <div class="offcode"{% if block.settings.c3t4 != blank %} data-link="{{ block.settings.c3t4 }}"{% endif %}>
+                    <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/left.png?v=1754393987">
+                    <div class="offcode-i">
+                      <div class="oc-top">
+                        <div class="oc-top-l">
+                          <h3>{{ block.settings.c3t1 }}</h3>
+                          <p>{{ block.settings.c3t2 }}</p>
+                        </div>
+                        <svg width="35" height="33" viewBox="0 0 35 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M8.73673 15.7501C4.74504 15.2696 2.43345 11.8238 2.89972 7.95069L2.90924 7.87165C3.38027 3.959 6.52742 1.13032 10.5191 1.61088C14.5108 2.09143 16.8224 5.53718 16.3561 9.4103L16.3466 9.48934C15.8756 13.402 12.7284 16.2307 8.73673 15.7501ZM10.0071 5.19783C8.30766 4.99324 7.29215 6.43467 7.06853 8.29219L7.05901 8.37123C6.83539 10.2287 7.66788 11.9728 9.24874 12.1632C10.9482 12.3677 11.9732 10.8473 12.1873 9.0688L12.1968 8.98976C12.4205 7.13224 11.588 5.38815 10.0071 5.19783ZM16.0186 15.5442L26.6849 3.8778L31.388 4.44399L18.5282 18.0114L7.86189 29.6779L3.15881 29.1117L16.0186 15.5442ZM24.0277 31.9448C20.036 31.4642 17.7244 28.0185 18.1907 24.1454L18.2002 24.0663C18.6712 20.1537 21.8184 17.325 25.8101 17.8055C29.8018 18.2861 32.1134 21.7318 31.6471 25.605L31.6376 25.684C31.1665 29.5966 28.0194 32.4253 24.0277 31.9448ZM24.5397 28.3578C26.2392 28.5624 27.2642 27.0419 27.4783 25.2635L27.4878 25.1844C27.7114 23.3269 26.8789 21.5828 25.2981 21.3925C23.5986 21.1879 22.5831 22.6293 22.3595 24.4868L22.35 24.5659C22.1264 26.4234 22.9589 28.1675 24.5397 28.3578Z" fill="#C98C30" fill-opacity="0.11"/>
+                        </svg>
+                      </div>
+                      <hr class="oc-hr">
+                      <div class="oc-bot">
+                        <div class="oc-bot-l">
+                          CODE: <span class="codet">{{ block.settings.c3t3 }}</span>
+                        </div>
+                        <div class="oc-bot-r ctc">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="96"
+                            height="96"
+                            fill="none"
+                            viewBox="0 0 96 96"
+                            id="copy"
+                          >
+                            <path stroke="#000" stroke-width="5" d="M55 31L20 31C14.4772 31 10 35.4772 10 41L10 76C10 81.5229 14.4772 86 20 86L55 86C60.5228 86 65 81.5228 65 76L65 41C65 35.4771 60.5228 31 55 31Z"></path> <path stroke="#000" stroke-linecap="round" stroke-width="5" d="M28 20.15L28 20C28 14.4772 32.4772 10 38 10L76 10C81.5228 9.99999 86 14.4771 86 20L86 58C86 63.5228 81.5228 68 76 68L75.6083 68"></path>
+                          </svg>
+                          <span class="ctctext">Copy</span>
+                        </div>
+                      </div>
+                    </div>
+                    <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/right.png?v=1754393986">
+                  </div>
+                </div>
+              {% endif %}
+
+              {% if block.settings.c4t1 != blank and block.settings.c4t2 != blank and block.settings.c4t3 != blank %}
+                <div class="swiper-slide">
+                  <div class="offcode"{% if block.settings.c4t4 != blank %} data-link="{{ block.settings.c4t4 }}"{% endif %}>
+                    <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/left.png?v=1754393987">
+                    <div class="offcode-i">
+                      <div class="oc-top">
+                        <div class="oc-top-l">
+                          <h3>{{ block.settings.c4t1 }}</h3>
+                          <p>{{ block.settings.c4t2 }}</p>
+                        </div>
+                        <svg width="35" height="33" viewBox="0 0 35 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M8.73673 15.7501C4.74504 15.2696 2.43345 11.8238 2.89972 7.95069L2.90924 7.87165C3.38027 3.959 6.52742 1.13032 10.5191 1.61088C14.5108 2.09143 16.8224 5.53718 16.3561 9.4103L16.3466 9.48934C15.8756 13.402 12.7284 16.2307 8.73673 15.7501ZM10.0071 5.19783C8.30766 4.99324 7.29215 6.43467 7.06853 8.29219L7.05901 8.37123C6.83539 10.2287 7.66788 11.9728 9.24874 12.1632C10.9482 12.3677 11.9732 10.8473 12.1873 9.0688L12.1968 8.98976C12.4205 7.13224 11.588 5.38815 10.0071 5.19783ZM16.0186 15.5442L26.6849 3.8778L31.388 4.44399L18.5282 18.0114L7.86189 29.6779L3.15881 29.1117L16.0186 15.5442ZM24.0277 31.9448C20.036 31.4642 17.7244 28.0185 18.1907 24.1454L18.2002 24.0663C18.6712 20.1537 21.8184 17.325 25.8101 17.8055C29.8018 18.2861 32.1134 21.7318 31.6471 25.605L31.6376 25.684C31.1665 29.5966 28.0194 32.4253 24.0277 31.9448ZM24.5397 28.3578C26.2392 28.5624 27.2642 27.0419 27.4783 25.2635L27.4878 25.1844C27.7114 23.3269 26.8789 21.5828 25.2981 21.3925C23.5986 21.1879 22.5831 22.6293 22.3595 24.4868L22.35 24.5659C22.1264 26.4234 22.9589 28.1675 24.5397 28.3578Z" fill="#C98C30" fill-opacity="0.11"/>
+                        </svg>
+                      </div>
+                      <hr class="oc-hr">
+                      <div class="oc-bot">
+                        <div class="oc-bot-l">
+                          CODE: <span class="codet">{{ block.settings.c4t3 }}</span>
+                        </div>
+                        <div class="oc-bot-r ctc">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="96"
+                            height="96"
+                            fill="none"
+                            viewBox="0 0 96 96"
+                            id="copy"
+                          >
+                            <path stroke="#000" stroke-width="5" d="M55 31L20 31C14.4772 31 10 35.4772 10 41L10 76C10 81.5229 14.4772 86 20 86L55 86C60.5228 86 65 81.5228 65 76L65 41C65 35.4771 60.5228 31 55 31Z"></path> <path stroke="#000" stroke-linecap="round" stroke-width="5" d="M28 20.15L28 20C28 14.4772 32.4772 10 38 10L76 10C81.5228 9.99999 86 14.4771 86 20L86 58C86 63.5228 81.5228 68 76 68L75.6083 68"></path>
+                          </svg>
+                          <span class="ctctext">Copy</span>
+                        </div>
+                      </div>
+                    </div>
+                    <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/right.png?v=1754393986">
+                  </div>
+                </div>
+              {% endif %}
+            </div>
+            <div class="swiper-button-prev custom-prev">
+              <svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4.94355 9.43847C4.74147 9.65248 4.37771 9.65248 4.17562 9.43847L0.61887 5.67181C0.61887 5.67181 0.416782 5.11537 0.61887 4.90135L4.17562 1.13469C4.37771 0.920678 4.74147 0.920678 4.94355 1.13469C5.14564 1.34871 5.14564 1.73393 4.94355 1.94795L1.8314 5.24378L4.94355 8.5396C5.14564 8.75362 5.14564 9.13884 4.94355 9.35286V9.43847Z" fill="#6E4921"/>
+              </svg>
+            </div>
+            <div class="swiper-button-next custom-next">
+              <svg width="5" height="10" viewBox="0 0 5 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0.184253 9.43847C0.386341 9.65248 0.750099 9.65248 0.952187 9.43847L4.50894 5.67181C4.50894 5.67181 4.71103 5.11537 4.50894 4.90135L0.952187 1.13469C0.750099 0.920678 0.386341 0.920678 0.184253 1.13469C-0.0178351 1.34871 -0.0178351 1.73393 0.184253 1.94795L3.29641 5.24378L0.184253 8.5396C-0.0178351 8.75362 -0.0178351 9.13884 0.184253 9.35286V9.43847Z" fill="#6E4921"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        {% comment %} <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script> {% endcomment %}
+        <script>
+          window.addEventListener('load', function () {
+            const swiperEl = document.querySelector('.offcodeSwiper');
+
+            if (swiperEl && swiperEl.swiper) {
+              swiperEl.swiper.destroy(true, true);
+            }
+
+            swiperEl.classList.remove(
+              'swiper-initialized',
+              'swiper-horizontal',
+              'swiper-coverflow',
+              'swiper-3d',
+              'swiper-backface-hidden',
+              'swiper-watch-progress'
+            );
+
+            const mySwiper = new Swiper('.offcodeSwiper', {
+              effect: 'slide',
+              slidesPerView: 1.5,
+              spaceBetween: 12,
+              centeredSlides: false,
+              freeMode: false,
+              navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+              },
+              breakpoints: {
+                0: { slidesPerView: 1.5, spaceBetween: 12 },
+                768: { slidesPerView: 'auto', spaceBetween: 14 },
+                1300: { slidesPerView: 'auto', spaceBetween: 16 },
+                1550: { slidesPerView: 'auto', spaceBetween: 16 },
+              },
+            });
+              document.querySelector('.offcodeSwiper .swiper-wrapper').classList.remove('noleft');
+            function copyOffcode(card) {
+              var codeEl = card.querySelector('.codet');
+              if (!codeEl) return;
+              var textToCopy = codeEl.textContent;
+              var textarea = document.createElement('textarea');
+              textarea.value = textToCopy;
+              document.body.appendChild(textarea);
+              textarea.select();
+              document.execCommand('copy');
+              document.body.removeChild(textarea);
+
+              var label = card.querySelector('.ctctext');
+              if (label) {
+                label.textContent = 'Copied';
+                setTimeout(function () { label.textContent = 'Copy'; }, 2000);
+              }
+            }
+
+            var buyButtons = document.querySelectorAll('.offcode');
+            buyButtons.forEach(function (card) {
+              var link = card.getAttribute('data-link');
+              var copyBtn = card.querySelector('.oc-bot-r');
+
+              // The "Copy" button always copies and never navigates.
+              if (copyBtn) {
+                copyBtn.addEventListener('click', function (event) {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  copyOffcode(card);
+                });
+              }
+
+              if (link && link.trim() !== '') {
+                // Link set -> clicking the card opens the link.
+                card.style.cursor = 'pointer';
+                card.addEventListener('click', function (event) {
+                  if (copyBtn && copyBtn.contains(event.target)) return;
+                  event.preventDefault();
+                  window.location.href = link;
+                });
+              } else {
+                // No link -> original behaviour: clicking the card copies the code.
+                card.addEventListener('click', function (event) {
+                  event.preventDefault();
+                  copyOffcode(card);
+                });
+              }
+            });
+          });
+        </script>
+
+        {%- comment -%}
+          ----------------------------------------------------------------------------------------------------------------
+          BUY BUTTONS
+          ----------------------------------------------------------------------------------------------------------------
+        {%- endcomment -%}
+      {%- when 'buy_buttons' -%}
+        {%- if request.page_type != 'password' -%}
+          {%- assign recipient_feature_active = false -%}
+
+          {%- if product.gift_card? and block.settings.show_gift_card_recipient -%}
+            {%- assign recipient_feature_active = true -%}
+          {%- endif -%}
+
+          <div
+            data-block-type="buy-buttons"
+            data-block-id="{{ block.id }}"
+            class="product-form__buy-buttons"
+            {{ block.shopify_attributes }}
+          >
+            {%- form 'product', product, is: 'product-form', id: product_form_id -%}
+              {%- if recipient_feature_active -%}
+                <gift-card-recipient class="gift-card-recipient">
+                  <div class="input input--checkbox">
+                    <div class="checkbox-container">
+                      <input
+                        type="checkbox"
+                        class="checkbox"
+                        name="properties[__shopify_send_gift_card_to_recipient]"
+                        id="product-{{ section.id }}-{{ product.id }}-send-gift-card-to-recipient"
+                      >
+                      <label
+                        for="product-{{ section.id }}-{{ product.id }}-send-gift-card-to-recipient"
+                        class="text--subdued"
+                      >
+                        {{- 'gift_card.recipient.checkbox' | t -}}
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="gift-card-recipient__fields js:hidden">
+                    <div class="input">
+                      <input
+                        id="product-{{ section.id }}-{{ product.id }}-recipient-email"
+                        type="email"
+                        class="input__field input__field--text"
+                        name="properties[Recipient email]"
+                        required
+                        value="{{ form.email }}"
+                      >
+                      <label for="product-{{ section.id }}-{{ product.id }}-recipient-email" class="input__label">
+                        {{- 'gift_card.recipient.email_label' | t -}}
+                      </label>
+                    </div>
+
+                    <div class="input">
+                      <input
+                        id="product-{{ section.id }}-{{ product.id }}-recipient-name"
+                        type="text"
+                        class="input__field input__field--text"
+                        name="properties[Recipient name]"
+                        value="{{ form.name }}"
+                      >
+                      <label for="product-{{ section.id }}-{{ product.id }}-recipient-name" class="input__label">
+                        {{- 'gift_card.recipient.name_label' | t -}}
+                      </label>
+                    </div>
+
+                    <div class="input">
+                      <input type="hidden" name="properties[__shopify_offset]" value="" disabled>
+                      <input
+                        id="product-{{ section.id }}-{{ product.id }}-send-on"
+                        type="date"
+                        class="input__field input__field--text"
+                        pattern="\d{4}-\d{2}-\d{2}"
+                        name="properties[Send on]"
+                        value="{{ form.send_on }}"
+                      >
+                      <label for="product-{{ section.id }}-{{ product.id }}-send-on" class="input__label">
+                        {{- 'gift_card.recipient.send_on_label' | t -}}
+                      </label>
+                    </div>
+
+                    <div class="input">
+                      <textarea
+                        id="product-{{ section.id }}-{{ product.id }}-recipient-message"
+                        rows="4"
+                        class="input__field input__field--textarea"
+                        name="properties[Message]"
+                      >{{ form.message }}</textarea>
+                      <label for="product-{{ section.id }}-{{ product.id }}-recipient-message" class="input__label">
+                        {{- 'gift_card.recipient.message_label' | t -}}
+                      </label>
+                    </div>
+                  </div>
+                </gift-card-recipient>
+              {%- endif -%}
+
+              <input type="hidden" disabled name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+              <product-payment-container
+                {% if update_url %}
+                  id="MainPaymentContainer"
+                {% endif %}
+                class="product-form__payment-container ancsticky"
+                {{ block.shopify_attributes }}
+              >
+                {% if block.settings.custom-offers != blank %}
+                 <div class="offer-custom-block">
+                   <div class="carousel block">
+                    <div class="slider">
+                      <div class="slider-container">
+                           {% assign custom_offers = block.settings.custom-offers | split: ',' %}
+                        <div class="slider__grid grid">
+                          {% for offer in custom_offers %}
+                            <span class="slider_custom_item">{{ offer | strip }}</span>
+                          {% endfor %}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                 </div>
+                {% endif %}
+                
+                {% render "product-offer-bar" %}
+                
+                <div class="payment__container">
+                  <div class="stcnew">
+                    <img src="{{ product.featured_image | image_url }}">
+                    <div class="deskinfo">
+                      <h3>{{ product.title }}</h3>
+                      <div class="priceandvariant">
+                        
+                        
+                          <div class="stcprice">{{ product.selected_or_first_available_variant.price | money }}</div>
+                           - 
+
+                        <p class="stcvar">{{ product.selected_or_first_available_variant.title }}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    id="AddToCart"
+                    type="submit"
+                    is="loader-button"
+                    {% unless block.settings.show_payment_button and template.suffix != 'quick-buy-popover' %}
+                      data-use-primary
+                    {% endunless %}
+                    data-product-add-to-cart-button
+                    data-button-content="{% if product.template_suffix == 'pre-order' %}{{ 'product.form.pre_order' | t | escape }}{% else %}{{ 'product.form.add_to_cart' | t | escape }}{% endif %}"
+                    class="product-form__add-button button {% unless product.selected_or_first_available_variant.available %}button--ternary{% else %}{% if block.settings.show_payment_button and template.suffix != 'quick-buy-popover' %}button--secondary{% else %}button--primary{% endif %}{% endunless %} button--full"
+                    {% unless product.selected_or_first_available_variant.available %}
+                      disabled
+                    {% endunless %}
+                  >
+                    {%- if product.selected_or_first_available_variant == null -%}
+                      {{- 'product.form.unavailable' | t -}}
+                    {%- elsif product.selected_or_first_available_variant.available -%}
+                      {%- if product.template_suffix == 'pre-order' -%}
+                        {{- 'product.form.pre_order' | t -}}
+                      {%- else -%}
+                        {{- 'product.form.add_to_cart' | t -}}
+                      {%- endif -%}
+                    {%- else -%}
+                      {{- 'product.form.sold_out' | t -}}
+                    {%- endif -%}
+                  </button>
+                  {%- if section.settings.show_quantity_selector -%}
+                    {%- if request.page_type != 'password' and product.selected_or_first_available_variant.available -%}
+                      <div class="product-form__quantity" {{ block.shopify_attributes }}>
+                        <span class="product-form__quantity-label visually-hidden">
+                          {{- 'product.form.quantity' | t }}:</span
+                        >
+
+                        <quantity-selector class="quantity-selector">
+                          <button type="button" class="quantity-selector__button">
+                            <span class="visually-hidden">{{ 'cart.general.decrease_quantity' | t }}</span>
+                            {%- render 'icon' with 'minus-custom' -%}
+                          </button>
+
+                          <input
+                            type="text"
+                            form="{{ product_form_id }}"
+                            is="input-number"
+                            class="quantity-selector__input"
+                            readonly
+                            inputmode="numeric"
+                            name="quantity"
+                            autocomplete="off"
+                            value="1"
+                            size="2"
+                            aria-label="{{ 'product.form.quantity' | t | escape }}"
+                          >
+
+                          <button type="button" class="quantity-selector__button">
+                            <span class="visually-hidden">{{ 'cart.general.increase_quantity' | t }}</span>
+                            {%- render 'icon' with 'plus-custom' -%}
+                          </button>
+                        </quantity-selector>
+                      </div>
+                    {%- endif -%}
+                  {%- endif -%}
+                </div>
+
+                {%- if block.settings.show_payment_button
+                  and recipient_feature_active == false
+                  and template.suffix != 'quick-buy-popover'
+                -%}
+                  {{ form | payment_button }}
+
+                  {%- unless product.selected_or_first_available_variant.available -%}
+                    <style>
+                      #shopify-section-{{ section.id }} .shopify-payment-button {
+                        display: none;
+                      }
+                    </style>
+                  {%- endunless -%}
+                {%- endif -%}
+              </product-payment-container>
+            {%- endform -%}
+          </div>
+        {%- endif -%}
+
+        {%- if context != 'quick-buy' -%}
+          <store-pickup
+            data-block-type="pickup-availability"
+            data-block-id="{{ block.id }}"
+            class="product-form__store-availability-container"
+          >
+            {%- render 'store-availability', product_variant: product.selected_or_first_available_variant -%}
+          </store-pickup>
+        {%- endif -%}
+        {% when 'product_usp' %}
+ {% if product.metafields.custom.short_heading != blank %}
+          <p class="shortdes">{{ product.metafields.custom.short_heading }}</p>
+        {% endif %}
+        <div class="product-usp-icons">
+          {% style %}
+                                        .product-usp-icons>div {
+                              text-align: center;
+                          }
+                          .product-usp-icons>div>p{
+                              text-align: center;
+                              color: rgba(23, 96, 10, 1);
+                              text-transform: uppercase;
+                              font-size: 14px;
+                              line-height: 1.2;    margin-top: 12px;
+                              max-width: 125px;
+                              margin: auto;
+                              margin-top:12px;
+                          }
+                          .product-usp-icons img {
+                              width: auto !important;
+                              height: auto !important;
+                          }
+                          
+                          @media(max-width:1600px){
+                          .product-usp-icons img {
+                              width: {{block.settings.desk_image_width}}px !important;
+                          }
+                          }
+                          @media(max-width:1300px){
+                          .product-usp-icons img {
+                              width: {{block.settings.tab_image_width}}px !important;
+                          }
+                          .product-usp-icons>div>p{
+                          font-size: 12px;margin-top: 7px;
+                          }
+                          }
+                          @media (max-width: 768px) {
+                            .product-usp-icons img {
+                              width: {{block.settings.mob_image_width}}px !important;
+                          }
+                              .product-usp-icons>div>p {
+                                  font-size: 10px;margin-top: 2px;
+                              }
+                              .product-usp-icons>div{
+                                min-width:unset;
+                                max-width: unset;
+                              }
+                             
+                          }
+                          @media (max-width: 400px) {
+.product-usp-icons img {
+                              width: {{block.settings.s_mob_image_width}}px !important;
+                          }
+                          }
+          {% endstyle %}
+
+          {% for icon in product.metafields.custom.product_trademark_images.value -%}
+            
+            {% if icon %}
+              <div>
+                <img src="{{ icon | image_url }}" alt="{{product.metafields.custom.product_trademark_titles.value[forloop.index0]}}"
+                >
+                  {% if product.metafields.custom.product_trademark_titles.value[forloop.index0] != blank %}
+                <p>{{ product.metafields.custom.product_trademark_titles.value[forloop.index0] }}</p>
+                  {% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+{% when 'trust_icons' %}
+        {% style %}
+                                        .atcf {
+                                          font-size: 15px;
+                                          display: flex;
+                                          align-items: start;
+                                          justify-content: space-around;
+                                          gap: 14px;
+                                          text-align: center;
+                                          line-height: 1.1;
+                                          color: #493634;
+          margin-top: -25px;
+                                      }
+                                    .atcf .atcf-c-img {
+                              height: auto;
+                              width: 100px;
+                              display: flex;
+                              align-items: end;
+                              justify-content: center;
+                              margin: auto;
+                              margin-bottom: -10px;
+                          }
+                          .atcf-c p{
+                            margin:0;
+                          }
+                                       .atcf .atcf-c-img svg{
+                                        max-width: 100%;
+                                        height: auto;
+                                        max-height: 100%;
+                                      }
+                                      .atcf-c {
+                    flex: 1;
+                }
+                                      @media(max-width:768px){
+
+                                        .atcf .atcf-c-img {
+                              width: 70px;
+                                      }
+                                      .atcf {
+                              font-size: 9px;
+                                          justify-content: space-between;
+                              text-transform: uppercase;
+          margin-top: -25px;
+          
+                                      }
+                                      }
+        {% endstyle %}
+        <div class="atcf">
+          {% if block.settings.c1t != blank and block.settings.c1img != blank %}
+            <div class="atcf-c">
+              <div class="atcf-c-img">
+                <img src="{{ block.settings.c1img | image_url:width:500 }}">
+              </div>
+              <p>{{ block.settings.c1t }}</p>
+            </div>
+          {% endif %}
+          {% if block.settings.c2t != blank and block.settings.c2img != blank %}
+            <div class="atcf-c">
+              <div class="atcf-c-img">
+                <img src="{{ block.settings.c2img | image_url:width:500 }}">
+              </div>
+              <p>{{ block.settings.c2t }}</p>
+            </div>
+          {% endif %}
+          {% if block.settings.c3t != blank and block.settings.c3img != blank %}
+            <div class="atcf-c">
+              <div class="atcf-c-img">
+                <img src="{{ block.settings.c3img | image_url:width:500 }}">
+              </div>
+              <p>{{ block.settings.c3t }}</p>
+            </div>
+          {% endif %}
+          {% if block.settings.c4t != blank and block.settings.c4img != blank %}
+            <div class="atcf-c">
+              <div class="atcf-c-img">
+                <img src="{{ block.settings.c4img | image_url:width:500 }}">
+              </div>
+              <p>{{ block.settings.c4t }}</p>
+            </div>
+          {% endif %}
+        </div>
+      {%- when 'viewers' -%}
+        {%- render 'product-viewers', block: block, product: product -%}
+
+      {% when 'special_offer' %}
+        {% liquid
+          assign offers = block.settings.offer | strip | split: ','
+        %}
+        {% if localization.country.iso_code == "IN" %}
+          {% if offers.size > 0 %}
+            <div class="product-offers--wrapper">
+              <div class="product-offers--title">{{block.settings.offer_heading}}</div>
+              <div class="product-offers-container">
+                {% for offer in offers %}
+                  <a {% if forloop.index == 1 %}href="http://onelink.to/xdpk7w" target="_blank" {% endif %} class="product-offer__link">
+                    <div class="product-offer" tabindex="0" data-code="{{ offer |  split: "$" |  first }}">
+                      <div class="product-offer--code">{{ offer | split: '$' | first }}</div>
+                      <div class="product-offer--message">{{ offer | split: '$' | last }}</div>
+                      {% unless forloop.index != 1 %}<span class="product-offer--copy-message">code copied</span>{% endunless %}
+                    </div>
+                  </a>
+                {% endfor %}
+              </div>
+              <div class="product-offer--call-out">*Offers can be applied at checkout.</div>
+            </div>
+          {% endif %}
+        {% endif %}
+        <script>
+          window.addEventListener('load', (event) => {
+            let offers = document.querySelectorAll('.product-offer');
+            offers.forEach((offer) =>
+              offer.addEventListener('click', () => {
+                navigator.clipboard.writeText(offer.dataset.code);
+              })
+            );
+          });
+        </script>
+    {%- endcase -%}
+  {%- endfor -%}
+
+  {%- comment -%}
+    IMPLEMENTATION NOTE: under rare circumstances, merchant may want to show selectors but hide the add to cart button. This
+    is however problematic as elements changed based on this. So if we detect there is no buy buttons block, we add an empty one
+  {%- endcomment -%}
+
+  {%- assign buy_buttons_block = section.blocks | where: 'type', 'buy_buttons' | first -%}
+  
+  {%- if buy_buttons_block == blank -%}
+    {%- form 'product', product, is: 'product-form', id: product_form_id -%}
+      <input type="hidden" disabled name="id" value="{{ product.selected_or_first_available_variant.id }}">
+    {%- endform -%}
+  {%- endif -%}
+</div>
+
+{%- comment -%}
+  IMPLEMENTATION NOTE: if during the iteration of the options we have found an option matching a size chart, we add it here
+{%- endcomment -%}
+
+{%- if found_size_option and size_chart_page != blank -%}
+  {%- comment -%}Drawer is for tablet and desktop{%- endcomment -%}
+  <drawer-content
+    id="product-{{ section.id }}-{{ product.id }}-size-chart-drawer"
+    class="drawer drawer--large hidden-phone"
+  >
+    <span class="drawer__overlay"></span>
+
+    <header class="drawer__header">
+      <p class="drawer__title heading h6">{{ size_chart_page.title }}</p>
+
+      <button
+        type="button"
+        class="drawer__close-button tap-area"
+        data-action="close"
+        title="{{ 'general.accessibility.close' | t | escape }}"
+      >
+        {%- render 'icon' with 'close' -%}
+      </button>
+    </header>
+
+    <div class="drawer__content drawer__content--padded-start">
+      <div class="rte">
+        {{- size_chart_page.content -}}
+      </div>
+    </div>
+  </drawer-content>
+
+  {%- comment -%}Popover is for mobile{%- endcomment -%}
+  <popover-content id="product-{{ section.id }}-{{ product.id }}-size-chart-popover" class="popover hidden-lap-and-up">
+    <span class="popover__overlay"></span>
+
+    <header class="popover__header">
+      <p class="popover__title heading h6">{{ size_chart_page.title }}</p>
+
+      <button
+        type="button"
+        class="popover__close-button tap-area tap-area--large"
+        data-action="close"
+        title="{{ 'general.accessibility.close' | t | escape }}"
+      >
+        {%- render 'icon' with 'close' -%}
+      </button>
+    </header>
+
+    <div class="popover__content">
+      <div class="rte">
+        {{- size_chart_page.content -}}
+      </div>
+    </div>
+  </popover-content>
+{%- endif -%}
+ 
+
+<style>
+  .mothersdaycoupan {
+    display: FLEX; 
+    align-items: center;
+}
+  .coupancodemothersday p {
+    flex-grow: 1;
+    font-size: 14px;
+    line-height: 15px;
+    margin: 0 0 0 14px;
+    width: fit-content;
+    text-decoration: underline;
+}
+.coupancodemothersday {
+    border: 2px solid #CBC7C7;
+    border-radius: 4px;
+    padding: 18px 16px;
+}
+  .tooltiptext {
+    visibility: hidden;
+    width: 120px;
+    background-color: #555;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px;
+    position: absolute;
+    z-index: 1;
+  }
+
+  .tooltiptext::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #555 transparent transparent transparent;
+  }
+
+  #copycoupon:hover + #myTooltip {
+    visibility: visible;
+  }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.8/clipboard.min.js"></script>
+<script>
+  var clipboard = new ClipboardJS('#copycoupon', {
+    text: function() {
+      return $('#discountcode').text();
+    }
+  });
+  clipboard.on('success', function(e) {
+    var tooltip = document.getElementById("myTooltip");
+    tooltip.innerHTML = "Copied!";
+    setTimeout(function(){ tooltip.innerHTML = "Copy to clipboard"; }, 2000);
+    e.clearSelection();
+  });
+
+
+// Function to get the user's country based on IP address
+function getUserCountry() {
+return new Promise((resolve, reject) => {
+// Fetching user's IP address
+fetch('https://ipinfo.io?token=afca9f6023116d')
+      .then((response) => response.json())
+      .then((data) => {      
+        const userIP = data.ip;
+        // Fetching user's country based on IP
+        fetch(`https://ipapi.co/${userIP}/json/`)
+          .then((response) => response.json())
+          .then((data) => {
+            resolve(data.country_name);// Resolving with user's country name
+          })
+          .catch((error) => {
+            console.error('Error fetching user country:', error);
+            reject(null);// Rejecting with null in case of an error
+          });
+      })
+      .catch((error) => {
+        console.error('Error fetching user IP:', error);
+        reject(null);// Rejecting with null in case of an error
+      });
+  });
+}
+getUserCountry();
+   
+
+// Fetches the user's country and displays shipping info if in the United States
+async function displayShippingInfo() {
+  try {
+    const userCountry = await getUserCountry();
+    if (userCountry === 'United States') {
+      const shipmentWrapper = document.querySelector('.shipment_wrapper');   
+      const pincodeChecker = document.querySelector('.clickpost-edd__container');
+      pincodeChecker.closest('.shopify-block');
+      pincodeChecker.style.display= 'none';     
+      if (shipmentWrapper) {       
+        shipmentWrapper.style.display = 'block';
+        const shipDaysTextElement = document.getElementById('shipDaysText');       
+        const directCheckout = {{ product.metafields.custom.direct_checkout | json }};
+        if (directCheckout) {
+          shipDaysTextElement.textContent = 'Ships after 20th October';
+        } else {
+          shipDaysTextElement.textContent = '{{ block.settings.ship_days }}';
+        }
+      }
+    }
+  } catch (error) {
+    console.error('Error displaying shipping info:', error);
+  }
+}
+document.addEventListener('DOMContentLoaded', () => {
+  displayShippingInfo();
+});    
+  {% if template contains 'khapli' %}
+  document.querySelectorAll('.combo-box__option-item').forEach(item => {
+    item.addEventListener('click', function() {
+      
+        let sw = this.closest('.select-wrapper');
+        if(sw){
+          sw.querySelector('.select__selected-value').innerText = this.innerText;
+        }
+        let productInfo = this.closest('.product__info');
+        if (productInfo) {
+          let idd = this.getAttribute('vid');
+           let names = productInfo.querySelectorAll('[name="id"]');
+names.forEach(name => {
+    name.setAttribute('value', idd);
+});
+          
+            let priceElement = productInfo.querySelector('span.price.price--large');
+            if (priceElement) {
+                let newPrice = this.getAttribute('pp');
+                if (newPrice) {
+                    priceElement.innerText = newPrice;
+                }
+            }
+          
+        }
+    });
+});
+
+    document.querySelectorAll('.quantity-selector__button').forEach(button => {
+    button.addEventListener('click', function () {
+        var aaa = this;
+      setTimeout(function() {  
+        let inputField = aaa.closest('.quantity-selector').querySelector('.quantity-selector__input'); 
+        dddd =inputField.value;
+   document.querySelectorAll('.product__info form').forEach(form => {
+    // Check if the input already exists to avoid duplicates
+    if (!form.querySelector('input[name="quantity"]')) {
+        // Create the input element
+        let quantityInput = document.createElement('input');
+        quantityInput.setAttribute('type', 'hidden');
+        quantityInput.setAttribute('name', 'quantity');
+        quantityInput.setAttribute('aria-label', 'Quantity');
+        quantityInput.setAttribute('value', dddd);
+
+        // Find the associated quantity selector input
+        let quantitySelectorInput = form.querySelector('.quantity-selector__input');
+
+        if (quantitySelectorInput) {
+            // Set initial value from the quantity selector input
+            quantityInput.setAttribute('value', quantitySelectorInput.value);
+
+            // Update the attribute when the quantity selector input changes
+            quantitySelectorInput.addEventListener('input', function () {
+                quantityInput.setAttribute('value', dddd);
+            });
+        }
+
+        // Append the input field at the end of the form
+        form.appendChild(quantityInput);
+    }else{
+      form.querySelector('input[name="quantity"]').setAttribute('value', dddd);
+    }
+});
+
+
+}, 1000);
+        
+    });
+});
+    {% endif %}
+</script>

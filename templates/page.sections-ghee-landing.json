@@ -1,0 +1,811 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "9072bc33-e067-4a6f-9daf-6ca3bdb1520d": {
+      "type": "slideshow",
+      "blocks": {
+        "template--16119801151650__9072bc33-e067-4a6f-9daf-6ca3bdb1520d-1679034678be10edba-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Our_Philsophy_Image_1_599c7431-92e5-4005-bc46-1919b4f6044a.png",
+            "mobile_image": "shopify://shop_images/Our_Philosophy_Mobile_1_1.png",
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "LITTLE SOMETHING ABOUT US",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 56
+          }
+        },
+        "template--16119801151650__9072bc33-e067-4a6f-9daf-6ca3bdb1520d-1679034678be10edba-1": {
+          "type": "image",
+          "settings": {
+            "text_position": "middle_center",
+            "subheading": "Tell your story",
+            "title": "Slide 2",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "template--16119801151650__9072bc33-e067-4a6f-9daf-6ca3bdb1520d-1679034678be10edba-0",
+        "template--16119801151650__9072bc33-e067-4a6f-9daf-6ca3bdb1520d-1679034678be10edba-1"
+      ],
+      "settings": {
+        "section_height": "auto",
+        "transition_type": "sweep",
+        "autoplay": true,
+        "cycle_speed": 5,
+        "background": "rgba(0,0,0,0)"
+      }
+    },
+    "26f0048f-b5af-4609-bf20-de171288b9fd": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "ca235c5d-a019-45fa-aaa6-40353a9be57a": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16023973462178__ca235c5d-a019-45fa-aaa6-40353a9be57a-1669195081e26c7a3f-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "tab_label": "",
+            "subheading": "",
+            "title": "",
+            "content": "<p><a href=\"https://youtu.be/lTqnVXtgtmQ\" target=\"_blank\" title=\"https://youtu.be/lTqnVXtgtmQ\"><strong>In this video</strong></a><strong>, you will find detailed answers to the following frequently asked questions,</strong></p><p>1. How is Cultured Ghee different or superior when compared to direct-cream ghee?</p><p>2. What is the significance of the breed 'Gir' and ghee derived from their milk?</p><p>3. What is 'Brahma Muhurta' Ghee?</p><p>4. What is the texture of the TBOF Ghee?</p>",
+            "button_text": "Watch Now",
+            "button_link": "https://youtu.be/lTqnVXtgtmQ",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16023973462178__ca235c5d-a019-45fa-aaa6-40353a9be57a-1669195081e26c7a3f-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "98177d32-9bbc-4d28-8117-ba54b5adfecd": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16023973462178__98177d32-9bbc-4d28-8117-ba54b5adfecd-16691951514f6844ce-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "tab_label": "",
+            "subheading": "",
+            "title": "A2 CULTURED GHEE",
+            "content": "<p><em>From the milk of the native breedGir Cow.</em></p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16023973462178__98177d32-9bbc-4d28-8117-ba54b5adfecd-16691951514f6844ce-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "349d6c05-8f34-409e-a4a1-21080168706d": {
+      "type": "custom-html",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "html": "<p>The TBOF Desi Ghee is Bhodani (our village) for you in a bottle! It has nuance. It has character, a retro personality of its own.Here is a food that was born during the time of sages in our country, and in that age it owned sacred corners in kitchens and 'vaidyashaalas' and was exalted to a glorious position among the 'Pancha-amruts'. Several thousand years have gone by and it's so fascinating that the sages and rishis of yore called Ghee the very 'elixir of life' (producing Ojas - reinforcing immunity and awareness)</p>\n\n<h2 class=\"section__header\">AT TBOF, WE FOLLOW THE TRADITIONAL AND ANCIENT PRACTICES THAT OUR ANCESTORS FOLLOWED</h2>",
+        "add_vertical_spacing": true,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "29ec7cc2-891d-4b3a-bf69-f9d5742a36f5": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "70188b52-c426-4f4b-8ff7-7161c94dd63c": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "subheading": "",
+        "title": "Image with text overlay",
+        "content": "",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "bottom_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "623dee8e-8120-4b93-b515-260d286974e0": {
+      "type": "multi-column",
+      "blocks": {
+        "template--16023973462178__623dee8e-8120-4b93-b515-260d286974e0-1669195261c3744b27-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/placeholder-images-collection-1_large_c5b2088e-3f63-447c-9bfa-1c408b3f2055.webp",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16023973462178__623dee8e-8120-4b93-b515-260d286974e0-1669195261c3744b27-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/placeholder-images-image_large_05f4d289-9725-4116-b5f7-b5e5d6c6bbcb.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16023973462178__623dee8e-8120-4b93-b515-260d286974e0-1669195261c3744b27-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/placeholder-images-collection-1_large_07460370-542f-45fd-bbc4-74be902af56c.webp",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "template--16023973462178__623dee8e-8120-4b93-b515-260d286974e0-1669195261c3744b27-0",
+        "template--16023973462178__623dee8e-8120-4b93-b515-260d286974e0-1669195261c3744b27-1",
+        "template--16023973462178__623dee8e-8120-4b93-b515-260d286974e0-1669195261c3744b27-2"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "mobile_reverse": false,
+        "stack_items": false,
+        "content_small": false,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "medium",
+        "desktop_item_size": "large",
+        "spacing": "tight",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "a524b86f-ecde-47e1-bfc3-0dde1624915b": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "066fd508-5d97-41e3-b44c-633fea2f9523": {
+      "type": "logo-list",
+      "blocks": {
+        "template--16023973462178__066fd508-5d97-41e3-b44c-633fea2f9523-1669195417fef952b8-0": {
+          "type": "logo",
+          "settings": {
+            "link": ""
+          }
+        },
+        "template--16023973462178__066fd508-5d97-41e3-b44c-633fea2f9523-1669195417fef952b8-1": {
+          "type": "logo",
+          "settings": {
+            "link": ""
+          }
+        },
+        "template--16023973462178__066fd508-5d97-41e3-b44c-633fea2f9523-1669195417fef952b8-2": {
+          "type": "logo",
+          "settings": {
+            "link": ""
+          }
+        },
+        "template--16023973462178__066fd508-5d97-41e3-b44c-633fea2f9523-1669195417fef952b8-3": {
+          "type": "logo",
+          "settings": {
+            "link": ""
+          }
+        },
+        "template--16023973462178__066fd508-5d97-41e3-b44c-633fea2f9523-1669195417fef952b8-4": {
+          "type": "logo",
+          "settings": {
+            "link": ""
+          }
+        },
+        "template--16023973462178__066fd508-5d97-41e3-b44c-633fea2f9523-1669195417fef952b8-5": {
+          "type": "logo",
+          "settings": {
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16023973462178__066fd508-5d97-41e3-b44c-633fea2f9523-1669195417fef952b8-0",
+        "template--16023973462178__066fd508-5d97-41e3-b44c-633fea2f9523-1669195417fef952b8-1",
+        "template--16023973462178__066fd508-5d97-41e3-b44c-633fea2f9523-1669195417fef952b8-2",
+        "template--16023973462178__066fd508-5d97-41e3-b44c-633fea2f9523-1669195417fef952b8-3",
+        "template--16023973462178__066fd508-5d97-41e3-b44c-633fea2f9523-1669195417fef952b8-4",
+        "template--16023973462178__066fd508-5d97-41e3-b44c-633fea2f9523-1669195417fef952b8-5"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "margin_top": 0,
+        "subheading": "",
+        "title": "Brands",
+        "button_text": "",
+        "button_link": "",
+        "stack_logos": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)",
+        "logo_background": "rgba(0,0,0,0)"
+      }
+    },
+    "94804feb-a7e0-4e3a-ac59-b6dd4d80db91": {
+      "type": "video",
+      "settings": {
+        "subheading": "OUR COWS ARE OUR TRUE WEALTH. WE PRACTICE DESI-COW BASED REGENERATIVE FARMING.",
+        "title": "FREELY GRAZED NATIVE BREED GIR COWS",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "background_type": "full_width",
+        "video_size": "auto",
+        "autoplay": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "e3f6a675-1b0b-4b5d-a41f-5fd7dac1592e": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16023973462178__e3f6a675-1b0b-4b5d-a41f-5fd7dac1592e-166919522379c8a6b3-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "tab_label": "",
+            "subheading": "",
+            "title": "",
+            "content": "<p><strong>We are 4th Gen Indian Farmers. Not a single drop of milk is outsourced.</strong></p><p><strong>No artificial insemination is carried out.</strong></p><p><strong>Our cows are hand milked; pasture fed and raised with love.</strong></p><p><strong>Calves are always fed before milking. 2 udders for the calf and 2 for the farmer!</strong></p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16023973462178__e3f6a675-1b0b-4b5d-a41f-5fd7dac1592e-166919522379c8a6b3-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "a3cb65d6-9c17-41a5-b73a-16452b980343": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "ebf267e8-c734-437d-b916-13925ed0ff27": {
+      "type": "testimonials",
+      "blocks": {
+        "template--16023973462178__ebf267e8-c734-437d-b916-13925ed0ff27-1669195517b384ca78-0": {
+          "type": "testimonial",
+          "settings": {
+            "icon": "5-stars",
+            "content": "<p>Write some content about what they are saying about your store.</p>",
+            "author": "John S.",
+            "author_info": "Los Angeles, CA"
+          }
+        },
+        "template--16023973462178__ebf267e8-c734-437d-b916-13925ed0ff27-1669195517b384ca78-1": {
+          "type": "testimonial",
+          "settings": {
+            "icon": "5-stars",
+            "content": "<p>Write some content about what they are saying about your store.</p>",
+            "author": "John S.",
+            "author_info": "Los Angeles, CA"
+          }
+        },
+        "template--16023973462178__ebf267e8-c734-437d-b916-13925ed0ff27-1669195517b384ca78-2": {
+          "type": "testimonial",
+          "settings": {
+            "icon": "5-stars",
+            "content": "<p>Write some content about what they are saying about your store.</p>",
+            "author": "John S.",
+            "author_info": "Los Angeles, CA"
+          }
+        },
+        "29e9741c-1057-4ff0-8470-a4d996cb91bd": {
+          "type": "testimonial",
+          "settings": {
+            "icon": "5-stars",
+            "content": "<p>Write some content about what they are saying about your store.</p>",
+            "author": "John S.",
+            "author_info": "Los Angeles, CA"
+          }
+        },
+        "438d4841-7537-40d1-8f18-7420c5d078b7": {
+          "type": "testimonial",
+          "settings": {
+            "icon": "5-stars",
+            "content": "<p>Write some content about what they are saying about your store.</p>",
+            "author": "John S.",
+            "author_info": "Los Angeles, CA"
+          }
+        }
+      },
+      "block_order": [
+        "template--16023973462178__ebf267e8-c734-437d-b916-13925ed0ff27-1669195517b384ca78-0",
+        "template--16023973462178__ebf267e8-c734-437d-b916-13925ed0ff27-1669195517b384ca78-1",
+        "template--16023973462178__ebf267e8-c734-437d-b916-13925ed0ff27-1669195517b384ca78-2",
+        "29e9741c-1057-4ff0-8470-a4d996cb91bd",
+        "438d4841-7537-40d1-8f18-7420c5d078b7"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "subheading": "",
+        "title": "",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "blackquote": false
+      }
+    },
+    "0f090b59-bdea-4e39-b317-5f288e88da4a": {
+      "type": "multi-column",
+      "blocks": {
+        "template--16023973462178__0f090b59-bdea-4e39-b317-5f288e88da4a-166919555476f3e8e3-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/placeholder-images-collection-1_large_c5b2088e-3f63-447c-9bfa-1c408b3f2055.webp",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "NAVTHANIYA KULAMBUREAD NOW",
+            "content": "",
+            "link_text": "read more",
+            "link_url": "shopify://blogs/farmers-kitaab/navaratriwithtbof-day-4-colour-orange-navathaniyam-kulambu-a-spicy-mixed-sprouts-gravy-from-tamil-nadu",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16023973462178__0f090b59-bdea-4e39-b317-5f288e88da4a-166919555476f3e8e3-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/placeholder-images-image_large_05f4d289-9725-4116-b5f7-b5e5d6c6bbcb.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "GHEE BAATH",
+            "content": "",
+            "link_text": "read more",
+            "link_url": "shopify://blogs/farmers-kitaab/navaratriwithtbof-day-4-colour-white-the-delicious-mishti-pulao-or-ghee-bhat-from-bengal",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16023973462178__0f090b59-bdea-4e39-b317-5f288e88da4a-166919555476f3e8e3-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/placeholder-images-collection-1_large_07460370-542f-45fd-bbc4-74be902af56c.webp",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "KHAPLI GULAB JAMUN",
+            "content": "",
+            "link_text": "read more",
+            "link_url": "https://youtu.be/PQ9zYDreil8",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "template--16023973462178__0f090b59-bdea-4e39-b317-5f288e88da4a-166919555476f3e8e3-0",
+        "template--16023973462178__0f090b59-bdea-4e39-b317-5f288e88da4a-166919555476f3e8e3-1",
+        "template--16023973462178__0f090b59-bdea-4e39-b317-5f288e88da4a-166919555476f3e8e3-2"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "mobile_reverse": false,
+        "stack_items": false,
+        "content_small": false,
+        "subheading": "",
+        "title": "#GHARLAAOGHEE - CURATED RECIPES",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "medium",
+        "desktop_item_size": "large",
+        "spacing": "tight",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "b26e58a7-c726-461b-829b-1628d7b21e79": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "",
+        "title": "SWAAD - BHARAT KA",
+        "content": "<p><a href=\"https://twobrothersfood.com/products/swaad-bharat-ka-recipe-book-of-14-traditional-indian-recipes-that-celebrate-ghee\" title=\"Swaad (Bharat Ka) - Recipe Book of 14 Traditional Indian Recipes Celebrating Ghee\">Recipe Book of 14 Traditional Indian Recipes Celebrating Ghee</a></p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "16e91ea5-384e-4003-a5f6-9c7bb6147065": {
+      "type": "multi-column",
+      "blocks": {
+        "template--16023973462178__16e91ea5-384e-4003-a5f6-9c7bb6147065-16691956356c22c795-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/placeholder-images-collection-1_large_c5b2088e-3f63-447c-9bfa-1c408b3f2055.webp",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16023973462178__16e91ea5-384e-4003-a5f6-9c7bb6147065-16691956356c22c795-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/placeholder-images-collection-1_large_07460370-542f-45fd-bbc4-74be902af56c.webp",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16023973462178__16e91ea5-384e-4003-a5f6-9c7bb6147065-16691956356c22c795-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/placeholder-images-collection-1_large_07460370-542f-45fd-bbc4-74be902af56c.webp",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16023973462178__16e91ea5-384e-4003-a5f6-9c7bb6147065-16691956356c22c795-3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/placeholder-images-collection-1_large_07460370-542f-45fd-bbc4-74be902af56c.webp",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "template--16023973462178__16e91ea5-384e-4003-a5f6-9c7bb6147065-16691956356c22c795-0",
+        "template--16023973462178__16e91ea5-384e-4003-a5f6-9c7bb6147065-16691956356c22c795-1",
+        "template--16023973462178__16e91ea5-384e-4003-a5f6-9c7bb6147065-16691956356c22c795-2",
+        "template--16023973462178__16e91ea5-384e-4003-a5f6-9c7bb6147065-16691956356c22c795-3"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "mobile_reverse": false,
+        "stack_items": true,
+        "content_small": false,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "medium",
+        "desktop_item_size": "large",
+        "spacing": "tight",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "106ad887-2473-4638-8640-68d4c982ab72": {
+      "type": "multi-column",
+      "blocks": {
+        "template--16023973462178__106ad887-2473-4638-8640-68d4c982ab72-1669268387574af5e9-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/placeholder-images-collection-1_large_07460370-542f-45fd-bbc4-74be902af56c.webp",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "THE SCIENCE BEHIND GRANULATION",
+            "content": "",
+            "link_text": "Read More",
+            "link_url": "shopify://blogs/farmers-kitaab/natural-texture-of-ghee-the-science-behind-granulation",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16023973462178__106ad887-2473-4638-8640-68d4c982ab72-1669268387574af5e9-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/placeholder-images-collection-1_large_c5b2088e-3f63-447c-9bfa-1c408b3f2055.webp",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "A LOVE WE CALL 'GHEE'",
+            "content": "",
+            "link_text": "READ MORE",
+            "link_url": "shopify://blogs/farmers-kitaab/for-the-glorious-love-of-ghee",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16023973462178__106ad887-2473-4638-8640-68d4c982ab72-1669268387574af5e9-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/placeholder-images-collection-1_large_c5b2088e-3f63-447c-9bfa-1c408b3f2055.webp",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "GHEE, A MUST FOR BABIES AND TODDLERS!",
+            "content": "",
+            "link_text": "READ MORE",
+            "link_url": "shopify://blogs/farmers-kitaab/ghee-a-must-for-babies-and-toddlers",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16023973462178__106ad887-2473-4638-8640-68d4c982ab72-1669268387574af5e9-3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/placeholder-images-collection-1_large_c5b2088e-3f63-447c-9bfa-1c408b3f2055.webp",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "WHY IS GHEE MADE DURING THE EVE OF THE FULL MOON CONSIDERED AUSPICIOUS?",
+            "content": "",
+            "link_text": "READ MORE",
+            "link_url": "shopify://blogs/farmers-kitaab/why-is-ghee-made-during-the-eve-of-the-full-moon-considered-auspicious",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "template--16023973462178__106ad887-2473-4638-8640-68d4c982ab72-1669268387574af5e9-0",
+        "template--16023973462178__106ad887-2473-4638-8640-68d4c982ab72-1669268387574af5e9-1",
+        "template--16023973462178__106ad887-2473-4638-8640-68d4c982ab72-1669268387574af5e9-2",
+        "template--16023973462178__106ad887-2473-4638-8640-68d4c982ab72-1669268387574af5e9-3"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "mobile_reverse": false,
+        "stack_items": true,
+        "content_small": false,
+        "subheading": "",
+        "title": "BLOGS",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "medium",
+        "desktop_item_size": "large",
+        "spacing": "tight",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "9072bc33-e067-4a6f-9daf-6ca3bdb1520d",
+    "26f0048f-b5af-4609-bf20-de171288b9fd",
+    "ca235c5d-a019-45fa-aaa6-40353a9be57a",
+    "98177d32-9bbc-4d28-8117-ba54b5adfecd",
+    "349d6c05-8f34-409e-a4a1-21080168706d",
+    "29ec7cc2-891d-4b3a-bf69-f9d5742a36f5",
+    "70188b52-c426-4f4b-8ff7-7161c94dd63c",
+    "623dee8e-8120-4b93-b515-260d286974e0",
+    "a524b86f-ecde-47e1-bfc3-0dde1624915b",
+    "066fd508-5d97-41e3-b44c-633fea2f9523",
+    "94804feb-a7e0-4e3a-ac59-b6dd4d80db91",
+    "e3f6a675-1b0b-4b5d-a41f-5fd7dac1592e",
+    "a3cb65d6-9c17-41a5-b73a-16452b980343",
+    "ebf267e8-c734-437d-b916-13925ed0ff27",
+    "0f090b59-bdea-4e39-b317-5f288e88da4a",
+    "b26e58a7-c726-461b-829b-1628d7b21e79",
+    "16e91ea5-384e-4003-a5f6-9c7bb6147065",
+    "106ad887-2473-4638-8640-68d4c982ab72"
+  ]
+}

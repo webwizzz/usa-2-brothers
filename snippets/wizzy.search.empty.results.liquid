@@ -1,0 +1,54 @@
+<div class="wizzy-search-empty-results-wrapper wizzy-suggestions">
+
+  <div class="wizzy-st-tabs" style="">
+      <span class="wizzy-st-single-tab products-tab st-active">
+          <span class="wizzy-products-img"></span> Products
+      </span> 
+      <span class="wizzy-st-single-tab blogs-tab">
+          <span class="wizzy-blogs-img"></span>Blogs
+      </span>
+  </div>
+
+
+  <div class="wizzy-blog-wrapper">
+     <div class="wizzy-blog-list">
+      </div>
+    <button id="load-more">Load More</button>
+  </div>
+  
+  <div class="wizzy-empty-result-wrapper"> 
+    [[#query]]
+        <div class="wizzy-empty-results-summary">
+            <p>You searched for <span class="wizzy-empty-searched-query">[[ query ]]</span></p>
+        </div>
+    [[/query]]
+    <div class="wizzy-empty-results-icon"></div>
+    <div class="wizzy-empty-results-content">
+        <h2>[[ title ]]</h2>
+
+        [[#query]]
+        <p>Please check the spelling or try searching for something else.</p>
+        [[/query]]
+
+        [[#lastRequestId]]
+        <p class="wizzy-req-ref-id">Ref ID: [[ lastRequestId ]]</p>
+        [[/lastRequestId]]
+    </div>
+    <div class="wizzy-search-wrapper">
+        <div class="wizzy-search-results-wrapper">
+            <div class="wizzy-search-results-container">    
+                <div class="wizzy-search-results">
+                    [[#subTitle]]
+                    <div class="wizzy-empty-results-title">[[subTitle]]</div>
+                    [[/subTitle]]
+                    <ul class="wizzy-search-results-list">
+                        [[#suggestions]]
+                        [[& html]]
+                        [[/suggestions]]
+                    </ul><!-- ending of wizzy-search-results-list -->
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+</div>

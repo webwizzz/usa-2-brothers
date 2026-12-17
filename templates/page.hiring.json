@@ -1,0 +1,439 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "881adc09-f49a-4571-bae4-739ff859df0c": {
+      "type": "image-with-text-overlay",
+      "custom_css": [
+        "@media (min-width: 720px) {h3 {font-size: 35px; line-height: 1; }}"
+      ],
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "medium",
+        "image": "shopify://shop_images/May_2021-20_1_70418fdc-2665-4ad5-b9bb-1355f773ccf8.jpg",
+        "mobile_image": "shopify://shop_images/May_2021-20_1_2.png",
+        "subheading": "",
+        "title": "We Are Hiring!",
+        "content": "",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 15
+      }
+    },
+    "c6cda5dd-4e34-4f82-be80-46d35291b57c": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Variation_7.png",
+        "mobile_image": "shopify://shop_images/Variation_7_Mobile.png",
+        "subheading": "WANT TO WORK WITH INDIA'S FAV ORGANIC FARM?",
+        "title": "",
+        "content": "<p><br/>Our Founding Farmers, Satyajit & Ajinkya are a constant source of inspiration to us all, over 100+ employees of Two Brothers Organic Farms & still going strong.<br/>We are looking for Co-workers who are passionate about soil, farming, food and working with a fast growing Agri-tech D2C Start-up.<br/>Thinking out of the box is passe, we are looking for gritty enthusiasts who are willing to break the box, to bring in a paradigm shift in the Organic Farming space in India!<br/>Checkout the profiles below and write to us if you see a fit in experience & enthusiasm;</p>",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#282828",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "dff4332d-a4f4-4891-afb0-c3955ecf797b": {
+      "type": "rich-text",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "WANT TO WORK WITH INDIA'S FAV ORGANIC FARM, THE TWO BROTHERS ORGANIC FARMS?",
+        "content": "<p>Our Farm Stories reach out to a Fanbase of more than 1 lakh loyal followers across the globe & platforms like Instagram, Youtube, Facebook & more.<br/>Our Farm-made & Handcrafted creations reach customers in 1000+ Cities and 50+ countries across the globe.<br/>Our Founding Farmers, Satyajit & Ajinkya are a constant source of inspiration to us all, over 100+ employees of Two Brothers Organic Farms & still going strong.<br/></p><p>We are looking for Co-workers who are passionate about soil, farming, food and working with a fast growing Agri-tech D2C Start-up.<br/>Thinking out of the box is passe, we are looking for gritty enthusiasts who are willing to break the box, to bring in a paradigm shift in the Organic Farming space in India!<br/>Checkout the profiles below and write to us if you see a fit in experience & enthusiasm;</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "52546382-9bab-4c2b-9a63-9ac9105cacfb": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "",
+        "title": "OPEN PROFILES",
+        "content": "",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "cd7f1687-3b65-4603-8dd3-ab65c0f84e1f": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "PERFORMANCE MARKETING AND CREATIVE AGENCY EXECUTIVE",
+        "title": "",
+        "content": "<p>We are seeking a highly skilled and dynamic individual to join our team as a Performance Marketing and Creative Agency Executive. In this role, you will be responsible for overseeing the operations, strategies, and performance of both our performance marketing agency and creative agency. You will play a critical role in driving business growth, optimizing marketing campaigns, and ensuring the successful execution of creative projects. The ideal candidate has a basic understanding of performance marketing and creative processes, possesses strong leadership skills, and is adept at managing teams and client relationships.</p><p>Know more about the profile, <a href=\"https://drive.google.com/file/d/12l4xkunDYPeIacyRoNj9WFFfjWt_nU59/view?usp=sharing\" target=\"_blank\" title=\"https://drive.google.com/file/d/12l4xkunDYPeIacyRoNj9WFFfjWt_nU59/view?usp=sharing\">Click.</a></p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "eab24c60-362b-4f0d-95f2-dceb9577104c": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "CUSTOMER RELATIONSHIP SPECIALIST",
+        "title": "",
+        "content": "<p>We are seeking a Customer Relationship Specialist to join our team and help us maintain and improve our relationships with our customers. The ideal candidate will be passionate about delivering exceptional customer service and will have excellent communication skills. They will be responsible for managing customer inquiries, resolving customer issues, and providing product and service recommendations to customers. This position requires the ability to work in a fast-paced environment, strong organizational skills,<br/>and attention to detail.</p><p>Know more about the profile, <a href=\"https://drive.google.com/file/d/1QXJRUJCwfc-Ss2x8jr3WOMEyo1yqG3JT/view?usp=sharing\" target=\"_blank\" title=\"https://drive.google.com/file/d/1QXJRUJCwfc-Ss2x8jr3WOMEyo1yqG3JT/view?usp=sharing\">Click.</a></p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "30730150-eb90-433d-b224-ae056723142d": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "SOCIAL MEDIA MANAGER",
+        "title": "",
+        "content": "<p>Responsible for promoting our YouTube videos on various social media platforms, engaging with the audience, and managing online communities. They should have strong social media skills, be adept at creating engaging posts, and<br/>know how to interact with viewers effectively.</p><p>Know more about the profile, <a href=\"https://drive.google.com/file/d/13ttYUjzbgzWiAXZGIwt8r_qJ3oY2KkLS/view?usp=sharing\" target=\"_blank\" title=\"https://drive.google.com/file/d/13ttYUjzbgzWiAXZGIwt8r_qJ3oY2KkLS/view?usp=sharing\">Click.</a></p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "9b159a77-1087-49f4-bf27-7ecd93f6ca73": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "D2C OPERATIONS SPECIALIST",
+        "title": "",
+        "content": "<p>As a D2C Operations Specialist, you will play a key role in managing and optimizing our direct-to-consumer operations, including sales channel management and fulfillment processes. You will work closely with cross-functional teams to ensure a seamless customer experience and operational efficiency.</p><p>Know more about the profile, <a href=\"https://drive.google.com/file/d/1TgEiCu8HhHAT_uZswcz07yAc985p_z73/view?usp=sharing\" target=\"_blank\" title=\"https://drive.google.com/file/d/1TgEiCu8HhHAT_uZswcz07yAc985p_z73/view?usp=sharing\">Click</a>.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "f61f982e-230c-407c-8ce7-2b35e4f1828e": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "DIGITAL DESIGNER AND PACKAGING DESIGNER",
+        "title": "",
+        "content": "<p>We are seeking a talented and creative individual to join our team as a Digital Designer and Packaging Designer. In this role, you will be responsible for creating visually appealing and<br/>engaging designs for various digital platforms, packaging materials, illustrations, and marketing collateral. You will work closely with the marketing and design teams to develop innovative design concepts that align with our brand identity and objectives. The ideal candidate should have a strong portfolio showcasing their proficiency in digital design, packaging design, illustration design, and marketing design.</p><p>Know more about the profile, <a href=\"https://drive.google.com/file/d/1o2LDCDVW2Mi6MIPJGkzNz1BpZE06pc_3/view?usp=sharing\" target=\"_blank\" title=\"https://drive.google.com/file/d/1o2LDCDVW2Mi6MIPJGkzNz1BpZE06pc_3/view?usp=sharing\">Click</a>.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "3a5a8a78-45f7-46de-b77a-1e3a595a7bdd": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "DIGITAL MARKETING ASSOCIATE",
+        "title": "",
+        "content": "<p>We are seeking a talented and enthusiastic individual to join our team as a Digital Marketing Associate. As a fresher, you will have the opportunity to contribute to our organization's digital marketing efforts by creating engaging content and executing effective campaigns on social media platforms. This role requires strong attention to detail, creativity, and a passion for digital marketing.</p><p></p><p>LET'S CATCH UP! Email your updated CV to <a href=\"mailto:hrpune@twobrothersindia.com\" target=\"_blank\">hrpune@twobrothersindia.com</a>and CC a copy to <a href=\"mailto:divya@twobrothersindia.com\" target=\"_blank\" title=\"mailto:divya@twobrothersindia.com\">divya@twobrothersindia.com</a></p><p>Know more about the profile, <a href=\"https://docs.google.com/document/d/1b27Fdist_B3MXWWGhUbQl2pGuaoqEqnhBcENM59lo7s/edit\" target=\"_blank\" title=\"https://docs.google.com/document/d/1b27Fdist_B3MXWWGhUbQl2pGuaoqEqnhBcENM59lo7s/edit\">Click</a></p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "302dbe03-d5c9-405f-937f-6f95810d7079": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "AVP FINANCE/ SENIOR FINANCE MANAGER",
+        "title": "",
+        "content": "<p>The AVP Finance Manager is responsible for overseeing financial operations, managing financial planning and analysis, and ensuring compliance with financial regulations and policies.</p><p>LETS CATCH UP! Email your updated CV to <a href=\"mailto:hrpune@twobrothersindia.com\" target=\"_blank\">hrpune@twobrothersindia.com</a></p><p>Know more about the profile, <a href=\"https://docs.google.com/document/d/17VMPtqkMsK3jsNsYM0eFnwyADPQihLe_oMZs6q8EOs0/edit\" target=\"_blank\" title=\"https://docs.google.com/document/d/17VMPtqkMsK3jsNsYM0eFnwyADPQihLe_oMZs6q8EOs0/edit\">Click</a></p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "034e7d78-259e-4b1b-988a-a9545667b58f": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "OPERATIONS HEAD",
+        "title": "",
+        "content": "<p>We are seeking a dynamic and experienced Operations Head to oversee and manage our company's operations department. As the Operations Head, you will be responsible for ensuring efficient and effective day-to-day operations, driving productivity, and delivering high-quality services to our customers. You will lead a team of professionals and work closely with other departments to optimize processes, enhance operational efficiency, and achieve organizational goals.</p><p>LETS CATCH UP! Email your updated CV to <a href=\"mailto:hrpune@twobrothersindia.com\" target=\"_blank\">hrpune@twobrothersindia.com</a></p><p></p><p>Know more about the profile, <a href=\"https://docs.google.com/document/d/1uyovV30C02CMX_kGlPojx6d7U6TT0BDDSLBxa6m6CEs/edit\" target=\"_blank\" title=\"https://docs.google.com/document/d/1uyovV30C02CMX_kGlPojx6d7U6TT0BDDSLBxa6m6CEs/edit\">Click</a></p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "0852e8ee-8945-48ba-87ee-2432272b3c7c": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "PURCHASE EXECUTIVE",
+        "title": "",
+        "content": "<p>A Purchase Executive is responsible for managing the procurement process within an organization. Their primary role is to identify and source the goods and services required by the company at the best possible prices and within specified timelines.</p><p>LETS CATCH UP! Email your updated CV to <a href=\"mailto:hrpune@twobrothersindia.com\" target=\"_blank\">hrpune@twobrothersindia.com</a>and CC a copy to <a href=\"mailto:bhargav@twobrothersindia.com\" target=\"_blank\" title=\"mailto:bhargav@twobrothersindia.com\">bhargav@twobrothersindia.com</a></p><p>Know more about the profile,<a href=\"https://docs.google.com/document/d/1Yzv1cMJ-BcjuaVEafs2uc0ok1vdYA-aEyql5N7dw91E/edit\" target=\"_blank\" title=\"https://docs.google.com/document/d/1Yzv1cMJ-BcjuaVEafs2uc0ok1vdYA-aEyql5N7dw91E/edit\">Click</a></p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "c24a2c3b-939c-496d-ab3f-dcc2f5cdaed1": {
+      "type": "rich-text",
+      "disabled": true,
+      "settings": {
+        "subheading": "PRODUCTION EXECUTIVE",
+        "title": "",
+        "content": "<p>We are looking for a skilled individual to work as a Production Executive with us. You will be working closely with the Production Supervisor to ensure the smooth functioning of the day-to-day activities. You will be responsible for performing the assigned tasks as per the procedures/guidelines and adhering to safety standards. </p><p>You should also coordinate with the Production Manager to prioritize and schedule work orders. Besides, you should also be able to undertake administrative duties such as preparing and maintaining accurate records of finished products. You will also be responsible for regularly checking the working condition of the machinery and equipment. </p><p>If you are hawk-eyed and have a strong technical background then we would love to meet you.</p><p>LETS CATCH UP! Email your updated CV to <a href=\"mailto:hrpune@twobrothersindia.com\" target=\"_blank\">hrpune@twobrothersindia.com</a>and CC a copy to <a href=\"mailto:parag@twobrothersindia.com\" target=\"_blank\" title=\"mailto:parag@twobrothersindia.com\">parag@twobrothersindia.com</a></p><p>Know more about the profile,<a href=\"https://docs.google.com/document/d/1jM1k-YYzWbXnMGFcrSqjbTcafSxTiQzX3PGMF7cyAR8/edit\" target=\"_blank\" title=\"https://docs.google.com/document/d/1jM1k-YYzWbXnMGFcrSqjbTcafSxTiQzX3PGMF7cyAR8/edit\">Click</a></p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "f87280bd-7cef-4629-86ee-36d27f179daa": {
+      "type": "rich-text",
+      "disabled": true,
+      "settings": {
+        "subheading": "FARMER RELATIONSHIP MANAGER",
+        "title": "",
+        "content": "<p>If you have passion of building relationships with farmers, to help them adapt best rengenrative/organic farming practices and the survey's and training then this role is for you.  Working with the Farmer to identify who can be onboarded, as well as work with our community of farmers and the Purchase team on the final product.</p><p>LETS CATCH UP! Email your updated CV to <a href=\"mailto:hrpune@twobrothersindia.com\" target=\"_blank\">hrpune@twobrothersindia.com</a>and CC a copy to <a href=\"mailto:frm@twobrothersindia.com\" target=\"_blank\" title=\"mailto:frm@twobrothersindia.com\">frm@twobrothersindia.com</a></p><p>Know more about the profile,<a href=\"https://drive.google.com/file/d/1-nBhNqzg55cAIvzPb6Drt4AQsFUI2zWD/view?usp=share_link\" target=\"_blank\" title=\"https://drive.google.com/file/d/1-nBhNqzg55cAIvzPb6Drt4AQsFUI2zWD/view?usp=share_link\">Click</a></p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "01693534-2447-4cf5-9e84-a13c4246b17b": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "SENIOR SALES EXECUTIVE",
+        "title": "",
+        "content": "<p>Are you the kind who gets excited when someone asks you, \"CAN YOU SELL ME THIS PEN?\"<br/>Is building & nurturing relationships with people your natural talent?<br/>Does Omni-channel Sales & Distribution Networking, Strategizing & Relationship management sound exciting to you?<br/><br/>LETS CATCH UP! Email your updated CV to <a href=\"mailto:hrpune@twobrothersindia.com\" target=\"_blank\">hrpune@twobrothersindia.com</a>and CC a copy to <a href=\"mailto:kapil@twobrothesindia.com\" target=\"_blank\" title=\"mailto:kapil@twobrothesindia.com\">kapil@twobrothersindia.com</a></p><p>Know more about the profile,<a href=\"https://drive.google.com/file/d/1JAB3yXk9v6oDlmPqwXd_SeTI--oSrdy9/view?usp=share_link\" target=\"_blank\" title=\"https://drive.google.com/file/d/1JAB3yXk9v6oDlmPqwXd_SeTI--oSrdy9/view?usp=share_link\">Click </a></p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "298f11e0-6d2e-4d48-90e1-744eedda94db": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "WE NEED A CONTENT CREATOR!",
+        "title": "",
+        "content": "<p>You think you can pen a better Headline than the one above?<br/>Is telling a visual story & playing with content, audio, images and videos your strength?<br/></p><p>LETS CATCH UP! Email your updated CV / Portfolio to <a href=\"mailto:hrpune@twobrothersindia.com\" target=\"_blank\" title=\"mailto:hrpune@twobrothersindia.com\">hrpune@twobrothersindia.com</a> and CC a copy to <a href=\"mailto:divya@twobrothersindia.com\" target=\"_blank\" title=\"mailto:divya@twobrothersindia.com\">divya@twobrothersindia.com</a><br/><br/>Know more about the profile, <a href=\"https://drive.google.com/file/d/1dd_HJ2cKDz7A-By0ae0KJhrr75RfUtsm/view?usp=sharing\" target=\"_blank\" title=\"https://drive.google.com/file/d/1dd_HJ2cKDz7A-By0ae0KJhrr75RfUtsm/view?usp=sharing\">Click</a>.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "1c1c8ce6-2dcb-4eb9-823b-6500c952e419": {
+      "type": "rich-text",
+      "disabled": true,
+      "settings": {
+        "subheading": "AREA SALES MANAGER",
+        "title": "",
+        "content": "<p>Are you the kind who gets excited when someone asks you, \"CAN YOU SELL ME THIS PEN?\"<br/>Is building & nurturing relationships with people your natural talent?<br/>Does Omni-channel Sales & Distribution Networking, Strategizing & Relationship management sound exciting to you?<br/></p><p>LETS CATCH UP! Email your updated CV to <a href=\"mailto:hrpune@twobrothersindia.com\" target=\"_blank\" title=\"mailto:hrpune@twobrothersindia.com\">hrpune@twobrothersindia.com</a> and CC a copy to <a href=\"mailto:kapil@twobrothersindia.com\" target=\"_blank\" title=\"mailto:kapil@twobrothersindia.com\">kapil@twobrothersindia.com</a><br/><br/>Know more about the profile, <a href=\"https://drive.google.com/file/d/1x_LFbT8-MoL5-QCxdkKYBoclVg7yojFZ/view?usp=sharing\" target=\"_blank\" title=\"https://drive.google.com/file/d/1x_LFbT8-MoL5-QCxdkKYBoclVg7yojFZ/view?usp=sharing\">Click</a></p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "fc9ba078-497e-47cf-9cea-4e9a6f364e30": {
+      "type": "rich-text",
+      "disabled": true,
+      "settings": {
+        "subheading": "CUSTOMER CONTACT CENTRE EXECUTIVE",
+        "title": "",
+        "content": "<p>You think you're born with communications skills and a natural flair for talking?<br/>Does solving people's problems & queries excite you?<br/>Are you happy being a solid connection between TWO BROTHERS as a brand, its products and its customers?</p><p>LETS CATCH UP! Email your updated CV to <a href=\"mailto:hrpune@twobrothersindia.com\" target=\"_blank\" title=\"mailto:hrpune@twobrothersindia.com\">hrpune@twobrothersindia.com</a> and CC a copy to <a href=\"mailto:shiva@twobrothersindia.com\" target=\"_blank\" title=\"mailto:shiva@twobrothersindia.com\">shiva@twobrothersindia.com</a><br/><br/>Know more about the profile, <a href=\"https://drive.google.com/file/d/1r4aTJZd_0-uMnGArPNSGTmCno-qGca23/view?usp=sharing\" target=\"_blank\" title=\"https://drive.google.com/file/d/1r4aTJZd_0-uMnGArPNSGTmCno-qGca23/view?usp=sharing\">Click</a></p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "122dc79d-821a-4bdd-8059-c50b50cd0d2e": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "ILLUSTRATOR",
+        "title": "",
+        "content": "<p>Do you command natural flair in sketching and drawing?<br/>Are you a Digital Artist who considers Illustrations as a strength?<br/>Are you a Commercial Artist experienced in Photoshop and Illustrator?</p><p>LETS CATCH UP! Email your updated CV to <a href=\"mailto:hrpune@twobrothersindia.com\" target=\"_blank\" title=\"mailto:hrpune@twobrothersindia.com\">hrpune@twobrothersindia.com</a> and CC a copy to <a href=\"mailto:ashwin@twobrothersindia.com\" target=\"_blank\" title=\"mailto:ashwin@twobrothersindia.com\">ashwin@twobrothersindia.com</a></p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "4d2236aa-bae0-416a-acf8-d03a48721be7": {
+      "type": "custom-liquid",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "liquid": "",
+        "add_vertical_spacing": true,
+        "background_type": "boxed",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "881adc09-f49a-4571-bae4-739ff859df0c",
+    "c6cda5dd-4e34-4f82-be80-46d35291b57c",
+    "dff4332d-a4f4-4891-afb0-c3955ecf797b",
+    "52546382-9bab-4c2b-9a63-9ac9105cacfb",
+    "cd7f1687-3b65-4603-8dd3-ab65c0f84e1f",
+    "eab24c60-362b-4f0d-95f2-dceb9577104c",
+    "30730150-eb90-433d-b224-ae056723142d",
+    "9b159a77-1087-49f4-bf27-7ecd93f6ca73",
+    "f61f982e-230c-407c-8ce7-2b35e4f1828e",
+    "3a5a8a78-45f7-46de-b77a-1e3a595a7bdd",
+    "302dbe03-d5c9-405f-937f-6f95810d7079",
+    "034e7d78-259e-4b1b-988a-a9545667b58f",
+    "0852e8ee-8945-48ba-87ee-2432272b3c7c",
+    "c24a2c3b-939c-496d-ab3f-dcc2f5cdaed1",
+    "f87280bd-7cef-4629-86ee-36d27f179daa",
+    "01693534-2447-4cf5-9e84-a13c4246b17b",
+    "298f11e0-6d2e-4d48-90e1-744eedda94db",
+    "1c1c8ce6-2dcb-4eb9-823b-6500c952e419",
+    "fc9ba078-497e-47cf-9cea-4e9a6f364e30",
+    "122dc79d-821a-4bdd-8059-c50b50cd0d2e",
+    "4d2236aa-bae0-416a-acf8-d03a48721be7"
+  ]
+}

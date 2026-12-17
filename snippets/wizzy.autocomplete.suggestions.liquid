@@ -1,0 +1,62 @@
+<div class="wizzy-autocomplete-suggestions">
+    [[#displayNoResults]]
+    [[#isForEmptyResult]]
+      <div class="wizzy-autocomplete-no-results-wrapper">
+        [[#query]] 
+          <span class="no-results-default-message">Sorry, nothing found for <strong>"[[query]]"</strong>.</span> 
+        [[/query]]
+        [[#noResultsText]]
+          <span class="no-results-custom-message">[[noResultsText]]</span>
+        [[/noResultsText]]
+      </div>
+    [[/isForEmptyResult]]
+    [[/displayNoResults]]
+    [[#hasSuggestions]]
+    <ul class="autocomplete-suggestions-list">
+        [[#suggestions]]
+        [[#isHead]]
+        [[#label]]
+        <li class="autocomplete-item-head" data-index="[[index]]">
+          <span class="wizzy-item-head-logo"></span>
+            [[&label]]
+            [[#isRecentSearchHead]]
+            [[#isForDefault]]
+                <a class="wizzy-recent-search-clear-all">Clear all</a>
+            [[/isForDefault]]
+            [[/isRecentSearchHead]]
+        </li><!-- ending of autocomplete-item-head -->
+        [[/label]]
+        [[/isHead]]
+        [[^isHead]]
+        <li class="autocomplete-item">
+            <a data-selectable="true" data-searchterm="[[&searchTerm]]" href="#"
+               class="autocomplete-link"
+               data-index="[[index]]">
+                [[#isRecentSearch]]
+                    <span class='wizzy-recent-search-icon'> </span>
+                    <span class='wizzy-recent-search-clear-icon'> </span>
+                [[/isRecentSearch]]
+
+                [[#isTrendingSearch]]
+                    <span class='wizzy-trending-search-icon'> </span>
+                [[/isTrendingSearch]]
+
+                <span class='wizzy-autocomplete-label'> [[&label]] </span>
+                [[#hasLabelPath]]
+                <ul class="autocomplete-item-path">
+                    <li>in</li>
+                    [[#labelPath]]
+                    <li>[[&label]]</li>
+                    [[/labelPath]]
+                </ul>
+                [[/hasLabelPath]]
+                [[^isRecentSearch]]
+                    <span class="autocomplete-text-wrapper"></span>
+                [[/isRecentSearch]]
+            </a><!-- ending of autocomplete-link -->
+        </li><!-- ending of autocomplete-item -->
+        [[/isHead]]
+        [[/suggestions]]
+    </ul>
+    [[/hasSuggestions]]
+</div><!-- ending of autocomplete-suggestions -->

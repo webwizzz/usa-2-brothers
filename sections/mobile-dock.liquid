@@ -1,0 +1,197 @@
+{% comment %} <div class="mobile-dock-wrapper">
+  {% for block in section.blocks %}
+    {% if block.type == 'icon' %}
+    {% liquid
+      assign active_svg = block.settings.active_svg
+      assign second_svg = block.settings.second_svg
+      assign active_image = block.settings.active_image
+      assign second_image = block.settings.second_image
+      assign show_second_icon = section.settings.show_second_icon
+      assign title = block.settings.menu_title
+      assign title_handle = title | handleize
+      assign nav_link = block.settings.navigation_link
+      assign icon_width = block.settings.icon_width | default: 30
+      assign icon_height = block.settings.icon_height | default: 30
+      assign data_icon = active_image | image_url | default: active_svg
+      
+      if show_second_icon
+        if second_svg != blank
+          assign data_icon = second_svg
+        elsif second_image != blank
+          assign data_icon = second_image | image_url
+        endif
+      endif
+
+      if nav_link != blank
+        assign nav_link = shop.url | append: nav_link
+      endif
+
+    %}
+    
+    <a
+        {% unless title_handle == 'cart' %}
+          href="{{ nav_link }}"
+        {% endunless %}
+        data-customer="{% if customer %}active{% endif %}"
+        style="--icon-height: {{ icon_height }}px; --icon-width: {{ icon_width }}px;"
+        class="{{ title_handle }}"
+      >
+        <div class="nav-icon" data-icon='{{ data_icon }}'>
+          {% if active_svg != blank %}
+            {{ active_svg }}
+          {% elsif active_image != blank %}
+            <img src="{{ active_image | image_url }}" width="{{ icon_width }}px" height="{{ icon_height }}px">
+          {% endif %}
+          {% if title != blank %}
+            <span class="menu_title">{{ title }}</span>
+          {% endif %}
+        </div>
+      </a>
+      {% endif %}
+  {% endfor %}
+</div> {% endcomment %}
+
+{%- comment -%} same hide rules as section-mobile-dock.css (loaded below the markup) — inline so the dock never paints unstyled before that file arrives {%- endcomment -%}
+<style>
+  .cart-trigger { display: none; }
+  .cart-trigger.active { display: block; }
+  @media (min-width: 750px) { .mobile-dock { display: none; } }
+  .template-product .mobile-dock { display: none; }
+</style>
+<div id="cart-indicator" class="cart-trigger {% if cart.item_count != 0 %} active {% endif %}" style="width: 100% !important;">
+
+{% assign offer_count = 0 %} 
+{% for block in section.blocks %}
+  {% if block.type == 'offer' %}
+    {% assign offer_block_count = offer_block_count | plus: 1 %}
+  {% endif %}
+{% endfor %}
+  {% if offer_block_count > 0 %}
+  <div class="carousel block">
+  <div class="slider freeshipSlider is-grabbable" id="slider-free-shipping">
+    <div class="slider-container">
+      <div class="slider__grid grid">
+         {% for block in section.blocks %}
+          {% if block.type == 'offer' %}
+          <span class="slider_custom_item">{{ block.settings.offer_text }}</span>
+             {% assign offer_count = offer_count | plus: 1 %}
+    {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+  <a disable-rebuy class="cart-icon-count" href="{{ routes.cart_url }}" is="toggle-link" aria-controls="mini-cart" aria-expanded="false">
+    <div class="bottom_bar_shipping">
+    <div class="Cart_total">       
+        <!-- <cart-price class="money price">{{ cart.total_price | money }}</cart-price> -->
+      <span class="bottom-cart-count">
+         <cart-count class="header__cart-count">{{ cart.item_count }}</cart-count>
+        <span class="item-label">item </span> added
+     </span>
+    </div> 
+     <div id="cart-icon-custom" class="custom-bottom-cart"> 
+         <div style="position: relative;">
+           <img src="https://cdn.shopify.com/s/files/1/0662/0073/1832/files/cart.png?v=1733823537" width="26px" alt="Cart">
+         </div>
+        <div id="cart-icon-bubble-footer">
+              <div class="header__cart-count absolute bg-theme-text text-theme-bg text-center">
+                  <span aria-hidden="true" class="header__cart-count-number">View Cart
+                 </span>
+              </div></div>
+      </div>
+    </div>
+    </a>
+</div>
+
+{{ 'section-mobile-dock.css' | asset_url | stylesheet_tag }}
+
+<script src="{{ "mobile-dock.js" | asset_url | append: '&enable_js_minification=1' }}" defer></script>
+
+{% schema %}
+{
+  "name": "Mobile dock",
+  "class": "section mobile-dock",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Navigation settings"
+    },
+    {
+      "type": "checkbox",
+      "label": "Show second menu icon when active menu icon clicked",
+      "id": "show_second_icon",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "icon",
+      "name": "Icon",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "html",
+          "id": "active_svg",
+          "label": "Active SVG icon"
+        },
+        {
+          "type": "html",
+          "id": "second_svg",
+          "label": "Second SVG icon"
+        },
+        {
+          "type": "image_picker",
+          "id": "active_image",
+          "label": "Active SVG image"
+        },
+        {
+          "type": "image_picker",
+          "id": "second_image",
+          "label": "Second SVG image"
+        },
+        {
+          "type": "text",
+          "id": "menu_title",
+          "label": "Navigation menu title",
+          "default": "Menu"
+        },
+        {
+          "type": "url",
+          "id": "navigation_link",
+          "label": "Navigation Link"
+        },
+        {
+          "type": "number",
+          "id": "icon_width",
+          "label": "Icon width",
+          "default": 30
+        },
+        {
+          "type": "number",
+          "id": "icon_height",
+          "label": "Icon height",
+          "default": 30
+        }
+      ]
+    },
+    {
+       "type": "offer",
+      "name": "Offers",
+       "settings": [
+         {
+           "type": "text",
+           "id": "offer_text",
+           "label": "Offer text"
+         }
+       ],
+    }
+  ],
+  "presets": [
+    {
+        "name": "Mobile dock"
+    }
+  ]
+}
+{% endschema %}

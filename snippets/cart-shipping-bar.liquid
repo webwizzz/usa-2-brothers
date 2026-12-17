@@ -1,0 +1,335 @@
+<div class="cart-shipping-bar--container center">
+  {% for block in section.blocks %}
+    {% if block.type == 'cart-shipping-bar' %}
+      {% assign cartTotal = cart.items_subtotal_price | divided_by: 100 %}
+
+        {% assign shippingThreshold = block.settings.shipping_threshold %}
+        {% assign freeSampleMilestone = block.settings.sample_shipping_threshold %}
+        {% assign freeGiftMilestone = block.settings.free_gift_shipping_threshold %}
+
+        {% if freeGiftMilestone > freeSampleMilestone and freeGiftMilestone > shippingThreshold %}
+          {% assign maxAmount = freeGiftMilestone %}
+        {% elsif freeSampleMilestone > freeGiftMilestone and freeSampleMilestone > shippingThreshold %}
+          {% assign maxAmount = freeSampleMilestone %}
+        {% else %}
+          {% assign maxAmount = shippingThreshold %}
+        {% endif %}
+
+        {% if shippingThreshold %}
+          {% assign freeShippingPersentage = shippingThreshold | times: 1.0 | divided_by: maxAmount | times: 100 %}
+        {% endif %}
+        {% if freeSampleMilestone %}
+          {% assign freeSamplePersentage = freeSampleMilestone | times: 1.0 | divided_by: maxAmount | times: 100 %}
+        {% endif %}
+        {% if freeGiftMilestone %}
+          {% assign freeGiftPersentage = freeGiftMilestone | times: 1.0 | divided_by: maxAmount | times: 100 %}
+        {% endif %}
+
+        {% assign rangePercentage = cartTotal | times: 100 | divided_by: maxAmount | plus: 0 %}
+
+        {% assign priceBalanceFreeShiping = shippingThreshold
+          | minus: cartTotal
+          | times: 100
+          | money_without_trailing_zeros
+        %}
+        {% assign priceBalanceFreeSample = freeSampleMilestone
+          | minus: cartTotal
+          | times: 100
+          | money_without_trailing_zeros
+        %}
+        {% assign priceBalanceFreeGift = freeGiftMilestone
+          | minus: cartTotal
+          | times: 100
+          | money_without_trailing_zeros
+        %}
+
+        {% if cartTotal < shippingThreshold %}
+          <div class="cart-shipping-bar--message">
+            {{ block.settings.pre_arrival_message | replace: '$', priceBalanceFreeShiping }}
+          </div>
+        {% elsif cartTotal < freeSampleMilestone and block.settings.sample_shipping_threshold != 0 %}
+          <div class="cart-shipping-bar--message">
+            {{ block.settings.free_sample_message | replace: '$', priceBalanceFreeSample }}
+          </div>
+        {% elsif cartTotal < freeGiftMilestone and block.settings.free_gift_shipping_threshold != 0 %}
+          <div class="cart-shipping-bar--message">
+            {{ block.settings.free_gift_message | replace: '$', priceBalanceFreeGift }}
+          </div>
+        {% elsif cartTotal >= maxAmount %}
+          <div class="cart-shipping-bar-progress--message">
+            {{ block.settings.post_arrival_message }}
+          </div>
+        {% endif %}
+        <div class="shipping-bar--wrapper">
+          <div class="shipping-bar--progress-wrapper">
+            <div
+              class="shipping-progress-bar"
+              data-range="{{ rangePercentage }}"
+              style="width: {{ rangePercentage | at_most: 100 }}%;"
+            ></div>
+            {% if block.settings.svg_path_free_shipping != blank and shippingThreshold != blank %}
+              <div class="free-shipping-persentage shipping-bar--static-svg {% if shippingThreshold < cartTotal %}is-active{% endif %} ">
+                <img
+                  src="{{ block.settings.svg_path_free_shipping | file_url }}"
+                  data-for="free-shipping"
+                  class="free-shipping"
+                  width="30"
+                  height="30"
+                >
+                <div class="shipping-bar--svg-wrapper">
+                  {% if shippingThreshold < cartTotal %}
+                    {% render 'icon' with 'chevron-down-active' %}
+                  {% else %}
+                    {% render 'icon' with 'chevron-down' %}
+                  {% endif %}
+                </div>
+              </div>
+            {% endif %}
+            {% if block.settings.svg_path_one != blank and block.settings.sample_shipping_threshold != 0 %}
+              <div class="free-sample-persentage shipping-bar--static-svg {% if freeSampleMilestone < cartTotal %}is-active{% endif %}">
+                <img
+                  src="{{ block.settings.svg_path_one | file_url }}"
+                  data-for="free-sample"
+                  class="free-sample"
+                  width="30"
+                  height="30"
+                >
+                <div class="shipping-bar--svg-wrapper">
+                  {% if freeSampleMilestone < cartTotal %}
+                    {% render 'icon' with 'chevron-down-active' %}
+                  {% else %}
+                    {% render 'icon' with 'chevron-down' %}
+                  {% endif %}
+                </div>
+              </div>
+            {% endif %}
+            {% if block.settings.svg_path_two != blank and block.settings.free_gift_shipping_threshold != 0 %}
+              <div class="free-gift-persentage shipping-bar--static-svg {% if freeGiftMilestone < cartTotal %}is-active{% endif %}">
+                <img
+                  src="{{ block.settings.svg_path_two | file_url }}"
+                  data-for="free-gift"
+                  class="free-gift"
+                  width="30"
+                  height="30"
+                >
+                <div class="shipping-bar--svg-wrapper">
+                  {% if freeGiftMilestone < cartTotal %}
+                    {% render 'icon' with 'chevron-down-active' %}
+                  {% else %}
+                    {% render 'icon' with 'chevron-down' %}
+                  {% endif %}
+                </div>
+              </div>
+            {% endif %}
+
+            {% comment %} Cart movable icon logic {% endcomment %}
+            {% assign movable_gif = 'https://cdn.shopify.com/s/files/1/2598/1404/files/TBOF-Design-1.gif?v=1722236728' %}
+            {% if freeGiftMilestone != 0 and freeSampleMilestone != 0 %}
+              {% if cartTotal >= freeGiftMilestone %}
+                {% if block.settings.svg_path_two_after != blank -%}
+                  <img
+                    src="{{ block.settings.svg_path_two_after | file_url }}"
+                    data-for="1"
+                    class="shipping-progress-bar__icon"
+                    height="30"
+                    width="30"
+                  >
+                {%- endif %}
+                <img
+                  src="{{ block.settings.svg_path_two_after | file_url }}"
+                  data-for="1"
+                  class="shipping-progress-bar__icon"
+                  height="30"
+                  width="30"
+                >
+              {% elsif cartTotal > freeSampleMilestone %}
+                {% if block.settings.svg_path_one_after != blank %}
+                  <img
+                    src="{{ block.settings.svg_path_one_after | file_url }}"
+                    data-for="2"
+                    class="shipping-progress-bar__icon"
+                    height="30"
+                    width="30"
+                  >
+                {% endif %}
+              {% elsif cartTotal > shippingThreshold %}
+                {% if block.settings.svg_path_free_shipping_after != blank -%}
+                  <img
+                    src="{{ block.settings.svg_path_free_shipping_after | file_url }}"
+                    data-for="4"
+                    class="shipping-progress-bar__icon"
+                    height="30"
+                    width="30"
+                  >
+                {%- endif %}
+              {% elsif cartTotal < shippingThreshold %}
+                <img
+                  src="{% if block.settings.gif_movable_icon != blank%}{{ block.settings.gif_movable_icon | file_url }}{% else %}{{ movable_gif }}{% endif %}"
+                  class="shipping-progress-bar__gif"
+                  style="left: {{ rangePercentage | at_most: 100 | minus: 10 }}%;"
+                  height="30"
+                  width="60"
+                >
+              {% endif %}
+            {% elsif freeGiftMilestone == 0 and freeSampleMilestone != 0 %}
+              {% if cartTotal >= freeSampleMilestone %}
+                {% if block.settings.svg_path_one_after != blank -%}
+                  <img
+                    src="{{ block.settings.svg_path_one_after | file_url }}"
+                    data-for="2"
+                    class="shipping-progress-bar__icon"
+                    height="30"
+                    width="30"
+                  >
+                {%- endif %}
+
+              {% elsif cartTotal > shippingThreshold -%}
+                {%- if block.settings.svg_path_two_after != blank %}{% endif %}
+                {% if block.settings.svg_path_free_shipping_after != blank -%}
+                  <img
+                    src="{{ block.settings.svg_path_free_shipping_after | file_url }}"
+                    data-for="4"
+                    class="shipping-progress-bar__icon"
+                    height="30"
+                    width="30"
+                  >
+                {%- endif %}
+
+              {% elsif cartTotal < shippingThreshold %}
+                <img
+                  src="{% if block.settings.gif_movable_icon != blank%}{{ block.settings.gif_movable_icon | file_url }}{% else %}{{ movable_gif }}{% endif %}"
+                  class="shipping-progress-bar__gif"
+                  style="left: {{ rangePercentage | at_most: 100 | minus: 10 }}%;"
+                  height="30"
+                  width="60"
+                >
+              {% endif %}
+            {% elsif freeGiftMilestone != 0 and freeSampleMilestone == 0 %}
+              {% if cartTotal >= freeGiftMilestone %}
+                {% if block.settings.svg_path_two_after != blank -%}
+                  <img
+                    src="{{ block.settings.svg_path_two_after | file_url }}"
+                    data-for="1"
+                    class="shipping-progress-bar__icon"
+                    height="30"
+                    width="30"
+                  >
+                {%- endif %}
+
+              {% elsif cartTotal > shippingThreshold %}
+                {% if block.settings.svg_path_free_shipping_after != blank %}
+                  <img
+                    src="{{ block.settings.svg_path_free_shipping_after | file_url }}"
+                    data-for="4"
+                    class="shipping-progress-bar__icon"
+                    height="30"
+                    width="30"
+                  >
+                {%- endif %}
+
+              {% elsif cartTotal < shippingThreshold %}
+                <img
+                  src="{% if block.settings.gif_movable_icon != blank%}{{ block.settings.gif_movable_icon | file_url }}{% else %}{{ movable_gif }}{% endif %}"
+                  class="shipping-progress-bar__gif"
+                  style="left: {{ rangePercentage | at_most: 100 | minus: 10 }}%;"
+                  height="30"
+                  width="60"
+                >
+              {% endif %}
+            {% else %}
+              {% if cartTotal >= shippingThreshold %}
+                {% if block.settings.svg_path_free_shipping_after != blank -%}
+                  <img
+                    src="{{ block.settings.svg_path_free_shipping_after | file_url }}"
+                    data-for="4"
+                    class="shipping-progress-bar__icon"
+                    height="30"
+                    width="30"
+                  >
+                {%- endif %}
+
+              {% else %}
+                <img
+                  src="{% if block.settings.gif_movable_icon != blank%}{{ block.settings.gif_movable_icon | file_url }}{% else %}{{ movable_gif }}{% endif %}"
+                  class="shipping-progress-bar__gif"
+                  style="left: {{ rangePercentage | at_most: 100 | minus: 10 }}%;"
+                  height="40"
+                  width="60"
+                >
+              {% endif %}
+            {% endif %}
+          </div>
+        </div>
+      {% else %}
+        {% assign shippingThreshold = block.settings.shipping_threshold_us | times: block.settings.conversion_rate %}
+        {% assign rangePercentage = cartTotal | times: 100 | divided_by: shippingThreshold %}
+        {% assign priceBalance = shippingThreshold | minus: cartTotal | times: 100 | money_without_trailing_zeros %}
+
+        {% if cartTotal >= shippingThreshold %}
+          <div class="cart-shipping-bar-progress--message">
+            {{ block.settings.post_arrival_message_non_indian }}
+          </div>
+        {% else %}
+          {% if cartTotal < shippingThreshold %}
+            <div class="cart-shipping-bar--message">
+              {{ block.settings.pre_arrival_message | replace: '$', priceBalance }}
+            </div>
+          {% else %}
+            <div></div>
+          {% endif %}
+        {% endif %}
+
+        <div class="shipping-bar--wrapper">
+          <div class="shipping-progress-bar" style="width: {{ rangePercentage | at_most: 100 }}%;">
+            <img
+              src="{% if block.settings.gif_movable_icon != blank%}{{ block.settings.gif_movable_icon | file_url }}{% else %}https://cdn.shopify.com/s/files/1/2598/1404/files/TBOF-Design-1.gif?v=1722236728{% endif %}"
+              class="shipping-progress-bar__gif"
+              height="40"
+              width="60"
+            >
+          </div>
+        </div>
+      {% endif %}
+  {% endfor %}
+</div>
+
+<style>
+  {% unless localization.country.iso_code == 'AU'  %}
+      .shipping-progress-bar__gif {
+          top: 17px;
+          left: {{ rangePercentage | at_least: 10 | minus: 10 | at_most: 87  }}%;
+      }
+      @media screen and (max-width: 749px) {
+          .shipping-progress-bar__gif {
+              top: 20px;
+              left: {{ rangePercentage | at_least: 10 | minus: 8 | at_most: 84  }}%;
+          }
+      }
+  {% endunless %}
+  .free-shipping-persentage {
+      left: {{ freeShippingPersentage | minus: 4 }}%;
+  }
+  .free-sample-persentage {
+      left: {{ freeSamplePersentage | minus: 4 }}%;
+  }
+  .free-gift-persentage {
+      left: {{ freeGiftPersentage | minus: 8 }}%;
+  }
+  .shipping-progress-bar__icon {
+      left: {{ rangePercentage | at_most: 100 | minus: 5 }}%;
+  }
+  @media screen and (min-width: 749px) {
+    .free-shipping-persentage {
+      left: {{ freeShippingPersentage | minus: 2 }}%;
+    }
+    .free-sample-persentage {
+        left: {{ freeSamplePersentage | minus: 3 }}%;
+    }
+    .free-gift-persentage {
+        left: {{ freeGiftPersentage | minus: 5}}%;
+    }
+    .shipping-progress-bar__icon {
+        left: {{ rangePercentage | at_most: 100 | minus: 4 }}%;
+    }
+  }
+</style>

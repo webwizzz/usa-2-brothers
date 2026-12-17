@@ -1,0 +1,191 @@
+{%- if section.settings.background != settings.background and section.settings.background != 'rgba(0,0,0,0)' -%}
+  {%- assign blends_with_background = false -%}
+{%- else -%}
+  {%- assign blends_with_background = true -%}
+{%- endif -%}
+
+{%- comment -%}
+  ------------------------------------------------------------------------------------------------------------------------
+    CSS
+  ------------------------------------------------------------------------------------------------------------------------
+{%- endcomment -%}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    {%- if section.settings.background == 'rgba(0,0,0,0)' -%}
+      {%- assign section_background = settings.background -%}
+    {%- else -%}
+      {%- assign section_background = section.settings.background -%}
+    {%- endif -%}
+
+    {%- if section.settings.text_color == 'rgba(0,0,0,0)' -%}
+      {%- assign heading_color = settings.heading_color -%}
+      {%- assign text_color = settings.text_color -%}
+    {%- else -%}
+      {%- assign heading_color = section.settings.text_color -%}
+      {%- assign text_color = section.settings.text_color -%}
+    {%- endif -%}
+
+    {%- if section.settings.background_type == 'boxed' -%}
+      {%- assign play_button_background = section_background -%}
+      {%- assign play_button_arrow = text_color -%}
+    {%- else -%}
+      {%- assign play_button_background = text_color -%}
+      {%- assign play_button_arrow = settings.heading_color -%}
+    {%- endif -%}
+
+    --heading-color: {{ text_color.red }}, {{ text_color.green }}, {{ text_color.blue }};
+    --text-color: {{ text_color.red }}, {{ text_color.green }}, {{ text_color.blue }};
+    --play-button-background: {{ play_button_background.red }}, {{ play_button_background.green }}, {{ play_button_background.blue }};
+    --play-button-arrow: {{ play_button_arrow.red }}, {{ play_button_arrow.green }}, {{ play_button_arrow.blue }};
+
+    --section-background: {{ section_background.red }}, {{ section_background.green }}, {{ section_background.blue }};
+  }
+</style>
+
+{%- comment -%}
+  ------------------------------------------------------------------------------------------------------------------------
+    JavaScript: This section composes the "external-video" element, but does not have dedicated custom element
+  ------------------------------------------------------------------------------------------------------------------------
+{%- endcomment -%}
+
+{% liquid
+  assign video_id = section.settings.video_url | split: '=' | last
+%}
+
+{% if section.settings.video_url != '' %}
+  <section class="section {% if section.settings.background_type == 'full_width' or section.settings.background_type == 'boxed' and blends_with_background == false %}section--flush{% endif %}">
+    {%- capture section_header -%}
+      {%- if section.settings.subheading != blank or section.settings.title != blank -%}
+        <header class="{% if section.settings.background_type == 'boxed' %}section__header{% endif %} text-container">
+          {%- if section.settings.title != blank -%}
+            <h3 class="heading h2">{{ section.settings.title | escape }}</h3>
+          {%- endif -%}
+          {%- if section.settings.subheading != blank -%}
+            <h2 class="heading heading--small">{{ section.settings.subheading | escape }}</h2>
+          {%- endif -%}
+        </header>
+      {%- endif -%}
+    {%- endcapture -%}
+
+    {%- capture video_content -%}
+      <div class="video-section video-section--{% if section.settings.background_type == 'boxed' %}boxed{% else %}full{% endif %} video-section--{{ section.settings.video_size }}">
+        <external-video {% if section.settings.autoplay %}autoplay{% endif %} provider="youtube" class="video-wrapper {% if section.settings.background_type == 'full_width' and section.settings.video_size != 'auto' %}video-wrapper--cover{% endif %}">
+         <iframe title="{{ section.settings.title | escape }}" src="https://www.youtube.com/embed/{{ video_id }}?playsinline=1{% if section.settings.autoplay %}&autoplay=1&controls=1&mute=1&loop=1{% else %}&autoplay=0{% endif %}&playlist={{ video_id }}&enablejsapi=1&rel=0&modestbranding=1&origin={{ 'https://' | append: request.host | url_encode }}" allow="autoplay; encrypted-media" allowfullscreen="allowfullscreen"></iframe>
+        </external-video>
+      </div>
+    {%- endcapture -%}
+
+    {%- if section.settings.background_type == 'boxed' -%}
+      <div class="section__color-wrapper">
+        <div class="container">
+          <div
+            {% unless blends_with_background %}
+              class="vertical-breather"
+            {% endunless %}
+          >
+            {{- section_header -}}
+            {{- video_content -}}
+          </div>
+        </div>
+      </div>
+    {%- else -%}
+      {{- video_content -}}
+    {%- endif -%}
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Product Video",
+  "class": "shopify-section--video",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video",
+      "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+      "info": "add youtube video url"
+    },
+    {
+      "type": "select",
+      "id": "background_type",
+      "label": "Video mode",
+      "options": [
+        {
+          "value": "full_width",
+          "label": "Full width"
+        },
+        {
+          "value": "boxed",
+          "label": "Boxed"
+        }
+      ],
+      "default": "full_width"
+    },
+    {
+      "type": "select",
+      "id": "video_size",
+      "label": "Video size",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Original ratio"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay",
+      "info": "Video is muted automatically to allow autoplay.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "rgba(0,0,0,0)",
+      "info": "Only used for boxed background."
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "rgba(0,0,0,0)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Video"
+    }
+  ]
+}
+{% endschema %}

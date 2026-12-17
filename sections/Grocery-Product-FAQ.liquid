@@ -1,0 +1,72 @@
+{{ 'product-faq.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .section--{{ section.id }}{
+    background: {{ section.settings.section_background }};
+    padding-top: 30px;
+    padding-bottom: 35px;
+    max-width: 100%
+  }
+
+
+  @media screen and (min-width: 768px){
+    .section--{{ section.id }}{
+      padding-top: 55px;
+    }
+  }
+</style>
+
+{% if section.settings.product.metafields.custom.product_faq %}
+  <section class="container section--{{ section.id }}">
+    <div class="section-heading product-faq__section-heading">{{ section.settings.section_heading }}</div>
+    <div class="product-faq--container">
+      {% for faq in section.settings.product.metafields.custom.product_faq.value %}
+        <details class="product-faq">
+          <summary>
+            <span>{{ faq.summary }}</span>
+            <span>
+              {% render 'icon' with 'icon-plus' %}
+              {% render 'icon' with 'icon-minus' %}
+            </span>
+          </summary>
+          <div class="product-faq--content">
+            {{ faq.details | metafield_tag }}
+          </div>
+        </details>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+{% schema %}
+  {
+    "name": "Product FAQ NEW",
+    "settings": [
+        {
+      "type": "header",
+      "content": "Section Settings"
+    },{
+
+          "type": "product",
+          "id":"product",
+          "label": "Product"
+    },
+    {
+      "type": "color",
+      "id": "section_background",
+      "label": "Background",
+      "default": "#FFFFF2"
+    },
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Heading",
+      "default": "FAQ"
+    }
+    ],
+    "presets": [
+      {
+        "name": "Product FAQ NEW"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,293 @@
+{%- if section.settings.background != settings.background and section.settings.background != 'rgba(0,0,0,0)' -%}
+  {%- assign blends_with_background = false -%}
+{%- else -%}
+  {%- assign blends_with_background = true -%}
+{%- endif -%}
+{%- if product.metafields.custom.recipe_1_image != blank and product.metafields.custom.recipe_1_heading != blank and product.metafields.custom.recipe_1_content  != blank and product.metafields.custom.recipe_1_link != blank -%}
+<style>
+  #shopify-section-{{ section.id }} {
+    {%- if section.settings.background == 'rgba(0,0,0,0)' -%}
+      {%- assign section_background = settings.background -%}
+    {%- else -%}
+      {%- assign section_background = section.settings.background -%}
+    {%- endif -%}
+
+    {%- if section.settings.text_color == 'rgba(0,0,0,0)' -%}
+      {%- assign heading_color = settings.heading_color -%}
+      {%- assign text_color = settings.text_color -%}
+    {%- else -%}
+      {%- assign heading_color = section.settings.text_color -%}
+      {%- assign text_color = section.settings.text_color -%}
+    {%- endif -%}
+
+    --heading-color: {{ heading_color.red }}, {{ heading_color.green }}, {{ heading_color.blue }};
+    --text-color: {{ text_color.red }}, {{ text_color.green }}, {{ text_color.blue }};
+    --prev-next-button-background: {{ settings.background.red }}, {{ settings.background.green }}, {{ settings.background.blue }};
+    --prev-next-button-color: {{ settings.text_color.red }}, {{ settings.text_color.green }}, {{ settings.text_color.blue }};
+
+    --section-background: {{ section_background.red }}, {{ section_background.green }}, {{ section_background.blue }};
+    --section-items-count: {{ section.blocks.size }};
+  }
+
+  #shopify-section-{{ section.id }} .timeline__item {
+    {%- if section.settings.item_background == 'rgba(0,0,0,0)' -%}
+      {%- assign item_background = settings.secondary_background -%}
+    {%- else -%}
+      {%- assign item_background = section.settings.item_background -%}
+    {%- endif -%}
+
+    {%- if section.settings.item_text_color == 'rgba(0,0,0,0)' -%}
+      {%- assign item_text_color = settings.text_color -%}
+    {%- else -%}
+      {%- assign item_text_color = section.settings.item_text_color -%}
+    {%- endif -%}
+
+    --heading-color: {{ item_text_color.red }}, {{ item_text_color.green }}, {{ item_text_color.blue }};
+    --text-color: {{ item_text_color.red }}, {{ item_text_color.green }}, {{ item_text_color.blue }};
+    --primary-button-background: {{ item_text_color.red }}, {{ item_text_color.green }}, {{ item_text_color.blue }};
+    --primary-button-text-color: {{ item_background.red }}, {{ item_background.green }}, {{ item_background.blue }};
+    --section-box-background: {{ item_background.red }}, {{ item_background.green }}, {{ item_background.blue }};
+  }
+</style>
+
+<section class="section custom__recipe {% unless blends_with_background %}section--flush{% endunless %}">
+  <div class="section__color-wrapper {% unless blends_with_background %}vertical-breather{% endunless %}">
+    <header class="section__header container text-container">
+      {%- if section.settings.subheading != blank -%}
+        <h2 class="{% if settings.custom_font == true %}custom_gotham_mediumh5{% else %}heading heading--small{% endif %}">{{ section.settings.subheading | escape }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.title != blank -%}
+        <h3 class="timeline-title {% if settings.custom_font == true %}custom_verveine_regularh4{% else %}heading h2{% endif %}">{{ section.settings.title | escape }}</h3>
+      {%- endif -%}
+    </header>
+
+    <time-line class="timeline">
+      <div class="timeline__inner">
+
+        <prev-next-buttons class="timeline__prev-next-buttons prev-next-buttons hidden-pocket">
+          <button class="timeline__arrow prev-next-button prev-next-button--prev" disabled="disabled" aria-label="{{ 'general.accessibility.previous' | t }}">
+            {%- include 'icon' with 'nav-arrow-left', direction_aware: true -%}
+          </button>
+
+          <button class="timeline__arrow prev-next-button prev-next-button--next" aria-label="{{ 'general.accessibility.next' | t }}">
+            {%- include 'icon' with 'nav-arrow-right', direction_aware: true -%}
+          </button>
+        </prev-next-buttons>
+
+        <div class="timeline__list-wrapper hide-scrollbar">
+          <div class="container">
+            <div class="timeline__list">
+              <div id="block-{{ section.id }}-1" class="timeline__item">
+                  <div class="timeline__image-wrapper">
+                    {%- if product.metafields.custom.recipe_1_image != blank -%}
+                    <img class="timeline__image" loading="lazy" sizes="(max-width: 740px) 81vw, 490px" {% render 'image-attributes', image: product.metafields.custom.recipe_1_image, sizes: '400,500,600,700,800,900,1000,1100,1200,1300,1400,1500,1600' %}>
+                    {%- endif -%}
+                  </div>
+                
+                  <div class="timeline__content-wrapper timeline__content-wrapper--{{ section.settings.text_position }}">
+                    <div class="timeline__content text-container">
+                      {%- if product.metafields.custom.recipe_1_heading != blank -%}
+                      <h2 class="{% if settings.custom_font == true %}custom_bold_para{% else %}heading h5{% endif %}">{{ product.metafields.custom.recipe_1_heading | escape }}</h2>
+                      {%- endif -%}
+                
+                      {%- if product.metafields.custom.recipe_1_content  != blank -%}
+                      <div class="timeline_content">{{- product.metafields.custom.recipe_1_content -}}</div>
+                      {%- endif -%}
+                
+                      {%- if product.metafields.custom.recipe_1_link != blank -%}
+                      <div class="button-wrapper">
+                        <a href="{{ product.metafields.custom.recipe_1_link}}" class="button button--secondary">VIEW RECIPE</a>
+                      </div>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                </div>
+
+                <div id="block-{{ section.id }}-2" class="timeline__item" hidden>
+                  <div class="timeline__image-wrapper">
+                    {%- if product.metafields.custom.recipe_2_image != blank -%}
+                    <img class="timeline__image" loading="lazy" sizes="(max-width: 740px) 81vw, 490px" {% render 'image-attributes', image: product.metafields.custom.recipe_2_image, sizes: '400,500,600,700,800,900,1000,1100,1200,1300,1400,1500,1600' %}>
+                    {%- endif -%}
+                  </div>
+                
+                  <div class="timeline__content-wrapper timeline__content-wrapper--{{ section.settings.text_position }}">
+                    <div class="timeline__content text-container">
+                      {%- if product.metafields.custom.recipe_2_heading != blank -%}
+                      <h2 class="{% if settings.custom_font == true %}custom_bold_para{% else %}heading h5{% endif %}">{{ product.metafields.custom.recipe_2_heading | escape }}</h2>
+                      {%- endif -%}
+                
+                      {%- if product.metafields.custom.recipe_2_content  != blank -%}
+                      <div class="timeline_content">{{- product.metafields.custom.recipe_2_content -}}</div>
+                      {%- endif -%}
+                
+                      {%- if product.metafields.custom.recipe_2_link != blank -%}
+                      <div class="button-wrapper">
+                        <a href="{{ product.metafields.custom.recipe_2_link }}" class="button button--secondary">VIEW RECIPE</a>
+                      </div>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                </div>
+
+                <div id="block-{{ section.id }}-3" class="timeline__item" hidden>
+                  <div class="timeline__image-wrapper">
+                    {%- if product.metafields.custom.recipe_3_image != blank -%}
+                    <img class="timeline__image" loading="lazy" sizes="(max-width: 740px) 81vw, 490px" {% render 'image-attributes', image: product.metafields.custom.recipe_3_image, sizes: '400,500,600,700,800,900,1000,1100,1200,1300,1400,1500,1600' %}>
+                    {%- endif -%}
+                  </div>
+                
+                  <div class="timeline__content-wrapper timeline__content-wrapper--{{ section.settings.text_position }}">
+                    <div class="timeline__content text-container">
+                      {%- if product.metafields.custom.recipe_3_heading != blank -%}
+                      <h2 class="{% if settings.custom_font == true %}custom_bold_para{% else %}heading h5{% endif %}">{{ product.metafields.custom.recipe_3_heading | escape }}</h2>
+                      {%- endif -%}
+                
+                      {%- if product.metafields.custom.recipe_3_content  != blank -%}
+                      <div class="timeline_content">{{- product.metafields.custom.recipe_3_content -}}</div>
+                      {%- endif -%}
+                
+                      {%- if product.metafields.custom.recipe_3_link != blank -%}
+                      <div class="button-wrapper">
+                        <a href="{{ product.metafields.custom.recipe_3_link }}" class="button button--secondary">VIEW RECIPE</a>
+                      </div>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                </div>
+
+              <div id="block-{{ section.id }}-4" class="timeline__item" hidden>
+                <div class="timeline__image-wrapper">
+                  {%- if product.metafields.custom.recipe_4_image != blank -%}
+                  <img class="timeline__image" loading="lazy" sizes="(max-width: 740px) 81vw, 490px" {% render 'image-attributes', image: product.metafields.custom.recipe_4_image, sizes: '400,500,600,700,800,900,1000,1100,1200,1300,1400,1500,1600' %}>
+                  {%- endif -%}
+                </div>
+              
+                <div class="timeline__content-wrapper timeline__content-wrapper--{{ section.settings.text_position }}">
+                  <div class="timeline__content text-container">
+                    {%- if product.metafields.custom.recipe_4_heading != blank -%}
+                    <h2 class="{% if settings.custom_font == true %}custom_bold_para{% else %}heading h5{% endif %}">{{ product.metafields.custom.recipe_4_heading | escape }}</h2>
+                    {%- endif -%}
+              
+                    {%- if product.metafields.custom.recipe_4_content  != blank -%}
+                    <div class="timeline_content">{{- product.metafields.custom.recipe_4_content -}}</div>
+                    {%- endif -%}
+              
+                    {%- if product.metafields.custom.recipe_4_link != blank -%}
+                    <div class="button-wrapper">
+                      <a href="{{ product.metafields.custom.recipe_4_link }}" class="button button--secondary">VIEW RECIPE</a>
+                    </div>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+ 
+        <div class="container">
+          <div class="timeline__nav-wrapper hide-scrollbar">
+            <div class="timeline__nav-scroller">
+              <page-dots align-selected class="timeline__nav">
+                <span class="timeline__progress-bar progress-bar" style="--divider: 4"></span>
+
+               <button class="timeline__nav-item" aria-current="true">
+                <span class="{% if settings.custom_font == true %}custom_bold_para{% else %}heading heading--small{% endif %}">{{ product.metafields.custom.recipe_1_label | escape }}</span>
+              </button>
+
+              <button class="timeline__nav-item">
+                <span class="{% if settings.custom_font == true %}custom_bold_para{% else %}heading heading--small{% endif %}">{{ product.metafields.custom.recipe_2_label | escape }}</span>
+              </button>
+
+             <button class="timeline__nav-item">
+                <span class="{% if settings.custom_font == true %}custom_bold_para{% else %}heading heading--small{% endif %}">{{ product.metafields.custom.recipe_3_label | escape }}</span>
+              </button>
+                
+             <button class="timeline__nav-item">
+                <span class="{% if settings.custom_font == true %}custom_bold_para{% else %}heading heading--small{% endif %}">{{ product.metafields.custom.recipe_4_label | escape }}</span>
+              </button>
+              </page-dots>
+            </div>
+          </div>
+        </div>
+      
+    </time-line>
+  </div>
+</section>
+{% endif %}
+{% schema %}
+{
+  "name": "Custom Recipe",
+  "class": "shopify-section--timeline",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Timeline"
+    },
+    {
+      "type": "select",
+      "id": "text_position",
+      "label": "Desktop item text position",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "middle",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "middle"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "item_background",
+      "label": "Box background",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "item_text_color",
+      "label": "Box text",
+      "default": "rgba(0,0,0,0)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Recipe",
+      "settings": {}
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,102 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "product.2-combo-kit.json",
+  "context": {
+    "market": "us"
+  },
+  "sections": {
+    "slideshow_LmJfN": {
+      "type": "slideshow",
+      "disabled": false,
+      "settings": {
+        "section_height": "auto",
+        "transition_type": "sweep",
+        "autoplay": true,
+        "cycle_speed": 5,
+        "background": "rgba(0,0,0,0)",
+        "image_token": null
+      },
+      "blocks": {
+        "image_RYqy4": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Super-saver-combo-closing-banner_web_1.jpg",
+            "split_image": null,
+            "mobile_image": "shopify://shop_images/Super-saver-combo-closing-banner_whatsapp.jpg",
+            "header-9b61116f7f1b7d78a92e7e57c50cc1aa": null,
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "header-9896c783185e64d7b1078c35ad254c73": null,
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "image_YXH8c": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": null,
+            "split_image": null,
+            "mobile_image": null,
+            "header-44e2f88369eec3bbd82def552bb9842a": null,
+            "text_position": "middle_center",
+            "subheading": "Tell your story",
+            "title": "Slide 2",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "header-03c2545de2ff26bc83cc3aca4d7512f3": null,
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "image_RYqy4",
+        "image_YXH8c"
+      ],
+      "name": "Slideshow"
+    }
+  },
+  "order": [
+    "custom_liquid_dXmjNH",
+    "slideshow_LmJfN",
+    "main",
+    "product-content",
+    "custom_liquid_qgxH4c",
+    "custom_liquid_RE7Ae7",
+    "1736406506dd3356ba",
+    "custom_liquid_f6YezG",
+    "174230453156c9f0a2",
+    "custom_liquid_fd7a6p",
+    "1740492368e06f1477",
+    "product_details_CQG4qb",
+    "product_video_3MdEWX",
+    "custom_liquid_BAzKD3",
+    "17404923947dfcda8d",
+    "product_faq_NKx3xr",
+    "product-recommendations",
+    "1722425335423b8a35"
+  ]
+}

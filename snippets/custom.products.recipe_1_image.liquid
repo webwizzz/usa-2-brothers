@@ -1,0 +1,19 @@
+{% if product.metafields["custom"]["recipe_1_image"] != blank %}
+  <div class="custom-field custom-field__recipe-1-image custom-field__type--file-reference">
+    <h3 class="custom-field--title">Recipe 1 Image</h3>
+    <div class="custom-field--value">
+      {% assign type = product.metafields["custom"]["recipe_1_image"].value.media_type %}
+      {% case type %}
+        {% when "image" %}
+          {{ product.metafields["custom"]["recipe_1_image"].value | image_url: width: 500 | image_tag }}
+        {% when "video" %}
+          {{ product.metafields["custom"]["recipe_1_image"].value | video_tag: image_size: "500x", width: 500, autoplay: false, controls: true }}
+        {% else %}
+          {% assign file_url = product.metafields["custom"]["recipe_1_image"].value.url %}
+          <a target="_blank" href="{{ file_url }}">{{ product.metafields["custom"]["recipe_1_image"] | media_tag: image_size: "200x" }}</a>
+          <div>{{ file_url | split: '/' | last | split: '?v=' | first }}</div>
+      {% endcase %}
+
+    </div>
+  </div>
+{% endif %}

@@ -1,0 +1,68 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "index.json",
+  "context": {
+    "market": "australia"
+  },
+  "sections": {
+    "top_badges_TMDddw": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "new_index_hero_GHfRw4": {
+      "settings": {
+        "timg": "shopify://shop_images/Homepage_banners_Range_3.jpg",
+        "tl": "shopify://collections/all"
+      },
+      "blocks": {
+        "slide_YBtwme": {
+          "disabled": true,
+          "settings": {}
+        }
+      }
+    },
+    "new_index_hero_eDhCUF": {
+      "settings": {},
+      "blocks": {
+        "slide_ieYr9q": {
+          "disabled": false,
+          "settings": {
+            "l": "shopify://collections/winter-collection"
+          }
+        },
+        "slide_npjwEa": {
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/website-CTA_55.jpg",
+            "img_m": "shopify://shop_images/whatsapp-CTA_18.jpg",
+            "l": "shopify://collections/flours"
+          }
+        },
+        "slide_WEThfy": {
+          "type": "slide",
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/website-CTA_57.jpg",
+            "img_m": "shopify://shop_images/whatsapp-CTA_20.jpg",
+            "l": "shopify://products/immunity-ehancing-herbal-mix-gooseberry"
+          }
+        }
+      },
+      "block_order": [
+        "slide_ieYr9q",
+        "slide_npjwEa",
+        "slide_WEThfy",
+        "slide_9xQjYc"
+      ]
+    }
+  }
+}

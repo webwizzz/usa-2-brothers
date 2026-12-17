@@ -1,0 +1,485 @@
+// /*
+//  * ------------------------------------------------------------
+//  * IMPORTANT: The contents of this file are auto-generated.
+//  *
+//  * This file may be updated by the Shopify admin theme editor
+//  * or related systems. Please exercise caution as any changes
+//  * made to this file may be overwritten.
+//  * ------------------------------------------------------------
+//  */
+// {
+//   "sections": {
+//     "6009f196-93ad-4096-b6dc-8c8c270500f5": {
+//       "type": "image-with-text-overlay",
+//       "disabled": true,
+//       "settings": {
+//         "top_arrow": false,
+//         "margin_top": 0,
+//         "mobile_margin_top": 0,
+//         "section_height": "auto",
+//         "image": "shopify://shop_images/May_2021-63_1_1_1_1.jpg",
+//         "mobile_image": "shopify://shop_images/May_2021-63_1_1_81778513-e953-4963-be60-64cef6968980.jpg",
+//         "subheading": "",
+//         "title": "",
+//         "content": "",
+//         "button_text": "",
+//         "button_link": "",
+//         "link_style": "link",
+//         "background_type": "full_width",
+//         "text_width": "medium",
+//         "text_position": "middle_center",
+//         "text_color": "#ffffff",
+//         "button_background": "#ffffff",
+//         "button_text_color": "#000000",
+//         "overlay_color": "#000000",
+//         "overlay_opacity": 0
+//       }
+//     },
+//     "main": {
+//       "type": "main-page",
+//       "settings": {
+//         "show_title": true,
+//         "page_width": "medium"
+//       }
+//     },
+//     "ff9c61fa-eb76-4c30-839d-cd877f7d90af": {
+//       "type": "video",
+//       "disabled": true,
+//       "settings": {
+//         "subheading": "",
+//         "title": "",
+//         "video_url": "https://youtu.be/oaE-lx3JBkU",
+//         "background_type": "full_width",
+//         "video_size": "auto",
+//         "autoplay": true,
+//         "background": "rgba(0,0,0,0)",
+//         "text_color": "rgba(0,0,0,0)"
+//       }
+//     },
+//     "64e54c5f-efb8-467d-874c-8cada22c1580": {
+//       "type": "image-with-text-overlay",
+//       "disabled": true,
+//       "settings": {
+//         "top_arrow": false,
+//         "margin_top": 0,
+//         "mobile_margin_top": 0,
+//         "section_height": "auto",
+//         "image": "shopify://shop_images/Food_Forest_1_834730c0-b6c0-44b4-a6f2-c6ccf21ed033.jpg",
+//         "mobile_image": "shopify://shop_images/Variation_1.png",
+//         "subheading": "",
+//         "title": "",
+//         "content": "<p>We are proud to collaborate with <strong>Native Araku Coffee (NAC)</strong>, they work closely with the Adivasis around the forests of the Araku Valley in Andhra Pradesh. It was when we visited the valley and discovered the cherry-to-cup journey of coffee that we decided to partner with NAC to co-create avenues for exceptional Organic Coffee grown by the tribal farmers of the Valley. The Coffee beans have been custom roasted and bagged by NAC for TBOF.</p><p>Through this collaboration, we bring to you first organic coffee of India - known to have been produced at Araku by the adivasis.</p>",
+//         "button_text": "",
+//         "button_link": "",
+//         "link_style": "link",
+//         "background_type": "full_width",
+//         "text_width": "medium",
+//         "text_position": "middle_center",
+//         "text_color": "#282828",
+//         "button_background": "#ffffff",
+//         "button_text_color": "#000000",
+//         "overlay_color": "#000000",
+//         "overlay_opacity": 0
+//       }
+//     },
+//     "3429ef5f-33c6-489b-b39a-526183dcc92e": {
+//       "type": "featured-collections",
+//       "blocks": {
+//         "template--16121664471202__3429ef5f-33c6-489b-b39a-526183dcc92e-168121255195393380-0": {
+//           "type": "collection",
+//           "settings": {
+//             "collection": "native-araku-valley-coffee",
+//             "label": "",
+//             "button_text": "",
+//             "button_url": ""
+//           }
+//         }
+//       },
+//       "block_order": [
+//         "template--16121664471202__3429ef5f-33c6-489b-b39a-526183dcc92e-168121255195393380-0"
+//       ],
+//       "disabled": true,
+//       "settings": {
+//         "subheading": "",
+//         "background_title": false,
+//         "title": "Araku Valley Coffee",
+//         "content": "",
+//         "products_count": 8,
+//         "products_per_row": 4,
+//         "stack_products": true,
+//         "show_cta": false,
+//         "background": "rgba(0,0,0,0)",
+//         "text_color": "rgba(0,0,0,0)",
+//         "button_background": "rgba(0,0,0,0)",
+//         "button_text_color": "rgba(0,0,0,0)"
+//       }
+//     },
+//     "9a52cfcc-6c90-4324-9be1-48292328b9a2": {
+//       "type": "multi-column",
+//       "blocks": {
+//         "template--16121664471202__9a52cfcc-6c90-4324-9be1-48292328b9a2-168121303023549032-0": {
+//           "type": "item",
+//           "settings": {
+//             "image": "shopify://shop_images/IMG_1849_1_8660083b-62e1-46c5-8741-b6eaaeb312eb.jpg",
+//             "image_width": 100,
+//             "image_border": "rgba(0,0,0,0)",
+//             "title_color": "",
+//             "title": "",
+//             "content": "",
+//             "link_text": "",
+//             "link_url": "",
+//             "link_style": "link",
+//             "text_alignment": "center",
+//             "vertical_alignment": "start"
+//           }
+//         },
+//         "template--16121664471202__9a52cfcc-6c90-4324-9be1-48292328b9a2-168121303023549032-1": {
+//           "type": "item",
+//           "settings": {
+//             "image": "shopify://shop_images/IMG_2980_2.png",
+//             "image_width": 100,
+//             "image_border": "rgba(0,0,0,0)",
+//             "title_color": "",
+//             "title": "",
+//             "content": "",
+//             "link_text": "",
+//             "link_url": "",
+//             "link_style": "link",
+//             "text_alignment": "center",
+//             "vertical_alignment": "start"
+//           }
+//         },
+//         "template--16121664471202__9a52cfcc-6c90-4324-9be1-48292328b9a2-168121303023549032-2": {
+//           "type": "item",
+//           "settings": {
+//             "image": "shopify://shop_images/IMG_2989_3_21acf881-8970-46e2-9c31-0cf0085640e6.png",
+//             "image_width": 100,
+//             "image_border": "rgba(0,0,0,0)",
+//             "title_color": "",
+//             "title": "",
+//             "content": "",
+//             "link_text": "",
+//             "link_url": "",
+//             "link_style": "link",
+//             "text_alignment": "center",
+//             "vertical_alignment": "start"
+//           }
+//         }
+//       },
+//       "block_order": [
+//         "template--16121664471202__9a52cfcc-6c90-4324-9be1-48292328b9a2-168121303023549032-0",
+//         "template--16121664471202__9a52cfcc-6c90-4324-9be1-48292328b9a2-168121303023549032-1",
+//         "template--16121664471202__9a52cfcc-6c90-4324-9be1-48292328b9a2-168121303023549032-2"
+//       ],
+//       "disabled": true,
+//       "settings": {
+//         "reveal_on_scroll": true,
+//         "mobile_reverse": false,
+//         "stack_items": false,
+//         "content_small": false,
+//         "subheading": "",
+//         "title": "",
+//         "content": "",
+//         "column_alignment": "center",
+//         "mobile_item_size": "medium",
+//         "desktop_item_size": "medium",
+//         "spacing": "normal",
+//         "background": "rgba(0,0,0,0)",
+//         "text_color": "rgba(0,0,0,0)",
+//         "button_background": "rgba(0,0,0,0)",
+//         "button_text_color": "rgba(0,0,0,0)"
+//       }
+//     },
+//     "9ab90a8c-754d-4d32-861a-14e5378cabbc": {
+//       "type": "image-with-text",
+//       "blocks": {
+//         "template--16121664471202__9ab90a8c-754d-4d32-861a-14e5378cabbc-16812136169b56c7db-0": {
+//           "type": "item",
+//           "settings": {
+//             "blob_image": false,
+//             "image": "shopify://shop_images/IMG_1730_1_9f04f612-cd4b-44f8-9083-1bac7aca3fce.jpg",
+//             "tab_label": "Item",
+//             "subheading": "",
+//             "title": "",
+//             "content": "<p>Our Collaboration with Native Araku Coffee (NAC) was born out of our shared passion for quality. When we got to know of the great work that ‘NAC’ was driving around Araku, we packed our bags and set off to witness work happening on the ground. </p>",
+//             "button_text": "",
+//             "button_link": "",
+//             "title_color": ""
+//           }
+//         }
+//       },
+//       "block_order": [
+//         "template--16121664471202__9ab90a8c-754d-4d32-861a-14e5378cabbc-16812136169b56c7db-0"
+//       ],
+//       "disabled": true,
+//       "settings": {
+//         "reveal_on_scroll": true,
+//         "background_type": "full_width",
+//         "image_position": "left",
+//         "text_alignment": "right",
+//         "cycle_speed": 8,
+//         "background": "rgba(0,0,0,0)",
+//         "text_color": "rgba(0,0,0,0)",
+//         "button_background": "rgba(0,0,0,0)",
+//         "button_text_color": "rgba(0,0,0,0)"
+//       }
+//     },
+//     "bad1259e-a69e-44a1-8e17-59d09d4f6031": {
+//       "type": "image-with-text",
+//       "blocks": {
+//         "template--16121664471202__bad1259e-a69e-44a1-8e17-59d09d4f6031-16812136169b56c7db-0": {
+//           "type": "item",
+//           "settings": {
+//             "blob_image": false,
+//             "image": "shopify://shop_images/IMG_2990_ef91b8ab-10b6-4bae-aa4f-d6e6b61d3538.jpg",
+//             "tab_label": "Item",
+//             "subheading": "",
+//             "title": "",
+//             "content": "<p>As we drove through the winding roads to enter the lush greenslopes of the Valley where coffee is grown under dense canopies of tall silver Oak and Pepper creepers, we could feel the air change, the tribal women dressed in earthy colours were seen plucking deep red, shining coffee cherries.</p>",
+//             "button_text": "",
+//             "button_link": "",
+//             "title_color": ""
+//           }
+//         }
+//       },
+//       "block_order": [
+//         "template--16121664471202__bad1259e-a69e-44a1-8e17-59d09d4f6031-16812136169b56c7db-0"
+//       ],
+//       "disabled": true,
+//       "settings": {
+//         "reveal_on_scroll": true,
+//         "background_type": "full_width",
+//         "image_position": "right",
+//         "text_alignment": "left",
+//         "cycle_speed": 8,
+//         "background": "rgba(0,0,0,0)",
+//         "text_color": "rgba(0,0,0,0)",
+//         "button_background": "rgba(0,0,0,0)",
+//         "button_text_color": "rgba(0,0,0,0)"
+//       }
+//     },
+//     "a9cd2cbd-9e4b-429d-9517-7605676bcde3": {
+//       "type": "image-with-text-overlay",
+//       "disabled": true,
+//       "settings": {
+//         "top_arrow": false,
+//         "margin_top": 0,
+//         "mobile_margin_top": 0,
+//         "section_height": "small",
+//         "image": "shopify://shop_images/1._1_4cfa7f4e-8415-4d7a-b12e-66d45295a049.jpg",
+//         "mobile_image": "shopify://shop_images/1._1_d94784e1-95fd-4790-b7d5-55953671470a.jpg",
+//         "subheading": "",
+//         "title": "",
+//         "content": "",
+//         "button_text": "",
+//         "button_link": "",
+//         "link_style": "link",
+//         "background_type": "full_width",
+//         "text_width": "medium",
+//         "text_position": "middle_center",
+//         "text_color": "#ffffff",
+//         "button_background": "#ffffff",
+//         "button_text_color": "#000000",
+//         "overlay_color": "#000000",
+//         "overlay_opacity": 30
+//       }
+//     },
+//     "a085db8c-2182-4df1-bcca-a535c71a0317": {
+//       "type": "rich-text",
+//       "disabled": true,
+//       "settings": {
+//         "subheading": "",
+//         "title": "",
+//         "content": "<p>Here’s a deep dive into knowing the Coffee you’ll get to buy under the <strong>TBOF x NAC collaboration.</strong></p><p><strong>Variety</strong> - The main variety of coffee growing around the Araku Valley is Arabica. Pepper is the main inter crop, majorly contributing to the livelihoods of the tribals growing Coffee.</p><p><strong>Elevation - 800-1400 MSL</strong></p><p><strong>Soil & Climate - </strong>100% Naturally grown Organic Coffee. The manure for the plant is the dry leaves which fall down from the tall trees & forms natural manure over time. For over 9 months in a year, the weather here is either rainy or with fog, which helps in the formation of manure naturally. The temperature here ranges from 15 to 25 degree Celsius. Arabica coffee grows well in soils that are deep, porous and crumbly, rich in organic matter, well drained and slightly acidic.</p>",
+//         "button_text": "",
+//         "button_link": "",
+//         "background_type": "full_width",
+//         "text_width": "medium",
+//         "text_position": "center",
+//         "text_alignment": "center",
+//         "background": "rgba(0,0,0,0)",
+//         "text_color": "rgba(0,0,0,0)",
+//         "button_background": "rgba(0,0,0,0)",
+//         "button_text_color": "rgba(0,0,0,0)"
+//       }
+//     },
+//     "9ea611ba-c840-4535-bb6b-48c957cefc0b": {
+//       "type": "gallery",
+//       "blocks": {
+//         "template--16121664471202__9ea611ba-c840-4535-bb6b-48c957cefc0b-168121423687410119-0": {
+//           "type": "image",
+//           "settings": {
+//             "image": "shopify://shop_images/2._14285a85-0d5b-47a8-8898-a4453b180a71.jpg",
+//             "caption": ""
+//           }
+//         },
+//         "template--16121664471202__9ea611ba-c840-4535-bb6b-48c957cefc0b-168121423687410119-1": {
+//           "type": "image",
+//           "settings": {
+//             "image": "shopify://shop_images/3._2b8d68aa-1618-45b9-9517-a586e3c17b98.jpg",
+//             "caption": ""
+//           }
+//         },
+//         "template--16121664471202__9ea611ba-c840-4535-bb6b-48c957cefc0b-168121423687410119-2": {
+//           "type": "image",
+//           "settings": {
+//             "image": "shopify://shop_images/4._15a70015-4e3f-4e9d-94e1-80ddecd325b9.jpg",
+//             "caption": ""
+//           }
+//         },
+//         "7f35a937-b2ca-4e3a-8cbf-6e67e49dd49b": {
+//           "type": "image",
+//           "settings": {
+//             "image": "shopify://shop_images/5._83bbfd1e-3cc4-46f7-a15b-61c8d078797c.jpg",
+//             "caption": ""
+//           }
+//         }
+//       },
+//       "block_order": [
+//         "template--16121664471202__9ea611ba-c840-4535-bb6b-48c957cefc0b-168121423687410119-0",
+//         "template--16121664471202__9ea611ba-c840-4535-bb6b-48c957cefc0b-168121423687410119-1",
+//         "template--16121664471202__9ea611ba-c840-4535-bb6b-48c957cefc0b-168121423687410119-2",
+//         "7f35a937-b2ca-4e3a-8cbf-6e67e49dd49b"
+//       ],
+//       "disabled": true,
+//       "settings": {
+//         "subheading": "",
+//         "title": "",
+//         "show_arrows": true,
+//         "background": "rgba(0,0,0,0)",
+//         "text_color": "rgba(0,0,0,0)"
+//       }
+//     },
+//     "4fcfe8f0-5f83-4282-aef6-660b8ccc2e74": {
+//       "type": "rich-text",
+//       "disabled": true,
+//       "settings": {
+//         "subheading": "",
+//         "title": "",
+//         "content": "<p><strong>Post harvest process - </strong>The harvested wild coffee cherries are processed in 2 variants - Washed coffee & Dry (Cherry) coffee. Majority of the tribals prefer the Cherry dry process due to poor knowledge and because of the time spent for processing washed coffee. Washed coffee comprises about 45% of the production.</p><p><strong>Drying - </strong>The tribals carry out both Parchment and natural Drying. 80%-85% shade is available at all times and drying is 100% natural process as per the coffee drying methodology.</p><p><strong>Moisture - </strong>Most tribal coffee farmers understand moisture however they do not have necessary equipment and depend on locally available moisture machines. As per the topographical location the moisture is between 8%-15% based on the process. NAC sources coffee that holds moisture between 10%-11.5%</p><p><strong>Storage - </strong>The tribals have no mechanism to store coffee. They don’t have godowns for storage and also receive very little to no support from the Government to help them with storage facilities. This is one of the areas where NAC is able to support the tribal farmers.</p><p><strong>Roasting - </strong>NAC is providing TBOF with custom medium roasted coffee.</p><p><strong>Cupping pointers - </strong>Light to medium body, pleasant acidity with playful citrus notes of the grapefruit with a mild Jaggery like sweetness.</p><p>The cup profiles of Araku Valley coffee are medium body, with medium to sharp acidity. A citrusy flavor carrying an inviting complex combination of intense aroma with spicy afternotes.</p><p>The cherry/unwashed/natural Araku Valley Arabica Coffees exhibit a bright fruitiness in taste with a sweet, honey-like (and occasionally a hint of) pleasant winey taste.</p>",
+//         "button_text": "",
+//         "button_link": "",
+//         "background_type": "full_width",
+//         "text_width": "medium",
+//         "text_position": "center",
+//         "text_alignment": "center",
+//         "background": "rgba(0,0,0,0)",
+//         "text_color": "rgba(0,0,0,0)",
+//         "button_background": "rgba(0,0,0,0)",
+//         "button_text_color": "rgba(0,0,0,0)"
+//       }
+//     },
+//     "bcbaab59-76c5-4c73-8b57-e58979b14943": {
+//       "type": "image-with-text",
+//       "blocks": {
+//         "template--16121664471202__bcbaab59-76c5-4c73-8b57-e58979b14943-16812136169b56c7db-0": {
+//           "type": "item",
+//           "settings": {
+//             "blob_image": false,
+//             "image": "shopify://shop_images/IMG_2989_1.jpg",
+//             "tab_label": "Item",
+//             "subheading": "",
+//             "title": "SPECIALTY OR NOT?",
+//             "content": "<p>The world of Specialty Coffee is rocking now. However, can we call this coffee ‘Indian Specialty Coffee’? Technically no, only because the coffee grown here by the tribals is not put through a grading system . They only sell coffee in bulk consisting of all grades. There are also no graders to really support tribal farmers.</p>",
+//             "button_text": "",
+//             "button_link": "",
+//             "title_color": ""
+//           }
+//         }
+//       },
+//       "block_order": [
+//         "template--16121664471202__bcbaab59-76c5-4c73-8b57-e58979b14943-16812136169b56c7db-0"
+//       ],
+//       "disabled": true,
+//       "settings": {
+//         "reveal_on_scroll": true,
+//         "background_type": "full_width",
+//         "image_position": "left",
+//         "text_alignment": "center",
+//         "cycle_speed": 8,
+//         "background": "#2a431c",
+//         "text_color": "#ffffff",
+//         "button_background": "rgba(0,0,0,0)",
+//         "button_text_color": "rgba(0,0,0,0)"
+//       }
+//     },
+//     "1cdb1e63-a313-40c2-b308-ecc231362393": {
+//       "type": "gallery",
+//       "blocks": {
+//         "template--16121664471202__1cdb1e63-a313-40c2-b308-ecc231362393-168121423687410119-0": {
+//           "type": "image",
+//           "settings": {
+//             "image": "shopify://shop_images/IMG_1827_1afb2ccf-3510-4c87-92cf-1b0f1d7a0e0b.jpg",
+//             "caption": ""
+//           }
+//         },
+//         "template--16121664471202__1cdb1e63-a313-40c2-b308-ecc231362393-168121423687410119-1": {
+//           "type": "image",
+//           "settings": {
+//             "image": "shopify://shop_images/IMG_1742_2_c886e88d-efb6-4821-9cb6-038e54e525a5.jpg",
+//             "caption": ""
+//           }
+//         },
+//         "template--16121664471202__1cdb1e63-a313-40c2-b308-ecc231362393-168121423687410119-2": {
+//           "type": "image",
+//           "settings": {
+//             "image": "shopify://shop_images/IMG_1837_ac9ac279-f696-4f34-8fcf-020218cd0b0f.jpg",
+//             "caption": ""
+//           }
+//         }
+//       },
+//       "block_order": [
+//         "template--16121664471202__1cdb1e63-a313-40c2-b308-ecc231362393-168121423687410119-0",
+//         "template--16121664471202__1cdb1e63-a313-40c2-b308-ecc231362393-168121423687410119-1",
+//         "template--16121664471202__1cdb1e63-a313-40c2-b308-ecc231362393-168121423687410119-2"
+//       ],
+//       "disabled": true,
+//       "settings": {
+//         "subheading": "",
+//         "title": "",
+//         "show_arrows": true,
+//         "background": "rgba(0,0,0,0)",
+//         "text_color": "rgba(0,0,0,0)"
+//       }
+//     }
+//   },
+//   "order": [
+//     "6009f196-93ad-4096-b6dc-8c8c270500f5",
+//     "main",
+//     "ff9c61fa-eb76-4c30-839d-cd877f7d90af",
+//     "64e54c5f-efb8-467d-874c-8cada22c1580",
+//     "3429ef5f-33c6-489b-b39a-526183dcc92e",
+//     "9a52cfcc-6c90-4324-9be1-48292328b9a2",
+//     "9ab90a8c-754d-4d32-861a-14e5378cabbc",
+//     "bad1259e-a69e-44a1-8e17-59d09d4f6031",
+//     "a9cd2cbd-9e4b-429d-9517-7605676bcde3",
+//     "a085db8c-2182-4df1-bcca-a535c71a0317",
+//     "9ea611ba-c840-4535-bb6b-48c957cefc0b",
+//     "4fcfe8f0-5f83-4282-aef6-660b8ccc2e74",
+//     "bcbaab59-76c5-4c73-8b57-e58979b14943",
+//     "1cdb1e63-a313-40c2-b308-ecc231362393"
+//   ]
+// }
+
+
+
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "csr_W6M3Ji": {
+      "type": "csr",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "csr_W6M3Ji"
+  ]
+}

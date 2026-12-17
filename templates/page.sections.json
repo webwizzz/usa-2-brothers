@@ -1,0 +1,577 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "8d8e54fd-afb0-4e63-bc43-e6e4b4654e9a": {
+      "type": "slideshow",
+      "blocks": {
+        "template--16119801381026__8d8e54fd-afb0-4e63-bc43-e6e4b4654e9a-16789482045fa858da-0": {
+          "type": "image",
+          "settings": {
+            "mobile_image": "shopify://shop_images/Our_Philosophy_Mobile_1.png",
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "LITTLE SOMETHING ABOUT US",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 56
+          }
+        }
+      },
+      "block_order": [
+        "template--16119801381026__8d8e54fd-afb0-4e63-bc43-e6e4b4654e9a-16789482045fa858da-0"
+      ],
+      "disabled": true,
+      "settings": {
+        "section_height": "auto",
+        "transition_type": "sweep",
+        "autoplay": true,
+        "cycle_speed": 5,
+        "background": "rgba(0,0,0,0)"
+      }
+    },
+    "04ae9fa9-6ff2-4d60-b240-e764cd26085c": {
+      "type": "custom_video_hero",
+      "custom_css": [
+        "@media (min-width: 720px) {* {font-size: 45px; line-height: 1; }}",
+        "@media (max-width: 720px) {* {font-size: 20px; line-height: 1; }}"
+      ],
+      "settings": {
+        "title": "LITTLE SOMETHING ABOUT US",
+        "subheading": "",
+        "video_url": "https://cdn.shopify.com/videos/c/o/v/ffc2fa6438df4f52a8870156fe2a2393.mp4",
+        "background_type": "full_width",
+        "autoplay": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "646fe7a2-5cf2-4613-ac98-9dd9d68a5bbb": {
+      "type": "custom_naturalworld",
+      "disabled": true,
+      "custom_css": [
+        "@media (min-width: 720px) {h1 {font-size: 60px; line-height: 1; }}",
+        "@media (max-width: 720px) {h1 {font-size: 40px; line-height: 1; }}"
+      ],
+      "settings": {
+        "bottom_wave": true,
+        "background": "rgba(0,0,0,0)",
+        "margin_top": -90,
+        "mobile_margin_top": -40,
+        "title": "Little Something About Us",
+        "right_img": "shopify://shop_images/Tree_woman_1_ded40be9-67fe-4c63-838e-740dffef0bd5.png",
+        "button_text": "",
+        "button_link": ""
+      }
+    },
+    "0fe3ab4b-75fe-4833-9140-43c8e1730ca0": {
+      "type": "image-with-text-overlay",
+      "custom_css": [
+        "* {line-height: 1.4;}"
+      ],
+      "settings": {
+        "top_arrow": false,
+        "margin_top": -20,
+        "mobile_margin_top": -40,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Desktop_Variation_2.png",
+        "mobile_image": "shopify://shop_images/Variation.png",
+        "subheading": "",
+        "title": "",
+        "content": "<p>IT ALL BEGAN in 2012 when the 'Two Brothers' returned to their village to take up farming full-time. With purposeful steps in pursuit of Soil-health, today the Two Brothers India Farms is a biodiverse, self-sustaining food system, certified by ECOCERT, located in Bhodani village, Maharashtra. Our work is inspired by the simplicity and stillness of the village life and guided by principles of Regenerative Agriculture. While securing Rural livelihoods and employment, we harness the power of Community to offer solutions to Public Health and Climate Change</p><p></p>",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#282828",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "2af454db-e9a0-4342-b5aa-849dc72a12a6": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16119801381026__2af454db-e9a0-4342-b5aa-849dc72a12a6-167896270628d2d1e6-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Mask_group_cc21733a-1218-4492-b749-113e1c08283f.png",
+            "tab_label": "",
+            "subheading": "",
+            "title": "SOIL IS OUR HERO",
+            "content": "<p>Our soil is worth its weight in gold. We wish to leave it in a better shape than when we received it. We want it to breathe, to live, to sustain life. The reason for our regenerative farming practices is to maintain a healthy and enriched soil.</p>",
+            "button_text": "KNOW MORE",
+            "button_link": "https://twobrothersfood.com/pages/soil-health",
+            "title_color": "#ffebc6"
+          }
+        }
+      },
+      "block_order": [
+        "template--16119801381026__2af454db-e9a0-4342-b5aa-849dc72a12a6-167896270628d2d1e6-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "right",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "#2a431c",
+        "text_color": "#ffffff",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "#fcfaf8"
+      }
+    },
+    "1cd627da-ce99-49df-b232-de1b1828bcf3": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16121664831650__1cd627da-ce99-49df-b232-de1b1828bcf3-16811963332c508bba-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": true,
+            "image": "shopify://shop_images/Untitled_design_1_1.jpg",
+            "tab_label": "Item",
+            "subheading": "",
+            "title": "HEALTHY PLANET HEALTHY PEOPLE",
+            "content": "<p>We are 4th gen farmers who are inspired by ancient wisdom & sustainability organic farming isn’t a type of farming but is a way of life. We practice regenerative organic farming and thus replinish soil health everyday while at work.</p>",
+            "button_text": "OUR FARMING PRACTICES",
+            "button_link": "shopify://pages/health-of-people-and-planet-old",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16121664831650__1cd627da-ce99-49df-b232-de1b1828bcf3-16811963332c508bba-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "#ffffff",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "#2a431c",
+        "button_text_color": "#ffffff"
+      }
+    },
+    "80b35d3e-8c03-4439-9196-c6d9e75667cf": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "mobile_image": "shopify://shop_images/Untitled_design_1_Mobile.png",
+        "subheading": "",
+        "title": "HEALTHY PLANET HEALTHY PEOPLE",
+        "content": "<p>WE ARE 4TH GEN FARMERS WHO ARE INSPIRED BY ANCIENT WISDOM & SUSTAINABILITY ORGANIC FARMING ISN’T A TYPE OF FARMING BUT IS A WAY OF LIFE. WE PRACTICE REGENERATIVE ORGANIC FARMING AND THUS REPLINISH SOIL HEALTH EVERYDAY WHILE AT WORK.</p>",
+        "button_text": "OUR FARMING PRACTICES",
+        "button_link": "shopify://pages/health-of-people-and-planet-old",
+        "link_style": "button",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "d51f82b8-d3b3-42fb-bfc4-0fa4a35028ac": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16119801381026__d51f82b8-d3b3-42fb-bfc4-0fa4a35028ac-167896607700cc27e3-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Mask_group-1_2d4e8a83-20d1-432c-b2b1-d85ed28ecad8.png",
+            "tab_label": "",
+            "subheading": "",
+            "title": "CONSCIOUS CATTLE REARING",
+            "content": "<p>At the heart of our farming practices are our Cows.<br/>We have Pure breed Native Gir Cows at the farm for their dung and urine - the only two things we use as inputs for our soil. The milk has always been a by-product.</p>",
+            "button_text": "KNOW MORE",
+            "button_link": "shopify://pages/conscious-cattle-rearing",
+            "title_color": "#2a431c"
+          }
+        }
+      },
+      "block_order": [
+        "template--16119801381026__d51f82b8-d3b3-42fb-bfc4-0fa4a35028ac-167896607700cc27e3-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "right",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "#f9edd5",
+        "text_color": "#2a431c",
+        "button_background": "#2a431c",
+        "button_text_color": "#ffffff"
+      }
+    },
+    "1490f49d-32a4-4586-9e0e-efe34b2bf63a": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "medium",
+        "image": "shopify://shop_images/Untitled_design_4_1_1e6c0d55-acdc-4dfe-8991-4ab315cbee04.jpg",
+        "mobile_image": "shopify://shop_images/Untitled_design_4_2.png",
+        "subheading": "",
+        "title": "TOGETHER WE CREATE",
+        "content": "<p>EACH TIME YOU BUY FROM US, YOU HELP SECURE LIVELIHOODS AND EMPOWER RURAL WOMEN. WE CARE TO BE CLIMATE POSITIVE WHILE MAKING FOOD THAT IS HEALTHY AND TRACEABLE TO ITS SOURCE. BORN FROM INDIGENOUS SEEDS AND RAISED BY THE TIRELESS HANDS OF OUR FARMER FOLK, TBOF PRODUCTS ARE MADE FRESH AT OUR FARM-KITCHEN.</p>",
+        "button_text": "READ MORE",
+        "button_link": "shopify://pages/work-with-farmers",
+        "link_style": "button",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "fe453a91-cc4b-4514-bea0-2481ca72a702": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16032412041378__fe453a91-cc4b-4514-bea0-2481ca72a702-1669975081903358ce-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Rectangle_1bde1627-d6d6-488f-9a5e-fe8d06b251af.png",
+            "icon": "shopify://shop_images/133Group.png",
+            "tab_label": "",
+            "subheading": "",
+            "title": "SOIL IS OUR HERO",
+            "content": "<p>Our soil is worth its weight in gold. We wish to leave it in a better shape than when we received it. We want it to breathe, to live, to sustain life. The reason for our regenerative farming practices is to maintain a healthy and enriched soil.</p>",
+            "button_text": "KNOW MORE",
+            "button_link": "shopify://pages/soil-health",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16032412041378__fe453a91-cc4b-4514-bea0-2481ca72a702-1669975081903358ce-0"
+      ],
+      "disabled": true,
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "#1f1f1f",
+        "button_background": "#ffffff",
+        "button_text_color": "#29421b"
+      }
+    },
+    "a2623cdf-c469-44d8-8e84-80d30233fc08": {
+      "type": "multi-column",
+      "blocks": {
+        "template--16119801381026__a2623cdf-c469-44d8-8e84-80d30233fc08-167896674160918288-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Frame_1354.png",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "JOURNEY TOWARDS SUSTAINABILITY",
+            "content": "<p>Featured on GQ India</p>",
+            "link_text": "READ MORE",
+            "link_url": "#",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16119801381026__a2623cdf-c469-44d8-8e84-80d30233fc08-167896674160918288-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Frame_13541.png",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "EMPOWERING 9000 FARMERS",
+            "content": "<p>Featured on Your Story</p>",
+            "link_text": "READ MORE",
+            "link_url": "#",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16119801381026__a2623cdf-c469-44d8-8e84-80d30233fc08-167896674160918288-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Frame_11354.png",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "TOWARDS JOY: THE BIG SWITCH",
+            "content": "<p>Featured on TheBetterIndia</p>",
+            "link_text": "READ MORE",
+            "link_url": "#",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "template--16119801381026__a2623cdf-c469-44d8-8e84-80d30233fc08-167896674160918288-0",
+        "template--16119801381026__a2623cdf-c469-44d8-8e84-80d30233fc08-167896674160918288-1",
+        "template--16119801381026__a2623cdf-c469-44d8-8e84-80d30233fc08-167896674160918288-2"
+      ],
+      "disabled": true,
+      "settings": {
+        "reveal_on_scroll": true,
+        "mobile_reverse": false,
+        "stack_items": true,
+        "content_small": true,
+        "subheading": "",
+        "title": "IMPACT & RECOGNITION",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "large",
+        "desktop_item_size": "large",
+        "spacing": "loose",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "#1f1f1f",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "#29421b"
+      }
+    },
+    "691e5221-f420-49ad-88ff-2a05cae564f4": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16121664831650__691e5221-f420-49ad-88ff-2a05cae564f4-16811963332c508bba-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": true,
+            "image": "shopify://shop_images/Untitled_design_4_2_9d54643e-a00b-4547-b720-8aefb09177eb.png",
+            "tab_label": "Item",
+            "subheading": "",
+            "title": "TOGETHER WE CREATE",
+            "content": "<p>Each time you buy from us, you help secure livelihoods and empower rural women. We care to be climate positive while making food that is healthy and traceable to its source. Born from indigenous seeds and raised by the tireless hands of our farmer folk, tbof products are made fresh at our farm-kitchen.</p>",
+            "button_text": "Read More",
+            "button_link": "shopify://pages/work-with-farmers",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16121664831650__691e5221-f420-49ad-88ff-2a05cae564f4-16811963332c508bba-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "#2a431c",
+        "button_text_color": "#ffffff"
+      }
+    },
+    "e029d173-63cc-4ef4-9ede-403797fedaec": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16032412041378__e029d173-63cc-4ef4-9ede-403797fedaec-1669975081903358ce-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/22Rectangle_7c12b785-ab59-4a23-aae3-92a4b0584580.png",
+            "icon": "shopify://shop_images/Vector_a9c33291-4c08-4956-baa7-ef6a4202afd3.png",
+            "tab_label": "",
+            "subheading": "",
+            "title": "CONSCIOUS CATTLE REARING",
+            "content": "<p>Our farm is a Bio-diverse, Organic ecosystem, certified by ECOCERT and located in the beautiful village of Bhodani in Maharashtra. Our work is inspired by ancient wisdom and sustainability. Every time you buy from us, you buy from us, you help pull back carbon from the atmosphere into the soil, secure rural livelihoods and empower women in our villages.</p>",
+            "button_text": "KNOW MORE",
+            "button_link": "shopify://pages/conscious-cattle-rearing",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16032412041378__e029d173-63cc-4ef4-9ede-403797fedaec-1669975081903358ce-0"
+      ],
+      "disabled": true,
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "right",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "#1f1f1f",
+        "button_background": "#ffffff",
+        "button_text_color": "#29421b"
+      }
+    },
+    "fb1adf8c-7249-4151-b078-cb1be23634e8": {
+      "type": "multi-column",
+      "blocks": {
+        "template--16032412041378__fb1adf8c-7249-4151-b078-cb1be23634e8-167021895988743d7a-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/May_2022.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "#ffebc6",
+            "title": "JOURNEY TOWARDS SUSTAINABILITY",
+            "content": "<p>Featured on GQ India</p>",
+            "link_text": "READ MORE",
+            "link_url": "https://www.gqindia.com/content/two-brothers-from-pune-quit-their-jobs-to-start-organic-farming-now-earn-3-crore-per-year-who-are-hange-brothers-organicwe-initiative-and-sunday-dadar-market",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16032412041378__fb1adf8c-7249-4151-b078-cb1be23634e8-167021895988743d7a-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/IMG_7574_1.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "#ffebc6",
+            "title": "EMPOWERING 9000 FARMERS",
+            "content": "<p>Featured on YourStory</p>",
+            "link_text": "READ MORE",
+            "link_url": "https://yourstory.com/socialstory/2020/09/two-brothers-organic-farm-help-farmers/amp",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16032412041378__fb1adf8c-7249-4151-b078-cb1be23634e8-167021895988743d7a-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Ajinkya_and_Satyajit_Hange_1.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "#ffebc6",
+            "title": "TOWARDS JOY: THE BIG SWITCH",
+            "content": "<p>Featured on TheBetterIndia</p>",
+            "link_text": "READ MORE",
+            "link_url": "https://www.thebetterindia.com/166480/pune-farmer-profit-lakhs-mba-news/",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "template--16032412041378__fb1adf8c-7249-4151-b078-cb1be23634e8-167021895988743d7a-0",
+        "template--16032412041378__fb1adf8c-7249-4151-b078-cb1be23634e8-167021895988743d7a-1",
+        "template--16032412041378__fb1adf8c-7249-4151-b078-cb1be23634e8-167021895988743d7a-2"
+      ],
+      "custom_css": [
+        ".custom_gotham_boldh5 {line-height: 1.2; letter-spacing: 0.8px;}"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "mobile_reverse": false,
+        "stack_items": true,
+        "content_small": true,
+        "subheading": "",
+        "title": "IMPACT & RECOGNITION",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "medium",
+        "desktop_item_size": "large",
+        "spacing": "loose",
+        "background": "#691a17",
+        "text_color": "#f9edd5",
+        "button_background": "#ffffff",
+        "button_text_color": "#2a431c"
+      }
+    },
+    "08e71e7b-4999-4d21-b0df-f6aa046373f5": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16119801381026__08e71e7b-4999-4d21-b0df-f6aa046373f5-1678967385619141e7-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": true,
+            "image": "shopify://shop_images/2_3_2.png",
+            "icon": "shopify://shop_images/Vector_a9c33291-4c08-4956-baa7-ef6a4202afd3.png",
+            "tab_label": "",
+            "subheading": "",
+            "title": "CONSCIOUS CATTLEREARING",
+            "content": "<p>Our farm is a Bio-diverse, Organic ecosystem, certified by ECOCERT and located in the beautiful village of Bhodani in Maharashtra. Our work is inspired by ancient wisdom and sustainability. Every time you buy from us, you buy from us, you help pull back carbon from the atmosphere into the soil, secure rural livelihoods and empower women in our villages.</p>",
+            "button_text": "KNOW MORE",
+            "button_link": "#",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16119801381026__08e71e7b-4999-4d21-b0df-f6aa046373f5-1678967385619141e7-0"
+      ],
+      "disabled": true,
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "right",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "#1f1f1f",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "#29421b"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "8d8e54fd-afb0-4e63-bc43-e6e4b4654e9a",
+    "04ae9fa9-6ff2-4d60-b240-e764cd26085c",
+    "646fe7a2-5cf2-4613-ac98-9dd9d68a5bbb",
+    "0fe3ab4b-75fe-4833-9140-43c8e1730ca0",
+    "2af454db-e9a0-4342-b5aa-849dc72a12a6",
+    "1cd627da-ce99-49df-b232-de1b1828bcf3",
+    "80b35d3e-8c03-4439-9196-c6d9e75667cf",
+    "d51f82b8-d3b3-42fb-bfc4-0fa4a35028ac",
+    "1490f49d-32a4-4586-9e0e-efe34b2bf63a",
+    "fe453a91-cc4b-4514-bea0-2481ca72a702",
+    "a2623cdf-c469-44d8-8e84-80d30233fc08",
+    "691e5221-f420-49ad-88ff-2a05cae564f4",
+    "e029d173-63cc-4ef4-9ede-403797fedaec",
+    "fb1adf8c-7249-4151-b078-cb1be23634e8",
+    "08e71e7b-4999-4d21-b0df-f6aa046373f5"
+  ]
+}

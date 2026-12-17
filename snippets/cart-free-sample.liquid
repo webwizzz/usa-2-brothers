@@ -1,0 +1,44 @@
+{% assign cartTotal = cart.items_subtotal_price  %}
+{% assign freeSampleThreshold = free_sample_threshold %}
+{% assign shopAbove = freeSampleThreshold | minus: cartTotal | money_without_trailing_zeros %}
+<cart-free-sample
+  class="mini-cart__free-sample cart-free-sample"
+  data-cart-total="{{ cart.total_price }}"
+  data-free-sample-threshold="{{ freeSampleThreshold }}"
+>
+  <div class="free-gift-toaster"></div>
+  {% if section_title != blank %}
+    <header class="section__header">
+      <div class="text-container">
+        {%- if section_title != blank -%}
+          <h2 class="heading h4 custom-title-capitalize">{{ section_title }}</h2>
+        {%- endif -%}
+      </div>
+    </header>
+  {% endif %}
+  
+  {% for block in section.blocks %}
+    {% if block.type == 'cart-free-sample' %}
+      {% if block.settings.free_sample_products != blank and cartTotal < freeSampleThreshold %}
+        <div class="free-sample__message cart-freegift--message">
+          <span class="free-sample__away-message cart-freegift--away-message">
+            {{ block.settings.pre_qualify_message_sample | replace: '$', freeSampleThreshold }}
+          </span>
+        </div>
+      {% elsif block.settings.free_sample_products != blank and cartTotal > freeSampleThreshold %}
+        <div class="free-sample__message cart-freegift--message">
+          <span class="free-sample__success-message cart-freegift--succss-message ">
+            {{- block.settings.post_qualify_message_sample -}}
+          </span>
+        </div>
+      {% endif %}
+      <div class="cart-free-gift--wrapper">
+        {% for free_product in block.settings.free_sample_products %}
+          <div class="freegift-product--wrapper {% if cartTotal < freeSampleThreshold %}disabled-freebie{% endif %}">
+            {% render 'freegift-item-card', product: free_product, show_cta: true, data: forloop.index %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endfor %}
+</cart-free-sample>

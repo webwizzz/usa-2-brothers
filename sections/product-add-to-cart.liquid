@@ -1,0 +1,82 @@
+{% assign item_count = 0 %}
+{% for item in cart.items %}
+  {% if item.variant_id == product.selected_or_first_available_variant.id %}
+    {% assign item_count = item_count | plus: item.quantity %}
+    {% assign key = item.key %}
+  {% endif %}
+{% endfor %}
+ <div class="product-add-to-cart__container" data-variant-id="{{ product.selected_or_first_available_variant.id }}">
+ <form method="post" action="/cart/add" id="product-crad-form-{{ product.id }}" data-variant-id="{{ product.selected_or_first_available_variant.id }}" data-product-handle="{{ product.handle }}" class="product-add-to-cart"  accept-charset="UTF-8"  enctype="multipart/form-data" is="product-form">
+  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+  {% if item_count > 0 %}
+       <div class="product-quantity-container">
+          <line-item-quantity class="v-stack justify-center gap-2" data-variant-id="{{ product.selected_or_first_available_variant.id }}" data-handle="{{ product.handle }}">
+           
+              {% assign item_qty_m = item_count | minus: 1 %}
+              <a href="/cart/change?{{ 'quantity=' | append: item_qty_m | append:'&key=' | append:key }}" class="product-card-quantity-minus">{% render "icon", icon: "new-card-minus", width: "12", height: "12", href: url_to_remove, replace: "=0", append: item_qty %}</a>
+     
+          </line-item-quantity>
+         <div class="spinner">
+          <svg focusable="false" width="24" height="24" class="icon icon--spinner" viewBox="25 25 50 50">
+            <circle cx="50" cy="50" r="20" fill="none" stroke="#000" stroke-width="5"></circle>
+          </svg>
+        </div>
+        <input class="product-card-quantity" type="text" name="quantity" value="{{ item_count }}" readonly>
+<line-item-quantity class="v-stack justify-center gap-2" data-variant-id="{{ product.selected_or_first_available_variant.id }}" data-handle="{{ product.handle }}">
+                
+                  {% assign item_qty_p = item_count | plus:1 %}
+                  <a href="/cart/change?{{ 'quantity=' | append: item_qty_p | append:'&key=' | append:key }}" class="product-card-quantity-minus">{% render "icon", icon:"new-card-plus" %}</a>
+              
+              </line-item-quantity>
+       </div>
+  {% else %}
+  <product-add-to-cart
+    form-id="{{ product_form_id }}"
+    class="product-form__payment-container{% unless product.selected_or_first_available_variant.available %} sold_out{% endunless %}"
+  >
+    <button
+      id="AddToCart"
+      type="submit"
+      is="loader-button"
+      {% unless block.settings.show_payment_button and template.suffix == 'quick-buy-popover' %}
+        data-use-primary
+      {% endunless %}
+      data-product-add-to-cart-button
+      data-button-content="{% if product.metafields.custom.direct_checkout== true %}{{ 'product.form.pre_order' | t | escape }}{% else %}{{ 'product.form.add_to_cart' | t | escape }}{% endif %}"
+      class="product-form__add-button button {% unless product.selected_or_first_available_variant.available %}button--ternary{% else %} button--primary{% endunless %} button--full"
+      {% unless product.selected_or_first_available_variant.available %}
+        disabled
+      {% endunless %}
+    >
+      {%- if product.selected_or_first_available_variant.available -%}
+        {% if product.metafields.custom.direct_checkout == true %}
+          {{- 'product.form.pre_order' | t -}}
+
+        {%- else -%}
+          Add to Cart
+        {%- endif -%}
+      {%- else -%}
+        {{- 'product.form.sold_out' | t -}}
+      {%- endif -%}
+    </button>
+  </product-add-to-cart>
+  {% endif %}
+</form>
+</div>
+{% schema %}
+  {
+    "name": "product add to cart",
+    "settings": []
+  }
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{% render "icon", icon:"new-card-minus" , width: "12", height: "12" , href:
+    url_to_remove | replace: "=0", "=" | append: item_qty %}'
+  to: '{% render "icon", icon: "new-card-minus", width: "12", height: "12", href:
+    url_to_remove, replace: "=0", append: item_qty %}'
+  position: 1228..1352
+{%- endcomment -%}

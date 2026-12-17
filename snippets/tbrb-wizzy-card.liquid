@@ -1,0 +1,84 @@
+{%- comment -%}
+  Wizzy (mustache, [[ ]] delimiters) version of snippets/tbrb-pick-card.liquid, used by
+  wizzy.search.results.product (search results) and wizzy.autocomplete.topproducts (search bar dropdown).
+  The <tbrb-pick-card> element (assets/tbrb-pick-card.css + .js) drives ATC, qty stepper and cart sync.
+  Size dropdown [data-wizzy-variant] — assets/wizzyCustom.js fetches /products/<handle>.js once, fills option
+  prices and the card updates itself (no Wizzy variant reload: its swatches carry no prices and it lags ~1s).
+  tbrbTag / tbrbTagClass / tbrbStars / tbrbReviews / tbrbPct are set in wizzyCustom.js AFTER_PRODUCTS_TRANSFORMED.
+{%- endcomment -%}
+{%- liquid
+  assign fixed_pct = 0
+  if settings.card_badge_enable
+    assign fixed_pct = settings.card_badge_pct | default: 0
+  endif
+-%}
+<tbrb-pick-card class="tbrb-pick" data-pick data-pick-sync data-handle="[[customHandle]]">
+  <div class="tbrb-pick__media">
+    [[#tbrbTag]]<span class="tbrb-pick__tag tbrb-pick__tag--[[tbrbTagClass]]">[[tbrbTag]]</span>[[/tbrbTag]]
+    <a href="[[& url]]" tabindex="-1" aria-hidden="true">
+      <img src="[[mainImage]]" alt="" loading="lazy" width="720" height="529">
+    </a>
+  </div>
+
+  <div class="tbrb-pick__body">
+    [[#tbrbStars]]
+    <div class="tbrb-pick__rating">
+      <span class="tbrb-pick__stars" style="--pct: [[tbrbStars]]%;" role="img" aria-label="[[averageRating]] out of 5 stars"></span>
+      [[#tbrbReviews]]<span>[[tbrbReviews]] Reviews</span>[[/tbrbReviews]]
+    </div>
+    [[/tbrbStars]]
+    [[^tbrbStars]]<div class="tbrb-pick__rating" aria-hidden="true"></div>[[/tbrbStars]]
+    <h3 class="tbrb-pick__title"><a href="[[& url]]">[[name]]</a></h3>
+    [[#benefits]]<p class="tbrb-pick__sub">[[benefits]]</p>[[/benefits]]
+    [[^benefits]]<p class="tbrb-pick__sub" aria-hidden="true">&nbsp;</p>[[/benefits]]
+    <p class="tbrb-pick__price">
+      <span data-pick-price>[[#priceWithCurrency]][[sellingPrice]][[/priceWithCurrency]]</span>
+      <s class="tbrb-pick__compare" data-pick-compare [[^discountPercentage]]hidden[[/discountPercentage]]>[[#discountPercentage]][[#priceWithCurrency]][[price]][[/priceWithCurrency]][[/discountPercentage]]</s>
+      {%- if fixed_pct > 0 %}
+        <span class="tbrb-pick__badge" data-pick-badge><strong data-pick-pct>{{ fixed_pct }}%</strong>OFF</span>
+      {%- else %}
+        <span class="tbrb-pick__badge" data-pick-badge [[^tbrbPct]]hidden[[/tbrbPct]]><strong data-pick-pct>[[tbrbPct]]%</strong>OFF</span>
+      {%- endif %}
+    </p>
+  </div>
+
+  <div class="tbrb-pick__foot">
+    [[#swatchAvailable]]
+    <select class="tbrb-pick__select" data-wizzy-variant data-handle="[[customHandle]]" data-fixed-pct="{{ fixed_pct }}" aria-label="Choose [[name]] size">
+      [[#swatches]][[#values]]
+      <option value="[[variationId]]" [[#isSelected]]selected[[/isSelected]]>[[value]][[^inStock]] (Sold out)[[/inStock]]</option>
+      [[/values]][[/swatches]]
+    </select>
+    [[/swatchAvailable]]
+
+    <form method="post" action="/cart/add" accept-charset="UTF-8" enctype="multipart/form-data" class="shopify-product-form" is="product-form" novalidate="novalidate">
+      <input type="hidden" name="form_type" value="product">
+      <input type="hidden" name="utf8" value="✓">
+      <input type="hidden" name="id" value="[[id]]" data-pick-id>
+      <input type="hidden" name="quantity" value="1">
+      <div class="tbrb-pick__cta">
+        <button
+          type="submit"
+          is="loader-button"
+          class="tbrb-pick__btn"
+          data-pick-atc
+          data-label="Add To Cart"
+          data-sold-out="Sold Out"
+          [[^inStock]]disabled[[/inStock]]
+        >[[#inStock]]Add To Cart[[/inStock]][[^inStock]]Sold Out[[/inStock]]</button>
+        <div class="tbrb-pick__qty" data-pick-qty hidden>
+          <button type="button" data-pick-step="-1" aria-label="Decrease quantity">&minus;</button>
+          <span data-pick-count aria-live="polite">0</span>
+          <span class="tbrb-pick__spin spinner" aria-hidden="true">
+            <svg focusable="false" width="24" height="24" class="icon icon--spinner" viewBox="25 25 50 50">
+              <circle cx="50" cy="50" r="20" fill="none" stroke="currentColor" stroke-width="5"></circle>
+            </svg>
+          </span>
+          <button type="button" data-pick-step="1" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+      {%- comment -%} Notify me: same as tbrb-pick-card, driven by tbrb-pick-card.js (opens STOQ's popup) {%- endcomment -%}
+      <button type="button" class="tbrb-pick__notify" data-pick-notify aria-haspopup="dialog" hidden>Notify me</button>
+    </form>
+  </div>
+</tbrb-pick-card>

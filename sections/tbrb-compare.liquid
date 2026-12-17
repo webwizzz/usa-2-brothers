@@ -1,0 +1,335 @@
+{%- liquid
+  # content comes only from product metafield custom.tlpc_compare; decor/design stays in settings
+  assign mo = nil
+  if product
+    assign mo = product.metafields.custom.tlpc_compare.value
+  endif
+
+  assign cmp_title = ''
+  if mo.title.value != blank
+    assign cmp_title = mo.title | metafield_tag
+  endif
+  assign ours_title = mo.ours_title.value
+  assign theirs_title = mo.theirs_title.value
+  assign theirs_img = mo.theirs_image.value
+  # optional 3rd column: shown only when its title or image is set
+  assign third_title = mo.third_title.value
+  assign third_img = mo.third_image.value
+  assign cols = 2
+  if third_title != blank or third_img != blank
+    assign cols = 3
+  endif
+  assign rows = mo.rows.value
+
+  assign ours_img = mo.ours_image.value
+  if ours_img == blank and mo != blank
+    assign ours_img = product.featured_image
+  endif
+
+  assign has_content = false
+  if cmp_title != blank or rows.size > 0
+    assign has_content = true
+  endif
+-%}
+{%- if has_content or request.design_mode -%}
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --pad-t: {{ section.settings.padding_top }}px;
+    --pad-b: {{ section.settings.padding_bottom }}px;
+    --pad-t-m: {{ section.settings.mobile_padding_top }}px;
+    --pad-b-m: {{ section.settings.mobile_padding_bottom }}px;
+    margin-top: {{ section.settings.margin_top }}px;
+    margin-bottom: {{ section.settings.margin_bottom }}px;
+    {% if section.settings.color_text != blank %}--c-text: {{ section.settings.color_text }};{% endif %}
+    {% if section.settings.color_background != blank %}--c-bg: {{ section.settings.color_background }};{% endif %}
+    {% if section.settings.flowers != blank %}--cmp-flowers: url('{{ section.settings.flowers | image_url: height: 280 }}');{% endif %}
+  }
+
+  .tbrb-cmp { --line: rgba(66, 36, 17, .5); display: block; position: relative; overflow: clip; color: var(--c-text, #2a431c); background: var(--c-bg, transparent); }
+  .tbrb-cmp * { box-sizing: border-box; }
+  .tbrb-cmp__inner { padding: var(--pad-t) 16px var(--pad-b); }
+  @media only screen and (min-width: 768px) {
+    .tbrb-cmp__inner { padding: var(--pad-t) 50px var(--pad-b); }
+  }
+  .tbrb-cmp__head { display: grid; justify-items: center; text-align: center; }
+  .tbrb-cmp__title { position: relative; margin: 0; font: 400 clamp(28px, 1rem + 2.1vw, 56px)/1.3 'Gotham Book', var(--heading-font-family), sans-serif; letter-spacing: -.03em; color: inherit; }
+  .tbrb-cmp__title p { margin: 0; }
+  .tbrb-cmp__title strong { font-family: 'Gotham Bold', var(--heading-font-family), sans-serif; font-weight: 700; }
+  .tbrb-cmp__bee { position: absolute; top: -.85em; right: -.75em; width: 1.65em; height: auto; pointer-events: none; }
+  .tbrb-cmp__underline { width: clamp(201px, 21.5vw, 412px); margin-top: clamp(4px, .5vw, 10px); translate: clamp(0px, 6vw, 116px) 0; }
+  .tbrb-cmp__underline img { display: block; width: 100%; height: auto; }
+
+  .tbrb-cmp__wrap { max-width: 1313px; margin: clamp(24px, 1.8vw, 40px) auto 0; border: 1px solid rgba(99, 61, 32, .5); border-radius: clamp(10px, .85vw, 16px); overflow: hidden; }
+  .tbrb-cmp__table { width: 100%; border-collapse: collapse; table-layout: fixed; color: #422411; font: 500 clamp(16px, .75rem + .65vw, 24px)/1.2 'Gotham Medium', var(--text-font-family), sans-serif; }
+  .tbrb-cmp__table col:nth-child(1) { width: 41.6%; }
+  .tbrb-cmp__table col:nth-child(2) { width: 27.3%; }
+  .tbrb-cmp__table th, .tbrb-cmp__table td { padding: clamp(14px, 1.55vw, 30px) clamp(8px, 1vw, 16px); border-top: 1px solid var(--line); text-align: center; vertical-align: middle; font: inherit; }
+  .tbrb-cmp__table thead th { border-top: 0; padding-block: clamp(16px, 2.1vw, 40px) clamp(14px, 1.6vw, 30px); }
+  .tbrb-cmp__table tbody th { padding-inline-start: clamp(16px, 2.15vw, 41px); text-align: left; }
+  .tbrb-cmp__table .is-ours { background: rgba(252, 249, 240, .5); border-inline: 1px solid var(--line); }
+  .tbrb-cmp__table thead td { border-top: none; }
+  .tbrb-cmp__brand { 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(8px, 1.2vw, 24px);
+    flex-direction: row-reverse;
+    text-align: left; 
+  }
+  .tbrb-cmp__name { color: #253d25; font-size: clamp(12px, .1rem + 1.6vw, 36px); line-height: 1.2; }
+  .tbrb-cmp__img { position: relative;flex:none; height: clamp(40px, 4.5vw, 86px); }
+  .tbrb-cmp__img::after { content: ''; position: absolute; z-index: 0; left: 0; right: 0; bottom: -4px; height: 9px; border-radius: 50%; background: radial-gradient(closest-side, rgba(21, 39, 12, .3), transparent); }
+  .tbrb-cmp__img img { position: relative; z-index: 1; display: block; width: auto; height: 100%; }
+  .tbrb-cmp__icon { display: block; width: clamp(21px, 1.5vw, 28px); height: auto; margin-inline: auto; }
+
+  .tbrb-cmp__foot { position: relative; height: clamp(61px, 7.15vw, 137px); background: var(--cmp-flowers, none) left bottom / auto 100% repeat-x; }
+  .tbrb-cmp__farmer { position: absolute; z-index: 1; right: 3.6%; bottom: 10%; width: clamp(110px, 10.4vw, 200px); pointer-events: none; }
+
+  /* desktop (>1660) farmer sits in the side gutter; ≤1660 the gutter is too narrow, so he moves under the table (own checkbox) */
+  .tbrb-cmp__farmer--off-d { display: none; }
+  @media only screen and (max-width: 1660px) {
+    .tbrb-cmp__farmer--off-d { display: block; }
+    .tbrb-cmp__farmer--off-m { display: none; }
+    .tbrb-cmp__foot:has(.tbrb-cmp__farmer:not(.tbrb-cmp__farmer--off-m)) { --fw: clamp(90px, 10vw, 150px); margin-top: calc(var(--fw) * 1.7); }
+    .tbrb-cmp__farmer { right: auto; left: 50%; bottom: 35%; width: var(--fw); translate: -50% 0; }
+    .tbrb-cmp--anim .tbrb-cmp__farmer { transform: translateY(24px); }
+  }
+  .tbrb-cmp__farmer img { display: block; width: 100%; height: auto; }
+
+  /* hidden states only exist once JS adds --anim */
+  .tbrb-cmp--anim [data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity .55s ease, transform .55s ease; transition-delay: min(calc(var(--i, 0) * 60ms), 540ms); }
+  .tbrb-cmp--anim .tbrb-cmp__icon { scale: .4; transition: scale .45s cubic-bezier(.34, 1.56, .64, 1); transition-delay: calc(200ms + min(calc(var(--i, 0) * 60ms), 540ms)); }
+  .tbrb-cmp--anim .tbrb-cmp__farmer { opacity: 0; transform: translateX(40px); transition: opacity .7s ease .3s, transform .7s ease .3s; }
+  .tbrb-cmp--anim.is-visible [data-reveal], .tbrb-cmp--anim.is-visible .tbrb-cmp__farmer { opacity: 1; transform: none; }
+  .tbrb-cmp--anim.is-visible .tbrb-cmp__icon { scale: 1; }
+
+  @media only screen and (max-width: 767px) {
+    .tbrb-cmp__inner { padding-top: var(--pad-t-m); padding-bottom: var(--pad-b-m); }
+    #shopify-section-{{ section.id }} { margin-top: {{ section.settings.mobile_margin_top }}px; margin-bottom: {{ section.settings.mobile_margin_bottom }}px; }
+    .tbrb-cmp__title strong { display: block; }
+    .tbrb-cmp__bee { top: -.15em; right: -1.1em; width: 1.8em; }
+    .tbrb-cmp__underline { translate: none; }
+    .tbrb-cmp__table col:nth-child(1) { width: 43.6%; }
+    .tbrb-cmp__table tbody th { padding-inline-start: 16px; }
+    .tbrb-cmp__foot:has(.tbrb-cmp__farmer:not(.tbrb-cmp__farmer--off-m)) { --fw: clamp(90px, 26vw, 120px); }
+    .tbrb-cmp__brand{    
+    flex-direction: column-reverse;
+    text-align: center;
+    align-items: center;}
+  }
+
+  /* optional 3rd column (label + 3 values): narrower label, equal value columns, tighter type */
+  .tbrb-cmp__table--3 col:nth-child(1) { width: 34%; }
+  .tbrb-cmp__table--3 col:nth-child(n+2) { width: 22%; }
+  .tbrb-cmp__table--3 { font-size: clamp(15px, .7rem + .5vw, 22px); }
+  .tbrb-cmp__table--3 :is(th, td) { padding-inline: clamp(6px, .7vw, 14px); overflow-wrap: break-word; hyphens: auto; }
+  .tbrb-cmp__table--3 .tbrb-cmp__name { font-size: clamp(12px, .1rem + 1.15vw, 28px); }
+  .tbrb-cmp__table--3 .tbrb-cmp__img { height: clamp(32px, 3.6vw, 70px); }
+  .tbrb-cmp__table--3 .tbrb-cmp__brand { gap: clamp(6px, .8vw, 16px); }
+  .tbrb-cmp__table--3 tr > :nth-child(4) { border-inline-start: 1px solid var(--line); }
+  @media only screen and (max-width: 1199px) {
+    .tbrb-cmp__table--3 .tbrb-cmp__brand { flex-direction: column-reverse; align-items: center; text-align: center; }
+  }
+  @media only screen and (max-width: 767px) {
+    .tbrb-cmp__table--3 col:nth-child(1) { width: 31%; }
+    .tbrb-cmp__table--3 col:nth-child(n+2) { width: 23%; }
+    .tbrb-cmp__table--3 { font-size: 13px; line-height: 1.25; }
+    .tbrb-cmp__table--3 :is(th, td) { padding: 12px 4px; }
+    .tbrb-cmp__table--3 thead th { padding-block: 14px 12px; }
+    .tbrb-cmp__table--3 tbody th { padding-inline-start: 10px; }
+    .tbrb-cmp__table--3 .tbrb-cmp__name { font-size: 11px; }
+    .tbrb-cmp__table--3 .tbrb-cmp__img { height: 32px; }
+    .tbrb-cmp__table--3 .tbrb-cmp__icon { width: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tbrb-cmp--anim [data-reveal], .tbrb-cmp--anim .tbrb-cmp__icon, .tbrb-cmp--anim .tbrb-cmp__farmer { transition: none; }
+  }
+{% endstyle %}
+
+
+<tbrb-compare class="tbrb-cmp">
+  <div class="tbrb-cmp__inner">
+    {%- unless has_content -%}
+      <p style="margin: 0; text-align: center; font-size: 14px; opacity: .6;">Set product metafield custom.tlpc_compare to show this section.</p>
+    {%- endunless -%}
+    {%- if cmp_title != blank -%}
+      <div class="tbrb-cmp__head" data-reveal>
+        <h2 class="tbrb-cmp__title">
+          {{- cmp_title -}}
+          {%- if section.settings.show_bee -%}
+            <img class="tbrb-cmp__bee" src="{{ 'tbrb-cmp-bee.svg' | asset_url }}" width="92" height="69" alt="" loading="lazy">
+          {%- endif -%}
+        </h2>
+        {%- if section.settings.underline != blank -%}
+          <div class="tbrb-cmp__underline" aria-hidden="true">
+            {{ section.settings.underline | image_url: width: 824 | image_tag: sizes: '(max-width: 767px) 201px, 412px', loading: 'lazy', alt: '' }}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if rows.size > 0 -%}
+    <div class="tbrb-cmp__wrap" data-reveal style="--i: 1">
+      <table class="tbrb-cmp__table{% if cols == 3 %} tbrb-cmp__table--3{% endif %}">
+        <colgroup><col><col><col>{% if cols == 3 %}<col>{% endif %}</colgroup>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col" class="is-ours">
+              <div class="tbrb-cmp__brand">
+                {%- if ours_title != blank -%}<span class="tbrb-cmp__name">{{ ours_title }}</span>{%- endif -%}
+                {%- if ours_img != blank -%}
+                  <div class="tbrb-cmp__img">
+                    {{ ours_img | image_url: width: 200 | image_tag: sizes: '(max-width: 767px) 40px, 88px', widths: '80, 176, 200', loading: 'lazy', alt: '' }}
+                  </div>
+                {%- endif -%}
+              </div>
+            </th>
+            <th scope="col">
+              <div class="tbrb-cmp__brand">
+                {%- if theirs_title != blank -%}<span class="tbrb-cmp__name">{{ theirs_title }}</span>{%- endif -%}
+                {%- if theirs_img != blank -%}
+                  <div class="tbrb-cmp__img">
+                    {{ theirs_img | image_url: width: 200 | image_tag: sizes: '(max-width: 767px) 40px, 88px', widths: '80, 176, 200', loading: 'lazy', alt: '' }}
+                  </div>
+                {%- endif -%}
+              </div>
+            </th>
+            {%- if cols == 3 -%}
+              <th scope="col">
+                <div class="tbrb-cmp__brand">
+                  {%- if third_title != blank -%}<span class="tbrb-cmp__name">{{ third_title }}</span>{%- endif -%}
+                  {%- if third_img != blank -%}
+                    <div class="tbrb-cmp__img">
+                      {{ third_img | image_url: width: 200 | image_tag: sizes: '(max-width: 767px) 32px, 72px', widths: '64, 144, 200', loading: 'lazy', alt: '' }}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </th>
+            {%- endif -%}
+          </tr>
+        </thead>
+        <tbody>
+          {%- for row in rows -%}
+            {%- liquid
+              assign r_label = row.label.value
+              assign r_ours = row.ours.value | default: 'check'
+              assign r_ours_text = row.ours_text.value
+              assign r_theirs = row.theirs.value | default: 'cross'
+              assign r_theirs_text = row.theirs_text.value
+              assign r_third = row.third.value | default: 'cross'
+              assign r_third_text = row.third_text.value
+            -%}
+            <tr>
+              <th scope="row">{{ r_label }}</th>
+              {%- for side in (1..cols) -%}
+                {%- liquid
+                  case side
+                    when 1
+                      assign kind = r_ours
+                      assign text = r_ours_text
+                    when 2
+                      assign kind = r_theirs
+                      assign text = r_theirs_text
+                    else
+                      assign kind = r_third
+                      assign text = r_third_text
+                  endcase
+                -%}
+                <td{% if side == 1 %} class="is-ours"{% endif %}>
+                  {%- case kind -%}
+                    {%- when 'check' -%}
+                      <img class="tbrb-cmp__icon" src="{{ 'tbrb-cmp-check.svg' | asset_url }}" width="30" height="30" alt="Yes" loading="lazy" style="--i: {{ forloop.parentloop.index | plus: 1 }}">
+                    {%- when 'cross' -%}
+                      <img class="tbrb-cmp__icon" src="{{ 'tbrb-cmp-cross.svg' | asset_url }}" width="30" height="30" alt="No" loading="lazy" style="--i: {{ forloop.parentloop.index | plus: 1 }}">
+                    {%- else -%}
+                      {{ text }}
+                  {%- endcase -%}
+                </td>
+              {%- endfor -%}
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+    {%- endif -%}
+  </div>
+
+  {%- if has_content == false -%}
+    {%- comment -%} empty-state in theme editor: no decor {%- endcomment -%}
+  {%- elsif section.settings.flowers != blank or section.settings.farmer != blank -%}
+    {%- liquid
+      assign farmer_on = false
+      if section.settings.farmer != blank
+        if section.settings.show_farmer or section.settings.show_farmer_mobile
+          assign farmer_on = true
+        endif
+      endif
+    -%}
+    <div class="tbrb-cmp__foot" aria-hidden="true">
+      {%- if farmer_on -%}
+        <div class="tbrb-cmp__farmer{% unless section.settings.show_farmer %} tbrb-cmp__farmer--off-d{% endunless %}{% unless section.settings.show_farmer_mobile %} tbrb-cmp__farmer--off-m{% endunless %}">
+          {{ section.settings.farmer | image_url: width: 400 | image_tag: sizes: '(max-width: 767px) 120px, 200px', widths: '160, 240, 400', loading: 'lazy', alt: '' }}
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</tbrb-compare>
+
+<script>
+  (function () {
+    if (customElements.get('tbrb-compare')) return;
+
+    class TbrbCompare extends HTMLElement {
+      connectedCallback() {
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        this.classList.add('tbrb-cmp--anim');
+        this.observer = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          this.classList.add('is-visible');
+          this.observer.disconnect();
+        }, { threshold: 0, rootMargin: '0px 0px -35% 0px' });
+        this.observer.observe(this);
+      }
+
+      disconnectedCallback() {
+        this.observer?.disconnect();
+      }
+    }
+
+    customElements.define('tbrb-compare', TbrbCompare);
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "TBRB Comparison",
+  "tag": "section",
+  "class": "tbrb-cmp-section",
+  "settings": [
+    { "type": "paragraph", "content": "Content comes from product metafield custom.tlpc_compare." },
+    { "type": "checkbox", "id": "show_bee", "label": "Show bee", "default": true },
+    { "type": "image_picker", "id": "underline", "label": "Heading underline image" },
+    { "type": "header", "content": "Decoration" },
+    { "type": "image_picker", "id": "flowers", "label": "Bottom flower strip", "info": "Repeats across the full width." },
+    { "type": "image_picker", "id": "farmer", "label": "Farmer illustration" },
+    { "type": "checkbox", "id": "show_farmer", "label": "Show farmer — Desktop", "info": "Screens wider than 1660px (beside the table).", "default": true },
+    { "type": "checkbox", "id": "show_farmer_mobile", "label": "Show farmer — Laptop/Mobile", "info": "Screens 1660px and below (under the table).", "default": false },
+    { "type": "header", "content": "Spacing & colours" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 220, "step": 4, "unit": "px", "label": "Desktop Padding Top", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 220, "step": 4, "unit": "px", "label": "Desktop Padding Btm", "default": 64 },
+    { "type": "range", "id": "mobile_padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Mobile Padding Top", "default": 40 },
+    { "type": "range", "id": "mobile_padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Mobile Padding Btm", "default": 32 },
+    { "type": "range", "id": "margin_top", "min": -200, "max": 200, "step": 4, "unit": "px", "label": "Desktop Margin Top", "info": "Negative pulls the section up.", "default": 0 },
+    { "type": "range", "id": "margin_bottom", "min": -200, "max": 200, "step": 4, "unit": "px", "label": "Desktop Margin Btm", "default": 0 },
+    { "type": "range", "id": "mobile_margin_top", "min": -120, "max": 120, "step": 4, "unit": "px", "label": "Mobile Margin Top", "default": 0 },
+    { "type": "range", "id": "mobile_margin_bottom", "min": -120, "max": 120, "step": 4, "unit": "px", "label": "Mobile Margin Btm", "default": 0 },
+    { "type": "color", "id": "color_text", "label": "Heading Color", "default": "#2A431C" },
+    { "type": "color", "id": "color_background", "label": "Background Color", "default": "#F8F0DF" }
+  ],
+  "presets": [
+    { "name": "TBRB Comparison" }
+  ]
+}
+{% endschema %}

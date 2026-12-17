@@ -1,0 +1,51 @@
+{%- comment -%}
+  "[count] people viewed this product…" — main-product `viewers` block.
+  Random count between min/max, kept per product for the session so it doesn't jump on variant re-render.
+  Usage: {%- render 'product-viewers', block: block, product: product -%}
+{%- endcomment -%}
+{%- liquid
+  assign v_min = block.settings.min | default: 50 | at_least: 1
+  assign v_max = block.settings.max | default: 200 | at_least: v_min
+  assign v_span = v_max | minus: v_min | plus: 1
+  assign v_seed = 'now' | date: '%s' | plus: product.id
+  assign v_count = v_seed | modulo: v_span | plus: v_min
+  assign v_count_html = '<strong class="pv__count">' | append: v_count | append: '</strong>'
+-%}
+{%- if block.settings.text != blank -%}
+  <product-viewers
+    class="pv"
+    data-min="{{ v_min }}"
+    data-max="{{ v_max }}"
+    data-key="pv-{{ product.id }}"
+    style="--pv-color: {{ block.settings.color }}; --pv-accent: {{ block.settings.accent }};"
+    {{ block.shopify_attributes }}
+  >
+    {%- if block.settings.show_icon -%}
+      <svg class="pv__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    {%- endif -%}
+    <span class="pv__text">{{ block.settings.text | escape | replace: '[count]', v_count_html }}</span>
+  </product-viewers>
+
+    <style>
+      .pv { display: flex; align-items: center; gap: 8px; margin-block: 0px; font-size: clamp(13px, 0.4vw + 11px, 15px); line-height: 1.4; color: var(--pv-color); }
+      .pv__icon { flex: none; color: var(--pv-accent); }
+      .pv__count { color: var(--pv-accent); font-weight: 700; }
+    </style>
+    <script>
+      if (!customElements.get('product-viewers')) {
+        customElements.define('product-viewers', class extends HTMLElement {
+          connectedCallback() {
+            const min = +this.dataset.min, max = +this.dataset.max, key = this.dataset.key;
+            let n;
+            try { n = +sessionStorage.getItem(key); } catch (e) {}
+            if (!(n >= min && n <= max)) {
+              n = Math.floor(Math.random() * (max - min + 1)) + min;
+              try { sessionStorage.setItem(key, n); } catch (e) {}
+            }
+            const el = this.querySelector('.pv__count');
+            if (el) el.textContent = n;
+          }
+        });
+      }
+    </script>
+{%- endif -%}

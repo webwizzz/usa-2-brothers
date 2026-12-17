@@ -1,0 +1,1547 @@
+{%- liquid
+  assign tb_market = localization.market.handle | downcase
+  assign tb_country = localization.country.iso_code | downcase
+  assign tb_ok = ''
+  for block in section.blocks
+    assign tb_list = block.settings.markets | downcase | remove: ' ' | split: ','
+    if block.settings.markets == blank or tb_list contains tb_market or tb_list contains tb_country
+      assign tb_ok = tb_ok | append: block.id | append: ','
+    endif
+  endfor
+  assign tb_ok = tb_ok | split: ','
+
+  assign tb_total = cart.items_subtotal_price
+  for item in cart.items
+    if item.properties._tbrbGift
+      assign tb_total = tb_total | minus: item.final_line_price
+    endif
+  endfor
+  assign ms_count = 0
+  for block in section.blocks
+    if block.type == 'milestone' and tb_ok contains block.id and block.settings.threshold > 0
+      assign ms_count = ms_count | plus: 1
+    endif
+  endfor
+-%}
+
+{% style %}
+  /* Rebuy still injects its Smart Cart via app script tags until the app is uninstalled: keep it invisible and
+     never let its body lock (.rebuy-cart-visible { overflow: hidden !important }) freeze the page. Delete after uninstall. */
+  #rebuy-cart, #rebuy-bubble-global-alert-modal, .rebuy-cart__background { display: none !important; }
+  body.rebuy-cart-visible, body.rebuy-modal-visible { overflow: visible !important; }
+  #shopify-section-{{ section.id }} {
+    --tb-ink: #2a431c;
+    --tb-green: #23542b;
+    --tb-brown: #422208;
+    --tb-cream: #fee8ab;
+    --tb-btn-cream: #FAA61A;
+    --tb-bg: #fff7e8;
+    --tb-upsell: #ffedc8;
+    --tb-line: rgba(35, 84, 43, 0.1);
+    --tb-b: 'Gotham Bold', sans-serif;
+    --tb-m: 'Gotham Medium', sans-serif;
+    --tb-gutter: clamp(14px, 3.6vw, 20px);
+    --tb-ease: 300ms cubic-bezier(0.25, 1, 0.5, 1);
+    .tbrb-cd__checkout { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 50px; margin-top: 8px; border-radius: 50px; background: var(--tb-cream); color: var(--tb-green); font-family: var(--tb-b); font-size: 18px; text-transform: uppercase; transition: transform 200ms ease; }
+    .tbrb-cd .tbrb-cd__checkout { color: var(--tb-green); }
+    .tbrb-cd__checkout:hover { transform: translateY(-1px); }
+  }
+
+  .tbrb-cd { position: fixed; inset: 0; z-index: 9999999999; visibility: hidden; pointer-events: none; transition: visibility 0s 300ms; }
+  .tbrb-cd[open] { visibility: visible; pointer-events: auto; transition: none; }
+  .tbrb-cd__overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); opacity: 0; transition: opacity var(--tb-ease); }
+  .tbrb-cd[open] .tbrb-cd__overlay { opacity: 1; }
+  .tbrb-cd__panel {
+    position: absolute; top: 0; right: 0; height: 100%; width: min(550px, 100%);
+    display: flex; flex-direction: column; background: var(--tb-bg); color: var(--tb-ink);
+    font-family: var(--tb-m); transform: translateX(100%); transition: transform var(--tb-ease); outline: none; overflow: hidden;
+  }
+  .tbrb-cd[open] .tbrb-cd__panel { transform: none; }
+  .tbrb-cd__body { display: flex; flex-direction: column; height: 100%; min-height: 0; transition: opacity 200ms ease; }
+  .tbrb-cd.is-busy .tbrb-cd__checkout { opacity: 0.6; pointer-events: none; }
+  /* Loader: sliding bar on top of the panel while Shopify confirms; estimated money dims until then */
+  .tbrb-cd__panel::before { content: ''; position: absolute; top: 0; left: 0; z-index: 3; width: 40%; height: 3px; border-radius: 0 3px 3px 0; background: var(--tb-green); opacity: 0; transform: translateX(-100%); transition: opacity 150ms; pointer-events: none; }
+  .tbrb-cd.is-busy .tbrb-cd__panel::before { opacity: 1; animation: tbrb-cd-load 900ms ease-in-out infinite; }
+  .tbrb-cd [data-price], .tbrb-cd [data-subtotal], .tbrb-cd [data-savings], .tbrb-cd [data-disc], .tbrb-cd [data-grand] { transition: opacity 150ms; }
+  .tbrb-cd.is-busy [data-price], .tbrb-cd.is-busy [data-subtotal], .tbrb-cd.is-busy [data-savings], .tbrb-cd.is-busy [data-disc], .tbrb-cd.is-busy [data-grand] { opacity: 0.5; }
+  .tbrb-cd__spin, .tbrb-cd__add[aria-busy='true']::after { width: 18px; height: 18px; border: 2px solid var(--tb-green); border-right-color: transparent; border-radius: 50%; animation: tbrb-cd-spin 700ms linear infinite; }
+  .tbrb-cd__spin { display: block; flex: none; }
+  .tbrb-cd__card.is-pending { opacity: 0.85; }
+  /* Remove: card dims, bin becomes a spinner until Shopify confirms. Checkout: disabled with a spinner while busy */
+  .tbrb-cd__card.is-removing { opacity: 0.55; pointer-events: none; transition: opacity 150ms; }
+  .tbrb-cd__card.is-removing .tbrb-cd__remove .tbrb-cd__ico,
+  .tbrb-cd.is-busy .tbrb-cd__checkout .tbrb-cd__ico--arrow { display: none; }
+  .tbrb-cd__card.is-removing .tbrb-cd__remove::after,
+  .tbrb-cd.is-busy .tbrb-cd__checkout::after { content: ''; flex: none; box-sizing: border-box; width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: tbrb-cd-spin 700ms linear infinite; }
+  @keyframes tbrb-cd-load { to { transform: translateX(250%); } }
+  @keyframes tbrb-cd-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .tbrb-cd.is-busy .tbrb-cd__panel::before { width: 100%; transform: none; opacity: 0.5; animation: none; }
+    .tbrb-cd__spin, .tbrb-cd__add[aria-busy='true']::after,
+    .tbrb-cd__card.is-removing .tbrb-cd__remove::after, .tbrb-cd.is-busy .tbrb-cd__checkout::after { animation-duration: 2s; }
+  }
+  .tbrb-cd button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .tbrb-cd button:disabled { cursor: not-allowed; opacity: 0.4; }
+
+  .tbrb-cd__ico { display: inline-block; flex: none; width: var(--s, 18px); height: var(--s, 18px); background-color: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+  .tbrb-cd__ico--close { --s: 12px; --i: url('{{ 'tbrb-cd-close.svg' | asset_url }}'); }
+  .tbrb-cd__ico--bin { --s: 16px; --i: url('{{ 'tbrb-cd-bin.svg' | asset_url }}'); }
+  .tbrb-cd__ico--arrow { --s: 17px; --i: url('{{ 'tbrb-cd-arrow.svg' | asset_url }}'); }
+  .tbrb-cd__ico--next { transform: scaleX(-1); }
+  .tbrb-cd__ico--shipping { --s: 18px; --i: url('{{ 'tbrb-cd-truck.svg' | asset_url }}'); }
+  .tbrb-cd__ico--gift { --s: 15px; --i: url('{{ 'tbrb-cd-gift.svg' | asset_url }}'); }
+  .tbrb-cd__ico--percent { --s: 14px; --i: url('{{ 'tbrb-cd-percent.svg' | asset_url }}'); }
+
+  .tbrb-cd__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px var(--tb-gutter); }
+  .tbrb-cd__title { margin: 0; font-family: var(--tb-b); font-size: 18px; line-height: 20px; color: var(--tb-ink); letter-spacing: 0; text-transform: none; }
+  .tbrb-cd__count { font-family: var(--tb-m); font-size: 16px; margin-left: 4px; }
+  .tbrb-cd__close { display: grid; place-items: center; width: 20px; height: 20px; }
+
+  .tbrb-cd__strip { background: var(--tb-brown); color: var(--tb-cream); text-align: center; font-size: clamp(13px, 3.4vw, 16px); line-height: 1.2; padding: 6px var(--tb-gutter); }
+  .tbrb-cd__strip strong, .tbrb-cd__strip b { font-family: var(--tb-b); font-weight: normal; }
+
+  .tbrb-cd__progress { padding: 14px var(--tb-gutter) 16px; border-bottom: 1px solid var(--tb-line); }
+  .tbrb-cd__goal { margin: 0 0 16px; text-align: center; font-size: 14px; line-height: 1.2; }
+  .tbrb-cd__goal strong, .tbrb-cd__goal b { font-family: var(--tb-b); font-weight: normal; }
+  @media (max-width: 767px) { .tbrb-cd__goal { letter-spacing: -0.25px; } }
+  @media (max-width: 440px) { .tbrb-cd__goal { font-size: 12px; } }
+  .tbrb-cd__bar { position: relative; }
+  .tbrb-cd__track, .tbrb-cd__fill { position: absolute; left: 0; top: 32px; height: 6px; border-radius: 50px; }
+  .tbrb-cd__track { background: var(--tb-line); width: var(--track); }
+  .tbrb-cd__fill { background: var(--tb-green); width: var(--fill); transition: width 400ms ease; }
+  .tbrb-cd__ms-list { position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); margin: 0; padding: 0; list-style: none; }
+  .tbrb-cd__ms { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; min-width: 0; justify-self: end; transform: translateX(50%); }
+  .tbrb-cd__ms:last-child { transform: none; align-items: flex-end; text-align: right; }
+  .tbrb-cd__ms-amt { font-family: var(--tb-b); font-size: 14px; line-height: 15px; }
+  .tbrb-cd__ms-pin { position: relative; display: grid; place-items: center; width: 30px; height: 36px; color: var(--tb-brown); }
+  .tbrb-cd__ms-pin img { position: absolute; inset: 0; width: 30px; height: 35px; }
+  .tbrb-cd__ms-pin .tbrb-cd__ico { position: relative; margin-bottom: 6px; }
+  .tbrb-cd__ms.is-reached .tbrb-cd__ms-pin { color: var(--tb-cream); }
+  .tbrb-cd__ms.is-new .tbrb-cd__ms-pin { animation: tbrb-cd-pop 500ms cubic-bezier(.3, 1.6, .5, 1); }
+  .tbrb-cd__spark { position: absolute; left: 50%; top: 40%; width: 6px; height: 9px; margin: -4px 0 0 -3px; border-radius: 1px; background: var(--c); pointer-events: none; z-index: 2; animation: tbrb-cd-spark 900ms cubic-bezier(.2, .7, .3, 1) forwards; }
+  @keyframes tbrb-cd-pop { 40% { transform: scale(1.3); } }
+  @keyframes tbrb-cd-spark {
+    0% { transform: translate(0, 0) rotate(0) scale(.4); opacity: 1; }
+    70% { opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); opacity: 0; }
+  }
+  .tbrb-cd__ms-label { font-size: clamp(10px, 2.8vw, 12px); line-height: 1.1; text-transform: none; }
+
+  .tbrb-cd__scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .tbrb-cd__items { display: grid; gap: 10px; margin: 0; padding: 16px var(--tb-gutter) 20px; list-style: none; }
+  .tbrb-cd__empty { padding: 40px var(--tb-gutter); text-align: center; font-size: 16px; }
+  .tbrb-cd__empty:has(+ .tbrb-cd__upsell) { padding-bottom: 24px; }
+  .tbrb-cd__empty--cta { padding-top: 24px; }
+  .tbrb-cd__empty a { display: inline-block; padding: 14px 28px; border-radius: 50px; background: var(--tb-green); color: #fff; font-family: var(--tb-b); text-decoration: none; }
+
+  .tbrb-cd__card { position: relative; display: grid; grid-template-columns: clamp(84px, 24vw, 117px) 1fr; gap: clamp(10px, 3vw, 20px); padding: 5px; background: #fff; border: 1px solid var(--tb-line); border-radius: 10px; }
+  .tbrb-cd__media { display: block; aspect-ratio: 117 / 110; border-radius: 6px; overflow: hidden; background: var(--tb-upsell); }
+  .tbrb-cd__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tbrb-cd__info { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 9px 9px 9px 0; }
+  .tbrb-cd__name { font-family: var(--tb-b); font-size: clamp(14px, 3.6vw, 16px); line-height: 1.15; color: var(--tb-ink); text-decoration: none; padding-right: 26px; }
+  .tbrb-cd__meta { margin: 0; font-size: 14px; line-height: 1.2; }
+  .tbrb-cd__meta-list { margin: 0; padding: 0; list-style: none; font-size: 12px; opacity: 0.8; }
+  .tbrb-cd__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+  .tbrb-cd__price { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-family: var(--tb-b); font-size: 16px; }
+  .tbrb-cd__compare { font-family: var(--tb-m); color: rgba(42, 67, 28, 0.8); text-decoration: line-through; }
+  .tbrb-cd__badge { padding: 3px 6px; border-radius: 13px; background: var(--tb-brown); color: var(--tb-cream); font-family: var(--tb-m); font-size: 12px; line-height: 1; white-space: nowrap; }
+  .tbrb-cd__disc { margin: 0; padding: 0; list-style: none; font-size: 12px; color: var(--tb-green); }
+  .tbrb-cd__remove { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 18px; height: 18px; color: #555; }
+  .tbrb-cd__gift-qty { font-family: var(--tb-b); font-size: 16px; }
+  .tbrb-cd__qty { display: flex; align-items: center; justify-content: space-between; width: 90px; height: 30px; padding: 0 8px; border: 1px solid rgba(35, 84, 43, 0.2); border-radius: 50px; background: #fff; }
+  .tbrb-cd__qty button { display: grid; place-items: center; width: 18px; height: 18px; }
+  .tbrb-cd__qty span { font-family: var(--tb-b); font-size: 16px; }
+
+  .tbrb-cd__upsell { padding: 20px 0 20px var(--tb-gutter); background: var(--tb-upsell); border-block: 1px solid var(--tb-line); }
+  .tbrb-cd__upsell-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-right: var(--tb-gutter); margin-bottom: 14px; }
+  .tbrb-cd__upsell-title { margin: 0; font-family: var(--tb-b); font-size: 18px; line-height: 20px; color: var(--tb-ink); text-transform: none; letter-spacing: 0; }
+  .tbrb-cd__nav { display: flex; gap: 12px; }
+  .tbrb-cd__nav button { display: grid; place-items: center; width: 18px; height: 18px; }
+  .tbrb-cd__nav .swiper-button-disabled { opacity: 0.35; }
+  .tbrb-cd .tbrb-cd__swiper { overflow: hidden; padding-right: var(--tb-gutter); }
+  .tbrb-cd .tbrb-cd__swiper .swiper-wrapper { display: flex; box-sizing: content-box; }
+  .tbrb-cd .tbrb-cd__swiper .swiper-slide { flex-shrink: 0; width: min(342px, 80%); height: auto; }
+  .tbrb-cd__rec { height: 100%; gap: 12px; }
+  .tbrb-cd__stack { display: grid; gap: 12px; padding-right: var(--tb-gutter); }
+  .tbrb-cd__rec .tbrb-cd__name { padding-right: 0; }
+  .tbrb-cd__variant { max-width: 100%; height: 30px; padding: 0 28px 0 12px; border: 1px solid rgba(35, 84, 43, 0.2); border-radius: 50px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='m1 1 4 4 4-4' stroke='%2323542b' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center; appearance: none; font: inherit; font-size: 13px; color: var(--tb-ink); text-overflow: ellipsis; cursor: pointer; }
+  .tbrb-cd__add { flex: none; width: 30px; height: 30px; }
+  .tbrb-cd__add img { display: block; width: 30px; height: 30px; }
+  .tbrb-cd__add { position: relative; }
+  .tbrb-cd__add[aria-busy='true']:disabled { opacity: 1; }
+  .tbrb-cd__add[aria-busy='true'] img { visibility: hidden; }
+  .tbrb-cd__add[aria-busy='true']::after { content: ''; position: absolute; inset: 0; margin: auto; box-sizing: border-box; }
+
+  .tbrb-cd__banner { display: block; line-height: 0; }
+  .tbrb-cd__banner img { display: block; width: 100%; height: auto; }
+  .tbrb-cd__foot { flex: none; }
+  .tbrb-cd__totals { display: grid; gap: 10px; padding: 20px var(--tb-gutter); background: var(--tb-brown); color: #fff; }
+  .tbrb-cd__line { display: none; justify-content: space-between; gap: 12px; font-size: clamp(15px, 4vw, 18px); line-height: 1.1; text-transform: uppercase; }
+  .tbrb-cd__line--disc { font-size: clamp(13px, 3.6vw, 15px); color: var(--tb-cream); }
+  .tbrb-cd__line--total { padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.2); font-family: var(--tb-b); }
+  .tbrb-cd__coupon-ok { margin: 8px 0 0 16px; font-size: 13px; line-height: 1.35; color: var(--tb-cream); }
+  .tbrb-cd__coupon-ok b, .tbrb-cd__coupon-ok strong { font-family: var(--tb-b); font-weight: normal; }
+  /* Coupon: own form above the totals (Enter applies the code, never submits checkout) */
+  .tbrb-cd__coupon { padding: 16px var(--tb-gutter) 0; background: var(--tb-brown); color: #fff; }
+  .tbrb-cd__coupon-form { display: flex; gap: 8px; }
+  .tbrb-cd__coupon-hint { margin: 8px 0 0 16px; font-size: 14px; line-height: 1.3; }
+  .tbrb-cd__coupon-hint p { margin: 0; }
+  .tbrb-cd__coupon-hint strong, .tbrb-cd__coupon-hint b { font-family: var(--tb-b); font-weight: normal; color: var(--tb-cream); }
+  .tbrb-cd .tbrb-cd__coupon-form input { flex: 1; min-width: 0; height: 42px; margin: 0; padding: 0 16px; border: 0; border-radius: 50px; background: #fff; color: var(--tb-ink); font: inherit; font-size: 16px; text-transform: uppercase; }
+  .tbrb-cd .tbrb-cd__coupon-form input::placeholder { color: rgba(42, 67, 28, 0.6); text-transform: none; }
+  .tbrb-cd .tbrb-cd__coupon-apply { position: relative; flex: none; height: 42px; padding: 0 22px; border-radius: 50px; background: var(--tb-cream); color: var(--tb-green); font-family: var(--tb-b); font-size: 14px; }
+  .tbrb-cd__coupon-form[aria-busy='true'] .tbrb-cd__coupon-apply { color: transparent; pointer-events: none; }
+  .tbrb-cd__coupon-form[aria-busy='true'] .tbrb-cd__coupon-apply::after { content: ''; position: absolute; inset: 0; margin: auto; box-sizing: border-box; width: 16px; height: 16px; border: 2px solid var(--tb-green); border-right-color: transparent; border-radius: 50%; animation: tbrb-cd-spin 700ms linear infinite; }
+  .tbrb-cd__coupon { position: relative; }
+  .tbrb-cd__coupon-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+  .tbrb-cd__coupon-row .tbrb-cd__coupon-hint { flex: 1; }
+  .tbrb-cd .tbrb-cd__offers-open { margin: 8px 16px 0 auto; padding: 0; background: none; color: var(--tb-cream); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .tbrb-cd__offers { position: absolute; left: var(--tb-gutter); right: var(--tb-gutter); bottom: calc(100% - 8px); z-index: 3; max-height: 60vh; overflow-y: auto; padding: 14px 16px 16px; border-radius: 12px; background: #fff; color: var(--tb-ink); box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.18); }
+  .tbrb-cd__offers[hidden] { display: none; }
+  .tbrb-cd__offers-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 10px; font-family: var(--tb-b); font-size: 15px; }
+  .tbrb-cd__offers-head button { display: grid; place-items: center; width: 24px; height: 24px; color: var(--tb-ink); }
+  .tbrb-cd__offers ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .tbrb-cd__offer { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px dashed rgba(42, 67, 28, 0.35); border-radius: 8px; transition: border-color .2s, background-color .2s; }
+  .tbrb-cd__offer[data-offer-apply] { cursor: pointer; }
+  .tbrb-cd__offer[data-offer-apply]:hover { border-color: var(--tb-green); background: rgba(35, 84, 43, 0.05); }
+  .tbrb-cd__offer.is-active { border: 1.5px solid var(--tb-green); background: rgba(35, 84, 43, 0.08); }
+  .tbrb-cd__offer.is-active .tbrb-cd__offer-apply::before { content: '✓ '; }
+  .tbrb-cd__offer-text { flex: 1; min-width: 0; font-size: 13px; line-height: 1.35; }
+  .tbrb-cd__offer-text p { margin: 0; }
+  .tbrb-cd__offer-code { display: block; margin-bottom: 2px; font-family: var(--tb-b); font-size: 14px; letter-spacing: 0.04em; color: var(--tb-green); text-transform: uppercase; }
+  .tbrb-cd .tbrb-cd__offer-apply { flex: none; height: 32px; padding: 0 16px; border-radius: 50px; background: var(--tb-green); color: #fff; font-family: var(--tb-b); font-size: 13px; }
+  .tbrb-cd .tbrb-cd__offer-apply:disabled { background: none; color: var(--tb-green); padding: 0; cursor: default; }
+  .tbrb-cd__coupon-error { margin: 8px 0 0 16px; font-size: 13px; line-height: 1.3; color: #ffd2cc; }
+  .tbrb-cd__codes { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+  .tbrb-cd__code { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 10px; border-radius: 20px; background: rgba(255, 255, 255, 0.15); font-size: 13px; line-height: 1.2; text-transform: uppercase; }
+  .tbrb-cd__code.is-off { opacity: 0.6; text-decoration: line-through; }
+  .tbrb-cd__code button { display: grid; place-items: center; width: 18px; height: 18px; }
+  .tbrb-cd__code button[aria-busy='true'] .tbrb-cd__ico { display: none; }
+  .tbrb-cd__code button[aria-busy='true']::after { content: ''; box-sizing: border-box; width: 12px; height: 12px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: tbrb-cd-spin 700ms linear infinite; }
+  .tbrb-cd__applied { margin: -4px 0 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.3; opacity: 0.85; }
+  .tbrb-cd__gifts { display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: 14px; line-height: 1.2; color: rgba(255, 255, 255, 0.8); }
+  .tbrb-cd__gifts[hidden] { display: none; }
+  .tbrb-cd__gifts strong { font-family: var(--tb-b); font-weight: normal; color: var(--tb-gold, var(--tb-cream)); white-space: nowrap; }
+  .tbrb-cd__secure { margin: 0; text-align: center; font-size: 10px; line-height: 1; }
+  @media (max-width: 999px) {
+    .tbrb-cd__swiper .tbrb-cd__price {
+        font-size: 14px;
+    }
+    .tbrb-cd__swiper .tbrb-cd__name{
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .tbrb-cd__swiper .tbrb-cd__price span.tbrb-cd__badge {
+        font-size: 10px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tbrb-cd, .tbrb-cd__overlay, .tbrb-cd__panel, .tbrb-cd__fill, .tbrb-cd__checkout { transition: none; }
+    .tbrb-cd__ms.is-new .tbrb-cd__ms-pin { animation: none; }
+  }
+{% endstyle %}
+
+<tbrb-cart-drawer
+  id="mini-cart"
+  class="tbrb-cd"
+  data-section="{{ section.id }}"
+  data-market="{{ tb_market }}"
+  data-country="{{ tb_country }}"
+  data-cart-url="{{ routes.cart_url }}"
+  data-change-url="{{ routes.cart_change_url }}"
+  data-add-url="{{ routes.cart_add_url }}"
+  data-update-url="{{ routes.cart_update_url }}"{% if request.page_type == 'cart' %} data-cart-page{% endif %}
+  data-recs-url="{{ routes.product_recommendations_url }}"
+  data-money="{{ 123456 | money | strip_html | escape }}"
+  data-free="{{ 'cart.general.free' | t | escape }}"
+  data-coupon-error="{{ section.settings.coupon_error | escape }}"
+>
+  <div class="tbrb-cd__overlay" data-close></div>
+  <div class="tbrb-cd__panel" role="dialog" aria-modal="true" aria-label="{{ section.settings.title | escape }}" tabindex="-1" data-panel>
+    <div class="tbrb-cd__body" data-body{% if recommendations.performed %} data-recs-done{% endif %}>
+      {%- assign gift_sep = '' -%}{%- assign gifts_count = 0 -%}{%- assign gifts_worth = 0 -%}
+      <script type="application/json" data-gifts>
+        [
+          {%- for block in section.blocks -%}
+            {%- unless block.type == 'milestone' and tb_ok contains block.id and block.settings.threshold > 0 -%}{%- continue -%}{%- endunless -%}
+            {%- comment -%} One entry per gift product: slot 1 keeps id = block.id (lines already in carts), slots 2–3 = block.id-2/-3 {%- endcomment -%}
+            {%- for n in (1..3) -%}
+              {%- if n == 1 -%}
+                {%- assign gift = block.settings.gift -%}{%- assign gift_q = block.settings.gift_qty -%}{%- assign gift_id = block.id -%}
+              {%- else -%}
+                {%- capture gk -%}gift_{{ n }}{%- endcapture -%}{%- capture qk -%}gift_qty_{{ n }}{%- endcapture -%}
+                {%- assign gift = block.settings[gk] -%}{%- assign gift_q = block.settings[qk] -%}{%- assign gift_id = block.id | append: '-' | append: n -%}
+              {%- endif -%}
+              {%- if gift == blank -%}{%- continue -%}{%- endif -%}
+              {%- liquid
+                # gift value for the "gifts unlocked — worth" line: compare-at when higher (freebies are $0), else price
+                assign gv = gift.selected_or_first_available_variant
+                assign gift_q = gift_q | default: 1
+                assign g_unit = gv.price
+                if gv.compare_at_price > gv.price
+                  assign g_unit = gv.compare_at_price
+                endif
+                assign g_worth = g_unit | times: gift_q
+                assign g_need = block.settings.threshold | times: 100
+                if tb_total >= g_need
+                  assign gifts_count = gifts_count | plus: gift_q
+                  assign gifts_worth = gifts_worth | plus: g_worth
+                endif
+              -%}
+              {{- gift_sep -}}{"id":{{ gift_id | json }},"variant":{{ gv.id | default: 0 }},"avail":{{ gift.available | json }},"title":{{ gift.title | json }},"img":{% if gift.featured_image %}{{ gift.featured_image | image_url: width: 240 | json }}{% else %}null{% endif %},"need":{{ g_need }},"qty":{{ gift_q }},"worth":{{ g_worth | default: 0 }}}
+              {%- assign gift_sep = ',' -%}
+            {%- endfor -%}
+          {%- endfor -%}
+        ]
+      </script>
+      {%- liquid
+        assign tb_lead = ''
+        for item in cart.items
+          unless item.properties._freebieItem or item.properties._freeSample or item.properties._tbrbGift
+            assign tb_lead = item.product_id
+            break
+          endunless
+        endfor
+      -%}
+      {%- comment -%} JS reads gifts + recs product from the render itself — no extra cart.js round trip {%- endcomment -%}
+      <span hidden data-state data-total="{{ tb_total }}" data-lead="{{ tb_lead }}"></span>
+      <header class="tbrb-cd__head">
+        <h2 class="tbrb-cd__title">
+          {{- section.settings.title -}}
+          {%- if cart.item_count > 0 %}<span class="tbrb-cd__count">(<span data-count>{{ cart.item_count }}</span>)</span>{% endif -%}
+        </h2>
+        <button type="button" class="tbrb-cd__close" data-close aria-label="{{ 'general.accessibility.close' | t | escape }}">
+          <span class="tbrb-cd__ico tbrb-cd__ico--close"></span>
+        </button>
+      </header>
+
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'notice' and tb_ok contains block.id and block.settings.text != blank -%}
+          <div class="tbrb-cd__strip" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if ms_count > 0 -%}
+        {%- liquid
+          assign fill = 0
+          assign prev_val = 0
+          assign prev_pos = 0
+          assign idx = 0
+          assign goal = ''
+          assign goal_found = false
+        -%}
+        {%- capture ms_markup -%}
+          {%- for block in section.blocks -%}
+            {%- unless block.type == 'milestone' and tb_ok contains block.id and block.settings.threshold > 0 -%}{%- continue -%}{%- endunless -%}
+            {%- liquid
+              assign val = block.settings.threshold | times: 100
+              assign pos = idx | plus: 1 | times: 100.0 | divided_by: ms_count
+              assign reached = false
+              if tb_total >= val
+                assign reached = true
+                assign fill = pos
+                if block.settings.worth > 0
+                  assign gifts_worth = block.settings.worth | times: 100
+                endif
+              elsif goal_found == false
+                assign goal_found = true
+                assign span = val | minus: prev_val
+                if span > 0
+                  assign seg = pos | minus: prev_pos
+                  assign gained = tb_total | minus: prev_val | times: seg | divided_by: span
+                  assign fill = prev_pos | plus: gained
+                endif
+                assign remaining = val | minus: tb_total | money_without_trailing_zeros
+                assign threshold_money = val | money_without_trailing_zeros
+                assign goal = block.settings.message | replace: '[remaining]', remaining | replace: '[threshold]', threshold_money
+              endif
+              assign prev_val = val
+              assign prev_pos = pos
+              assign idx = idx | plus: 1
+            -%}
+            <li class="tbrb-cd__ms{% if reached %} is-reached{% endif %}" data-ms="{{ block.id }}" data-need="{{ val }}" data-msg="{{ block.settings.message | escape }}"{% if block.settings.worth > 0 %} data-worth="{{ block.settings.worth | times: 100 }}"{% endif %} {{ block.shopify_attributes }}>
+              <span class="tbrb-cd__ms-amt">{{ val | money_without_trailing_zeros }}</span>
+              <span class="tbrb-cd__ms-pin">
+                {%- if reached -%}
+                  <img src="{{ 'tbrb-cd-pin-active.svg' | asset_url }}" width="30" height="35" alt="" loading="lazy">
+                {%- else -%}
+                  <img src="{{ 'tbrb-cd-pin.svg' | asset_url }}" width="30" height="35" alt="" loading="lazy">
+                {%- endif -%}
+                <span class="tbrb-cd__ico tbrb-cd__ico--{{ block.settings.icon }}"></span>
+              </span>
+              <span class="tbrb-cd__ms-label">{{ block.settings.label | escape }}</span>
+            </li>
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- if goal_found == false -%}{%- assign goal = section.settings.complete_text -%}{%- endif -%}
+        <div class="tbrb-cd__progress">
+          {%- if goal != blank -%}<p class="tbrb-cd__goal">{{ goal }}</p>{%- endif -%}
+          <div class="tbrb-cd__bar" style="--n: {{ ms_count }}; --track: {{ prev_pos }}%; --fill: {{ fill | at_most: prev_pos }}%;" data-bar data-total="{{ tb_total }}" data-done="{{ section.settings.complete_text | escape }}" data-pin-on="{{ 'tbrb-cd-pin-active.svg' | asset_url }}" data-pin-off="{{ 'tbrb-cd-pin.svg' | asset_url }}">
+            <span class="tbrb-cd__track"></span>
+            <span class="tbrb-cd__fill"></span>
+            <ol class="tbrb-cd__ms-list" role="list">{{ ms_markup }}</ol>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <div class="tbrb-cd__scroll" data-scroll>
+        {%- if cart.item_count == 0 -%}
+          <div class="tbrb-cd__empty">
+            <p>{{ 'cart.general.empty' | t }}</p>
+          </div>
+        {%- else -%}
+          {%- assign savings = 0 -%}
+          <ul class="tbrb-cd__items" role="list">
+            {%- for item in cart.items -%}
+              {%- liquid
+                assign is_free_item = false
+                if item.properties._freebieItem or item.properties._freeSample or item.properties._tbrbGift
+                  assign is_free_item = true
+                endif
+                assign was = item.original_line_price
+                if item.variant.compare_at_price > item.variant.price
+                  assign was = item.variant.compare_at_price | times: item.quantity
+                endif
+                if was > item.final_line_price
+                  assign savings = savings | plus: was | minus: item.final_line_price
+                endif
+                assign allow_more = true
+                if item.variant.inventory_management == 'shopify' and item.variant.inventory_policy == 'deny' and item.variant.inventory_quantity <= item.quantity
+                  assign allow_more = false
+                endif
+              -%}
+              <li class="tbrb-cd__card" data-line="{{ item.key }}" data-q="{{ item.quantity }}" data-unit="{{ item.final_line_price | divided_by: item.quantity }}" data-was="{{ was | divided_by: item.quantity }}" data-gift="{{ item.properties._tbrbGift }}">
+                <a class="tbrb-cd__media"{% unless is_free_item %} href="{{ item.url }}"{% endunless %} tabindex="-1" aria-hidden="true">
+                  {%- if item.image != blank -%}
+                    {{ item.image | image_url: width: 360 | image_tag: widths: '120,240,360', sizes: '117px', loading: 'lazy', alt: item.product.title }}
+                  {%- endif -%}
+                </a>
+                <div class="tbrb-cd__info">
+                  <a class="tbrb-cd__name"{% unless is_free_item %} href="{{ item.url }}"{% endunless %}>{{ item.product.title }}</a>
+                  {%- unless item.product.has_only_default_variant -%}
+                    <p class="tbrb-cd__meta">{{ item.variant.title }}</p>
+                  {%- endunless -%}
+                  {%- capture meta_items -%}
+                    {%- if item.selling_plan_allocation -%}<li>{{ item.selling_plan_allocation.selling_plan.name }}</li>{%- endif -%}
+                    {%- for p in item.properties -%}
+                      {%- assign first_char = p.first | slice: 0 -%}
+                      {%- if p.last == blank or first_char == '_' -%}{%- continue -%}{%- endif -%}
+                      <li>{{ p.first }}: {{ p.last }}</li>
+                    {%- endfor -%}
+                  {%- endcapture -%}
+                  {%- if meta_items != blank -%}<ul class="tbrb-cd__meta-list" role="list">{{ meta_items }}</ul>{%- endif -%}
+                  {%- if item.line_level_discount_allocations != blank -%}
+                    <ul class="tbrb-cd__disc" role="list">
+                      {%- for d in item.line_level_discount_allocations -%}
+                        <li>{{ d.discount_application.title }} (-{{ d.amount | money_without_trailing_zeros }})</li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                  <div class="tbrb-cd__row">
+                    <div class="tbrb-cd__price">
+                      {%- if item.final_line_price == 0 -%}
+                        <span>{{ 'cart.general.free' | t }}</span>
+                      {%- else -%}
+                        <span data-price>{{ item.final_line_price | money_without_trailing_zeros }}</span>
+                      {%- endif -%}
+                      {%- if was > item.final_line_price -%}
+                        <s class="tbrb-cd__compare" data-was-price>{{ was | money_without_trailing_zeros }}</s>
+                        {%- assign pct = was | minus: item.final_line_price | times: 100 | divided_by: was -%}
+                        {%- if pct > 0 -%}<span class="tbrb-cd__badge">{{ pct }}% OFF</span>{%- endif -%}
+                      {%- endif -%}
+                    </div>
+                    {%- if is_free_item and item.quantity > 1 -%}
+                      <span class="tbrb-cd__gift-qty">&times;&nbsp;{{ item.quantity }}</span>
+                    {%- endif -%}
+                    {%- unless is_free_item -%}
+                      <div class="tbrb-cd__qty">
+                        <button type="button" data-key="{{ item.key }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="{{ 'cart.general.decrease_quantity' | t | escape }}">
+                          <img src="{{ 'tbrb-cd-minus.svg' | asset_url }}" width="16" height="16" alt="" loading="lazy">
+                        </button>
+                        <span data-qty-num>{{ item.quantity }}</span>
+                        <button type="button" data-key="{{ item.key }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="{{ 'cart.general.increase_quantity' | t | escape }}"{% unless allow_more %} disabled{% endunless %}>
+                          <img src="{{ 'tbrb-cd-plus.svg' | asset_url }}" width="16" height="16" alt="" loading="lazy">
+                        </button>
+                      </div>
+                    {%- endunless -%}
+                  </div>
+                </div>
+                {%- unless is_free_item -%}
+                  <button type="button" class="tbrb-cd__remove" data-key="{{ item.key }}" data-qty="0" aria-label="{{ 'cart.general.remove' | t | escape }}">
+                    <span class="tbrb-cd__ico tbrb-cd__ico--bin"></span>
+                  </button>
+                {%- endunless -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+          {%- comment -%}
+            Empty cart: products from "Empty cart products" (else the chosen collection), then the Start shopping button.
+            Upsell = Search & Discovery only (client, 2026-10-08): complementary when set for the lead product,
+            otherwise related (JS fetches both, keeps the one with products). Manual "Upsell" / "Product upsell rule"
+            blocks are paused until reworked; their schema stays so saved editor blocks don't break.
+          {%- endcomment -%}
+          {%- assign upsell = nil -%}
+          {%- assign rule = nil -%}
+          {%- comment -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'upsell' and tb_ok contains block.id and block.settings.products != blank -%}
+              {%- assign upsell = block -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- for item in cart.items -%}
+            {%- if item.properties._freebieItem or item.properties._freeSample or item.properties._tbrbGift -%}{%- continue -%}{%- endif -%}
+            {%- assign ipid = item.product_id | prepend: ',' | append: ',' -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'pair' and tb_ok contains block.id and block.settings.products != blank -%}
+                {%- assign tids = block.settings.triggers | map: 'id' | join: ',' | prepend: ',' | append: ',' -%}
+                {%- if tids contains ipid -%}{%- assign rule = block -%}{%- break -%}{%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if rule -%}{%- break -%}{%- endif -%}
+          {%- endfor -%}
+          {%- endcomment -%}
+          {%- assign empty_list = nil -%}
+          {%- if cart.item_count == 0 -%}
+            {%- assign empty_list = section.settings.empty_products -%}
+            {%- if empty_list == blank -%}{%- assign empty_list = section.settings.empty_collection.products -%}{%- endif -%}
+          {%- endif -%}
+          {%- assign has_recs = false -%}
+          {%- if recommendations.performed and recommendations.products_count > 0 -%}{%- assign has_recs = true -%}{%- endif -%}
+          {%- if rule -%}{%- assign has_recs = false -%}{%- assign upsell = nil -%}{%- endif -%}
+          {%- if rule or has_recs or upsell or empty_list != blank -%}
+            {%- capture recs_markup -%}
+              {%- assign shown = 0 -%}
+              {%- assign seen = ',' -%}
+              {%- assign recs_max = 10 -%}
+              {%- if cart.item_count == 0 -%}{%- assign recs_max = 3 -%}{%- endif -%}
+              {%- for pass in (1..4) -%}
+              {%- case pass -%}
+                {%- when 1 -%}{%- if rule == nil -%}{%- continue -%}{%- endif -%}{%- assign list = rule.settings.products -%}
+                {%- when 2 -%}{%- if has_recs == false -%}{%- continue -%}{%- endif -%}{%- assign list = recommendations.products -%}
+                {%- when 3 -%}{%- if upsell == nil -%}{%- continue -%}{%- endif -%}{%- assign list = upsell.settings.products -%}
+                {%- else -%}{%- if empty_list == blank -%}{%- continue -%}{%- endif -%}{%- assign list = empty_list -%}
+              {%- endcase -%}
+              {%- for product in list -%}
+                {%- if shown >= recs_max -%}{%- break -%}{%- endif -%}
+                {%- assign pid = product.id | append: ',' | prepend: ',' -%}
+                {%- assign in_cart = cart.items | where: 'product_id', product.id | size -%}
+                {%- if seen contains pid or in_cart > 0 or product.available == false or product.tags contains 'not-recommended' or product.tags contains 'wizzy-ignore' or product.price == 0 -%}{%- continue -%}{%- endif -%}
+                {%- assign seen = seen | append: product.id | append: ',' -%}
+                {%- assign shown = shown | plus: 1 -%}
+                {%- assign v = product.selected_or_first_available_variant -%}
+                <div class="swiper-slide">
+                  <div class="tbrb-cd__card tbrb-cd__rec">
+                    <a class="tbrb-cd__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+                      {%- assign rec_img = v.featured_image | default: product.featured_image -%}
+                      {%- if rec_img != blank -%}
+                        {{ rec_img | image_url: width: 360 | image_tag: widths: '120,240,360', sizes: '117px', loading: 'lazy', alt: product.title }}
+                      {%- endif -%}
+                    </a>
+                    <div class="tbrb-cd__info">
+                      <a class="tbrb-cd__name" href="{{ product.url }}">{{ product.title }}</a>
+                      {%- unless product.has_only_default_variant -%}
+                        <select class="tbrb-cd__variant" data-rec-variant aria-label="{{ product.title | escape }}">
+                          {%- for variant in product.variants -%}
+                            {%- assign v_img = variant.featured_image | default: product.featured_image -%}
+                            {%- assign v_pct = 0 -%}
+                            {%- if variant.compare_at_price > variant.price -%}{%- assign v_pct = variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price -%}{%- endif -%}
+                            <option value="{{ variant.id }}" data-price="{{ variant.price | money_without_trailing_zeros | escape }}"{% if v_pct > 0 %} data-compare="{{ variant.compare_at_price | money_without_trailing_zeros | escape }}" data-pct="{{ v_pct }}"{% endif %}{% if v_img != blank %} data-img="{{ v_img | image_url: width: 360 }}"{% endif %}{% if variant.id == v.id %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>
+                              {{- variant.title | escape -}}{%- unless variant.available %} — {{ 'collection.product.sold_out' | t }}{%- endunless -%}
+                            </option>
+                          {%- endfor -%}
+                        </select>
+                      {%- endunless -%}
+                      <div class="tbrb-cd__row">
+                        <div class="tbrb-cd__price" data-rec-price>
+                          <span>{{ v.price | money_without_trailing_zeros }}</span>
+                          {%- if v.compare_at_price > v.price -%}
+                            <s class="tbrb-cd__compare">{{ v.compare_at_price | money_without_trailing_zeros }}</s>
+                            {%- assign pct = v.compare_at_price | minus: v.price | times: 100 | divided_by: v.compare_at_price -%}
+                            {%- if pct > 0 -%}<span class="tbrb-cd__badge">{{ pct }}% OFF</span>{%- endif -%}
+                          {%- endif -%}
+                        </div>
+                        <form method="post" action="{{ routes.cart_add_url }}" is="product-form" data-product-handle="{{ product.handle }}" data-variant-id="{{ v.id }}">
+                          <input type="hidden" name="form_type" value="product">
+                          {%- comment -%} private property (hidden in cart + checkout, shown on Order details in Admin) {%- endcomment -%}
+                          <input type="hidden" name="properties[_source]" value="Cart upsell">
+                          <input type="hidden" name="utf8" value="✓">
+                          <input type="hidden" name="id" value="{{ v.id }}">
+                          <input type="hidden" name="quantity" value="1">
+                          <button type="submit" class="tbrb-cd__add" aria-label="{{ 'product.form.add_to_cart' | t | escape }}: {{ product.title | escape }}">
+                            <img src="{{ 'tbrb-cd-add.svg' | asset_url }}" width="30" height="30" alt="" loading="lazy">
+                          </button>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {%- endfor -%}
+              {%- endfor -%}
+            {%- endcapture -%}
+            {%- if shown > 0 -%}
+              <div class="tbrb-cd__upsell" {{ rule.shopify_attributes | default: upsell.shopify_attributes }}>
+                <div class="tbrb-cd__upsell-head">
+                  <h3 class="tbrb-cd__upsell-title">
+                    {%- if cart.item_count == 0 -%}{{ section.settings.empty_title | escape }}{%- else -%}{{ rule.settings.title | default: upsell.settings.title | default: section.settings.recs_title | escape }}{%- endif -%}
+                  </h3>
+                  {%- if shown > 1 and cart.item_count > 0 -%}
+                    <div class="tbrb-cd__nav">
+                      <button type="button" data-prev aria-label="{{ 'general.accessibility.previous' | t | escape }}"><span class="tbrb-cd__ico tbrb-cd__ico--arrow"></span></button>
+                      <button type="button" data-next aria-label="{{ 'general.accessibility.next' | t | escape }}"><span class="tbrb-cd__ico tbrb-cd__ico--arrow tbrb-cd__ico--next"></span></button>
+                    </div>
+                  {%- endif -%}
+                </div>
+                {%- if cart.item_count == 0 -%}
+                  <div class="tbrb-cd__stack">{{ recs_markup }}</div>
+                {%- else -%}
+                  <div class="swiper tbrb-cd__swiper" data-swiper>
+                    <div class="swiper-wrapper">{{ recs_markup }}</div>
+                  </div>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          {%- endif -%}
+          <span hidden data-recs-shown="{{ shown | default: 0 }}"></span>
+        {%- if cart.item_count == 0 -%}
+          <div class="tbrb-cd__empty tbrb-cd__empty--cta">
+            <a href="{{ section.settings.empty_link | default: routes.all_products_collection_url }}">{{ 'cart.general.start_shopping' | t }}</a>
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if cart.item_count > 0 -%}
+        {%- liquid
+          for d in cart.cart_level_discount_applications
+            assign savings = savings | plus: d.total_allocated_amount
+          endfor
+        -%}
+        <footer class="tbrb-cd__foot">
+          {%- if section.settings.banner != blank -%}
+            <span class="tbrb-cd__banner">
+              {{ section.settings.banner | image_url: width: 1100 | image_tag: sizes: '(max-width: 550px) 100vw, 550px', loading: 'lazy', alt: '' }}
+            </span>
+          {%- endif -%}
+          {%- if section.settings.show_coupon -%}
+            {%- liquid
+              # market's suggested code (first matching Coupon block), pre-filled until it's on the cart
+              # every matching Coupon block is listed in the offers popup
+              # hint = the offer on the cart (the shopper's pick), else the first offer, pre-filled
+              # Liquid cart.discount_codes renders empty in section renders (seen 2026-10-26, cart.js had the code),
+              # so codes on the cart come from the applied discount_code applications (order- or line-level)
+              assign code_apps = cart.discount_applications | where: 'type', 'discount_code'
+              assign cart_codes = code_apps | map: 'title' | join: ',' | downcase | split: ','
+              assign coupon_hint = nil
+              assign hint_applied = false
+              assign offer_count = 0
+              for block in section.blocks
+                if block.type == 'coupon' and tb_ok contains block.id and block.settings.code != blank
+                  assign offer_count = offer_count | plus: 1
+                  assign offer_down = block.settings.code | strip | downcase
+                  if cart_codes contains offer_down and hint_applied == false
+                    assign coupon_hint = block
+                    assign hint_applied = true
+                  elsif coupon_hint == nil
+                    assign coupon_hint = block
+                  endif
+                endif
+              endfor
+              if coupon_hint
+                assign hint_code = coupon_hint.settings.code | strip
+              endif
+            -%}
+            <div class="tbrb-cd__coupon" data-codes="{{ code_apps | map: 'title' | join: ',' | escape }}">
+              <form class="tbrb-cd__coupon-form" data-coupon novalidate>
+                <input type="text" name="discount"{% if coupon_hint and hint_applied == false %} value="{{ hint_code | escape }}"{% endif %} placeholder="{{ section.settings.coupon_placeholder | escape }}" aria-label="{{ section.settings.coupon_placeholder | escape }}" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done">
+                <button type="submit" class="tbrb-cd__coupon-apply">{{ section.settings.coupon_apply | escape }}</button>
+              </form>
+              {%- if offer_count > 0 or coupon_hint and coupon_hint.settings.message != blank -%}
+                <div class="tbrb-cd__coupon-row">
+                  {%- if coupon_hint and coupon_hint.settings.message != blank -%}
+                    <div class="tbrb-cd__coupon-hint" data-coupon-hint {{ coupon_hint.shopify_attributes }}>{{ coupon_hint.settings.message }}</div>
+                  {%- endif -%}
+                  {%- if offer_count > 0 -%}
+                    <button type="button" class="tbrb-cd__offers-open" data-offers-open aria-expanded="false" aria-controls="tbrb-cd-offers">
+                      {{- section.settings.offers_link | escape }} ({{ offer_count }})
+                    </button>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+              {%- if offer_count > 0 -%}
+                <div class="tbrb-cd__offers" id="tbrb-cd-offers" data-offers role="dialog" aria-label="{{ section.settings.offers_title | escape }}" hidden>
+                  <p class="tbrb-cd__offers-head">
+                    {{- section.settings.offers_title | escape -}}
+                    <button type="button" data-offers-close aria-label="{{ 'general.accessibility.close' | t | escape }}"><span class="tbrb-cd__ico tbrb-cd__ico--close"></span></button>
+                  </p>
+                  <ul role="list">
+                    {%- for block in section.blocks -%}
+                      {%- if block.type == 'coupon' and tb_ok contains block.id and block.settings.code != blank -%}
+                        {%- assign offer_code = block.settings.code | strip -%}
+                        {%- assign offer_down = offer_code | downcase -%}
+                        {%- assign offer_on = false -%}
+                        {%- if cart_codes contains offer_down -%}{%- assign offer_on = true -%}{%- endif -%}
+                        <li class="tbrb-cd__offer{% if offer_on %} is-active{% endif %}" data-offer-code="{{ offer_code | downcase | escape }}"{% unless offer_on %} data-offer-apply="{{ offer_code | escape }}"{% endunless %} {{ block.shopify_attributes }}>
+                          <div class="tbrb-cd__offer-text">
+                            <span class="tbrb-cd__offer-code">{{ offer_code | escape }}</span>
+                            <div data-offer-msg>{{- block.settings.message -}}</div>
+                          </div>
+                          {%- if offer_on -%}
+                            <button type="button" class="tbrb-cd__offer-apply" disabled>{{ section.settings.offers_applied | escape }}</button>
+                          {%- else -%}
+                            <button type="button" class="tbrb-cd__offer-apply">{{ section.settings.coupon_apply | escape }}</button>
+                          {%- endif -%}
+                        </li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              {%- endif -%}
+              <p class="tbrb-cd__coupon-error" data-coupon-error role="alert" hidden></p>
+              {%- if code_apps.size > 0 -%}
+                <ul class="tbrb-cd__codes" role="list">
+                  {%- for d in code_apps -%}
+                    <li class="tbrb-cd__code">
+                      {{- d.title | escape -}}
+                      <button type="button" data-code-remove="{{ d.title | escape }}" aria-label="{{ 'cart.general.remove' | t | escape }}: {{ d.title | escape }}">
+                        <span class="tbrb-cd__ico tbrb-cd__ico--close"></span>
+                      </button>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+                {%- comment -%} confirm each working code with what it takes off {%- endcomment -%}
+                {%- for d in code_apps -%}
+                  {%- if d.total_allocated_amount > 0 -%}
+                    {%- assign code_money = d.total_allocated_amount | money_without_trailing_zeros -%}
+                    <p class="tbrb-cd__coupon-ok">✓ {{ section.settings.coupon_success | replace: '[code]', d.title | replace: '[amount]', code_money }}</p>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          <form class="tbrb-cd__totals" action="{{ routes.cart_url }}" method="post" novalidate>
+            {%- comment -%}
+              Client (2026-10-26): no subtotal / discount / total in the drawer — lines stay in markup for the instant-update JS
+              but .tbrb-cd__line is display:none. The coupon area's "CODE applied — $X off" sentence is the only money shown.
+            {%- endcomment -%}
+            <div class="tbrb-cd__line">
+              <span>{{ section.settings.subtotal_label }} (<span data-count>{{ cart.item_count }}</span> {{ section.settings.items_label }})</span>
+              <span data-subtotal data-cents="{{ cart.items_subtotal_price }}">{{ cart.items_subtotal_price | money_without_trailing_zeros }}</span>
+            </div>
+            {%- for d in cart.cart_level_discount_applications -%}
+              <div class="tbrb-cd__line tbrb-cd__line--disc">
+                <span>{{ section.settings.discount_label }} ({{ d.title | escape }})</span>
+                <span data-disc>-{{ d.total_allocated_amount | money_without_trailing_zeros }}</span>
+              </div>
+            {%- endfor -%}
+            <div class="tbrb-cd__line tbrb-cd__line--total">
+              <span>{{ section.settings.total_label }}</span>
+              <span data-grand>{{ cart.total_price | money_without_trailing_zeros }}</span>
+            </div>
+            {%- if section.settings.gifts_text != blank -%}
+              {%- comment -%} Unlocked milestone gifts: [count] = gift items, [worth] = their value; hidden until one is unlocked {%- endcomment -%}
+              <p class="tbrb-cd__gifts" data-gifts-line data-text="{{ section.settings.gifts_text | escape }}" data-worth-text="{{ section.settings.gifts_worth | escape }}"{% if gifts_count == 0 %} hidden{% endif %}>
+                <span data-gifts-count>{{ section.settings.gifts_text | replace: '[count]', gifts_count }}</span>
+                {%- assign worth_money = gifts_worth | money_without_trailing_zeros -%}
+                <strong data-gifts-worth>{% if gifts_worth > 0 %}{{ section.settings.gifts_worth | replace: '[worth]', worth_money }}{% endif %}</strong>
+              </p>
+            {%- endif -%}
+            <button type="submit" name="checkout" class="tbrb-cd__checkout">
+              {{- section.settings.checkout_label -}}
+              <span class="tbrb-cd__ico tbrb-cd__ico--arrow tbrb-cd__ico--next"></span>
+            </button>
+            {%- if section.settings.secure_text != blank -%}<p class="tbrb-cd__secure">{{ section.settings.secure_text }}</p>{%- endif -%}
+          </form>
+        </footer>
+      {%- endif -%}
+    </div>
+  </div>
+</tbrb-cart-drawer>
+
+<script>
+  (function () {
+    if (customElements.get('tbrb-cart-drawer')) return;
+
+    class TbrbCartDrawer extends HTMLElement {
+      static get observedAttributes() { return ['open']; }
+
+      connectedCallback() {
+        this.root = document.documentElement;
+        if (this.hasAttribute('data-cart-page')) {
+          // /cart is server-rendered and reloads after every change: never opens here, only keeps gift lines in step.
+          // Reload at most once per 5s so a gift that can't settle (e.g. low stock) never loops.
+          this.syncGifts(this.snapshot(this)).then((cart) => {
+            if (!cart) return;
+            let last = 0;
+            try { last = Number(sessionStorage.getItem('tbrbGiftReload')) || 0; sessionStorage.setItem('tbrbGiftReload', Date.now()); } catch (err) { /* storage blocked */ }
+            if (Date.now() - last > 5000) location.reload();
+          });
+          return;
+        }
+        this.onClick = this.onClick.bind(this);
+        this.onKey = (e) => {
+          if (e.key !== 'Escape' || !this.open) return;
+          const offers = this.querySelector('[data-offers]');
+          if (offers && !offers.hidden) { this.toggleOffers(false); return; }
+          this.open = false;
+        };
+        this.onRefresh = (e) => {
+          // product-form fires cart:refresh after its cart.js read; the render started on variant:added already covers it
+          if (!(e.detail && e.detail.tbrb) && this.addedAt && Date.now() - this.addedAt < 3000) { this.addedAt = 0; return; }
+          this.refresh(e.detail && e.detail.cart);
+        };
+        // Render as soon as cart/add answers, in parallel with product-form's cart.js read
+        this.onAdded = (e) => {
+          this.addedAt = Date.now();
+          this.known = performance.now();
+          this.hint = e.detail && e.detail.variant && e.detail.variant.product_id;
+          this.refresh();
+        };
+        this.onSelect = (e) => { if (e.detail.sectionId === this.dataset.section) this.open = true; };
+        this.onDeselect = (e) => { if (e.detail.sectionId === this.dataset.section) this.open = false; };
+        this.onChange = this.onChange.bind(this);
+        this.addEventListener('click', this.onClick);
+        this.addEventListener('change', this.onChange);
+        this.onInput = (e) => { if (e.target.matches('[data-coupon] input')) this.showHint(e.target.value); };
+        this.addEventListener('input', this.onInput);
+        this.onSubmit = (e) => { if (e.target.matches('[data-coupon]')) { e.preventDefault(); this.applyCode(e.target); } };
+        this.addEventListener('submit', this.onSubmit);
+        document.addEventListener('keydown', this.onKey);
+        this.root.addEventListener('cart:refresh', this.onRefresh);
+        this.root.addEventListener('variant:added', this.onAdded);
+        document.addEventListener('shopify:section:select', this.onSelect);
+        document.addEventListener('shopify:section:deselect', this.onDeselect);
+        this.watchCart();
+        this.initSwiper();
+        this.reached = this.reachedIds();
+        this.syncing = this.syncGifts(this.snapshot(this)).finally(() => { this.syncing = null; });
+        this.syncing.then((cart) => {
+          if (cart) { this.refresh(cart); return; }
+          // upsell needs a recommendations render: fetch it while idle so the first open is instant
+          if (this.querySelector('[data-recs-done]') || !this.leadOf(this)) return;
+          const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));
+          this.idleId = idle(() => { this.idleId = null; if (!this.controller) this.refresh(); }, { timeout: 3000 });
+        });
+      }
+
+      disconnectedCallback() {
+        this.removeEventListener('click', this.onClick);
+        this.removeEventListener('change', this.onChange);
+        this.removeEventListener('input', this.onInput);
+        this.removeEventListener('submit', this.onSubmit);
+        document.removeEventListener('keydown', this.onKey);
+        this.root.removeEventListener('cart:refresh', this.onRefresh);
+        this.root.removeEventListener('variant:added', this.onAdded);
+        document.removeEventListener('shopify:section:select', this.onSelect);
+        document.removeEventListener('shopify:section:deselect', this.onDeselect);
+        if (this.idleId) (window.cancelIdleCallback || clearTimeout)(this.idleId);
+        if (this.watcher) this.watcher.disconnect();
+        clearTimeout(this.foreignTimer);
+        if (this.controller) this.controller.abort();
+        clearTimeout(this.sendTimer);
+        this.destroySwiper();
+        this.root.classList.remove('lock-all');
+      }
+
+      // Apps that write to the cart on their own (Reelv reels, theme add-to-cart-button…) never tell the drawer.
+      // Watch finished cart writes; any the drawer / product-form didn't announce (this.known) trigger a refresh.
+      watchCart() {
+        if (!window.PerformanceObserver) return;
+        this.known = performance.now();
+        const write = /\/cart\/(add|change|update|clear)(\.js|\.json)?$/;
+        this.watcher = new PerformanceObserver((list) => {
+          const foreign = list.getEntries().some((e) => {
+            if (e.responseEnd <= this.known) return false;
+            try { return write.test(new URL(e.name, location.href).pathname); } catch (err) { return false; }
+          });
+          if (!foreign) return;
+          clearTimeout(this.foreignTimer);
+          this.foreignTimer = setTimeout(async () => {
+            try {
+              const cart = await (await fetch(`${this.dataset.cartUrl}.js`)).json();
+              this.root.dispatchEvent(new CustomEvent('cart:updated', { bubbles: true, detail: { cart } }));
+              this.root.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true, detail: { cart } }));
+            } catch (err) { console.error(err); }
+          }, 150);
+        });
+        try { this.watcher.observe({ type: 'resource' }); } catch (err) { this.watcher = null; }
+      }
+
+      // Codes live on the cart; update.js `discount` replaces the whole list, so send current + new.
+      async setCodes(codes) {
+        const res = await fetch(`${this.dataset.updateUrl}.js`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ discount: codes.join(',') })
+        });
+        const cart = await res.json();
+        this.known = performance.now();
+        if (!res.ok) throw new Error(cart.description || 'Discount update failed');
+        return cart;
+      }
+
+      codes() {
+        const box = this.querySelector('[data-codes]');
+        return box ? box.dataset.codes.split(',').filter(Boolean) : [];
+      }
+
+      couponDone(cart) {
+        this.root.dispatchEvent(new CustomEvent('cart:updated', { bubbles: true, detail: { cart } }));
+        this.root.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true, detail: { cart, tbrb: true } }));
+      }
+
+      async applyCode(form) {
+        const input = form.querySelector('input');
+        const code = input.value.trim();
+        if (!code || form.hasAttribute('aria-busy')) return;
+        const err = this.querySelector('[data-coupon-error]');
+        if (err) err.hidden = true;
+        const codes = this.codes();
+        if (codes.some((c) => c.toLowerCase() === code.toLowerCase())) { input.value = ''; return; }
+        form.setAttribute('aria-busy', 'true');
+        this.classList.add('is-busy');
+        try {
+          let cart = await this.setCodes([...codes, code]);
+          const hit = (cart.discount_codes || []).find((d) => d.code.toLowerCase() === code.toLowerCase());
+          if (hit && hit.applicable) { this.couponDone(cart); return; } // the refresh render shows the chip + new totals
+          // unknown / not applicable: take it back out so checkout doesn't carry a dead code
+          cart = await this.setCodes(codes);
+          this.couponError(this.dataset.couponError);
+        } catch (error) {
+          console.error(error);
+          this.couponError(this.dataset.couponError);
+        }
+        form.removeAttribute('aria-busy');
+        if (!this.controller && !this.pendingWork) this.classList.remove('is-busy');
+      }
+
+      async removeCode(btn) {
+        if (btn.hasAttribute('aria-busy')) return;
+        btn.setAttribute('aria-busy', 'true');
+        this.classList.add('is-busy');
+        try {
+          this.couponDone(await this.setCodes(this.codes().filter((c) => c !== btn.dataset.codeRemove)));
+        } catch (error) {
+          console.error(error);
+          btn.removeAttribute('aria-busy');
+          if (!this.controller && !this.pendingWork) this.classList.remove('is-busy');
+        }
+      }
+
+      // Hint below the field follows the chosen / typed offer
+      showHint(code) {
+        const hint = this.querySelector('[data-coupon-hint]');
+        const offer = this.querySelector(`[data-offer-code="${CSS.escape(String(code).trim().toLowerCase())}"] [data-offer-msg]`);
+        if (hint && offer) hint.innerHTML = offer.innerHTML;
+      }
+
+      toggleOffers(show) {
+        const offers = this.querySelector('[data-offers]');
+        const opener = this.querySelector('[data-offers-open]');
+        if (!offers) return;
+        offers.hidden = !show;
+        if (opener) opener.setAttribute('aria-expanded', String(show));
+        if (show) { const first = offers.querySelector('[data-offer-apply] button'); if (first) first.focus(); }
+        else if (opener && offers.contains(document.activeElement)) opener.focus();
+      }
+
+      couponError(text) {
+        const err = this.querySelector('[data-coupon-error]');
+        if (!err || !text) return;
+        err.textContent = text;
+        err.hidden = false;
+      }
+
+      // Upsell variant select → swap the card's variant id, price and image.
+      onChange(e) {
+        const select = e.target.closest('[data-rec-variant]');
+        if (!select) return;
+        const opt = select.selectedOptions[0];
+        const card = select.closest('.tbrb-cd__rec');
+        const form = card.querySelector('form');
+        form.querySelector('[name="id"]').value = opt.value;
+        form.dataset.variantId = opt.value;
+        const d = opt.dataset;
+        card.querySelector('[data-rec-price]').innerHTML = `<span>${d.price}</span>` +
+          (d.compare ? `<s class="tbrb-cd__compare">${d.compare}</s><span class="tbrb-cd__badge">${d.pct}% OFF</span>` : '');
+        const img = card.querySelector('.tbrb-cd__media img');
+        if (img && d.img) { img.removeAttribute('srcset'); img.src = d.img; }
+      }
+
+      get open() { return this.hasAttribute('open'); }
+      set open(value) { this.toggleAttribute('open', Boolean(value)); }
+
+      attributeChangedCallback(name, oldValue, newValue) {
+        const isOpen = newValue !== null;
+        if ((oldValue !== null) === isOpen) return;
+        document.documentElement.classList.toggle('lock-all', isOpen);
+        this.releaseRebuy();
+        this.dispatchEvent(new CustomEvent(isOpen ? 'openable-element:open' : 'openable-element:close', { bubbles: true }));
+        if (isOpen) {
+          this.lastFocus = document.activeElement;
+          const panel = this.querySelector('[data-panel]');
+          if (panel) panel.focus({ preventScroll: true });
+          if (!this.querySelector('[data-recs-done]') && !this.controller) this.refresh();
+        } else if (this.lastFocus && this.lastFocus.focus) {
+          this.lastFocus.focus({ preventScroll: true });
+        }
+      }
+
+      // Rebuy's Smart Cart can open itself behind ours (after an add): close it so its focus trap + body lock go too
+      releaseRebuy() {
+        try {
+          const sc = window.Rebuy && window.Rebuy.SmartCart;
+          if (sc && sc.visible && typeof sc.hide === 'function') sc.hide();
+        } catch (err) { /* Rebuy not loaded */ }
+        document.body.classList.remove('rebuy-cart-visible', 'rebuy-modal-visible');
+      }
+
+      onClick(e) {
+        if (e.target.closest('[data-close]')) { this.open = false; return; }
+        // checkout waits for the confirmed cart (keyboard Enter included; CSS already blocks the pointer)
+        if (this.classList.contains('is-busy') && e.target.closest('.tbrb-cd__checkout')) { e.preventDefault(); e.stopPropagation(); return; }
+        const offers = this.querySelector('[data-offers]');
+        if (e.target.closest('[data-offers-open]')) { this.toggleOffers(offers.hidden); return; }
+        if (e.target.closest('[data-offers-close]')) { this.toggleOffers(false); return; }
+        const pick = e.target.closest('[data-offer-apply]');
+        if (pick) {
+          const form = this.querySelector('[data-coupon]');
+          form.querySelector('input').value = pick.dataset.offerApply;
+          this.showHint(pick.dataset.offerApply);
+          this.toggleOffers(false);
+          this.applyCode(form);
+          return;
+        }
+        if (offers && !offers.hidden && !e.target.closest('[data-offers]')) this.toggleOffers(false);
+        const drop = e.target.closest('[data-code-remove]');
+        if (drop) { this.removeCode(drop); return; }
+        const btn = e.target.closest('[data-qty]');
+        if (btn && !btn.disabled) this.queue(btn.dataset.key, Math.max(0, Number(btn.dataset.qty)));
+      }
+
+      get pendingWork() { return Boolean(this.sendTimer || this.flushing || Object.keys(this.pending || {}).length); }
+
+      // Instant update: drawer reflects the click now; clicks within 150ms go to Shopify as one request.
+      queue(key, quantity) {
+        this.pending = this.pending || {};
+        this.pending[key] = quantity;
+        this.classList.add('is-busy');
+        this.optimistic(key, quantity);
+        clearTimeout(this.sendTimer);
+        this.sendTimer = setTimeout(() => { this.sendTimer = null; this.flush(); }, 150);
+      }
+
+      async flush() {
+        if (this.flushing || !Object.keys(this.pending || {}).length) return;
+        const updates = this.pending;
+        this.pending = {};
+        // gifts the new total no longer unlocks leave in the same request
+        this.querySelectorAll('[data-line][data-gift-off]').forEach((el) => { updates[el.dataset.line] = 0; });
+        this.flushing = true;
+        let cart = null;
+        try {
+          const res = await fetch(`${this.dataset.updateUrl}.js`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ updates })
+          });
+          cart = await res.json();
+          this.known = performance.now(); // own write: the cart watcher skips it
+          if (!res.ok) throw new Error(cart.description || 'Cart update failed');
+        } catch (err) {
+          console.error(err);
+          cart = null;
+        } finally {
+          this.flushing = false;
+        }
+        // more clicks came in: send them now (or let their timer do it); the last request refreshes
+        if (Object.keys(this.pending).length || this.sendTimer) { if (!this.sendTimer) this.flush(); return; }
+        if (!cart) { this.refresh(); return; } // failed → re-render from the real cart
+        this.root.dispatchEvent(new CustomEvent('cart:updated', { bubbles: true, detail: { cart } }));
+        this.root.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true, detail: { cart, tbrb: true } }));
+      }
+
+      money(cents) {
+        if (this.fmt === undefined) {
+          // sample is 123456 | money: "$1,234.56" (decimals) or "$1,235" (store format without decimals)
+          const raw = this.dataset.money || '';
+          const m = raw.match(/^([\s\S]*?)1([^\d]?)234([^\d])56([\s\S]*)$/);
+          const w = m ? null : raw.match(/^([\s\S]*?)1([^\d]?)235([\s\S]*)$/);
+          this.fmt = m ? { pre: m[1], thou: m[2], dec: m[3], post: m[4] }
+            : w ? { pre: w[1], thou: w[2], dec: null, post: w[3] } : null;
+        }
+        const f = this.fmt;
+        if (!f) return null;
+        let abs = Math.abs(Math.round(cents));
+        if (f.dec === null) abs = Math.round(abs / 100) * 100;
+        const int = String(Math.floor(abs / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, f.thou);
+        const frac = f.dec !== null && abs % 100 ? f.dec + String(abs % 100).padStart(2, '0') : '';
+        return `${cents < 0 ? '-' : ''}${f.pre}${int}${frac}${f.post}`;
+      }
+
+      // Server render replaces all of this when Shopify answers; unit prices are estimates until then.
+      optimistic(key, quantity) {
+        const setMoney = (el, cents) => { const t = this.money(cents); if (el && t !== null) el.textContent = t; };
+        const card = this.querySelector(`[data-line="${CSS.escape(key)}"]`);
+        if (!card) return;
+        const qtyEl = card.querySelector('[data-qty-num]');
+        const diff = quantity - Number(card.dataset.q);
+        if (!diff) return;
+        card.dataset.q = quantity;
+        const unit = Number(card.dataset.unit) || 0;
+        const wasUnit = Number(card.dataset.was) || unit;
+        if (quantity === 0) {
+          // stays visible with a spinner on the bin; the confirmed render removes it
+          card.classList.add('is-removing');
+          card.setAttribute('aria-busy', 'true');
+        } else {
+          if (qtyEl) qtyEl.textContent = quantity;
+          card.querySelectorAll('[data-qty]').forEach((b) => {
+            if (b.classList.contains('tbrb-cd__remove')) return;
+            b.dataset.qty = Number(b.dataset.qty) + diff;
+          });
+          setMoney(card.querySelector('[data-price]'), unit * quantity);
+          setMoney(card.querySelector('[data-was-price]'), wasUnit * quantity);
+        }
+        this.querySelectorAll('[data-count]').forEach((el) => { el.textContent = Math.max(0, Number(el.textContent) + diff); });
+        const sub = this.querySelector('[data-subtotal]');
+        if (sub) { sub.dataset.cents = Number(sub.dataset.cents) + unit * diff; setMoney(sub, Number(sub.dataset.cents)); }
+        const save = this.querySelector('[data-savings]');
+        if (save && wasUnit > unit) {
+          save.dataset.cents = Math.max(0, Number(save.dataset.cents) + (wasUnit - unit) * diff);
+          const t = this.money(Number(save.dataset.cents));
+          if (t !== null) save.textContent = `-${t}`;
+        }
+        if (!card.dataset.gift) this.optimisticProgress(unit * diff);
+      }
+
+      optimisticProgress(delta) {
+        const bar = this.querySelector('[data-bar]');
+        if (!bar) return;
+        const total = Number(bar.dataset.total) + delta;
+        bar.dataset.total = total;
+        const list = [...bar.querySelectorAll('[data-ms]')];
+        const n = list.length;
+        let fill = 0, prevVal = 0, prevPos = 0, goal = null;
+        list.forEach((li, i) => {
+          const need = Number(li.dataset.need);
+          const pos = ((i + 1) * 100) / n;
+          const reached = total >= need;
+          if (reached) {
+            fill = pos;
+          } else if (goal === null) {
+            if (need > prevVal) fill = prevPos + ((total - prevVal) * (pos - prevPos)) / (need - prevVal);
+            const rem = this.money(need - total), thr = this.money(need);
+            goal = rem === null ? '' : (li.dataset.msg || '').replace('[remaining]', rem).replace('[threshold]', thr);
+          }
+          li.classList.toggle('is-reached', reached);
+          const img = li.querySelector('.tbrb-cd__ms-pin img');
+          if (img) img.src = reached ? bar.dataset.pinOn : bar.dataset.pinOff;
+          prevVal = need;
+          prevPos = pos;
+        });
+        bar.style.setProperty('--fill', `${Math.max(0, Math.min(fill, prevPos))}%`);
+        const goalEl = this.querySelector('.tbrb-cd__goal');
+        const text = goal === null ? bar.dataset.done : goal;
+        if (goalEl && text) goalEl.innerHTML = text;
+        // gift lines whose milestone is no longer reached: hide now, removed in the same request
+        let tiers = [];
+        try { tiers = JSON.parse(this.querySelector('[data-gifts]').textContent); } catch (err) { /* no gifts */ }
+        const state = this.giftState();
+        tiers.forEach((t) => {
+          const line = this.querySelector(`[data-line][data-gift="${CSS.escape(t.id)}"]`);
+          const off = total < t.need;
+          if (!line) {
+            const skip = (state.declined || []).includes(t.id) || (state.had || []).includes(t.id);
+            if (off) this.querySelector(`[data-gift-preview="${CSS.escape(t.id)}"]`)?.remove();
+            else if (!skip && t.avail && t.variant) this.previewGift(t);
+            return;
+          }
+          line.classList.toggle('is-removing', off);
+          line.toggleAttribute('data-gift-off', off);
+        });
+        this.giftsLine(tiers, total);
+        this.celebrate();
+      }
+
+      // "N gifts unlocked — worth $X" follows the estimated total; the server render confirms it
+      giftsLine(tiers, total) {
+        const el = this.querySelector('[data-gifts-line]');
+        if (!el) return;
+        const on = tiers.filter((t) => total >= t.need);
+        const count = on.reduce((s, t) => s + (t.qty || 1), 0);
+        // milestone "Gifts worth" setting (highest reached) wins over the summed gift prices
+        const set = [...this.querySelectorAll('[data-ms].is-reached[data-worth]')].pop();
+        const worth = set ? Number(set.dataset.worth) : on.reduce((s, t) => s + (t.worth || 0), 0);
+        el.hidden = count === 0;
+        el.querySelector('[data-gifts-count]').textContent = el.dataset.text.replace('[count]', count);
+        const w = worth > 0 ? this.money(worth) : null;
+        el.querySelector('[data-gifts-worth]').textContent = w === null ? '' : el.dataset.worthText.replace('[worth]', w);
+      }
+
+      // Placeholder for a gift being added (image + Free + spinner); the next render replaces it
+      previewGift(t) {
+        const list = this.querySelector('.tbrb-cd__items');
+        if (!list || list.querySelector(`[data-gift-preview="${CSS.escape(t.id)}"]`)) return;
+        const li = document.createElement('li');
+        li.className = 'tbrb-cd__card is-pending';
+        li.dataset.giftPreview = t.id;
+        li.innerHTML = '<span class="tbrb-cd__media"></span><div class="tbrb-cd__info"><span class="tbrb-cd__name"></span>' +
+          '<div class="tbrb-cd__row"><div class="tbrb-cd__price"><span></span></div><span class="tbrb-cd__spin" aria-hidden="true"></span></div></div>';
+        if (t.img) {
+          const img = new Image(117, 110);
+          img.src = t.img;
+          img.alt = '';
+          li.querySelector('.tbrb-cd__media').appendChild(img);
+        }
+        li.querySelector('.tbrb-cd__name').textContent = t.title || '';
+        li.querySelector('.tbrb-cd__price span').textContent = this.dataset.free || '';
+        list.prepend(li);
+      }
+
+      async refresh(cart) {
+        if (this.controller) this.controller.abort();
+        const controller = new AbortController();
+        const { signal } = controller;
+        this.controller = controller;
+        this.classList.add('is-busy');
+        try {
+          if (this.pendingWork) return; // newer clicks queued; their request refreshes
+          // One gift sync at a time: a later refresh waits for it, then renders the cart it left.
+          while (this.syncing) await this.syncing;
+          if (signal.aborted) return;
+          // recs product: from the cart we were handed, else the item just added, else the last render
+          const lead = cart && Array.isArray(cart.items) ? this.leadOf(cart) : this.hint || this.leadOf(this);
+          this.hint = null;
+          const settle = (snap) => {
+            this.syncing = this.syncGifts(snap).finally(() => { this.syncing = null; });
+            return this.syncing;
+          };
+          let fresh;
+          if (cart && Array.isArray(cart.items)) {
+            // drawer qty change: the update.js cart decides gifts → a single render (placeholder shows meanwhile)
+            await settle(this.snapshot(cart));
+            fresh = await this.render(lead, signal);
+          } else {
+            // add from product page / upsell / app: show the new item at once, then add gifts and re-render
+            fresh = await this.render(lead, signal);
+            if (this.pendingWork || signal.aborted) return;
+            this.swap(fresh);
+            if (!(await settle(this.snapshot(fresh)))) return;
+            fresh = await this.render(this.leadOf(fresh), signal);
+          }
+          if (this.pendingWork || signal.aborted) return; // keep the instant state; the queued request re-renders
+          this.swap(fresh);
+        } catch (err) {
+          if (err.name !== 'AbortError') console.error(err);
+        } finally {
+          if (this.controller === controller) this.controller = null;
+          if (!signal.aborted && !this.pendingWork) this.classList.remove('is-busy');
+        }
+      }
+
+      swap(fresh) {
+        const body = this.querySelector('[data-body]');
+        if (!fresh || !body) return;
+        const scroller = this.querySelector('[data-scroll]');
+        const top = scroller ? scroller.scrollTop : 0;
+        this.destroySwiper();
+        body.innerHTML = fresh.innerHTML;
+        const next = this.querySelector('[data-scroll]');
+        body.toggleAttribute('data-recs-done', true);
+        if (next) next.scrollTop = top;
+        this.initSwiper();
+        this.celebrate();
+      }
+
+      // Section render of the current cart. Search & Discovery: complementary if set for the lead product,
+      // else related (both fetched in parallel). No lead → plain cart render. A wrong lead guess costs one more render.
+      async render(lead, signal) {
+        const get = async (url) => {
+          const html = await (await fetch(url, { signal })).text();
+          return new DOMParser().parseFromString(html, 'text/html').querySelector('[data-body]');
+        };
+        for (let tries = 0; ; tries++) {
+          let fresh;
+          if (lead) {
+            const recs = (intent) => get(`${this.dataset.recsUrl}?product_id=${lead}&intent=${intent}&limit=10&section_id=${this.dataset.section}`);
+            const [comp, rel] = await Promise.all([recs('complementary'), recs('related')]);
+            const shown = (doc) => Number(doc && doc.querySelector('[data-recs-shown]')?.dataset.recsShown) || 0;
+            fresh = shown(comp) > 0 ? comp : rel || comp;
+          } else {
+            fresh = await get(`${this.dataset.cartUrl}?section_id=${this.dataset.section}`);
+          }
+          const actual = this.leadOf(fresh);
+          if (!fresh || tries || actual === String(lead || '')) return fresh;
+          lead = actual;
+        }
+      }
+
+      // First item that isn't a free line, from cart.js JSON or from a render's [data-state]
+      leadOf(src) {
+        if (!src) return '';
+        if (Array.isArray(src.items)) {
+          const free = (i) => i.properties && (i.properties._freebieItem || i.properties._freeSample || i.properties._tbrbGift);
+          const item = src.items.find((i) => !free(i));
+          return item ? String(item.product_id) : '';
+        }
+        const el = src.querySelector('[data-state]');
+        return el ? el.dataset.lead : '';
+      }
+
+      reachedIds() {
+        return [...this.querySelectorAll('[data-ms].is-reached')].map((el) => el.dataset.ms);
+      }
+
+      // Burst on milestones newly reached since the last render; only while the drawer is open
+      celebrate() {
+        const before = this.reached || [];
+        this.reached = this.reachedIds();
+        if (!this.open || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const colors = ['#23542b', '#fee8ab', '#e0a526', '#c2410c', '#7aa95c'];
+        this.reached.filter((id) => !before.includes(id)).forEach((id) => {
+          const ms = this.querySelector(`[data-ms="${id}"]`);
+          const pin = ms && ms.querySelector('.tbrb-cd__ms-pin');
+          if (!pin) return;
+          ms.classList.add('is-new');
+          for (let i = 0; i < 18; i++) {
+            const s = document.createElement('i');
+            const a = (i / 18) * Math.PI * 2 + Math.random() * 0.4;
+            const d = 28 + Math.random() * 30;
+            s.className = 'tbrb-cd__spark';
+            s.style.cssText = `--c:${colors[i % colors.length]};--x:${(Math.cos(a) * d).toFixed(1)}px;--y:${(Math.sin(a) * d - 12).toFixed(1)}px;--r:${Math.round(Math.random() * 540 - 270)}deg;animation-delay:${Math.round(Math.random() * 80)}ms`;
+            s.addEventListener('animationend', () => s.remove(), { once: true });
+            pin.appendChild(s);
+          }
+        });
+      }
+
+      giftState(next) {
+        try {
+          if (next) localStorage.setItem('tbrb-gifts', JSON.stringify(next));
+          return JSON.parse(localStorage.getItem('tbrb-gifts')) || {};
+        } catch (err) {
+          return next || {};
+        }
+      }
+
+      // Gift-sync input from a render (live DOM / fetched section) or cart.js JSON; total = Liquid tb_total
+      snapshot(src) {
+        if (!src) return null;
+        const json = Array.isArray(src.items);
+        let tiers = [];
+        try { tiers = JSON.parse((json ? this : src).querySelector('[data-gifts]').textContent); } catch (err) { /* no gifts */ }
+        if (json) {
+          const giftOf = (i) => i.properties && i.properties._tbrbGift;
+          return {
+            tiers,
+            gifts: src.items.filter(giftOf).map((i) => ({ key: i.key, id: giftOf(i), q: i.quantity })),
+            total: src.items.reduce((sum, i) => sum - (giftOf(i) ? i.final_line_price : 0), src.items_subtotal_price)
+          };
+        }
+        const state = src.querySelector('[data-state]');
+        const gifts = [...src.querySelectorAll('[data-line][data-gift]')].filter((el) => el.dataset.gift)
+          .map((el) => ({ key: el.dataset.line, id: el.dataset.gift, q: Number(el.dataset.q) }));
+        return { tiers, gifts, total: state ? Number(state.dataset.total) || 0 : 0 };
+      }
+
+      // Adds / removes gift lines for the milestones the total reaches.
+      // Returns the updated cart (or {} after an add), or null when nothing changed.
+      async syncGifts(snap) {
+        if (!snap || (!snap.tiers.length && !snap.gifts.length)) return null;
+        const { tiers, gifts, total } = snap;
+        const ids = tiers.map((t) => t.id);
+        const state = this.giftState();
+        const had = state.had || [];
+        let declined = state.declined || [];
+        const add = [];
+        const updates = {};
+        const had2 = [];
+        gifts.forEach((g) => { if (!ids.includes(g.id)) updates[g.key] = 0; });
+        tiers.forEach((t) => {
+          const line = gifts.find((g) => g.id === t.id);
+          if (total < t.need) {
+            declined = declined.filter((id) => id !== t.id);
+            if (line) updates[line.key] = 0;
+          } else if (line) {
+            had2.push(t.id);
+            if (line.q !== (t.qty || 1)) updates[line.key] = t.qty || 1;
+          } else if (had.includes(t.id)) {
+            if (!declined.includes(t.id)) declined.push(t.id);
+          } else if (t.avail && t.variant && !declined.includes(t.id)) {
+            add.push({ id: t.variant, quantity: t.qty || 1, properties: { _tbrbGift: t.id } });
+          }
+        });
+        if (!add.length && !Object.keys(updates).length) {
+          this.giftState({ had: had2, declined });
+          return null;
+        }
+        tiers.filter((t) => add.some((a) => a.properties._tbrbGift === t.id)).forEach((t) => this.previewGift(t));
+        Object.keys(updates).forEach((key) => {
+          const el = updates[key] === 0 && this.querySelector(`[data-line="${CSS.escape(key)}"]`);
+          if (el) el.classList.add('is-removing');
+        });
+        const post = async (url, body) => {
+          const res = await fetch(`${url}.js`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(body)
+          });
+          const json = await res.json();
+          this.known = performance.now();
+          if (!res.ok) throw new Error(json.description || 'Gift update failed');
+          return json;
+        };
+        const updated = (cart) => this.root.dispatchEvent(new CustomEvent('cart:updated', { bubbles: true, detail: { cart } }));
+        try {
+          let cart = null;
+          if (Object.keys(updates).length) cart = await post(this.dataset.updateUrl, { updates });
+          if (add.length) {
+            await post(this.dataset.addUrl, { items: add });
+            // header count etc. need the full cart: read it off the critical path; the re-render reads it server-side
+            cart = null;
+            fetch(`${this.dataset.cartUrl}.js`).then((r) => r.json()).then(updated).catch(() => {});
+          }
+          this.giftState({ had: [...had2, ...add.map((a) => a.properties._tbrbGift)], declined });
+          if (cart) updated(cart);
+          return cart || {};
+        } catch (err) {
+          console.error('[tbrb-cart-drawer] gift sync failed', err);
+          return null;
+        }
+      }
+
+      initSwiper() {
+        const el = this.querySelector('[data-swiper]');
+        if (!el) return;
+        const start = () => {
+          this.swiper = new window.Swiper(el, {
+            slidesPerView: 'auto',
+            spaceBetween: 10,
+            watchOverflow: true,
+            navigation: { prevEl: this.querySelector('[data-prev]'), nextEl: this.querySelector('[data-next]') }
+          });
+        };
+        if (window.Swiper) { start(); return; }
+        let tries = 0;
+        this.pollId = setInterval(() => {
+          if (window.Swiper) { clearInterval(this.pollId); start(); }
+          else if (++tries >= 60) clearInterval(this.pollId);
+        }, 50);
+      }
+
+      destroySwiper() {
+        if (this.pollId) clearInterval(this.pollId);
+        if (this.swiper) { this.swiper.destroy(true, true); this.swiper = null; }
+      }
+    }
+
+    customElements.define('tbrb-cart-drawer', TbrbCartDrawer);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "2BRB Cart drawer",
+  "tag": "aside",
+  "class": "shopify-section--tbrb-cart-drawer",
+  "max_blocks": 50,
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Your Cart" },
+    { "type": "inline_richtext", "id": "complete_text", "label": "Message when every milestone is unlocked", "default": "<strong>Yay!</strong> You've unlocked every reward 🎉" },
+    { "type": "url", "id": "empty_link", "label": "Empty cart button link" },
+    { "type": "text", "id": "empty_title", "label": "Empty cart products heading", "default": "Customer Favourites" },
+    { "type": "product_list", "id": "empty_products", "label": "Empty cart products", "limit": 12, "info": "Shown in the empty cart above the Start shopping button. Sold-out and not-recommended products are hidden." },
+    { "type": "collection", "id": "empty_collection", "label": "Empty cart collection", "info": "Used when no products are picked above." },
+    { "type": "header", "content": "Upsell" },
+    { "type": "text", "id": "recs_title", "label": "Default upsell heading", "default": "Great Choice Grab These Too", "info": "Shows the complementary products set in the Search & Discovery app for the first cart item, then fills up with the matching Upsell block." },
+    { "type": "header", "content": "Footer" },
+    { "type": "image_picker", "id": "banner", "label": "Illustration above totals", "info": "550 × 100 px export from Figma" },
+    { "type": "text", "id": "savings_label", "label": "Savings label", "default": "Savings" },
+    { "type": "text", "id": "subtotal_label", "label": "Subtotal label", "default": "Subtotal" },
+    { "type": "text", "id": "discount_label", "label": "Discount label", "default": "Discount" },
+    { "type": "text", "id": "total_label", "label": "Total label", "default": "Total" },
+    { "type": "text", "id": "items_label", "label": "Items label", "default": "Items" },
+    { "type": "text", "id": "checkout_label", "label": "Checkout label", "default": "Checkout" },
+    { "type": "text", "id": "secure_text", "label": "Text under checkout", "default": "100% Secure Payment" },
+    { "type": "text", "id": "gifts_text", "label": "Gifts unlocked text", "default": "Surprise gifts unlocked: [count]", "info": "Above checkout once a milestone gift is unlocked. [count] = gift items. Blank hides the line." },
+    { "type": "text", "id": "gifts_worth", "label": "Gifts worth text", "default": "worth [worth]", "info": "[worth] = gift products' compare-at price (or price) × quantity." },
+    { "type": "header", "content": "Coupon code" },
+    { "type": "checkbox", "id": "show_coupon", "label": "Show coupon field", "default": true },
+    { "type": "text", "id": "coupon_placeholder", "label": "Placeholder", "default": "Enter coupon code" },
+    { "type": "text", "id": "coupon_apply", "label": "Button label", "default": "Apply" },
+    { "type": "text", "id": "coupon_error", "label": "Invalid code message", "default": "This code isn't valid for your cart." },
+    { "type": "inline_richtext", "id": "coupon_success", "label": "Code applied message", "default": "<b>[code]</b> applied — <b>[amount]</b> off this order at checkout", "info": "[code] and [amount] are replaced." },
+    { "type": "text", "id": "offers_link", "label": "Offers link", "default": "View offers", "info": "Shown when the market has Coupon blocks; opens a list of them." },
+    { "type": "text", "id": "offers_title", "label": "Offers popup heading", "default": "Available offers" },
+    { "type": "text", "id": "offers_applied", "label": "Applied label", "default": "Applied" }
+  ],
+  "blocks": [
+    {
+      "type": "notice",
+      "name": "Announcement strip",
+      "settings": [
+        { "type": "text", "id": "markets", "label": "Markets", "info": "Comma-separated market handles or country codes, e.g. us. Leave blank to show everywhere." },
+        { "type": "inline_richtext", "id": "text", "label": "Text", "default": "FREE Shipping on all orders above <strong>$99</strong> 🎉" }
+      ]
+    },
+    {
+      "type": "milestone",
+      "name": "Milestone",
+      "settings": [
+        { "type": "text", "id": "markets", "label": "Markets", "info": "Comma-separated market handles or country codes, e.g. us. Leave blank to show everywhere." },
+        { "type": "number", "id": "threshold", "label": "Cart value to unlock", "info": "In that market's currency. Order milestones lowest to highest." },
+        { "type": "text", "id": "label", "label": "Reward label", "default": "1 FREE GIFT" },
+        { "type": "select", "id": "icon", "label": "Icon", "default": "gift", "options": [ { "value": "gift", "label": "Gift" }, { "value": "shipping", "label": "Shipping" }, { "value": "percent", "label": "% off" } ] },
+        { "type": "product", "id": "gift", "label": "Free gift product", "info": "Added to the cart automatically when this milestone is unlocked (first available variant) and removed below it. Make it $0 with the Cart gift tiers app discount using the same threshold and quantity." },
+        { "type": "range", "id": "gift_qty", "label": "Gift quantity", "min": 1, "max": 10, "step": 1, "default": 1, "info": "Units added at this milestone. Must match the gift quantity in the Cart gift tiers discount." },
+        { "type": "product", "id": "gift_2", "label": "Free gift product 2", "info": "Optional. Added together with gift 1 at this milestone. Needs its own row in the Cart gift tiers discount (same threshold, this product, this quantity)." },
+        { "type": "range", "id": "gift_qty_2", "label": "Gift 2 quantity", "min": 1, "max": 10, "step": 1, "default": 1 },
+        { "type": "product", "id": "gift_3", "label": "Free gift product 3", "info": "Optional. Same rule as gift 2." },
+        { "type": "range", "id": "gift_qty_3", "label": "Gift 3 quantity", "min": 1, "max": 10, "step": 1, "default": 1 },
+        { "type": "number", "id": "worth", "label": "Gifts worth at this milestone", "info": "Total value of all gifts unlocked up to here, e.g. 15 / 42 / 57. Shown as 'worth $X' above checkout. Blank = gift prices added up." },
+        { "type": "inline_richtext", "id": "message", "label": "Message while this is the next goal", "info": "Use [remaining] for the amount left and [threshold] for the milestone value.", "default": "Add <strong>[remaining]</strong> more to unlock <strong>1 FREE GIFT</strong>" }
+      ]
+    },
+    {
+      "type": "pair",
+      "name": "Product upsell rule",
+      "settings": [
+        { "type": "text", "id": "markets", "label": "Markets", "info": "Comma-separated market handles or country codes. Leave blank for all markets." },
+        { "type": "product_list", "id": "triggers", "label": "When any of these products is in the cart", "limit": 50 },
+        { "type": "product_list", "id": "products", "label": "Upsell only these products", "limit": 12 },
+        { "type": "text", "id": "title", "label": "Heading", "info": "Leave blank to use the default upsell heading." }
+      ]
+    },
+    {
+      "type": "upsell",
+      "name": "Upsell products",
+      "settings": [
+        { "type": "text", "id": "markets", "label": "Markets", "info": "Comma-separated market handles or country codes, e.g. us. Leave blank to show everywhere. The first matching Upsell block is used." },
+        { "type": "product_list", "id": "products", "label": "Fallback products", "limit": 12, "info": "Shown after complementary products. Sold-out products and products already in the cart are hidden." },
+        { "type": "text", "id": "title", "label": "Heading", "info": "Leave blank to use the default upsell heading." }
+      ]
+    },
+    {
+      "type": "coupon",
+      "name": "Coupon suggestion",
+      "settings": [
+        { "type": "text", "id": "markets", "label": "Markets", "info": "Comma-separated market handles or country codes, e.g. us. Leave blank to show everywhere. The first matching Coupon block pre-fills the field; all matching blocks are listed under View offers." },
+        { "type": "text", "id": "code", "label": "Code", "default": "SAVE15", "info": "Pre-filled in the coupon field — the customer only taps Apply. Must exist as a discount code in Admin for this market." },
+        { "type": "richtext", "id": "message", "label": "Message below the field", "default": "<p>Use <strong>SAVE15</strong> to get 15% off</p>" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "notice", "settings": { "markets": "us", "text": "FREE Shipping on all orders above <strong>$99</strong> 🎉" } },
+      { "type": "milestone", "settings": { "markets": "us", "threshold": 99, "label": "FREE Shipping", "icon": "shipping", "message": "Add <strong>[remaining]</strong> more for <strong>FREE Shipping</strong>" } },
+      { "type": "milestone", "settings": { "markets": "us", "threshold": 199, "label": "1 FREE GIFT", "icon": "gift", "message": "<strong>Get 1 FREE SAMPLE</strong> by adding items worth <strong>[threshold]</strong>" } },
+      { "type": "milestone", "settings": { "markets": "us", "threshold": 299, "label": "1 FREE GIFT", "icon": "gift", "message": "Add <strong>[remaining]</strong> more to unlock <strong>1 FREE GIFT</strong>" } },
+      { "type": "milestone", "settings": { "markets": "us", "threshold": 499, "label": "1 FREE GIFT", "icon": "gift", "message": "Add <strong>[remaining]</strong> more to unlock <strong>1 FREE GIFT</strong>" } }
+    ]
+  }
+}
+{% endschema %}

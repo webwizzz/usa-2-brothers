@@ -1,0 +1,297 @@
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --pad-t: {{ section.settings.padding_top }}px;
+    --pad-b: {{ section.settings.padding_bottom }}px;
+    --pad-t-m: {{ section.settings.mobile_padding_top }}px;
+    --pad-b-m: {{ section.settings.mobile_padding_bottom }}px;
+    {% if section.settings.color_text != blank %}--c-text: {{ section.settings.color_text }};{% endif %}
+    {% if section.settings.color_background != blank %}--c-bg: {{ section.settings.color_background }};{% endif %}
+  }
+
+  .tbrb-tp { display: block; position: relative; overflow: clip; padding: var(--pad-t) 0 var(--pad-b); color: var(--c-text, #127748); background: var(--c-bg, #fff); }
+  .tbrb-tp * { box-sizing: border-box; }
+  .tbrb-tp__bg { position: absolute; inset: 0; pointer-events: none; }
+  .tbrb-tp__bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+
+  .tbrb-tp__head { position: relative; display: grid; justify-items: center; gap: clamp(14px, .78vw, 15px); padding-inline: 16px; text-align: center; }
+  .tbrb-tp__title { margin: 0; font: 700 clamp(28px, 2.917vw, 56px)/1.2 'Gotham Bold', var(--heading-font-family), sans-serif; letter-spacing: -.03em; color: inherit; }
+  .tbrb-tp__title p { margin: 0; }
+
+  .tbrb-tp__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(8px, .78vw, 15px); }
+  .tbrb-tp__tab {
+    min-width: clamp(130px, 9.67vw, 186px);
+    min-height: clamp(36px, 2.24vw, 43px);
+    margin: 0;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 4px;
+    background: #4aa77c;
+    color: #fff;
+    font: 500 clamp(14px, 1.04vw, 20px)/1 'Gotham Medium', var(--text-font-family), sans-serif;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .tbrb-tp__tab[aria-selected="true"] { background: #2a431c; }
+  .tbrb-tp__tab:focus-visible { outline: 2px solid #2a431c; outline-offset: 2px; }
+
+  .tbrb-tp__panel { position: relative; max-width: 1649px; margin: clamp(18px, 1.2vw, 23px) auto 0; padding-inline: 50px; }
+  .tbrb-tp__panel[hidden] { display: none; }
+  .tbrb-tp__swiper { --spv: 4; --gap: 16px; }
+  .tbrb-tp__swiper .swiper-slide { height: auto; }
+  .tbrb-tp__swiper .tbrb-pick { height: 100%; }
+  /* before Swiper loads (deferred), lay slides out as they will be after init — no full-width flash */
+  .tbrb-tp__swiper:not(.swiper-initialized) .swiper-slide { width: calc((100% - (var(--spv) - 1) * var(--gap)) / var(--spv)); margin-right: var(--gap); }
+  .tbrb-tp__empty { margin: 0; padding: 40px 0; text-align: center; color: #2a431c; }
+
+  .tbrb-tp__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: clamp(34px, 2.08vw, 40px);
+    height: clamp(34px, 2.08vw, 40px);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #2a431c;
+    color: #fff;
+    translate: 0 -50%;
+    cursor: pointer;
+    transition: opacity .2s, background .2s;
+  }
+  .tbrb-tp__arrow:hover { background: #127748; }
+  .tbrb-tp__arrow:focus-visible { outline: 2px solid #2a431c; outline-offset: 2px; }
+  .tbrb-tp__arrow svg { width: 25%; height: auto; }
+  .tbrb-tp__arrow--prev { left: 5px; }
+  .tbrb-tp__arrow--prev svg { scale: -1 1; }
+  .tbrb-tp__arrow--next { right: 5px; }
+  .tbrb-tp__arrow:disabled, .tbrb-tp__arrow.swiper-button-disabled { opacity: .35; cursor: default; }
+  .tbrb-tp__arrow.swiper-button-lock { display: none; }
+
+
+  @media only screen and (max-width: 1280px) {
+    .tbrb-tp__swiper { --spv: 3; }
+  }
+
+  /* tablet / mobile: full-bleed swipe (Swiper offsets keep the 16px gutter), arrows move under the cards */
+  @media only screen and (max-width: 1024px) {
+    .tbrb-tp__panel { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 12px; padding-inline: 0; }
+    .tbrb-tp__swiper { flex: 0 0 100%; --spv: 2.2; --gap: 12px; }
+    .tbrb-tp__swiper:not(.swiper-initialized) .swiper-slide:first-child { margin-left: 16px; }
+    .tbrb-tp__arrow { position: static; translate: none; }
+  }
+
+  @media only screen and (max-width: 767px) {
+    .tbrb-tp { padding-top: var(--pad-t-m); padding-bottom: var(--pad-b-m); }
+    .tbrb-tp__swiper { --spv: 1.2; }
+    .tbrb-tp__arrow { display: none;}
+  }
+  @media only screen and (max-width: 450px) {
+    .tbrb-tp__tab {
+        font-size: 12px;
+        padding: 6px 8px;
+        min-width: auto;
+        letter-spacing: -0.5px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tbrb-tp__tab, .tbrb-tp__arrow { transition: none; }
+  }
+{% endstyle %}
+
+{%- liquid
+  assign bg = section.settings.bg_image
+  assign bg_m = section.settings.bg_image_mobile | default: bg
+  assign sizes = '(max-width: 767px) 300px, (max-width: 1024px) 340px, 375px'
+-%}
+
+<tbrb-top-picks class="tbrb-tp">
+  {%- if bg != blank -%}
+    <picture class="tbrb-tp__bg" aria-hidden="true">
+      <source media="(max-width: 767px)" srcset="{{ bg_m | image_url: width: 800 }} 800w, {{ bg_m | image_url: width: 1200 }} 1200w" sizes="100vw">
+      {{ bg | image_url: width: 1920 | image_tag: sizes: '100vw', widths: '1024, 1440, 1920', loading: 'lazy', alt: '' }}
+    </picture>
+  {%- endif -%}
+
+  <div class="tbrb-tp__head">
+    {%- if section.settings.title != blank -%}
+      <h2 class="tbrb-tp__title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    {%- if section.blocks.size > 1 -%}
+      <div class="tbrb-tp__tabs" role="tablist">
+        {%- for block in section.blocks -%}
+          <button
+            type="button"
+            class="tbrb-tp__tab"
+            role="tab"
+            id="TpTab-{{ block.id }}"
+            aria-controls="TpPanel-{{ block.id }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            {% unless forloop.first %}tabindex="-1"{% endunless %}
+            data-tab
+            {{ block.shopify_attributes }}
+          >
+            {{- block.settings.title | escape -}}
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- for block in section.blocks -%}
+    <div
+      class="tbrb-tp__panel"
+      id="TpPanel-{{ block.id }}"
+      {% if section.blocks.size > 1 %}role="tabpanel" aria-labelledby="TpTab-{{ block.id }}"{% endif %}
+      data-panel
+      {% unless forloop.first %}hidden{% endunless %}
+    >
+      {%- assign shown = 0 -%}
+      <div class="swiper tbrb-tp__swiper" data-swiper>
+        <div class="swiper-wrapper">
+          {%- for item in block.settings.collection.products -%}
+            {%- unless item.available -%}{%- continue -%}{%- endunless -%}
+            {%- if shown >= block.settings.limit -%}{%- break -%}{%- endif -%}
+            <div class="swiper-slide">
+              {%- render 'tbrb-pick-card', product: item, sizes: sizes, atc_label: section.settings.atc_label, badge_pct: block.settings.badge_pct -%}
+            </div>
+            {%- assign shown = shown | plus: 1 -%}
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- if shown > 1 -%}
+        <button type="button" class="tbrb-tp__arrow tbrb-tp__arrow--prev" aria-label="Previous products" data-prev>
+          <svg viewBox="0 0 8 14" fill="none" aria-hidden="true"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="tbrb-tp__arrow tbrb-tp__arrow--next" aria-label="Next products" data-next>
+          <svg viewBox="0 0 8 14" fill="none" aria-hidden="true"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      {%- endif -%}
+      {%- if shown == 0 and request.design_mode -%}
+        <p class="tbrb-tp__empty">Pick a collection for “{{ block.settings.title | escape }}”.</p>
+      {%- endif -%}
+    </div>
+  {%- endfor -%}
+</tbrb-top-picks>
+
+<script>
+  (function () {
+    if (customElements.get('tbrb-top-picks')) return;
+
+    class TbrbTopPicks extends HTMLElement {
+      connectedCallback() {
+        this.ctrl = new AbortController();
+        const { signal } = this.ctrl;
+        this.addEventListener('click', (e) => this.onTab(e.target.closest('[data-tab]')), { signal });
+        this.addEventListener('keydown', (e) => this.onKey(e), { signal });
+        this.swipers = [];
+        this.initSwipers();
+      }
+
+      disconnectedCallback() {
+        this.ctrl?.abort();
+        clearInterval(this.pollId);
+        this.swipers.forEach((s) => s.destroy(true, true));
+        this.swipers = [];
+      }
+
+      // Swiper loads with `defer` in theme.liquid: poll every 50ms, give up after ~3s
+      initSwipers() {
+        let tries = 0;
+        const run = () => {
+          if (typeof window.Swiper === 'undefined') return ++tries > 60 && clearInterval(this.pollId);
+          clearInterval(this.pollId);
+          this.querySelectorAll('[data-swiper]').forEach((el) => {
+            const panel = el.closest('[data-panel]');
+            this.swipers.push(new Swiper(el, {
+              slidesPerView: 1.5,
+              spaceBetween: 12,
+              slidesOffsetBefore: 16,
+              slidesOffsetAfter: 16,
+              watchOverflow: true,
+              observer: true,
+              observeParents: true,
+              navigation: { prevEl: panel.querySelector('[data-prev]'), nextEl: panel.querySelector('[data-next]') },
+              breakpoints: {
+                768: { slidesPerView: 2.2, spaceBetween: 12, slidesOffsetBefore: 16, slidesOffsetAfter: 16 },
+                1025: { slidesPerView: 3, spaceBetween: 16, slidesOffsetBefore: 0, slidesOffsetAfter: 0 },
+                1100: { slidesPerView: 4, spaceBetween: 16, slidesOffsetBefore: 0, slidesOffsetAfter: 0 },
+              },
+            }));
+          });
+        };
+        run();
+        if (!this.swipers.length) this.pollId = setInterval(run, 50);
+      }
+
+      onTab(tab) {
+        if (!tab) return;
+        this.querySelectorAll('[data-tab]').forEach((t) => {
+          const on = t === tab;
+          t.setAttribute('aria-selected', on);
+          t.tabIndex = on ? 0 : -1;
+          this.querySelector('#' + t.getAttribute('aria-controls')).hidden = !on;
+        });
+      }
+
+      // arrow keys move between tabs (WAI-ARIA tabs pattern)
+      onKey(e) {
+        const tab = e.target.closest('[data-tab]');
+        if (!tab || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+        const tabs = [...this.querySelectorAll('[data-tab]')];
+        const next = tabs[(tabs.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        next.focus();
+        this.onTab(next);
+      }
+    }
+
+    customElements.define('tbrb-top-picks', TbrbTopPicks);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "TBRB Top Picks",
+  "tag": "section",
+  "class": "tbrb-tp-section",
+  "settings": [
+    { "type": "richtext", "id": "title", "label": "Heading", "default": "<p>Top Picks For You</p>" },
+    { "type": "image_picker", "id": "bg_image", "label": "Background image", "info": "Decorative artwork behind the cards. 1920 × 970 px." },
+    { "type": "image_picker", "id": "bg_image_mobile", "label": "Background image — mobile", "info": "Optional. Falls back to the desktop image." },
+    { "type": "text", "id": "atc_label", "label": "Button label", "default": "Add To Cart" },
+    { "type": "paragraph", "content": "The % OFF badge shows for United States visitors only. Set the % per tab; at 0 it uses the product's compare-at price." },
+    { "type": "header", "content": "Spacing & colours" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 220, "step": 4, "unit": "px", "label": "Desktop Padding Top", "default": 52 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 300, "step": 4, "unit": "px", "label": "Desktop Padding Btm", "default": 200 },
+    { "type": "range", "id": "mobile_padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Mobile Padding Top", "default": 40 },
+    { "type": "range", "id": "mobile_padding_bottom", "min": 0, "max": 220, "step": 4, "unit": "px", "label": "Mobile Padding Btm", "default": 120 },
+    { "type": "color", "id": "color_text", "label": "Heading Color", "default": "#127748" },
+    { "type": "color", "id": "color_background", "label": "Background Color", "default": "#FFFFFF" }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Tab label", "default": "Diwali Special" },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "range", "id": "limit", "min": 2, "max": 52, "step": 1, "label": "Products to show", "default": 4 },
+        { "type": "range", "id": "badge_pct", "min": 0, "max": 90, "step": 1, "unit": "%", "label": "Badge %", "default": 0, "info": "Shown on every card in this tab, all markets. 0 = use each product's compare-at price instead." }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "TBRB Top Picks",
+      "blocks": [
+        { "type": "tab", "settings": { "title": "Diwali Special" } },
+        { "type": "tab", "settings": { "title": "Most Loved" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

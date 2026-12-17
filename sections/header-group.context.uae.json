@@ -1,0 +1,58 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "header-group.json",
+  "context": {
+    "market": "uae"
+  },
+  "sections": {
+    "announcement-bar": {
+      "settings": {},
+      "blocks": {
+        "message_czyzd": {
+          "type": "message",
+          "disabled": false,
+          "settings": {
+            "text": "💛 We're now live in Dubai! Get up to 50% lower prices. Get 10% off | Use code. LAUNCHDUBAI",
+            "learn_more_text": "Learn more",
+            "header-29a5bb90a0e385c52ed7132d1fe1b27c": null,
+            "image": null,
+            "title": "",
+            "content": "",
+            "button_text": "",
+            "button_link": "https://www.twobrothersindiashop.ae/"
+          }
+        },
+        "message_QggXGF": {
+          "disabled": true,
+          "settings": {}
+        },
+        "f3e2fd70-3dac-499b-afc4-9f4864652779": {
+          "disabled": true,
+          "settings": {
+            "text": "🌿🥭 Orders above AED 565 receive a FREE Plantable Rakhi Kit + Mango Pulp (worth AED 105)"
+          }
+        },
+        "message_JVjUzt": {
+          "disabled": true,
+          "settings": {
+            "text": "🚚 FREE Shipping on orders above AED 385!"
+          }
+        }
+      },
+      "block_order": [
+        "message_czyzd",
+        "message_QggXGF",
+        "f3e2fd70-3dac-499b-afc4-9f4864652779",
+        "message_JVjUzt"
+      ]
+    }
+  }
+}

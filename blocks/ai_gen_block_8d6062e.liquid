@@ -1,0 +1,149 @@
+{% doc %}
+  @prompt
+    image placeholder, image will come via meta field in backend.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-metafield-image-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+  }
+
+  .ai-metafield-image-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: {{ block.settings.border_radius }}px;
+  }
+
+  .ai-metafield-image-wrapper-{{ ai_gen_id }} img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .ai-metafield-image-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-radius: {{ block.settings.border_radius }}px;
+  }
+
+  .ai-metafield-image-placeholder-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    max-width: 500px;
+    max-height: 500px;
+  }
+
+  .ai-metafield-empty-state-{{ ai_gen_id }} {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 20px;
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  @media screen and (min-width: 750px) {
+    .ai-metafield-image-{{ ai_gen_id }} {
+      width: {{ block.settings.desktop_width_percent }}%;
+    }
+  }
+{% endstyle %}
+
+<div
+  class="ai-metafield-image-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-metafield-image-wrapper-{{ ai_gen_id }}">
+    {% if block.settings.metafield_namespace != blank and block.settings.metafield_key != blank %}
+      {% assign metafield_image = product.metafields[block.settings.metafield_namespace][block.settings.metafield_key] %}
+      
+      {% if metafield_image %}
+        <img
+          src="{{ metafield_image | image_url: width: 2000 }}"
+          alt="{{ metafield_image.alt | escape }}"
+          loading="lazy"
+          width="{{ metafield_image.width }}"
+          height="{{ metafield_image.height }}"
+        >
+      {% else %}
+        <div class="ai-metafield-image-placeholder-{{ ai_gen_id }}">
+          {{ 'image' | placeholder_svg_tag }}
+          <div class="ai-metafield-empty-state-{{ ai_gen_id }}">
+            Image will be loaded from metafield
+          </div>
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="ai-metafield-image-placeholder-{{ ai_gen_id }}">
+        {{ 'image' | placeholder_svg_tag }}
+        <div class="ai-metafield-empty-state-{{ ai_gen_id }}">
+          Configure metafield namespace and key
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Metafield image",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Metafield settings"
+    },
+    {
+      "type": "text",
+      "id": "metafield_namespace",
+      "label": "Metafield namespace",
+      "info": "Enter the namespace of your metafield (e.g., custom)"
+    },
+    {
+      "type": "text",
+      "id": "metafield_key",
+      "label": "Metafield key",
+      "info": "Enter the key of your metafield (e.g., product_image)"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    }
+  ],
+  "presets": [
+    {
+      "name": "Metafield image"
+    }
+  ],
+  "tag": null
+}
+{% endschema %}

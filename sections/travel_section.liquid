@@ -1,0 +1,315 @@
+<style>
+.step_scroll_inner {
+    width: 90%;
+    padding: 0 50px;
+    margin: 0 auto;
+}
+  .buttonsection {
+    width: -webkit-fill-available;
+    margin: 0 auto;
+  
+    text-align: center;
+}
+  .buttonsection a.button.button--primary {
+    margin-top: 8rem;
+}
+  h1.scroll_left_head {
+    font-size: 27px;
+    line-height: 35px;
+    padding-bottom: 2rem;
+}
+  .travel_scroll_sec 
+ .container.vertical-breather {
+    padding-top: 3rem;
+    padding-bottom: 1rem !important;
+}
+  h2.datetime_sec {
+    margin: 0;
+}
+  .scroll_left_head_number_left p {
+    background: #fff;
+    text-align: center;
+    border-radius: 30px;
+    border: 1.5px solid #000;
+    width: 40px;
+    position: absolute;
+    padding: 8px;
+    left: -2%;
+    height: 40px;
+    top: 0%;
+}
+
+  .scroll_left_head_number_left {
+    width: 5%;
+    text-align: left;
+}
+  .scroll_left_heading_right {
+    width: 70%;
+    float: right;
+    padding-left: 20px;
+}
+
+  .number_scroll_blocks {
+    display: flex;
+    padding-bottom: 20px;
+    width: 100%;
+    position: relative;
+    border-left: 2px solid #000!important;
+    margin-left: 36px;
+}
+  .step_scroll_inner-left {
+    width: 100%;
+    height: 400px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    float: left;
+}
+.travel_scroll_sec 
+ .section__color-wrapper {
+    padding: 2rem 2rem;
+}
+p.datetime_sec_content {
+    FONT-SIZE: 16px;
+    line-height: 20px;
+    margin: 0;
+    padding: 10px 0;
+}
+
+ @media only screen and (max-width: 600px) {
+  .scroll_left_head_number_left p {
+    left: -4%;
+  
+}
+  .step_scroll_inner {
+    width: 100%;
+    padding: 0 10px;
+    margin: 0 auto;
+}}
+ @media only screen and (max-width: 400PX) {
+  .travel_scroll_sec 
+ .section__color-wrapper {
+    padding: 2rem 0;
+}
+ .scroll_left_head_number_left p {
+    left: -6%;
+}}
+  </style>
+{%- if section.settings.background != settings.background and section.settings.background != 'rgba(0,0,0,0)' -%}
+  {%- assign blends_with_background = false -%}
+{%- else -%}
+  {%- assign blends_with_background = true -%}
+{%- endif -%}
+
+<style>
+  {% if section.settings.gradient %}
+    .custom_gradient-{{section.id}} {
+      background: linear-gradient(180deg, {{ section.settings.gradient_top | color_to_rgb  | color_modify: 'alpha', 0.76 }} 0%, {{ section.settings.gradient_bottom | color_to_rgb  | color_modify: 'alpha', 0 }} 100%);
+    
+    }
+   
+  {%  endif %}
+
+
+  </style>
+<div class="travel_scroll_sec ">
+
+<section class="section {% unless blends_with_background %}section--flush{% endunless %} " >
+<div class="section__color-wrapper {% if section.settings.gradient %} custom_gradient-{{section.id}}{%endif %}"  style="background-color: {{ custom-backgroundcolor }}; ">
+ <div class="container {% unless blends_with_background %}vertical-breather{% endunless %}"  >
+<div class="step_scroll_inner">
+
+
+  
+  <div class="step_scroll_inner-left">
+    {% if section.settings.scroll_left_heading != blank %}
+ <div class="scroll_left_heading">
+       <h1 class="scroll_left_head">  {{ section.settings.scroll_left_heading}}</h1>
+ </div>
+  {% endif %}
+  
+   <div class="scroll_numbers">
+ {%- for block in section.blocks -%}
+   <div class="number_scroll_blocks">
+
+  {% if block.settings.scroll_left_heading_number != blank %}  
+    <div class="scroll_left_head_number_left"><p> {{ block.settings.scroll_left_heading_number}} </p> </div> {% endif %} 
+
+
+      <div class="scroll_left_heading_right"> 
+ {% if block.settings.scroll_date_heading != blank %}  
+    <h2 class="datetime_sec">{{ block.settings.scroll_date_heading}}</h2>
+      {% endif %}
+        
+    {% if block.settings.scroll_dateheading != blank %}  
+    <p class="datetime_sec_content">{{ block.settings.scroll_dateheading}}</p>
+      {% endif %}
+        
+       {% if block.settings.scroll_timeheading != blank %}  
+    <h2 class="datetime_sec">{{ block.settings.scroll_timeheading}}</h2>
+      {% endif %}
+        
+ {% if block.settings.scroll_left_timeheading != blank %}  
+   
+ <p class="datetime_sec_content">  {{ block.settings.scroll_left_timeheading}} </p> 
+   {% endif %} 
+        {% if block.settings.scroll_venueheading != blank %}  
+    <h2 class="datetime_sec">{{ block.settings.scroll_venueheading}}</h2>
+      {% endif %}
+        
+ {% if block.settings.scroll_left_venueheading != blank %}  
+   
+ <p class="datetime_sec_content">{{ block.settings.scroll_left_venueheading}} </p> 
+   {% endif %} 
+
+  
+      </div> 
+  
+    <div class="clear"></div>   </div>
+ {% endfor %}
+   </div>
+  </div>
+   
+<div class="clear"></div>
+  
+ </div>
+   <div class="buttonsection">
+       {% if section.settings.button_text != blank %}  
+<a class="button button--primary" href="{{ section.settings.button_event_link }}">{{ section.settings.button_text }}</a>
+      {% endif %} 
+</div>
+ </div></div>
+ </section>
+ </div>
+{% schema %}
+  {
+    "name": "steps_scroll",
+    "settings": [
+  {
+          "type": "text",
+          "id": "scroll_left_heading",
+          "label": "Enter left text heading"
+        },
+          {
+      "type": "header",
+      "content": "Gradient background"
+    },
+        {
+      "type": "text",
+      "id": "button_text",
+      "label": "Add Button Text"
+     
+    },
+   {
+          "type": "url",
+          "id": "button_event_link",
+          "label": "Add button event link"
+        },
+  
+    {
+      "type": "checkbox",
+      "id": "gradient",
+      "label": "Use Gradient Background",
+      "default": false
+    },
+        {
+      "type": "color",
+      "id": "gradient_top",
+      "label": "Gradient Top",
+      "default": "#CCE398",
+      "info": "Color modify is set to 0.76"
+    },
+       
+   {
+      "type": "checkbox",
+      "id": "img_border",
+      "label": "Add Image Border"
+    },
+     
+      
+         {
+      "type": "color",
+      "id": "gradient_bottom",
+      "label": "Gradient Bottom",
+      "default": "#fff",
+      "info": "Color modify is set to 1"
+    }
+    ],
+ "blocks": [
+ {
+      "name": "travel_scroll",
+      "type": "brew",
+      "settings": [
+  {
+          "type": "text",
+          "id": "scroll_left_heading_number",
+          "label": "Add Number text"
+        },
+        
+           {
+          "type": "text",
+          "id": "tab_label",
+          "label": "Tab label",
+          "info": "Only shown if 2 text blocks are set",
+          "default": "Item"
+        },
+
+             {
+          "type": "richtext",
+          "id": "scroll_left_heading",
+          "label": "Add Number Heading"
+        },
+             {
+          "type": "html",
+          "id": "scroll_date_heading",
+          "label": "Add scroll DATE text"
+        },
+                  {
+          "type": "html",
+          "id": "scroll_dateheading",
+          "label": "Add DATE Text"
+        },
+   {
+          "type": "html",
+          "id": "scroll_timeheading",
+          "label": "Add scroll TIME "
+        },
+            {
+          "type": "html",
+          "id": "scroll_left_timeheading",
+          "label": "Add TIME Text"
+        },
+          {
+          "type": "html",
+          "id": "scroll_venueheading",
+          "label": "Add scroll VENUE"
+        },
+            {
+          "type": "html",
+          "id": "scroll_left_venueheading",
+          "label": "Add VENUE text"
+        }
+
+     
+
+
+      ]
+ }
+ ],
+ 
+    
+  "presets": [
+    {
+      "name": "travel_sec"
+    
+      
+    }
+  ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}
+

@@ -1,0 +1,321 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "8ce6fdd7-df4b-4a07-a075-ee8ee0144dc9": {
+      "type": "image-with-text-overlay",
+      "custom_css": [
+        "@media (min-width: 720px) {h3 {font-size: 35px; line-height: 1; }}"
+      ],
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "medium",
+        "image": "shopify://shop_images/Untitled_design_14_73caf03a-fcfd-42f8-8af7-53e950d4d8f3.jpg",
+        "mobile_image": "shopify://shop_images/Untitled_design_14_73caf03a-fcfd-42f8-8af7-53e950d4d8f3_1.png",
+        "subheading": "",
+        "title": "CONSCIOUS COEXISTENCE WITH OUR CATTLE",
+        "content": "",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "1ddb5765-e3e8-4b4f-81cf-0c3864c06c7d": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Variation_8.png",
+        "mobile_image": "shopify://shop_images/Variation_8_Mobile.png",
+        "subheading": "",
+        "title": "",
+        "content": "<p>When we examine how our bodies work and the biological systems that make it function, it is almost ridiculous to look at our external surroundings as a separate disconnected system.</p><p>For instance, look at the relationship that rural farmers of our country have with their cattle, and especially the Cow!</p><p></p><p></p>",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#1f1f1f",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "ffd0d857-0cc7-44bd-90d6-f0f31a1f7b3f": {
+      "type": "rich-text",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>When we examine how our bodies work and the biological systems that make it function, it is almost ridiculous to look at our external surroundings as a separate disconnected system. For instance, look at the relationship that rural farmers of our country have with their cattle, and especially the Cow!</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "9f89c8ad-75b3-4815-8c7a-a9f2057a2c79": {
+      "type": "rich-text",
+      "custom_css": [
+        "* {font-size: 15px; line-height: 1.5;}"
+      ],
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>The ancient system of farming that still thrives in our villages is nothing like it. Here, most farmers will not even eat their food if their cows fall ill Don't we love our children? And still don't we want them to go to school, work hard and earn a living on their own? All of us have our roles to play. In the ancient rural system of farming, the Cow is our mother. She nourishes and sustains life. The farmer depends on her. He looks after, loves and protects his cattle. They live together as ONE family!</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "3d94ef6a-937f-42a2-95d1-c7899f029250": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16024073306274__3d94ef6a-937f-42a2-95d1-c7899f029250-16692074295b20809c-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Mask_group-1_688deeba-b385-4f20-a359-f129207ce2e9.png",
+            "tab_label": "",
+            "subheading": "",
+            "title": "",
+            "content": "<p>We do not tie our cows. They feed freely on naturally grown fodder. They are left to walk around the farms in the mornings - a good form of physical exercise to keep them fit. The baby calves are always given their share of milk before milking the cows. This contributes in a big way to the quality of milk our cows produce. No cow is artificially inseminated. They are not injected nor feed on anything artificial. They live without fear.</p><p><strong>THEY ARE FAMILY.</strong></p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": "#f9edd5"
+          }
+        }
+      },
+      "block_order": [
+        "template--16024073306274__3d94ef6a-937f-42a2-95d1-c7899f029250-16692074295b20809c-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "#29421b",
+        "text_color": "#f9f7f4",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "7860686e-bf35-4068-9a7e-fd17982787bb": {
+      "type": "custom_video_hero",
+      "settings": {
+        "title": "FREE GRAZING",
+        "subheading": "",
+        "video_url": "https://cdn.shopify.com/videos/c/o/v/fe57d8a0e23f496f8f489c3c9166619f.mp4",
+        "background_type": "full_width",
+        "autoplay": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "86777228-b65b-411a-a89b-ed0491222216": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Food_Forest_1_834730c0-b6c0-44b4-a6f2-c6ccf21ed033.jpg",
+        "mobile_image": "shopify://shop_images/Food_Forest_Mobile_1_01279a8f-3818-43b8-b72f-1864ed5b229a.png",
+        "subheading": "",
+        "title": "",
+        "content": "<p>Every time any of us drink their milk, our physical bodies and it's cells internalise this milk. The waste that our cows flush out of their bodies is what nourishes soil. We think the strongest plan of action is powerless without a connection to this relationship we have with our cows. Many a times people question us on how we treat our cows - most often these questions are coming from a space of utter disbelief and suspicion. Some of these questions are painful to answer. The concept of maltreatment of cattle by the dairy industry was even foreign to our country until it was brought in by the invaders.</p>",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "middle_center",
+        "text_color": "#1f1f1f",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "cf8ea398-ce67-4506-a4b4-1455556dc42c": {
+      "type": "multi-column",
+      "blocks": {
+        "template--16024073306274__cf8ea398-ce67-4506-a4b4-1455556dc42c-1669207493839c2af6-0": {
+          "type": "item",
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "",
+            "content": "<p>Every time any of us drink their milk, our physical bodies and it' s cells internalize this milk. the waste that our cows flush out of their bodies is what nourishes soil. flowers plants crops and pulses grow again it food we eat feed families communities who buy from us. so aren all manifesting strength love in how do you think could ever feel separate them every action accomplishment plan or goal set at tbof derives its true meaning We think the strongest plan of action is powerless without a connection to this</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "left",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16024073306274__cf8ea398-ce67-4506-a4b4-1455556dc42c-1669207493839c2af6-1": {
+          "type": "item",
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "",
+            "content": "<p>relationship we have with our cows. Many a times people who do not know about our work question us on how we treat our cows - most often these questions are coming from a space of utter disbelief and suspicion. Some of these questions are painful to answer. Most people who ask these questions are concerned about the maltreatment of cattle by the dairy industry, which is a concept that was foreign to our country until it was brought in by the invaders.</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "left",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "template--16024073306274__cf8ea398-ce67-4506-a4b4-1455556dc42c-1669207493839c2af6-0",
+        "template--16024073306274__cf8ea398-ce67-4506-a4b4-1455556dc42c-1669207493839c2af6-1"
+      ],
+      "disabled": true,
+      "settings": {
+        "reveal_on_scroll": true,
+        "mobile_reverse": false,
+        "stack_items": false,
+        "content_small": false,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "medium",
+        "desktop_item_size": "large",
+        "spacing": "tight",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "e5f9ff25-427c-4f74-b089-14355ae1298b": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16024073306274__e5f9ff25-427c-4f74-b089-14355ae1298b-16692074295b20809c-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": true,
+            "image": "shopify://shop_images/KUL1880_22668299-63cf-4d96-928f-dde61ef264ad.jpg",
+            "tab_label": "",
+            "subheading": "",
+            "title": "NOURISHMENT & SOIL HEALTH",
+            "content": "<p>Every time any of us drink their milk, our physical bodies and it's cells internalise this milk. The waste that our cows flush out of their bodies is what nourishes soil. We think the strongest plan of action is powerless without a connection to this relationship we have with our cows. Many a times people question us on how we treat our cows - most often these questions are coming from a space of utter disbelief and suspicion. Some of these questions are painful to answer. The concept of maltreatment of cattle by the dairy industry was even foreign to our country until it was brought in by the invaders.</p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16024073306274__e5f9ff25-427c-4f74-b089-14355ae1298b-16692074295b20809c-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "#2a431c",
+        "button_text_color": "#fcfaf8"
+      }
+    },
+    "d4ecce34-8e05-4501-8aa9-847da6c40d92": {
+      "type": "image-with-text",
+      "blocks": {
+        "42badbba-1083-449c-8f0a-d14378ec79a7": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Mask_group_7ba895f8-a354-420f-9cfe-4d5fab9e5eb8.png",
+            "tab_label": "",
+            "subheading": "",
+            "title": "A2 CULTURED GHEE",
+            "content": "<p>Experience ancient aroma, taste & nutrition. Churned pre-dawn using the inherited anicent practices. Clarified over firewood.</p>",
+            "button_text": "Buy now",
+            "button_link": "shopify://products/amorearth-desi-cow-a2-ghee",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "42badbba-1083-449c-8f0a-d14378ec79a7"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "right",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "#2a431c",
+        "button_text_color": "#fcfaf8"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "8ce6fdd7-df4b-4a07-a075-ee8ee0144dc9",
+    "1ddb5765-e3e8-4b4f-81cf-0c3864c06c7d",
+    "ffd0d857-0cc7-44bd-90d6-f0f31a1f7b3f",
+    "9f89c8ad-75b3-4815-8c7a-a9f2057a2c79",
+    "3d94ef6a-937f-42a2-95d1-c7899f029250",
+    "7860686e-bf35-4068-9a7e-fd17982787bb",
+    "86777228-b65b-411a-a89b-ed0491222216",
+    "cf8ea398-ce67-4506-a4b4-1455556dc42c",
+    "e5f9ff25-427c-4f74-b089-14355ae1298b",
+    "d4ecce34-8e05-4501-8aa9-847da6c40d92"
+  ]
+}

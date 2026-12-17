@@ -1,0 +1,603 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "slideshow_fUzXLY": {
+      "type": "slideshow",
+      "blocks": {
+        "image_CyRJLg": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gift-2.jpg",
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "image_khwdVr": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gift-3.jpg",
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "image_KJ9myU": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gift-1.jpg",
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_CyRJLg",
+        "image_khwdVr",
+        "image_KJ9myU"
+      ],
+      "settings": {
+        "section_height": "auto",
+        "transition_type": "sweep",
+        "autoplay": true,
+        "cycle_speed": 5,
+        "background": "rgba(0,0,0,0)"
+      }
+    },
+    "multi_column_Mpb6gp": {
+      "type": "multi-column",
+      "blocks": {
+        "item_XmCYaj": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/01_4bf02684-a845-48fc-9351-7d30e65637b8.jpg",
+            "image_width": 100,
+            "image_border": "#2a431c",
+            "title_color": "",
+            "title": "Sukham",
+            "content": "",
+            "link_text": "View More",
+            "link_url": "shopify://products/sukham",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_LFg8Nd": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/01_1_f9841ee1-308c-458d-b158-ef0f814024fd.jpg",
+            "image_width": 100,
+            "image_border": "#2a431c",
+            "title_color": "rgba(0,0,0,0)",
+            "title": "Sampoorna",
+            "content": "",
+            "link_text": "View More",
+            "link_url": "shopify://products/sampoorna",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_4PVP7V": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/1_396c4d60-718c-4dbd-826b-59f194f28384.jpg",
+            "image_width": 100,
+            "image_border": "#2a431c",
+            "title_color": "",
+            "title": "Swasthya",
+            "content": "",
+            "link_text": "view more",
+            "link_url": "shopify://products/swasthya",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "item_XmCYaj",
+        "item_LFg8Nd",
+        "item_4PVP7V"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "mobile_reverse": false,
+        "stack_items": false,
+        "content_small": false,
+        "subheading": "",
+        "title": "GIFT HAMPERS",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "large",
+        "desktop_item_size": "large",
+        "spacing": "tight",
+        "background": "#ffffff",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "multi_column_VanJQp": {
+      "type": "multi-column",
+      "blocks": {
+        "item_pqUx3w": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Assorted_honey.jpg",
+            "image_width": 100,
+            "image_border": "#2a431c",
+            "title_color": "",
+            "title": "Assorted Honey",
+            "content": "",
+            "link_text": "View More",
+            "link_url": "shopify://products/assorted-honey-pack-of-7",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "center"
+          }
+        },
+        "item_7Nyd3N": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Combo12-_1.jpg",
+            "image_width": 100,
+            "image_border": "#2a431c",
+            "title_color": "",
+            "title": "Healthy Snacking Combo",
+            "content": "",
+            "link_text": "View More",
+            "link_url": "shopify://products/valentines-combo-peanut-butter300g-assorted-mini-bars",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "center"
+          }
+        },
+        "item_iCDDAk": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/nut-butter-pack3-front-_1.jpg",
+            "image_width": 100,
+            "image_border": "#2a431c",
+            "title_color": "",
+            "title": "Assorted Nut Butter",
+            "content": "",
+            "link_text": "View More",
+            "link_url": "shopify://products/assorted-nut-butter-pack-of-3",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "item_pqUx3w",
+        "item_7Nyd3N",
+        "item_iCDDAk"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "a.multi-column__image-wrapper {width: auto;}"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "mobile_reverse": false,
+        "stack_items": false,
+        "content_small": false,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "large",
+        "desktop_item_size": "large",
+        "spacing": "tight",
+        "background": "#ffffff",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "multi_column_4QVdPR": {
+      "type": "multi-column",
+      "blocks": {
+        "item_cX4JMA": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Assorted_honey_pack3_front_902f5d3b-1bf1-48cb-aab0-87740db3535f.jpg",
+            "image_width": 100,
+            "image_border": "#2a431c",
+            "title_color": "",
+            "title": "Assorted Honey - Pack of 3",
+            "content": "",
+            "link_text": "view",
+            "link_url": "shopify://products/assorted-honey-pack-of-7",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_7Ven6X": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/nut-butter-pack3-front-_1.jpg",
+            "image_width": 100,
+            "image_border": "#2a431c",
+            "title_color": "rgba(0,0,0,0)",
+            "title": "Assorted Nut Butter",
+            "content": "",
+            "link_text": "View More",
+            "link_url": "shopify://products/assorted-nut-butter-pack-of-3",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_thwi7G": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/1_396c4d60-718c-4dbd-826b-59f194f28384.jpg",
+            "image_width": 100,
+            "image_border": "#2a431c",
+            "title_color": "",
+            "title": "Swasthya",
+            "content": "",
+            "link_text": "view more",
+            "link_url": "shopify://products/swasthya",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_X6nJaR": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "Your content",
+            "content": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "item_cX4JMA",
+        "item_7Ven6X",
+        "item_thwi7G",
+        "item_X6nJaR"
+      ],
+      "disabled": true,
+      "settings": {
+        "reveal_on_scroll": true,
+        "mobile_reverse": false,
+        "stack_items": false,
+        "content_small": false,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "medium",
+        "desktop_item_size": "large",
+        "spacing": "tight",
+        "background": "#ffffff",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "image_with_text_overlay_J7fr8c": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "top_arrow": false,
+        "margin_top": -70,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Variation_9.png",
+        "mobile_image": "shopify://shop_images/Variation_9_Mobile.png",
+        "subheading": "",
+        "title": "UPAHAAR",
+        "content": "<p>\"Gifting is love, Gifting is Care - A wholesome gesture, a sweet affair\" <br/><br/>\"Gifting is love, wrapped in surprise - A simple gesture, where hearts unite!\"</p><p>Deepen your bonds and gift personalized hampers, that are a true farm affair! </p><p>Embrace mindful eating with our artisanal gifts, curated for holistic well-being. Dive into our sustainable basket of customized products, grown locally and supplied globally. </p>",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "top_center",
+        "text_color": "#2a431c",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "rich_text_Rwtbin": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>Connect with Kapil -  for customized gifting and orders<br/><br/>Email -  <a href=\"mailto:care@twobrothersfood.com\" target=\"_blank\" title=\"mailto:care@twobrothersfood.com\">care@twobrothersfood.com</a><a href=\"mailto:kapil@twobrothersindia.com\" target=\"_blank\"><br/></a>Contact - <a href=\"tel:7406753753\" target=\"_blank\" title=\"tel:7406753753\">7406753753</a></p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "contact_form_zyqCWH": {
+      "type": "contact-form",
+      "blocks": {
+        "text_WqdJ9Y": {
+          "type": "text",
+          "settings": {
+            "title": "Contact Number",
+            "use_long_text": false,
+            "is_required": false
+          }
+        }
+      },
+      "block_order": [
+        "text_WqdJ9Y"
+      ],
+      "custom_css": [
+        "h1 {font-size: 22px; font-weight: -1px; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/contact-form.jpg",
+        "title": "Please fill this form for Bulk Query & Customize Gift Hampers",
+        "content": "",
+        "text_1_heading": "",
+        "text_1_text": "",
+        "text_2_heading": "",
+        "text_2_text": "",
+        "background": "#ffffff",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "gallery_xbbX6k": {
+      "type": "gallery",
+      "blocks": {
+        "image_daJeP9": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/0Y6A0270-1-_1.jpg",
+            "caption": ""
+          }
+        },
+        "image_PCm3TU": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/8-1-_1.jpg",
+            "caption": ""
+          }
+        },
+        "image_7eMaBf": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/0Y6A0445copy-1-1-1-1-_1.jpg",
+            "caption": ""
+          }
+        },
+        "image_f8yQrF": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/1-8-_1.jpg",
+            "caption": ""
+          }
+        },
+        "image_TWGjTx": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/NativeArakuValleyCoffee-Websiteimageresized-_1.jpg",
+            "caption": ""
+          }
+        },
+        "image_7wwBwN": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Day30096copy-1-1-_1.jpg",
+            "caption": ""
+          }
+        },
+        "image_tM6xMk": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/01-6-_1.jpg",
+            "caption": ""
+          }
+        },
+        "image_b9yBXy": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/10-1-_1.jpg",
+            "caption": ""
+          }
+        },
+        "image_qM6qzp": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ASU-Creative01-_1.jpg",
+            "caption": ""
+          }
+        },
+        "image_ct8hmq": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/03-9.jpg",
+            "caption": ""
+          }
+        },
+        "image_TzVixi": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/01-33.jpg",
+            "caption": ""
+          }
+        },
+        "image_HLYLUR": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/0Y6A0599copy-1-_1.jpg",
+            "caption": ""
+          }
+        },
+        "image_KDiLmr": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSCF2179-1-1-_2.jpg",
+            "caption": ""
+          }
+        },
+        "image_Jkc83t": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/01-45-_1.jpg",
+            "caption": ""
+          }
+        },
+        "image_RBtCrN": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSCF2154-1-1-01875380-44ff-4605-8ed3-ad57477105a9-_2.jpg",
+            "caption": ""
+          }
+        },
+        "image_E7igdR": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/01-39-_1.jpg",
+            "caption": ""
+          }
+        },
+        "image_38FTUK": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/01-49-_1.jpg",
+            "caption": ""
+          }
+        },
+        "image_b8pknW": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/007-_5.jpg",
+            "caption": ""
+          }
+        },
+        "image_fqrKcL": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Artboard5_2x_5282ac3c-d931-4330-9058-0adad86e0269.jpg",
+            "caption": ""
+          }
+        },
+        "image_iLHHJP": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/4-3.jpg",
+            "caption": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_daJeP9",
+        "image_PCm3TU",
+        "image_7eMaBf",
+        "image_f8yQrF",
+        "image_TWGjTx",
+        "image_7wwBwN",
+        "image_tM6xMk",
+        "image_b9yBXy",
+        "image_qM6qzp",
+        "image_ct8hmq",
+        "image_TzVixi",
+        "image_HLYLUR",
+        "image_KDiLmr",
+        "image_Jkc83t",
+        "image_RBtCrN",
+        "image_E7igdR",
+        "image_38FTUK",
+        "image_b8pknW",
+        "image_fqrKcL",
+        "image_iLHHJP"
+      ],
+      "custom_css": [
+        "h3 {font-size: 22px; font-weight: -1px; letter-spacing: 0.2px; padding: 15px;}"
+      ],
+      "settings": {
+        "subheading": "",
+        "title": "Customized Gifting Products for Basket",
+        "show_arrows": true,
+        "background": "#fcfaf8",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "slideshow_fUzXLY",
+    "multi_column_Mpb6gp",
+    "multi_column_VanJQp",
+    "multi_column_4QVdPR",
+    "image_with_text_overlay_J7fr8c",
+    "rich_text_Rwtbin",
+    "contact_form_zyqCWH",
+    "gallery_xbbX6k"
+  ]
+}

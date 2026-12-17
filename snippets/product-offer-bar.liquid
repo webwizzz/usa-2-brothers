@@ -1,0 +1,49 @@
+
+<!-- snippets/product-offer-bar.liquid -->
+<!-- <div class="product-offers">
+  <div class="slide_offersection"> -->
+    <!-- <span>Get FREE Rose Thandai on every order worth $99 USD.</span> -->
+    <!-- <span>Nutribars worth USD 18 FREE on orders above USD 150! 🎊</span>
+  </div>
+</div> -->
+
+<script>
+  setInterval(function() {
+    const container = $('.slide_offersection');
+    const firstSpan = container.find('span:first');
+    const nextSpanHeight = firstSpan.outerHeight(true); 
+  
+    container.animate({ scrollTop: nextSpanHeight }, 1000, 'swing', function() {
+      container.scrollTop(0);
+      const lastSpan = container.find('span:last');
+      lastSpan.after(firstSpan); 
+    });
+  }, 2000);
+</script>
+<style>
+  
+@media screen and (max-width: 999px) {
+  .product-offers {
+      width: 100%;
+      background-color: #2b431c;
+      padding: 5px 15px;
+      margin-left: -1px;
+  }
+  .product-offers .slide_offersection {
+      display: flex;
+      flex-direction: column;
+      height: 18px;
+      overflow: hidden;
+      position: relative;
+      color: #FFF;
+  }
+  body.template-product div#nector-rewards-widget-container {
+      margin-bottom: 20px;
+  }
+}
+@media(min-width: 1000px){
+  .product-offers {
+      display: none;
+  }
+}
+</style>

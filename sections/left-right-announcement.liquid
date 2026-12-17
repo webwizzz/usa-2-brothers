@@ -1,0 +1,632 @@
+{{ 'custom-announcement-bar.css' | asset_url | stylesheet_tag }}
+{% style %}
+  .section-{{section.id}} {
+    background-color: {{section.settings.background}};
+    color: {{section.settings.text_color}};
+  }
+  .custom-scrool-section {
+    padding-top:{{ section.settings.padding_top}}px;
+    padding-bottom:{{ section.settings.padding_bottom }}px;
+  }
+
+  .custom-scrool-section--slide .custom-scrool-section--heading {
+    font-size: {{section.settings.font_size}}px;
+    color: rgb(var(--color-foreground));
+  }
+
+  #section-id-{{section.id}}.custom-scrool-section--scroll .custom-scrool-section-slide-track:hover{
+    animation-play-state: {{ section.settings.pause_text }};
+  }
+{% endstyle %}
+
+<section class="announcebar-leftright-sec">
+  <!-- Left Section -->
+  <div class="custom-scrool-section left-barss section-{{ section.id }}">
+    <div
+      id="section-left-id-{{ section.id }}"
+      class="custom-scrool-section--scroll"
+      style="--duration: {{ section.settings.scroll_time }}s"
+    >
+      <div class="custom-scrool-section-slide-track">
+        {% for block in section.blocks %}
+          {% if block.type == 'left_block' %}
+            <div class="custom-scrool-section--slide">
+              <div class="text-wrapper">
+                {% if block.settings.svg_picker != blank %}
+                  {{ block.settings.svg_picker }}
+                {% elsif block.settings.image_picker != blank %}
+                  <img
+                    src="{{ block.settings.image_picker | image_url }}"
+                    height="auto"
+                    width="auto"
+                    class="custom-scrool-section--logo"
+                  >
+                {% endif %}
+                {% if block.settings.text != blank %}
+                  <a
+                    href="{{ block.settings.text_link }}"
+                    class="text custom-scrool-section--heading"
+                  >
+                    {{- block.settings.text -}}
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Section -->
+  <div class="custom-scrool-section right-barss section-{{ section.id }}">
+    <div
+      id="section-right-id-{{ section.id }}"
+      class="custom-scrool-section--scroll"
+      style="--duration: {{ section.settings.scroll_time }}s"
+    >
+      <div class="custom-scrool-section-slide-track">
+        {% for block in section.blocks %}
+          {% if block.type == 'right_block' %}
+            <div class="custom-scrool-section--slide">
+              <div class="text-wrapper">
+                {% if block.settings.svg_picker != blank %}
+                  {{ block.settings.svg_picker }}
+                {% elsif block.settings.image_picker != blank %}
+                  <img
+                    src="{{ block.settings.image_picker | image_url }}"
+                    height="auto"
+                    width="auto"
+                    class="custom-scrool-section--logo"
+                  >
+                {% endif %}
+                {% if block.settings.text != blank %}
+                  <a
+                    href="{{ block.settings.text_link }}"
+                    class="text custom-scrool-section--heading"
+                  >
+                    {{- block.settings.text -}}
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<style>
+  .announcebar-leftright-sec {display: block;}
+  .custom-scrool-section { width: 100%;}
+  .left-barss {background: #19b980;padding-right: 20px;padding-left: 20px;}
+  .right-barss { background: #e22248;padding-right: 20px;padding-left: 20px;}
+
+
+  
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- cris css  start -->
+
+  <style>
+
+
+    .moving-image-wrapper {
+      position: absolute;
+      top: 10px;
+      left: 100%;
+     width: 150px;
+      animation: move-left 16s linear infinite;
+      overflow: hidden;
+    }
+
+    .moving-image {
+      width: 130px;
+      height: 40px;
+    }
+.announcebar-leftright-sec .custom-scrool-section--heading {
+    color: #fff;
+}
+  
+.shopify-section--header {
+    position: relative;
+}
+
+
+    .custom-scrool-section {
+    --space: 3.5rem;
+    display: grid;
+    align-content: center;
+    overflow: hidden;
+    gap: var(--space);
+    width: 100%;
+    font-size: 1.5rem;
+    line-height: 1.5;
+}
+.left-barss {
+    display: none;
+}
+.custom-scrool-section .custom-scrool-section--scroll {
+    --duration: 10s;
+    --gap: var(--space);
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+    gap: var(--gap);
+}
+
+.custom-scrool-section .custom-scrool-section-slide-track {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: var(--gap);
+    min-width: 100%;
+    animation: scroll var(--duration) linear infinite;
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(calc(-100% - var(--gap)));
+    }
+}
+
+.custom-scrool-section--scroll .text-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+
+
+
+
+
+
+
+span.label.label--custom {
+    text-transform: capitalize;
+    background: #1ab980;
+    padding: 7px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1;
+    border-radius: 10px;
+    border: 0 !important;
+}
+
+ .product-item__label-list.label-list {
+    background: #e12247 !important;
+    min-height: 30px;width:83px !important;
+}
+
+ .wishlist-engine {border: 0 !important;}
+
+ .wishlist-engine-button {
+    background: #e12247 !important;
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0 !important;
+    position: relative;
+    left: -1px;
+}
+
+/* .new-collection-main .wishlist-icon svg {opacity: 0;} */
+ .new-collection-main .wishlist-icon svg path {
+    stroke: #fff;
+}
+
+
+
+
+ .new-collection-main__discount {
+    background: url(https://cdn.shopify.com/s/files/1/2598/1404/files/ball.png?v=1734685100);
+    width: 48px;
+    height: 80px;
+    top: 0;
+    background-size: 100%;
+    background-repeat: no-repeat;
+    padding-top: 40px;
+    gap: 1px;
+}
+
+
+ span.label.label--custom::after {
+    content: "";
+    background: url(https://cdn.shopify.com/s/files/1/2598/1404/files/cap.png?v=1734686115);
+    width: 24px;
+    height: 18px;
+    top: -6px;
+    right: -7px;
+    position: absolute;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+/* .wishlist-engine-button::after {
+    background: url(https://cdn.shopify.com/s/files/1/2598/1404/files/white.png?v=1734686116);
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    transform: translate(-50%, -50%);
+}
+ */
+
+.header::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 87px;
+    top: 0;
+    left: 0;
+    background: url(https://cdn.shopify.com/s/files/1/2598/1404/files/bg_new.jpg?v=1734864091);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: 100% 100%;
+}
+
+
+.header__linklist-item.has-dropdown > a {
+    color: #fff;
+}
+
+.header--icon {
+    color: #fff;
+    top: -2px;
+}
+.header__icon-list .icon {
+    color: #fff;}
+
+
+.h-wishlist-icon svg {fill: #fff;}
+
+
+.header .h-wishlist-icon .wishlist-h-count {
+    background-color: #e22248 !important;
+    color: #fff;
+}
+
+.header .header__cart-count {
+    background: rgb(25 185 128);
+}
+
+
+span.label.label--custom.st-label {  text-transform: capitalize;
+    background: #1ab980 !important;
+    padding: 7px !important ;
+    color: #fff !important;
+    font-size: 10px !important;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1;
+    border-radius: 10px !important;
+    border: 0 !important;}
+
+
+
+
+
+.wishlist-icon svg path {
+    stroke: #fff !important;
+}
+
+
+.shopify-section--main-product .wishlist-engine-button svg path{stroke: #720f11 !important;}
+.shopify-section--main-product .wishlist-engine-button { background: #fff !important;}
+.shopify-section--main-product .icon { color: #720f11 !important;}
+
+
+
+
+
+    
+
+    
+
+@media (max-width:767px) {
+  .wishlist-engine-button {left: -2px;}
+  .wishlist-engine-button::after { width: 17px; height: 17px;}
+  .new-collection-main__discount {   width: 49px; padding-top: 43px;}
+  .st-search-autocomplete.container { margin-top: 12px;}
+  .header::before {height: 77px;}
+  .section__color-wrapper .new-collection-main__discount { width: 38px; height: 60px; padding-top: 32px; left: 8px;}
+   span.label.label--custom {font-size: 6px !important;}
+.product-item__label-list.label-list,body.searchtap .product-item__label-list.label-list.st-bestseller-label {
+    min-height: 25px !important;
+    width: 60px !important;
+}
+  .wishlist-engine-button {
+    min-height: 25px;
+}
+ .section__color-wrapper .wishlist-engine-button {min-height: 25px !important;left: -2px; position: relative;}
+
+   .moving-image-wrapper {
+      animation: move-left 10s linear infinite;
+    }
+.product-top .product-item__label-list.label-list.st-bestseller-label span.label.label--custom.st-label {
+    font-size: 7px !important;
+    padding: 7px !important;
+}
+
+  body.searchtap .wishlist-engine.st-wishlist .wishlist-engine-button {
+    padding: 6px 6px !important;
+}
+
+ body.searchtap .wishlist-engine.st-wishlist .wishlist-engine-button {
+    height: 20px!important;
+    width: 22px !important;
+    position: relative;
+    left: -9px;
+}
+  .st-search-autocomplete{
+    margin-top: 10px !important;
+}
+} 
+
+
+    
+    @keyframes move-left {
+      0% {
+        left: 100%;
+
+      }
+      100% {
+        left: -200px;
+      }
+
+
+
+
+    }
+
+#embedim--snow {
+    top: 50px !important;
+}
+.scrolled #embedim--snow {
+    top: 0 !important;
+}
+body{overflow-X:hidden !important}
+.collection-product-form-container button#AddToCart {
+    background-color: #1ab980;
+}
+  </style>
+
+
+
+
+
+
+
+
+<script>
+ window.addEventListener('scroll', function() {
+    if (window.scrollY > 100) { // Check if scrolled more than 100px
+        document.body.classList.add('scrolled');
+    } else {
+        document.body.classList.remove('scrolled');
+    }
+});
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% schema %}
+{
+  "name": "Announcement Left Right",
+  "settings": [
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 8,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 12
+    },
+    {
+      "type": "number",
+      "id": "scroll_time",
+      "label": "Scroll time",
+      "default": 50,
+      "info": "Animation duration in seconds"
+    },
+    {
+      "type": "select",
+      "id": "pause_text",
+      "label": "Pause text on mouse hover",
+      "options": [
+        {
+          "value": "paused",
+          "label": "Yes"
+        },
+        {
+          "value": "initial",
+          "label": "No"
+        }
+      ],
+      "default": "initial"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 10
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "left_block",
+      "name": "Left Section Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_picker",
+          "label": "Image"
+        },
+        {
+          "type": "html",
+          "id": "svg_picker",
+          "label": "SVG"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Left block text"
+        },
+        {
+          "type": "url",
+          "id": "text_link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "right_block",
+      "name": "Right Section Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_picker",
+          "label": "Image"
+        },
+        {
+          "type": "html",
+          "id": "svg_picker",
+          "label": "SVG"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Right block text"
+        },
+        {
+          "type": "url",
+          "id": "text_link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement Left Right",
+      "blocks": [
+        {
+          "type": "left_block"
+        },
+        {
+          "type": "right_block"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

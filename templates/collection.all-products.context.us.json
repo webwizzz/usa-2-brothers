@@ -1,0 +1,59 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "collection.all-products.json",
+  "context": {
+    "market": "us"
+  },
+  "sections": {
+    "slideshow_dMBwQ7": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {
+        "image_bp6cn": {
+          "type": "image",
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/Freebie_Banner_1920x654_e8b4d360-e318-474d-a239-c5fa80d02254.jpg",
+            "split_image": null,
+            "mobile_image": "shopify://shop_images/Freebie_Banner_1360x680_1a07a0cd-6565-488e-af08-b8338d265d19.jpg",
+            "header-e55530b48fd41a911512d5ca5ac303e3": null,
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "header-ca19f8e99cfd0d7a58b8ce93efebfb60": null,
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "image_cjCw7i": {
+          "disabled": true,
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "image_bp6cn",
+        "image_cjCw7i"
+      ]
+    },
+    "custom_collection_tile_7FgGm9": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    }
+  }
+}

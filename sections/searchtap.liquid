@@ -1,0 +1,730 @@
+
+{{ 'st.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'st.js' | asset_url }}" defer></script>
+
+
+<div id="searchModalContainer" class="" v-cloak>
+            <div class="container" id="searchModal" style="display: none" v-show="isOpen">
+                <div id="stOverlay">
+                    <div class="resultLoading" v-show="loader">
+                        <div class="st-loader"></div>
+                    </div>
+                    <div class="noResult" v-show="totalHits===0 && blogsEnds && !someError">
+                        <div>No Search Result for '${ query | truncate(15) }$'</div>
+                        <h3>
+                            <span>Please try with different query <span v-if="filterCount > 0">or try <span class="high-light text-main" v-on:click="clearFilters()">clearing </span>Filters.</span><span v-else>.</span></span>
+                        </h3>
+                        <div class="st-explore-more">Explore Our Other Collections</div>
+                        <ul class="st-row">
+                            {% comment %}
+                            <li class="st-col-md-3 st-col-sm-3 st-col-xs-6">
+                                <a href="/collections/pantry-essentials">
+                                    <div class="image">
+                                        <div class="inner">
+                                            <img src="//cdn.shopify.com/s/files/1/2598/1404/collections/Khaapli_Grains-2_180x.jpg?v=1622804862 180w 270h" alt="" loading="lazy" srcset="//cdn.shopify.com/s/files/1/2598/1404/collections/Khaapli_Grains-2_180x.jpg?v=1622804862 180w 270h,
+  //cdn.shopify.com/s/files/1/2598/1404/collections/Khaapli_Grains-2_360x.jpg?v=1622804862 360w 540h" sizes="auto">
+                                        </div>
+                                        <div class="brand-spacing">
+                                            <div class="brand-txt">Pantry Essentials</div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            {% endcomment %}
+                            <li class="st-col-md-3 st-col-sm-3 st-col-xs-6">
+                                <a href="/collections/breakfast-and-snacks">
+                                    <div class="image">
+                                        <div class="inner">
+                                            <img src="//cdn.shopify.com/s/files/1/2598/1404/collections/Laadu1_180x.jpg?v=1622805088 180w 270h" alt="" loading="lazy" srcset="//cdn.shopify.com/s/files/1/2598/1404/collections/Laadu1_180x.jpg?v=1622805088 180w 270h,
+  //cdn.shopify.com/s/files/1/2598/1404/collections/Laadu1_360x.jpg?v=1622805088 360w 540h" sizes="auto">
+                                        </div>
+                                        <div class="brand-spacing">
+                                            <div class="brand-txt">Breakfast & Snacks</div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            {% comment %}
+                            <li class="st-col-md-3 st-col-sm-3 st-col-xs-6">
+                                <a href="/collections/super-foods">
+                                    <div class="image">
+                                        <div class="inner">
+                                            <img src="//cdn.shopify.com/s/files/1/2598/1404/collections/Jaggery_Almond_Butter_180x.jpg?v=1622804779 180w 254h" alt="" loading="lazy" srcset="//cdn.shopify.com/s/files/1/2598/1404/collections/Jaggery_Almond_Butter_180x.jpg?v=1622804779 180w 254h, //cdn.shopify.com/s/files/1/2598/1404/collections/Jaggery_Almond_Butter_360x.jpg?v=1622804779 360w 508h" sizes="auto">
+                                        </div>
+                                        <div class="brand-spacing">
+                                            <div class="brand-txt">Super Foods</div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            {% endcomment %}
+                            <li class="st-col-md-3 st-col-sm-3 st-col-xs-6">
+                                <a href="/collections/ghee">
+                                    <div class="image">
+                                        <div class="inner">
+                                            <img src="//cdn.shopify.com/s/files/1/2598/1404/collections/Ghee2_180x.jpg?v=1622804733 180w 270h" alt="" loading="lazy" srcset="//cdn.shopify.com/s/files/1/2598/1404/collections/Ghee2_180x.jpg?v=1622804733 180w 270h,
+  //cdn.shopify.com/s/files/1/2598/1404/collections/Ghee2_360x.jpg?v=1622804733 360w 540h" sizes="auto">
+                                        </div>
+                                        <div class="brand-spacing">
+                                            <div class="brand-txt">Ghee</div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="somethingWentWrong" v-show="someError">
+                        <div>Oops !!! Something Went Wrong.</div>
+                        <h3><span>Please try <span class="high-light text-main" onclick="window.location.reload()">again</span>
+                   or visit our
+                  <a class="high-light text-main" v-bind:href="base_url">Home Page.</a></span>
+                        </h3>
+                    </div>
+                </div>
+
+                <div class="st-tabs" v-show="!loader && (totalHits || !blogsEnds) && !someError">
+                                    <span class="st-single-tab products-tab" v-bind:class="{'st-active':searchStatus==='searchModal'}" v-on:click="changeTab('searchModal')">
+                                        <span class="products-img"></span> Products
+                                        <!--                                       ({{ totalHits }}) -->
+                              </span>
+                    <span class="st-single-tab blogs-tab" v-bind:class="{'st-active':searchStatus==='blogModal'}" v-on:click="changeTab('blogModal')">
+                                    <span class="blogs-img"></span>Blogs
+                        <!--                                   (<span v-show="!blogLoading">{{ blogTotalHits }}<span v-show="blogTotalHits > 0 && hasNextPage">+</span></span>) -->
+                              </span>
+                </div>
+                <div id="stMainContent" v-show="!loader && totalHits && !someError && searchStatus==='searchModal'">
+
+                    <div class="st-row">
+
+                        <div id="left" class="st-hidden-xs st-hidden-sm st-col-md-3 scrollbar">
+                            <div class="side-filter-inner">
+
+                                <div class="filter-inner">
+                                    <div class="filter-top-head">
+                                        <span class="top-head-title">Filter</span>
+                                        <span class="reset" v-show="filterCount > 0" v-on:click="clearFilters()">Reset All</span>
+                                    </div>
+
+                                    <div class="filter-bottom-body">
+                                        <div class="filter-wrapper" v-for="f in filters" v-show="(f.values.length>0 || f.selected.length>0 || f.field==='excludeOutOfStock') && !f.onTop">
+
+                                            <span class="clear" v-show="f.selected.length > 0" v-on:click="clearFilters(f.field)">Clear</span>
+                                            <div class="filter-head" v-on:click="f.isOpen = !f.isOpen">
+                                                <span class="st-filter-title">${ f.title }$</span>
+                                                <span class="arrow down-arrow" v-show="!f.isOpen">
+                                                    <svg focusable="false" width="14px" viewBox="0 0 12 8" role="presentation" class="icon st-icon--arrow-down"><path stroke="currentColor" stroke-width="2" d="M10 2L6 6 2 2" fill="none" stroke-linecap="square"></path></svg>
+                                                </span>
+                                                <span class="arrow up-arrow" v-show="f.isOpen">
+                                                    <svg focusable="false" width="14px" viewBox="0 0 12 8" role="presentation" class="icon st-icon--arrow-up"><path stroke="currentColor" stroke-width="2" d="M10 2L6 6 2 2" fill="none" stroke-linecap="square"></path></svg>
+                                                </span>
+                                            </div>
+                                            <div class="filter-body" v-show="f.isOpen">
+                                                <div class="filter-list scrollTop scrollbar" v-if="f.type==='multiple' && f.title!=='Price' && f.title!=='Discount' && f.title !=='Customer Ratings'">
+                                                    <div class="filter-item selected" v-for="i in f.selected" v-bind:key="i">
+                                                        <label>
+                                                            <input type="checkbox" v-bind:value="i" v-model="f.selected" v-on:change="pushFilter()"/>
+                                                            <span class="checkbox">
+                                                                <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="14px" height="14px" viewBox="0 0 352.62 352.62" xml:space="preserve"><g><path d="M337.222,22.952c-15.912-8.568-33.66,7.956-44.064,17.748c-23.867,23.256-44.063,50.184-66.708,74.664
+		c-25.092,26.928-48.348,53.856-74.052,80.173c-14.688,14.688-30.6,30.6-40.392,48.96c-22.032-21.421-41.004-44.677-65.484-63.648
+		c-17.748-13.464-47.124-23.256-46.512,9.18c1.224,42.229,38.556,87.517,66.096,116.28c11.628,12.24,26.928,25.092,44.676,25.704
+		c21.42,1.224,43.452-24.48,56.304-38.556c22.645-24.48,41.005-52.021,61.812-77.112c26.928-33.048,54.468-65.485,80.784-99.145
+		C326.206,96.392,378.226,44.983,337.222,22.952z M26.937,187.581c-0.612,0-1.224,0-2.448,0.611
+		c-2.448-0.611-4.284-1.224-6.732-2.448l0,0C19.593,184.52,22.653,185.132,26.937,187.581z"></path></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g></svg>
+                                                            </span>
+                                                            <span class="filter-label">
+                                                            <span class="checkbox color_round" v-if="f.title=== 'Colors'" :style="{'background' : getColorName(i)}"></span>
+                                                            ${ i }$ (${ getSelectedCount(i, f.field) }$)</span>
+                                                            <span class="filter-count"
+                                                            >${ getSelectedCount(i, f.field) }$</span
+                                                            >
+                                                        </label>
+                                                    </div>
+                                                    <div
+                                                            class="filter-item"
+                                                            v-for="i in getNotSelectedFilters(f.field)"
+                                                            v-bind:key="i.name"
+                                                    >
+                                                        <label>
+                                                            <input
+                                                                    type="checkbox"
+                                                                    v-bind:value="i.name"
+                                                                    v-model="f.selected"
+                                                                    v-on:change="pushFilter(),filterAnalytics('left',f.title,i.name)"
+                                                            />
+                                                            <span class="checkbox">
+                                                                <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="14px" height="14px" viewBox="0 0 352.62 352.62" xml:space="preserve"><g><path d="M337.222,22.952c-15.912-8.568-33.66,7.956-44.064,17.748c-23.867,23.256-44.063,50.184-66.708,74.664
+		c-25.092,26.928-48.348,53.856-74.052,80.173c-14.688,14.688-30.6,30.6-40.392,48.96c-22.032-21.421-41.004-44.677-65.484-63.648
+		c-17.748-13.464-47.124-23.256-46.512,9.18c1.224,42.229,38.556,87.517,66.096,116.28c11.628,12.24,26.928,25.092,44.676,25.704
+		c21.42,1.224,43.452-24.48,56.304-38.556c22.645-24.48,41.005-52.021,61.812-77.112c26.928-33.048,54.468-65.485,80.784-99.145
+		C326.206,96.392,378.226,44.983,337.222,22.952z M26.937,187.581c-0.612,0-1.224,0-2.448,0.611
+		c-2.448-0.611-4.284-1.224-6.732-2.448l0,0C19.593,184.52,22.653,185.132,26.937,187.581z"></path></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g></svg>
+                                                            </span>
+
+                                                            <span class="filter-label">
+                                                            <span class="checkbox color_round" v-if="f.title=== 'Colors'" :style="{'background' : getColorName(i.name)}"></span>
+                                                            ${ i.name }$ (${ i.count }$)</span>
+                                                            <span class="filter-count">${ i.count }$</span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                                <div class="filter-list scrollTop scrollbar" v-if="f.title==='Price' || f.title==='Discount' || f.title==='Customer Ratings'">
+                                                    <div class="filter-item selected" v-for="i in f.selected" v-bind:key="i[0]">
+                                                        <label>
+                                                            <input type="checkbox" v-bind:value="i" v-model="f.selected" v-on:change="pushFilter()"/>
+                                                            <span class="checkbox">
+                                                                <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="14px" height="14px" viewBox="0 0 352.62 352.62" xml:space="preserve"><g><path d="M337.222,22.952c-15.912-8.568-33.66,7.956-44.064,17.748c-23.867,23.256-44.063,50.184-66.708,74.664
+		c-25.092,26.928-48.348,53.856-74.052,80.173c-14.688,14.688-30.6,30.6-40.392,48.96c-22.032-21.421-41.004-44.677-65.484-63.648
+		c-17.748-13.464-47.124-23.256-46.512,9.18c1.224,42.229,38.556,87.517,66.096,116.28c11.628,12.24,26.928,25.092,44.676,25.704
+		c21.42,1.224,43.452-24.48,56.304-38.556c22.645-24.48,41.005-52.021,61.812-77.112c26.928-33.048,54.468-65.485,80.784-99.145
+		C326.206,96.392,378.226,44.983,337.222,22.952z M26.937,187.581c-0.612,0-1.224,0-2.448,0.611
+		c-2.448-0.611-4.284-1.224-6.732-2.448l0,0C19.593,184.52,22.653,185.132,26.937,187.581z"></path></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g></svg>
+                                                            </span>
+                                                            <span class="filter-label" v-if="f.title==='Discount'">${ i[0] }$% - ${ i[1]}$% (${ getSelectedCount(i, f.field) }$)</span>
+                                                            <span class="filter-label" v-if="f.title==='Price'"><span class="money">${ currency }$${ numberWithComa(i[0]) }$</span> - <span class="money">${currency }$${ numberWithComa(i[1]) }$</span> (${ getSelectedCount(i, f.field) }$)</span>
+                                                            <span class="filter-label" v-if="f.title==='Customer Ratings'"  v-bind:title="i[0] + '+ Rating'">
+                                                              <span class="full-star" v-for="a in i[0]">
+                                                                <i class="fa fa-star"></i> </span
+                                                              ><span>${ i[0] }$+ Rating (${ getSelectedCount(i, f.field) }$)</span>
+                                                            </span>
+                                                            <span class="filter-count">${ getSelectedCount(i, f.field) }$</span>
+                                                        </label>
+                                                    </div>
+
+                                                    <div
+                                                            class="filter-item" v-for="i in getNotSelectedFilters(f.field)" v-bind:key="i.min">
+                                                        <label>
+                                                            <input type="checkbox" v-bind:value="[i.min,i.max]" v-model="f.selected" v-on:change="pushFilter(),filterAnalytics('left',f.title,[i.min,i.max])"/>
+                                                            <span class="checkbox">
+                                                                <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="14px" height="14px" viewBox="0 0 352.62 352.62" xml:space="preserve"><g><path d="M337.222,22.952c-15.912-8.568-33.66,7.956-44.064,17.748c-23.867,23.256-44.063,50.184-66.708,74.664
+		c-25.092,26.928-48.348,53.856-74.052,80.173c-14.688,14.688-30.6,30.6-40.392,48.96c-22.032-21.421-41.004-44.677-65.484-63.648
+		c-17.748-13.464-47.124-23.256-46.512,9.18c1.224,42.229,38.556,87.517,66.096,116.28c11.628,12.24,26.928,25.092,44.676,25.704
+		c21.42,1.224,43.452-24.48,56.304-38.556c22.645-24.48,41.005-52.021,61.812-77.112c26.928-33.048,54.468-65.485,80.784-99.145
+		C326.206,96.392,378.226,44.983,337.222,22.952z M26.937,187.581c-0.612,0-1.224,0-2.448,0.611
+		c-2.448-0.611-4.284-1.224-6.732-2.448l0,0C19.593,184.52,22.653,185.132,26.937,187.581z"></path></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g></svg>
+                                                            </span>
+                                                            <span class="filter-label" v-if="f.title==='Discount'">${ i.min }$% - ${ i.max }$% (${ i.count }$)</span>
+                                                            <span class="filter-label" v-if="f.title==='Price' && i.max!==200000"><span class="money">${ currency }$${ numberWithComa(i.min) }$</span> - <span class="money">${currency }$${ numberWithComa(i.max) }$</span> (${ i.count }$)</span>
+                                                            <span class="filter-label" v-if="f.title==='Customer Ratings'">
+                                                              <span class="full-star" v-for="a in i.min">
+                                                                <i class="fa fa-star"></i> </span
+                                                              ><span>${ i.min }$+ Rating (${ i.count }$)</span>
+                                                            </span>
+                                                            <span class="filter-count">${ i.count }$</span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <div
+                                                        class="filter-list scrollTop scrollbar" v-if="f.type==='single'">
+                                                    <div class="filter-item" v-for="i in f.values" v-bind:key="i" v-bind:class="{'selected':f.selected.length > 0}">
+                                                        <label>
+                                                            <input type="checkbox" v-bind:value="i" v-model="f.selected" v-on:change="pushFilter()"/>
+                                                            <span class="checkbox">
+                                                                <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="14px" height="14px" viewBox="0 0 352.62 352.62" xml:space="preserve"><g><path d="M337.222,22.952c-15.912-8.568-33.66,7.956-44.064,17.748c-23.867,23.256-44.063,50.184-66.708,74.664
+		c-25.092,26.928-48.348,53.856-74.052,80.173c-14.688,14.688-30.6,30.6-40.392,48.96c-22.032-21.421-41.004-44.677-65.484-63.648
+		c-17.748-13.464-47.124-23.256-46.512,9.18c1.224,42.229,38.556,87.517,66.096,116.28c11.628,12.24,26.928,25.092,44.676,25.704
+		c21.42,1.224,43.452-24.48,56.304-38.556c22.645-24.48,41.005-52.021,61.812-77.112c26.928-33.048,54.468-65.485,80.784-99.145
+		C326.206,96.392,378.226,44.983,337.222,22.952z M26.937,187.581c-0.612,0-1.224,0-2.448,0.611
+		c-2.448-0.611-4.284-1.224-6.732-2.448l0,0C19.593,184.52,22.653,185.132,26.937,187.581z"></path></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g></svg>
+                                                            </span>
+                                                            <span class="filter-label">${ i }$</span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="right" class="st-col-xs-12 st-col-sm-12 st-col-md-9">
+
+                            <div class="st-row st-hidden-md st-hidden-lg" id="mobile-filter-sort">
+                                <div class="st-col-xs-6" v-on:click="showMobileFilter= true">
+                                    <div class="st-filter-tab tab position-relative" :class="{'filter-selected' : filterCount > 0}">
+                                    <span>
+                                        <svg focusable="false" width="14px" class="icon--filter" viewBox="0 0 19 20" role="presentation">
+      <path d="M17.0288086 4.01391602L11 9v7.0072021l-4 2.008545V9L1.01306152 4.01391602V1H17.0288086z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="square"></path>
+    </svg>
+                                    </span>
+                                        <span class="filter-tab-label">Filter<span v-show="filterCount > 0"> (${filterCount}$)</span></span>
+                                        <!--                                      <span class="filter-cue cue" v-show="filterCount > 0"></span>-->
+                                    </div>
+                                </div>
+                                <div class="st-col-xs-6 mobile-filter-sort-open">
+                                    <div class="sort-tab tab" @click="sortDisplay=true">
+                                    <span style="display: none;">
+                                        <svg version="1.1" id="Layer_1" width="14px" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+                                             viewBox="0 0 460.088 460.088" style="enable-background:new 0 0 460.088 460.088;" xml:space="preserve"><g><g><g><path d="M25.555,139.872h257.526V88.761H25.555C11.442,88.761,0,100.203,0,114.316C0,128.429,11.442,139.872,25.555,139.872z"/>
+			<path d="M25.555,242.429h257.526v-51.111H25.555C11.442,191.318,0,202.76,0,216.874C0,230.988,11.442,242.429,25.555,242.429z"/>
+			<path d="M25.555,293.874v0.001C11.442,293.875,0,305.316,0,319.43s11.442,25.555,25.555,25.555h178.91
+				c-2.021-6.224-3.088-12.789-3.088-19.523c0-11.277,2.957-22.094,8.48-31.588H25.555z"/>
+			<path d="M450.623,302.611c-12.62-12.621-33.083-12.621-45.704,0l-26.535,26.535V52.926c0-17.849-14.469-32.317-32.318-32.317
+				s-32.318,14.469-32.318,32.317v276.22l-26.535-26.535c-12.621-12.62-33.083-12.621-45.704,0
+				c-12.621,12.621-12.621,33.083,0,45.704l81.7,81.699c12.596,12.6,33.084,12.643,45.714,0l81.7-81.699
+				C463.243,335.694,463.244,315.232,450.623,302.611z"/>
+		</g>
+	</g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g>
+</svg>
+                                    </span>
+                                        <span class="sort-tab-label">${ sortLabel }$</span>
+                                        <!--                                        <span class="sort-cue cue" v-show="sortLabel !== 'Relevance'"></span>-->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="result-info-brand-sort" class="st-row">
+                                <div class="st-col-xs-12 st-col-md-7 st-col-lg-7">
+                    <span class="result-info">
+                       ${ totalHits }$
+                      <span v-show="totalHits !== 1"> products</span>
+                      <span v-show="totalHits === 1"> product</span>
+                        <!--                      <span class="st-hidden-xs st-hidden-sm" v-if="query">
+                                                for
+                                                <span class="text-main"
+                                                >'${ query | truncate(15) }$'</span
+                                                ></span>-->
+                    </span>
+                                    <span class="separator st-hidden-xs st-hidden-sm"></span>
+                                    <span class="brand">
+                      <a href="https://www.searchtap.io?utm_source=twobrothers&utm_medium=website" target="_blank" class="st-brand-link">
+                        <span>Powered by SearchTap</span>
+                        <img src="https://www.searchtap.io/img/st-gray-icon.svg" alt="grey-logo" class="st-logo grey-logo lazyautosizes lazyload"/>
+                        <img src="https://www.searchtap.io/img/st-icon.svg" alt="green-logo" class="st-logo green-logo lazyautosizes lazyload"/>
+                      </a>
+                    </span>
+                                </div>
+                                <div class="st-hidden-xs st-hidden-sm st-col-md-5 st-col-lg-5">
+                                    <div class="st-sort-desktop xx">
+                                        <span class="sort-text">Sort By:</span>
+                                        <div class="sort-wrapper"
+                                             @click="sortDesktopDisplay = !sortDesktopDisplay">
+                                            <div class="sort-tab">
+                                                <span class="st-sort-title">${ sortLabel }$</span>
+                                                <span class="st-down-arrow">
+                                                <svg focusable="false" width="14px" class="icon st-icon--arrow-bottom" viewBox="0 0 12 8" role="presentation">
+      <path stroke="currentColor" stroke-width="2" d="M10 2L6 6 2 2" fill="none" stroke-linecap="square"></path>
+    </svg>
+                                            </span>
+                                            </div>
+
+                                            <div class="sort-body" v-show="sortDesktopDisplay">
+                                                <div class="sort-list">
+                                                    <div class="sort-item" v-bind:class="{'selected':sortLabel === sort.label}"
+                                                         v-for="sort in sorts" v-bind:key="sort.label" v-on:click="sorting(sort.label)">
+                                                        <span>${ sort.label }$</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="st-row" id="products-listing">
+                                <div class="st-product st-col-xs-6 st-col-sm-4 st-col-md-4" v-bind:key="item.id" v-for="item in results">
+                                    <!-- <Products inline-template v-bind:item="item"> -->
+
+                                    <div class="product-inner" :class="`product_${item.id}`">
+                                        <!--                                      <a :href="getUrl(item.handle)" @click="prodUrl(item.title)">-->
+
+                                        <div class="product-top">
+                                            <div class="product-tags" :class="{ 'sale': item.discount > 0 }">
+                                                <!--                                                    <span class="tag new" v-show="item.tags.indexOf('new')> -1">New</span>-->
+                                                <span class="tag sold-out" v-show="!item.isActive">Sold Out</span>
+                                              <span class="discount" v-show="item.isActive && item.discount > 0">${ item.discount }$% Off</span>
+<!--                                                 <span class="tag sale" v-show="item.isActive && item.discount > 0">Save
+                                                    <span class="money">${ currency}$ ${numberWithComa(item.price - item.discounted_price)}$ INR</span></span> -->
+                                                <!--                                                    <span class="tag sale_banner" v-show="item.product_type">${item.product_type}$</span>-->
+                                            </div>
+                                            <a :href="getUrl(item.handle)" @click="prodUrl(item.title)">
+                                                <div class="product-images" :id="`img_id_${item.id}`">
+                                                    <!--                                                <div class="hover-effect"></div>-->
+                                                    <img class="img main-img lazyautosizes lazyload" :src="imgResizer(item.image ,'_360x')"/>
+                                                    <img v-if="item.images[1]" class="img hover-img lazyautosizes lazyload" :src="imgResizer(item.images[1], '_360x')"/>
+                                                    <img v-else class="img hover-img lazyautosizes lazyload" :src="imgResizer(item.image ,'_360x')"/>
+                                                </div>
+                                            </a>
+                                        </div>
+                                        <div class="product-bottom">
+                                            <a :href="getUrl(item.handle)" @click="prodUrl(item.title)">
+                                                <div class="product-bottom-inner">
+                                                    <!--                                        <a :href="getUrl(item.handle)" @click="prodUrl(item.title)">-->
+                                                    <!--                                            <div class="st-sizes">
+                                                                                                    <span class="st-size" v-for="s in item.size">${s}$</span>
+                                                                                                </div>-->
+                                                    <div class="product-title">
+                                                        <!--                                              <a :href="getUrl(item.handle)" @click="prodUrl(item.title)">-->
+                                                        <span>${ item.title }$</span>
+                                                        <!--                                              </a>-->
+                                                    </div>
+                                                    <!--                                          <div class="st-vendor">
+                                                                                                  <a :href="getVendorUrl(item.vendor)" @click="prodUrl(item.title)">${item.vendor}$</a>
+                                                                                              </div>-->
+                                                    <div class="st-reviews">
+                                                        <span v-html="item.judgeme_html"></span>
+                                                    </div>
+
+                                                    <div class="st-product-prices">
+                                                        <div class="product-prices" v-show="item.discount > 0">
+                                                          <span class="discounted_price money">${currency }$${ numberWithComa(item.discounted_price) }$</span>
+                                                            <span class="price money">${ currency }$${numberWithComa(item.price) }$</span>
+                                                            <span class="multiple-prices" v-if="item.hasMultiplePrice"> </span>
+                                                            
+
+<!--                                                            <span class="discount">Save ${ item.discount }$%</span>-->
+                                                        </div>
+
+                                                        <div class="product-prices no-sale" v-show="item.discount <= 0">
+                                                            <span class="multiple-prices" v-if="item.hasMultiplePrice"> </span>
+                                                            <span class="price.no_sale money">${currency }$${ numberWithComa(item.discounted_price) }$</span>
+                                                        </div>
+                                                    </div>
+                                                    <!--                                        </a>-->
+                                                </div>
+                                            </a>
+                                        </div>
+                                        <!--                                      </a>-->
+                                    </div>
+                                    <!-- </Products> -->
+                                </div>
+                            </div>
+
+                            <div class="st-results-end" id="products-footer">
+                                <div class="st-results-loader">
+                                    <!--                                        <div class="result-load-more" v-show="!resultsEnd" @click="loadMore">
+                                                                                <span>Show More</span>
+                                                                            </div>-->
+                                    <!--                                  <div class="result-loading" v-show="!resultsEnd">
+                                                                        <span class="st-spinner">
+                                                                            <svg version="1.1" width="20px" viewBox="-58 -58 116 116" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                    <g stroke-linecap="round" stroke-width="15">
+                                    <path id="a" d="m0 35 0,14"/>
+                                    <use transform="rotate(210)" xlink:href="#a" stroke="#f0f0f0"/>
+                                    <use transform="rotate(240)" xlink:href="#a" stroke="#ebebeb"/>
+                                    <use transform="rotate(270)" xlink:href="#a" stroke="#d3d3d3"/>
+                                    <use transform="rotate(300)" xlink:href="#a" stroke="#bcbcbc"/>
+                                    <use transform="rotate(330)" xlink:href="#a" stroke="#a4a4a4"/>
+                                    <use transform="rotate(0)" xlink:href="#a" stroke="#8d8d8d"/>
+                                    <use transform="rotate(30)" xlink:href="#a" stroke="#757575"/>
+                                    <use transform="rotate(60)" xlink:href="#a" stroke="#5e5e5e"/>
+                                    <use transform="rotate(90)" xlink:href="#a" stroke="#464646"/>
+                                    <use transform="rotate(120)" xlink:href="#a" stroke="#2f2f2f"/>
+                                    <use transform="rotate(150)" xlink:href="#a" stroke="#171717"/>
+                                    <use transform="rotate(180)" xlink:href="#a" stroke="#000"/>
+                                    </g>
+                                    </svg>
+                                                                        </span>
+                                                                      </div>-->
+                                </div>
+
+                                <div class="result-ends" v-show="resultsEnd">
+                                    <span>Results End Here</span>
+                                </div>
+
+                            </div>
+
+                            <div id="pagination" class="st-pagination" v-if="!loader && results.length > 0">
+                                <!--                          <span class="pagination-text">Showing items ${ currOffset + 1 }$ - ${ currOffset + results.length }$ of ${ totalHits }$.</span>-->
+                                <Paginate :page-count="pageCount" :page-range="3" v-model="currPage"
+                                          prev-text="<" next-text=">"
+                                          :container-class="'pagination pagination-custom text-center'"
+                                          :page-class="'page-item'" :next-class="'page-item st-next'"
+                                          :prev-class="'page-item st-prev'" :click-handler="loadMore" :hide-prev-next="false"
+                                          :break-view-class="'st-break-view'" v-show="pageCount>1">
+                                </Paginate>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="st-hidden-md st-hidden-lg" id="mobile-filter-container">
+                        <div class="filter-wrapper" v-show="showMobileFilter">
+                            <div class="filter-head align-items-center position-absolute st-row">
+                                <div class="st-col-xs-5 st-text-left">
+                                    <span class="filter-head-label">Filter By</span>
+                                </div>
+                                <div class="st-col-xs-7 st-text-right">
+                                    <span class="clear-all" v-on:click="clearFilters()" v-show="filterCount > 0">Reset All</span>
+                                    <span class="filter-close" v-on:click="showMobileFilter =false">Close</span>
+                                    <span class="filter-head-cross" v-on:click="showMobileFilter =false">
+                                          <svg height="10px" style="enable-background: new 0 0 512.001 512.001" viewBox="0 0 512.001 512.001" width="10px" x="0px" xml:space="preserve" y="0px">
+                                            <path
+                                                    class="active-path"
+                                                    d="M284.286,256.002L506.143,34.144c7.811-7.811,7.811-20.475,0-28.285c-7.811-7.81-20.475-7.811-28.285,0L256,227.717    L34.143,5.859c-7.811-7.811-20.475-7.811-28.285,0c-7.81,7.811-7.811,20.475,0,28.285l221.857,221.857L5.858,477.859    c-7.811,7.811-7.811,20.475,0,28.285c3.905,3.905,9.024,5.857,14.143,5.857c5.119,0,10.237-1.952,14.143-5.857L256,284.287    l221.857,221.857c3.905,3.905,9.024,5.857,14.143,5.857s10.237-1.952,14.143-5.857c7.811-7.811,7.811-20.475,0-28.285    L284.286,256.002z"
+                                                    data-old_color="#000000"
+                                                    data-original="#000000"
+                                                    fill="#4E3830"
+                                            />
+                                          </svg>
+                                        </span>
+                                </div>
+                            </div>
+                            <div class="filter-content">
+                                <div class="filter-titles">
+                                    <div class="filter-items" v-bind:key="f.title" v-for="f in filters" :class="{'active' : filterValue === f.title}" v-show="(f.values.length>0 || f.selected.length>0 || f.field==='excludeOutOfStock') && !f.onTop">
+                                        <div class="filter-item-head" @click="filterValue = f.title">
+                                    <span class="filter-item-head-label"
+                                          v-on:click="f.isMobileOpen = !f.isMobileOpen">${ f.title }$</span>
+                                            <span class="filter-clear"
+                                                  v-on:click="clearFilters(f.field)"
+                                                  v-show="f.selected.length > 0">Clear</span>
+                                            <span class="filter-arrows arrows"
+                                                  v-show="!f.isMobileOpen" v-on:click="f.isMobileOpen = !f.isMobileOpen">
+                                                <svg focusable="false" width="14px" viewBox="0 0 12 8" role="presentation" class="icon st-icon--arrow-down"><path stroke="currentColor" stroke-width="2" d="M10 2L6 6 2 2" fill="none" stroke-linecap="square"></path></svg>
+                                            </span>
+                                            <span class="filter-arrows arrows" v-show="f.isMobileOpen" v-on:click="f.isMobileOpen = !f.isMobileOpen">
+                                                <svg focusable="false" width="14px" viewBox="0 0 12 8" role="presentation" class="icon st-icon--arrow-up"><path stroke="currentColor" stroke-width="2" d="M10 2L6 6 2 2" fill="none" stroke-linecap="square"></path></svg></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mobile-filter-body">
+                                    <div class="filter-item-body" v-bind:key="f.title" v-for="f in filters" v-show="f.title === filterValue">
+                                        <!--                                     <div class="filter-search" v-if="f.hasSearchBox">
+                                                                                 <input type="text" :placeholder="`Search ${f.title}...`"
+                                                                                        v-model.trim="f.searchProp"
+                                                                                        @keyup="filterSearch(f)">
+                                                                             </div>-->
+                                        <div class="filter-values-list scrollTop scrollbar">
+                                            <div v-if="f.textType==='text'">
+                                                <div class="filter-item selected" v-bind:key="i"
+                                                     v-for="i in f.selected">
+                                                    <label>
+                                                        <input type="checkbox"
+                                                               v-bind:value="i"
+                                                               v-model="f.selected"
+                                                               v-on:change="pushFilter(), goToTop()"/>
+                                                        <span class="checkbox"> <svg focusable="false" class="icon st-icon--check" width="12px" viewBox="0 0 24 24" role="presentation">
+      <path fill="currentColor" d="M9 20l-7-7 3-3 4 4L19 4l3 3z"></path>
+    </svg></span>
+                                                        <span class="filter-label">${ i }$ (${ getSelectedCount(i, f.field) }$)</span>
+                                                        <span class="filter-count">(${ getSelectedCount(i, f.field) }$)</span>
+                                                    </label>
+                                                </div>
+                                                <div
+                                                        class="filter-item"
+                                                        v-bind:key="i.name"
+                                                        v-for="i in getNotSelectedFilters(f.field)"
+                                                >
+                                                    <label>
+                                                        <input
+                                                                type="checkbox"
+                                                                v-bind:value="i.name"
+                                                                v-model="f.selected"
+                                                                v-on:change="pushFilter(),filterAnalytics('left',f.title,i.name), goToTop()"
+                                                        />
+                                                        <span class="checkbox">
+                                                            <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="14px" height="14px" viewBox="0 0 352.62 352.62" xml:space="preserve"><g><path d="M337.222,22.952c-15.912-8.568-33.66,7.956-44.064,17.748c-23.867,23.256-44.063,50.184-66.708,74.664
+		c-25.092,26.928-48.348,53.856-74.052,80.173c-14.688,14.688-30.6,30.6-40.392,48.96c-22.032-21.421-41.004-44.677-65.484-63.648
+		c-17.748-13.464-47.124-23.256-46.512,9.18c1.224,42.229,38.556,87.517,66.096,116.28c11.628,12.24,26.928,25.092,44.676,25.704
+		c21.42,1.224,43.452-24.48,56.304-38.556c22.645-24.48,41.005-52.021,61.812-77.112c26.928-33.048,54.468-65.485,80.784-99.145
+		C326.206,96.392,378.226,44.983,337.222,22.952z M26.937,187.581c-0.612,0-1.224,0-2.448,0.611
+		c-2.448-0.611-4.284-1.224-6.732-2.448l0,0C19.593,184.52,22.653,185.132,26.937,187.581z"></path></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g></svg>
+                                                        </span>
+                                                        <span class="filter-label">${ i.name }$ (${ i.count }$)</span>
+                                                        <span class="filter-count">(${ i.count }$)</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div v-if="f.textType==='numeric'">
+                                                <div class="filter-item selected" v-bind:key="i" v-for="i in f.selected">
+                                                    <label>
+                                                        <input type="checkbox"
+                                                               v-bind:value="i"
+                                                               v-model="f.selected"
+                                                               v-on:change="pushFilter(), goToTop()"/>
+                                                        <span class="checkbox"> <svg focusable="false" class="icon st-icon--check" width="12px" viewBox="0 0 24 24" role="presentation">
+      <path fill="currentColor" d="M9 20l-7-7 3-3 4 4L19 4l3 3z"></path>
+    </svg></span>
+                                                        <span class="filter-label" v-if="f.title==='Discount'">${ i[0] }$% & Above (${ getSelectedCount(i, f.field) }$)</span>
+                                                        <span class="filter-label" v-if="f.title==='Customer Ratings'">
+                                                  <span class="full-star" v-for="a in i[0]">
+                                                    <i class="fa fa-star"></i> </span
+                                                  ><span>${i[0]}$+ Rating (${ getSelectedCount(i, f.field) }$)</span>
+                                                </span>
+                                                        <!--                                                     <span class="filter-label" v-if="f.title==='Price' && i[1] === 10000000">${ currency }$${ numberWithComa(i[0]) }$ - Above</span>-->
+                                                        <span class="filter-label" v-if="f.title==='Price'"><span class="money">${ currency }$ ${ numberWithComa(i[0]) }$</span> - <span class="money">${
+                                                                currency }$ ${ numberWithComa(i[1]) }$</span> (${ getSelectedCount(i, f.field) }$)</span>
+
+                                                        <span class="filter-count">(${ getSelectedCount(i, f.field) }$)</span>
+                                                    </label>
+                                                </div>
+                                                <div class="filter-item" v-bind:key="i.min" v-for="i in getNotSelectedFilters(f.field)">
+                                                    <label>
+                                                        <input type="checkbox"
+                                                               v-bind:value="[i.min,i.max]"
+                                                               v-model="f.selected"
+                                                               v-on:change="pushFilter(),filterAnalytics('left',f.title,[i.min,i.max]), goToTop()"/>
+                                                        <span class="checkbox">
+                                                            <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="14px" height="14px" viewBox="0 0 352.62 352.62" xml:space="preserve"><g><path d="M337.222,22.952c-15.912-8.568-33.66,7.956-44.064,17.748c-23.867,23.256-44.063,50.184-66.708,74.664
+		c-25.092,26.928-48.348,53.856-74.052,80.173c-14.688,14.688-30.6,30.6-40.392,48.96c-22.032-21.421-41.004-44.677-65.484-63.648
+		c-17.748-13.464-47.124-23.256-46.512,9.18c1.224,42.229,38.556,87.517,66.096,116.28c11.628,12.24,26.928,25.092,44.676,25.704
+		c21.42,1.224,43.452-24.48,56.304-38.556c22.645-24.48,41.005-52.021,61.812-77.112c26.928-33.048,54.468-65.485,80.784-99.145
+		C326.206,96.392,378.226,44.983,337.222,22.952z M26.937,187.581c-0.612,0-1.224,0-2.448,0.611
+		c-2.448-0.611-4.284-1.224-6.732-2.448l0,0C19.593,184.52,22.653,185.132,26.937,187.581z"></path></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g></svg>
+                                                        </span>
+                                                        <span class="filter-label" v-if="f.title==='Discount'">${ i.min }$% & Above</span>
+
+                                                        <span class="filter-label" v-if="f.title==='Customer Ratings'">
+                                                  <span class="full-star" v-for="a in i.min">
+                                                    <i class="fa fa-star"></i> </span><span>${i.min}$+ Rating</span>
+                                                </span>
+                                                        <!--                                                     <span class="filter-label money"  v-if="f.title==='Price' && i.max === 10000000">${ currency }$${ numberWithComa(i.min) }$ - Above</span>-->
+                                                        <span class="filter-label"  v-if="f.title==='Price'"><span class="money">${ currency }$ ${ numberWithComa(i.min) }$</span> - <span class="money">${
+                                                                currency }$ ${ numberWithComa(i.max) }$</span>(${ i.count }$)</span>
+
+                                                        <span class="filter-count">(${ i.count }$)</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div v-if="f.type==='single'">
+                                                <div class="filter-item" v-bind:class="{'selected':f.selected.length > 0}"
+                                                     v-bind:key="i" v-for="i in f.values">
+                                                    <label>
+                                                        <input type="checkbox" v-bind:value="i" v-model="f.selected" v-on:change="pushFilter(), goToTop()"/>
+                                                        <span class="checkbox"> <svg focusable="false" class="icon st-icon--check" width="12px" viewBox="0 0 24 24" role="presentation">
+      <path fill="currentColor" d="M9 20l-7-7 3-3 4 4L19 4l3 3z"></path>
+    </svg></span>
+                                                        <span class="filter-label">${ i }$</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                            <span class="filter-apply" v-on:click="showMobileFilter =false">Apply Filter</span>
+                        </div>
+                    </div>
+
+                    <div class="st-hidden-md st-hidden-lg" id="mobile-sort-container">
+                        <div
+                                class="sort-wrapper"
+                                v-show="sortDisplay"
+                                @click="sortDisplay = !sortDisplay"
+                        >
+                            <div class="sort-inner">
+                                <div class="sort-head">
+                    <span
+                    >Sort By: <span class="text-main">${ sortLabel }$</span
+                    ><span class="st-sort-cross"
+                    ><svg
+                          height="15px"
+                          viewBox="0 0 512.001 512.001"
+                          width="15px"
+                          x="0px"
+                          xml:space="preserve"
+                          y="0px"
+                        >
+                          <path
+                                  d="M284.286,256.002L506.143,34.144c7.811-7.811,7.811-20.475,0-28.285c-7.811-7.81-20.475-7.811-28.285,0L256,227.717    L34.143,5.859c-7.811-7.811-20.475-7.811-28.285,0c-7.81,7.811-7.811,20.475,0,28.285l221.857,221.857L5.858,477.859    c-7.811,7.811-7.811,20.475,0,28.285c3.905,3.905,9.024,5.857,14.143,5.857c5.119,0,10.237-1.952,14.143-5.857L256,284.287    l221.857,221.857c3.905,3.905,9.024,5.857,14.143,5.857s10.237-1.952,14.143-5.857c7.811-7.811,7.811-20.475,0-28.285    L284.286,256.002z"
+                                  data-old_color="#000000"
+                                  data-original="#000000"
+                                  fill="#4E3830"
+                                  class="active-path"
+                          ></path></svg></span
+                    ></span>
+                                </div>
+                                <div class="sort-items">
+                                    <div
+                                            class="sort-item"
+                                            v-bind:key="sort.label"
+                                            v-for="sort in sorts"
+                                            v-on:click="sorting(sort.label)"
+                                    >
+                      <span :class="{'selected' : sort.label === sortLabel}"
+                      >${ sort.label }$</span
+                      >
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="stBlogsContent" v-show="searchStatus==='blogModal'">
+                    <div class="st-row st-main-content-wrap" v-show="totalHits > 0 || !blogsEnds">
+                        <div class="st-col-lg-12 st-col-md-12 main-content">
+                            <div id="result-info-brand-sort" class="st-result-summary">
+                                    <span class="result-info">
+                                        <span class="st-hidden-xs">Showing </span>${ blogTotalHits }$
+                                        <span v-show="totalHits !== 1"> results</span>
+                                        <span v-show="totalHits === 1"> result</span>
+                                        <span class="st-hidden-xs"> for <span class="text-main">'${ query | truncate(15)}$'</span></span>
+                                    </span>
+                            </div>
+                            <div class="st-row st-cols-1 st-cols-md-3 st-product-wrapper">
+                                <div class="st-product-wrap" v-for="article in blogs" :key="article.id">
+                                    <div class="st-product">
+                                        <figure class="st-product-media">
+                                            <a :href="getBlogUrl(article.blog, article.handle)" class="asdf">
+                                                <img v-if="article.image" :src="imgResizer(article.image, '_500x')" >
+                                            </a>
+                                        </figure>
+                                        <div class="st-product-details">
+                                            <div class="st-product-date" style="">
+                                                ${getDate(article.publishedAt)}$
+                                            </div>
+                                            <div class="st-product-name">
+                                                <a :href="getBlogUrl(article.blog, article.handle)">${article.title}$</a>
+                                            </div>
+                                            <div class="st-product-author" v-if="article.authorV2">
+                                                by ${article.authorV2.name}$
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div v-show="moreResultsLoader && hasNextPage && blogTotalHits>0">
+                                <span class="result-loader">
+                                <span class="st-spinner">
+                                                                            <svg version="1.1" width="20px" viewBox="-58 -58 116 116" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                    <g stroke-linecap="round" stroke-width="15">
+                                    <path id="a" d="m0 35 0,14"/>
+                                    <use transform="rotate(210)" xlink:href="#a" stroke="#f0f0f0"/>
+                                    <use transform="rotate(240)" xlink:href="#a" stroke="#ebebeb"/>
+                                    <use transform="rotate(270)" xlink:href="#a" stroke="#d3d3d3"/>
+                                    <use transform="rotate(300)" xlink:href="#a" stroke="#bcbcbc"/>
+                                    <use transform="rotate(330)" xlink:href="#a" stroke="#a4a4a4"/>
+                                    <use transform="rotate(0)" xlink:href="#a" stroke="#8d8d8d"/>
+                                    <use transform="rotate(30)" xlink:href="#a" stroke="#757575"/>
+                                    <use transform="rotate(60)" xlink:href="#a" stroke="#5e5e5e"/>
+                                    <use transform="rotate(90)" xlink:href="#a" stroke="#464646"/>
+                                    <use transform="rotate(120)" xlink:href="#a" stroke="#2f2f2f"/>
+                                    <use transform="rotate(150)" xlink:href="#a" stroke="#171717"/>
+                                    <use transform="rotate(180)" xlink:href="#a" stroke="#000"/>
+                                    </g>
+                                    </svg>
+                                                                        </span>
+                                </span>
+                            </div>
+                            <div id="results-end">
+                                <div id="noBlogsResults" v-show="!moreResultsLoader && !hasNextPage"><span class="no-result-label">No more results</span></div>
+                            </div>
+                            <!--                    <div class="text-center">-->
+                            <!--                        <a class="st-btn" href="">Results end here</a>-->
+                            <!--                    </div>-->
+                        </div>
+                    </div>
+                </div>
+
+                <span id="scroll-to-top" v-show="backToTop" @click="goToTop">
+                 <svg focusable="false" width="14px" class="icon st-icon--arrow-up" viewBox="0 0 12 8" role="presentation">
+      <path stroke="currentColor" stroke-width="2" d="M10 2L6 6 2 2" fill="none" stroke-linecap="square"></path>
+    </svg>
+            </span>
+            </div>
+        </div>
+
+
+{% schema %}
+  {
+    "name": "Searchtap",
+    "settings": []
+  }
+{% endschema %}

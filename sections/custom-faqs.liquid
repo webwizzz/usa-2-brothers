@@ -1,0 +1,821 @@
+{%- liquid
+  assign s = section.settings
+  assign uid = section.id
+
+  assign vis = s.visibility | default: 'both'
+  assign show_d = true
+  assign show_m = true
+  if vis == 'desktop'
+    assign show_m = false
+  elsif vis == 'mobile'
+    assign show_d = false
+  endif
+-%}
+
+{%- if section.blocks.size > 0 -%}
+<style>
+  .cfaq-{{ uid }} {
+    padding: {{ s.pt_d }}px {{ s.pr_d }}px {{ s.pb_d }}px {{ s.pl_d }}px;
+    {% if s.bg != blank %}background: {{ s.bg }};{% endif %}
+    {% if s.section_radius > 0 %}border-radius: {{ s.section_radius }}px;{% endif %}
+    display: block;
+  }
+  .cfaq-{{ uid }} .cfaq-i {
+    {% if s.full_d %}max-width: 100%;{% else %}max-width: {{ s.maxw_d }}px;{% endif %}
+    {% if s.ml_d == 0 and s.mr_d == 0 %}
+      margin: {{ s.mt_d }}px auto {{ s.mb_d }}px auto;
+    {% else %}
+      margin: {{ s.mt_d }}px {{ s.mr_d }}px {{ s.mb_d }}px {{ s.ml_d }}px;
+    {% endif %}
+    display: flex;
+    align-items: flex-start;
+    gap: {{ s.col_gap }}px;
+
+  }
+  {%- unless show_m %}
+  @media (max-width: 767px) {
+    .cfaq-{{ uid }} {
+      display: none !important;
+    }
+  }
+  {%- endunless %}
+  {%- unless show_d %}
+  @media (min-width: 768px) {
+    .cfaq-{{ uid }} {
+      display: none !important;
+    }
+  }
+  {%- endunless %}
+  .cfaq-{{ uid }} .cfaq-intro {
+    flex: 0 0 auto;
+    width: {{ s.intro_w }}px;
+    max-width: 40%;
+  }
+  .cfaq-{{ uid }} .cfaq-heading {
+    font-family: 'Gotham Bold', 'Gotham Book', system-ui, sans-serif;
+    font-size: {{ s.heading_size_d }}px;
+    line-height: 1.05;
+    color: {{ s.heading_color }};
+    margin: 0;
+  }
+  .cfaq-{{ uid }} .cfaq-sub {
+    font-family: 'Gotham Book', system-ui, sans-serif;
+    font-size: {{ s.sub_size_d }}px;
+    line-height: 1.16;
+    letter-spacing: -0.7px;
+    color: {{ s.sub_color }};
+    margin: {{ s.sub_space }}px 0 0;
+  }
+  .cfaq-{{ uid }} .cfaq-list {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: {{ s.row_gap }}px;
+  }
+  .cfaq-{{ uid }} .cfaq-item {
+    background: {{ s.card_bg }};
+    border: {{ s.border_w }}px solid {{ s.border_color }};
+    border-radius: {{ s.card_radius }}px;
+    overflow: hidden;
+  }
+  .cfaq-{{ uid }} .cfaq-q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: {{ s.card_py }}px {{ s.card_px }}px;
+    cursor: pointer;
+    list-style: none;
+    font-family: 'Gotham Book', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: {{ s.q_size_d }}px;
+    line-height: 1.43;
+    letter-spacing: -0.16px;
+    color: {{ s.q_color }};
+  }
+  .cfaq-{{ uid }} .cfaq-q::-webkit-details-marker {
+    display: none;
+  }
+  .cfaq-{{ uid }} .cfaq-q::marker {
+    content: '';
+  }
+  .cfaq-{{ uid }} .cfaq-chev {
+    flex: none;
+    width: {{ s.icon_size }}px;
+    height: {{ s.icon_size }}px;
+    color: {{ s.icon_color }};
+    transition: transform .25s ease;
+  }
+  .cfaq-{{ uid }} .cfaq-item[open] .cfaq-chev {
+    transform: rotate(180deg);
+  }
+  .cfaq-{{ uid }} .cfaq-a {
+    padding: 0 {{ s.card_px }}px {{ s.card_py }}px;
+    font-family: 'Gotham Book', system-ui, sans-serif;
+    font-size: {{ s.a_size_d }}px;
+    line-height: 1.6;
+    color: {{ s.a_color }};
+  }
+  .cfaq-{{ uid }} .cfaq-a > *:first-child {
+    margin-top: 0;
+  }
+  .cfaq-{{ uid }} .cfaq-a > *:last-child {
+    margin-bottom: 0;
+  }
+  .cfaq-{{ uid }} .cfaq-a a {
+    color: inherit;
+    text-decoration: underline;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cfaq-{{ uid }} .cfaq-chev {
+      transition: none;
+    }
+  }
+  @media (max-width: 767px) {
+    .cfaq-{{ uid }} {
+      padding: {{ s.pt_m }}px {{ s.pr_m }}px {{ s.pb_m }}px {{ s.pl_m }}px;
+      {% if s.section_radius_m > 0 %}border-radius: {{ s.section_radius_m }}px;{% else %}border-radius: 0;{% endif %}
+    }
+    .cfaq-{{ uid }} .cfaq-i {
+      {% if s.full_m %}max-width: 100%;{% else %}max-width: {{ s.maxw_m }}px;{% endif %}
+      {% if s.ml_m == 0 and s.mr_m == 0 %}
+        margin: {{ s.mt_m }}px auto {{ s.mb_m }}px auto;
+      {% else %}
+        margin: {{ s.mt_m }}px {{ s.mr_m }}px {{ s.mb_m }}px {{ s.ml_m }}px;
+      {% endif %}
+      flex-direction: column;
+      gap: {{ s.col_gap_m }}px;
+    }
+    .cfaq-{{ uid }} .cfaq-intro {
+      width: 100%;
+              display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      max-width: 100%;
+    }
+    .cfaq-list {
+        width:100%;
+    }
+    .cfaq-{{ uid }} .cfaq-heading {
+      font-size: {{ s.heading_size_m }}px;
+    }
+    .cfaq-{{ uid }} .cfaq-sub {
+      font-size: {{ s.sub_size_m }}px;
+      letter-spacing: -0.3px;
+    }
+    .cfaq-{{ uid }} .cfaq-q {
+      font-size: {{ s.q_size_m }}px;
+      padding: {{ s.card_py_m }}px {{ s.card_px_m }}px;
+    }
+    .cfaq-{{ uid }} .cfaq-a {
+      font-size: {{ s.a_size_m }}px;
+      padding: 0 {{ s.card_px_m }}px {{ s.card_py_m }}px;
+    }
+  }
+</style>
+
+<cfaq-list class="cfaq cfaq-{{ uid }}">
+  <div class="cfaq-i">
+    {%- if s.heading != blank or s.sub != blank -%}
+      <div class="cfaq-intro">
+        {%- if s.heading != blank -%}
+          <h2 class="cfaq-heading">{{ s.heading }}</h2>
+        {%- endif -%}
+        {%- if s.sub != blank -%}
+          <div class="cfaq-sub">{{ s.sub }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="cfaq-list">
+      {%- for block in section.blocks -%}
+        <details
+          class="cfaq-item"
+          name="cfaq-{{ uid }}"
+          {% if s.first_open and forloop.first %}open{% endif %}
+          {{ block.shopify_attributes }}
+        >
+          <summary class="cfaq-q">
+            <span>{{ block.settings.question | default: 'Question' }}</span>
+            <svg class="cfaq-chev" viewBox="0 0 16.8362 16.8362" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M4.20909 6.31362L8.41815 10.5227L12.6272 6.31362" stroke="currentColor" stroke-width="1.40302" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          {%- if block.settings.answer != blank -%}
+            <div class="cfaq-a">{{ block.settings.answer }}</div>
+          {%- endif -%}
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</cfaq-list>
+
+<script>
+  (function () {
+    if (customElements.get('cfaq-list')) return;
+
+    class CfaqList extends HTMLElement {
+      connectedCallback() {
+        // Browsers that support the exclusive-accordion `name` attribute handle
+        // single-open themselves; this only covers the ones that don't.
+        if ('name' in document.createElement('details')) return;
+
+        this.items = Array.from(this.querySelectorAll('.cfaq-item'));
+        if (this.items.length < 2) return;
+
+        this.onToggle = this.handleToggle.bind(this);
+        this.items.forEach(function (item) {
+          item.addEventListener('toggle', this.onToggle);
+        }, this);
+      }
+
+      disconnectedCallback() {
+        if (!this.items) return;
+        this.items.forEach(function (item) {
+          item.removeEventListener('toggle', this.onToggle);
+        }, this);
+        this.items = null;
+      }
+
+      handleToggle(event) {
+        const opened = event.currentTarget;
+        if (!opened.open) return;
+        this.items.forEach(function (item) {
+          if (item !== opened) item.open = false;
+        });
+      }
+    }
+
+    customElements.define('cfaq-list', CfaqList);
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FAQ accordion",
+  "tag": "section",
+  "class": "index-section custom-faq",
+  "settings": [
+    {
+      "type": "select",
+      "id": "visibility",
+      "label": "Show on",
+      "options": [
+        { "value": "both", "label": "Desktop and mobile" },
+        { "value": "desktop", "label": "Desktop only" },
+        { "value": "mobile", "label": "Mobile only" }
+      ],
+      "default": "both",
+      "info": "Switches at 767px."
+    },
+    {
+      "type": "checkbox",
+      "id": "first_open",
+      "label": "Open the first question by default",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Intro column"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "FAQ"
+    },
+    {
+      "type": "richtext",
+      "id": "sub",
+      "label": "Sub text",
+      "default": "<p>Have questions?<br/>We've got answers</p>"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading colour",
+      "default": "#5D3E3C"
+    },
+    {
+      "type": "color",
+      "id": "sub_color",
+      "label": "Sub text colour",
+      "default": "#6B6B6B"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_d",
+      "label": "Heading size — desktop",
+      "unit": "px",
+      "min": 24,
+      "max": 100,
+      "step": 2,
+      "default": 78
+    },
+    {
+      "type": "range",
+      "id": "heading_size_m",
+      "label": "Heading size — mobile",
+      "unit": "px",
+      "min": 18,
+      "max": 60,
+      "step": 1,
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "sub_size_d",
+      "label": "Sub text size — desktop",
+      "unit": "px",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "sub_size_m",
+      "label": "Sub text size — mobile",
+      "unit": "px",
+      "min": 10,
+      "max": 28,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "sub_space",
+      "label": "Space below heading",
+      "unit": "px",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "intro_w",
+      "label": "Intro column width — desktop",
+      "unit": "px",
+      "min": 200,
+      "max": 700,
+      "step": 10,
+      "default": 380
+    },
+    {
+      "type": "range",
+      "id": "col_gap",
+      "label": "Gap intro / list — desktop",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "col_gap_m",
+      "label": "Gap intro / list — mobile",
+      "unit": "px",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Question cards"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Card border",
+      "default": "#E0E0E0"
+    },
+    {
+      "type": "color",
+      "id": "q_color",
+      "label": "Question text",
+      "default": "#185E37"
+    },
+    {
+      "type": "color",
+      "id": "a_color",
+      "label": "Answer text",
+      "default": "#6B6B6B"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Chevron",
+      "default": "#717182"
+    },
+    {
+      "type": "range",
+      "id": "border_w",
+      "label": "Border width",
+      "unit": "px",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card radius",
+      "unit": "px",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "row_gap",
+      "label": "Gap between cards",
+      "unit": "px",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Chevron size",
+      "unit": "px",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "q_size_d",
+      "label": "Question size — desktop",
+      "unit": "px",
+      "min": 10,
+      "max": 32,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "q_size_m",
+      "label": "Question size — mobile",
+      "unit": "px",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "a_size_d",
+      "label": "Answer size — desktop",
+      "unit": "px",
+      "min": 10,
+      "max": 28,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "a_size_m",
+      "label": "Answer size — mobile",
+      "unit": "px",
+      "min": 10,
+      "max": 22,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "card_px",
+      "label": "Card side padding — desktop",
+      "unit": "px",
+      "min": 8,
+      "max": 60,
+      "step": 1,
+      "default": 27
+    },
+    {
+      "type": "range",
+      "id": "card_py",
+      "label": "Card top/bottom padding — desktop",
+      "unit": "px",
+      "min": 8,
+      "max": 60,
+      "step": 1,
+      "default": 27
+    },
+    {
+      "type": "range",
+      "id": "card_px_m",
+      "label": "Card side padding — mobile",
+      "unit": "px",
+      "min": 6,
+      "max": 40,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "card_py_m",
+      "label": "Card top/bottom padding — mobile",
+      "unit": "px",
+      "min": 6,
+      "max": 40,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Desktop — size"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Section background",
+      "default": "#FFF6E4"
+    },
+    {
+      "type": "range",
+      "id": "section_radius",
+      "label": "Section radius — desktop",
+      "unit": "px",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_radius_m",
+      "label": "Section radius — mobile",
+      "unit": "px",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "full_d",
+      "label": "Full width (edge to edge)",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "maxw_d",
+      "label": "Max width",
+      "unit": "px",
+      "min": 400,
+      "max": 2000,
+      "step": 20,
+      "default": 1700
+    },
+    {
+      "type": "header",
+      "content": "Desktop — padding (inside)"
+    },
+    {
+      "type": "range",
+      "id": "pt_d",
+      "label": "Padding top",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "pb_d",
+      "label": "Padding bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "pl_d",
+      "label": "Padding left",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "pr_d",
+      "label": "Padding right",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Desktop — margin (outside)",
+      "info": "Left and right both at 0 keeps the section centred."
+    },
+    {
+      "type": "range",
+      "id": "mt_d",
+      "label": "Margin top",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mb_d",
+      "label": "Margin bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "ml_d",
+      "label": "Margin left",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mr_d",
+      "label": "Margin right",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile — size"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_m",
+      "label": "Full width (edge to edge)",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "maxw_m",
+      "label": "Max width",
+      "unit": "px",
+      "min": 240,
+      "max": 800,
+      "step": 10,
+      "default": 500
+    },
+    {
+      "type": "header",
+      "content": "Mobile — padding (inside)"
+    },
+    {
+      "type": "range",
+      "id": "pt_m",
+      "label": "Padding top",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "pb_m",
+      "label": "Padding bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "pl_m",
+      "label": "Padding left",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "pr_m",
+      "label": "Padding right",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Mobile — margin (outside)",
+      "info": "Left and right both at 0 keeps the section centred."
+    },
+    {
+      "type": "range",
+      "id": "mt_m",
+      "label": "Margin top",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mb_m",
+      "label": "Margin bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "ml_m",
+      "label": "Margin left",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mr_m",
+      "label": "Margin right",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "What is Khapli Wheat?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Add the answer here.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ accordion",
+      "blocks": [
+        { "type": "faq", "settings": { "question": "What is Khapli Wheat?" } },
+        { "type": "faq", "settings": { "question": "How is this different from regular wheat flour?" } },
+        { "type": "faq", "settings": { "question": "Is it suitable for people with gluten sensitivity?" } },
+        { "type": "faq", "settings": { "question": "How should I store the flour?" } },
+        { "type": "faq", "settings": { "question": "Can I use this flour for all types of cooking?" } },
+        { "type": "faq", "settings": { "question": "Is this organic and chemical-free?" } },
+        { "type": "faq", "settings": { "question": "What is your return and refund policy?" } },
+        { "type": "faq", "settings": { "question": "Do you ship to all locations in India?" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

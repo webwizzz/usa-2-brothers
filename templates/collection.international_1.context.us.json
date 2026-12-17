@@ -1,0 +1,29 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "collection.international_1.json",
+  "context": {
+    "market": "us"
+  },
+  "sections": {
+    "24b4a150-c0a1-4c1f-9d87-41ea126fbc68": {
+      "settings": {},
+      "blocks": {
+        "template--16023959666850__24b4a150-c0a1-4c1f-9d87-41ea126fbc68-1678271309a6a1d3f0-0": {
+          "settings": {
+            "image": "shopify://shop_images/web.png",
+            "mobile_image": "shopify://shop_images/mobile.png",
+            "button_1_link": "https://twobrothersfood.com/en-us/collections/free-shipping"
+          }
+        }
+      }
+    }
+  }
+}

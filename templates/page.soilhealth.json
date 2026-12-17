@@ -1,0 +1,272 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "447c9377-6c19-4f51-a44e-9ace565e52d0": {
+      "type": "custom_video_hero",
+      "settings": {
+        "title": "",
+        "subheading": "",
+        "video_url": "https://cdn.shopify.com/videos/c/o/v/3ebc366cd778445085c8e24867f9a37a.mp4",
+        "background_type": "full_width",
+        "autoplay": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "66469a19-d81c-40df-944b-442c5b333c4a": {
+      "type": "custom_image_content_grid",
+      "custom_css": [
+        ".custom_gotham_mediumh5 {font-weight: 300; font-size: 16px; line-height: 22px;}",
+        "@media (min-width: 720px) {h2 {font-size: 40px; line-height: 1; }}"
+      ],
+      "settings": {
+        "background": "#f9f7f4",
+        "title": "IT STARTS WITH SOIL...",
+        "content": "<p>Our soil is worth its weight in gold. We wish to leave it in a better shape than when we received it. As stewards of the land, it's our responsibility to prioritize soil conservation and promote sustainable agricultural practices.</p>",
+        "image2": "shopify://shop_images/lady_9a826cb2-4ae3-4268-8c18-1aa64bcebdfb.png"
+      }
+    },
+    "adc3b1c8-a0a5-45a3-a695-a50c21fed707": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16023974576290__adc3b1c8-a0a5-45a3-a695-a50c21fed707-1669196153bf77b4a2-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Mask_group.png",
+            "tab_label": "",
+            "subheading": "",
+            "title": "WE MULCH OUR SOIL",
+            "content": "<p>We keep our soil covered, for life to nurture. Farm waste is never burnt. All farm waste is recycled as Mulch.</p><p>Mulching preserves soil health, promotes dense microbiology, provides Thermal Insulation and enhances water retaining capacity.</p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": "#2a431c"
+          }
+        }
+      },
+      "block_order": [
+        "template--16023974576290__adc3b1c8-a0a5-45a3-a695-a50c21fed707-1669196153bf77b4a2-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "#f9f7f4",
+        "text_color": "#1f1f1f",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "#fcfaf8"
+      }
+    },
+    "ad593536-5584-46f2-a25b-92e487d37184": {
+      "type": "custom_video_hero",
+      "settings": {
+        "title": "",
+        "subheading": "",
+        "video_url": "https://cdn.shopify.com/videos/c/o/v/89e52a56ba1448c7a64b88e49d0a1b18.mp4",
+        "background_type": "full_width",
+        "autoplay": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "72ae6cdb-be2a-4bcb-b654-7e70991a0782": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Variation_2.png",
+        "mobile_image": "shopify://shop_images/Variation_2_mobile_d921b56d-807e-4789-83df-399e45634f8b.png",
+        "subheading": "BORDER TREES PROTECT OUR FARM & SOIL",
+        "title": "",
+        "content": "<p>On our farm, we have strategically planted 10,000 Australian pine trees along the border to serve as effective wind barriers.</p><p>Not only do these trees protect our crops from the strong winds that blow across the fields, but they also play an important role in creating and maintaining an insulated micro-environment.</p>",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#282828",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "2904eddc-c9ac-4156-8f6d-029765b66413": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16121664897186__2904eddc-c9ac-4156-8f6d-029765b66413-168113759317e6eccb-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": true,
+            "image": "shopify://shop_images/Soil_Health_TBOF_Mobile.png",
+            "tab_label": "",
+            "subheading": "RESTORING LOCAL ECOLOGIES",
+            "title": "FOOD FOREST",
+            "content": "<p>What picture does the word ‘Forest’ bring to mind? Dense, lush shades of green? Wild herbs, shrubs, plants and trees of all shapes and sizes - all growing together?</p><p>At TBIF, we are developing a food forest - a glorious dream of ours! An embodiment of life supporting life. All forms of life will flourish and form symbiotic communities of harmony. Food that grows in an environment like this mothered by nature can heal and nourish all of mankind.</p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": "#f1daaf"
+          }
+        }
+      },
+      "block_order": [
+        "template--16121664897186__2904eddc-c9ac-4156-8f6d-029765b66413-168113759317e6eccb-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "#2a431c",
+        "text_color": "#fcfaf8",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "4afcb1f2-40a9-4d61-870a-e41e57d84144": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Food_Forest.jpg",
+        "mobile_image": "shopify://shop_images/Food_Forest_Mobile.png",
+        "subheading": "FOOD FOREST",
+        "title": "",
+        "content": "<p>What picture does the word ‘Forest’ bring to mind? Dense, lush shades of green? Wild herbs, shrubs, plants and trees of all shapes and sizes - all growing together?</p><p>At TBOF, we are developing a food forest - a glorious dream of ours! An embodiment of life supporting life. All forms of life will flourish and form symbiotic communities of harmony. Food that grows in an environment like this mothered by nature can heal and nourish all of mankind.</p>",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#282828",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "52170340-c0bb-4841-9dab-73167f540256": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Soil_Health_brothers.png",
+        "mobile_image": "shopify://shop_images/Soil_Health_TBOF_Mobile.png",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "287c7555-368e-4abd-ab8b-cc17500b698b": {
+      "type": "image-with-text",
+      "blocks": {
+        "6c6c0ce0-1090-45ff-a468-305f7670571a": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Soil_Health_2.png",
+            "tab_label": "",
+            "subheading": "",
+            "title": "DESI COW X SOIL = LIVING & THRIVING SOIL",
+            "content": "<p>Gobar (Cow Dung) and Gomutra (Cow Urine) are used as the only inputs into the soil. Native Cow Dung is shown to be perfectly PH balanced - it is not acidic or alkaline and serves as a self sustaining, nourishing environment for the good bacteria to survive. Our Cow shed is connected to a built up drainage system which is further connected to the Biogas setup and Slurry pit. Manure is collected from this slurry Pit after 7 days and used as fertilizer on the farm.</p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": "#f1daaf"
+          }
+        }
+      },
+      "block_order": [
+        "6c6c0ce0-1090-45ff-a468-305f7670571a"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "right",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "#2a431c",
+        "text_color": "#ffffff",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "581be18b-ea6c-4d38-8ccb-70df1e8222af": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "medium",
+        "image": "shopify://shop_images/Untitled_design_7_131611ed-02de-4c13-8ca2-019fdfc25dcc.jpg",
+        "mobile_image": "shopify://shop_images/image_19.png",
+        "subheading": "",
+        "title": "Explore The India Farm Life",
+        "content": "<p>Come Visit Us</p>",
+        "button_text": "Visit The Farm",
+        "button_link": "shopify://pages/farm-visits",
+        "link_style": "button",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#314322",
+        "overlay_color": "rgba(0,0,0,0)",
+        "overlay_opacity": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "447c9377-6c19-4f51-a44e-9ace565e52d0",
+    "66469a19-d81c-40df-944b-442c5b333c4a",
+    "adc3b1c8-a0a5-45a3-a695-a50c21fed707",
+    "ad593536-5584-46f2-a25b-92e487d37184",
+    "72ae6cdb-be2a-4bcb-b654-7e70991a0782",
+    "2904eddc-c9ac-4156-8f6d-029765b66413",
+    "4afcb1f2-40a9-4d61-870a-e41e57d84144",
+    "52170340-c0bb-4841-9dab-73167f540256",
+    "287c7555-368e-4abd-ab8b-cc17500b698b",
+    "581be18b-ea6c-4d38-8ccb-70df1e8222af"
+  ]
+}

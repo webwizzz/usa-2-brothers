@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 71">
+<g id="Ellipse 8" filter="url(#filter0_g_0_51)">
+<circle cx="13" cy="13" r="12" fill="#FAA61A"/>
+</g>
+<g id="Frame">
+<path id="Union" d="M16.907 11.4377C16.907 11.2304 16.8247 11.0313 16.6782 10.8847C16.5315 10.7381 16.3325 10.6559 16.1252 10.6558C15.9178 10.6558 15.7188 10.7381 15.5722 10.8847L13.0002 13.4567L10.4282 10.8847C10.2815 10.7381 10.0825 10.6559 9.87517 10.6558C9.66782 10.6558 9.46885 10.7381 9.3222 10.8847C9.17564 11.0313 9.09272 11.2304 9.0927 11.4377C9.09278 11.645 9.1756 11.8441 9.3222 11.9907L12.4472 15.115C12.5197 15.1877 12.6057 15.246 12.7005 15.2853C12.7954 15.3247 12.8974 15.3451 13.0002 15.3451C13.1029 15.3451 13.205 15.3247 13.2999 15.2853C13.3945 15.246 13.4807 15.1882 13.5532 15.1157L16.6782 11.9907C16.8247 11.8441 16.907 11.6449 16.907 11.4377Z" fill="#422411"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_g_0_51" x="0" y="0" width="26" height="26" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.125 0.125" numOctaves="3" seed="2297" />
+<feDisplacementMap in="shape" scale="2" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_0_51">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+</defs>
+</svg>

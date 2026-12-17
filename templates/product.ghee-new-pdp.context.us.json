@@ -1,0 +1,161 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "context": {
+    "market": "us"
+  },
+  "parent": "product.ghee-new-pdp.json",
+  "sections": {
+    "slideshow_CRtbM": {
+      "type": "slideshow",
+      "disabled": true,
+      "settings": {
+        "section_height": "auto",
+        "transition_type": "sweep",
+        "autoplay": true,
+        "cycle_speed": 5,
+        "background": "rgba(0,0,0,0)",
+        "image_token": null
+      },
+      "blocks": {
+        "image_Qk7hd": {
+          "type": "image",
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/Website_Strip_1920x150_7a348a77-34f4-4e57-844f-99013c7d040c.jpg",
+            "split_image": null,
+            "mobile_image": "shopify://shop_images/Website_Strip_1080x200_d359b0b6-bcab-4282-a254-80d771297099.jpg",
+            "header-73ca5778ec7889242811d0761c0fbbbe": null,
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "header-9d6170f300ecd8244245d52364ca23ac": null,
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "image_UcmVU": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": null,
+            "split_image": null,
+            "mobile_image": null,
+            "header-e8a0369a3c6ba26836cd74f66ec35d60": null,
+            "text_position": "middle_center",
+            "subheading": "Tell your story",
+            "title": "Slide 2",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "header-f8227890f9fba3d9b4932f92555324c8": null,
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "image_Qk7hd",
+        "image_UcmVU"
+      ],
+      "name": "Slideshow"
+    },
+    "slideshow_wNfMf": {
+      "type": "slideshow",
+      "disabled": true,
+      "settings": {
+        "section_height": "auto",
+        "transition_type": "sweep",
+        "autoplay": true,
+        "cycle_speed": 5,
+        "background": "rgba(0,0,0,0)",
+        "image_token": null
+      },
+      "blocks": {
+        "image_RcttR": {
+          "type": "image",
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/Website_Strip_1920x150_7a348a77-34f4-4e57-844f-99013c7d040c.jpg",
+            "split_image": null,
+            "mobile_image": "shopify://shop_images/Website_Strip_1080x200_d359b0b6-bcab-4282-a254-80d771297099.jpg",
+            "header-05929bf3daf615fa464dedeef268a6bc": null,
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "header-65339898e8638461149b8fa59a962447": null,
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_RcttR"
+      ],
+      "name": "Slideshow"
+    },
+    "main": {
+      "settings": {},
+      "blocks": {
+        "dis_code_t9BQUw": {
+          "disabled": true,
+          "settings": {
+            "c1t1": "GHEE OFFER",
+            "c1t2": "15% off on 16 fl oz ghee",
+            "c1t3": "REFILL15",
+            "c1t4": "",
+            "c2t1": "Pack Of GHEE",
+            "c2t2": "25% off on 16 fl oz*2 Packs",
+            "c2t3": "REFILL25"
+          }
+        }
+      }
+    }
+  },
+  "order": [
+    "slideshow_CRtbM",
+    "main",
+    "slideshow_wNfMf",
+    "product-content",
+    "1736406506dd3356ba",
+    "custom_liquid_f6YezG",
+    "custom_liquid_fd7a6p",
+    "1740492368e06f1477",
+    "product_details_CQG4qb",
+    "product_video_3MdEWX",
+    "custom_liquid_BAzKD3",
+    "1779537778543dab0e",
+    "custom_liquid_fw8PFK",
+    "17404923947dfcda8d",
+    "176544171083ef2155",
+    "custom_liquid_ANY6Va",
+    "product_faq_NKx3xr",
+    "product-recommendations",
+    "1722425335423b8a35"
+  ]
+}

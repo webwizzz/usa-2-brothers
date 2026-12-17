@@ -1,0 +1,138 @@
+{%- comment -%}
+  BRB ESG Track & Governance: heading + intro + "What we track" + 5-up image cards
+  (3-up ≤989, swipeable scroll-snap strip ≤749). BEM prefix: .esg-tg · mobile sizes are
+  321-frame px × --m. Cards are blocks. No JS.
+{%- endcomment -%}
+
+{%- assign cards = section.blocks | where: 'type', 'card' -%}
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --m: min(calc(100vw / 321), 1.5px);
+    --esg-tg-pad-t: {{ section.settings.padding_top }}px;
+    --esg-tg-pad-b: {{ section.settings.padding_bottom }}px;
+    --esg-tg-pad-t-m: {{ section.settings.mobile_padding_top }};
+    --esg-tg-pad-b-m: {{ section.settings.mobile_padding_bottom }};
+    --esg-tg-bg: {{ section.settings.color_background }};
+  }
+
+  .esg-tg { box-sizing: border-box; background-color: var(--esg-tg-bg); padding: var(--esg-tg-pad-t) 40px var(--esg-tg-pad-b); text-align: center; }
+  .esg-tg__inner { max-width: 1200px; margin: 0 auto; }
+
+  .esg-tg__heading { margin: 0 0 16px; font-family: 'Gilroy-Bold', sans-serif; font-weight: 400; font-size: 55px; line-height: 70px; letter-spacing: 0; text-transform: uppercase; color: #6a5933; }
+  .esg-tg__intro { margin: 0 auto 36px; max-width: 1100px; font-family: 'Gilroy-Medium', sans-serif; font-weight: 400; font-size: 20px; line-height: 28px; letter-spacing: -0.4px; color: #6a5933; }
+  .esg-tg__subheading { margin: 0 0 32px; font-family: 'Gilroy-Medium', sans-serif; font-weight: 400; font-size: 40px; line-height: 52px; letter-spacing: 0; color: #647400; }
+
+  .esg-tg__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; align-items: start; margin: 0; padding: 0; list-style: none; }
+  .esg-tg__card { min-width: 0; text-align: center; }
+  .esg-tg__media { display: block; width: 100%; aspect-ratio: 100 / 138; background: rgba(100, 116, 0, 0.08); overflow: hidden; }
+  .esg-tg__media img,
+  .esg-tg__media svg { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--esg-tg-focal, center); }
+  .esg-tg__title { margin: 19px 0 0; font-family: 'Gilroy-Bold', sans-serif; font-weight: 400; font-size: 23px; line-height: 36px; letter-spacing: -0.5px; color: #647400; }
+  .esg-tg__desc { margin: 0 auto; max-width: 266px; font-family: 'Gilroy-Regular', sans-serif; font-weight: 400; font-size: 17px; line-height: 24px; letter-spacing: -0.4px; color: #647400; }
+
+  @media screen and (max-width: 989px) {
+    .esg-tg__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .esg-tg__heading { font-size: 39px; line-height: 50px; }
+    .esg-tg__subheading { font-size: 30px; }
+  }
+  @media screen and (max-width: 749px) {
+    .esg-tg { padding: calc(var(--esg-tg-pad-t-m) * var(--m)) 0 calc(var(--esg-tg-pad-b-m) * var(--m)) calc(12 * var(--m)); }
+    .esg-tg__inner { max-width: none; }
+    .esg-tg__heading { margin: 0 calc(12 * var(--m)) calc(20 * var(--m)) 0; font-size: calc(22 * var(--m)); line-height: calc(26 * var(--m)); }
+    .esg-tg__intro { margin: 0 0 0 calc(15 * var(--m)); max-width: calc(264 * var(--m)); text-align: left; font-size: calc(13 * var(--m)); line-height: calc(17 * var(--m)); letter-spacing: calc(-0.5 * var(--m)); }
+    .esg-tg__subheading { margin: 0 calc(12 * var(--m)) calc(9 * var(--m)) 0; font-size: calc(20 * var(--m)); line-height: calc(55 * var(--m)); letter-spacing: calc(0.6 * var(--m)); }
+    .esg-tg__grid { display: flex; gap: calc(2 * var(--m)); overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .esg-tg__grid::-webkit-scrollbar { display: none; }
+    .esg-tg__card { flex: 0 0 67%; scroll-snap-align: start; text-align: left; }
+    .esg-tg__title { margin: calc(11 * var(--m)) 0 calc(3 * var(--m)) calc(9 * var(--m)); font-size: calc(16.5 * var(--m)); line-height: calc(24.5 * var(--m)); letter-spacing: calc(-0.3 * var(--m)); }
+    .esg-tg__desc { margin: 0 0 0 calc(9 * var(--m)); max-width: calc(186 * var(--m)); font-size: calc(13 * var(--m)); line-height: calc(16.5 * var(--m)); letter-spacing: calc(-0.3 * var(--m)); }
+  }
+{% endstyle %}
+
+<div class="esg-tg anchor">
+  <div class="esg-tg__inner">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="esg-tg__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.intro != blank -%}
+      <p class="esg-tg__intro">{{ section.settings.intro }}</p>
+    {%- endif -%}
+    {%- if section.settings.subheading != blank -%}
+      <h3 class="esg-tg__subheading">{{ section.settings.subheading }}</h3>
+    {%- endif -%}
+
+    {%- if cards.size > 0 -%}
+      <ul class="esg-tg__grid" role="list">
+        {%- for block in cards -%}
+          {%- assign img = block.settings.image -%}
+          <li class="esg-tg__card" {{ block.shopify_attributes }}>
+            <div class="esg-tg__media"{% if img != blank %} style="--esg-tg-focal: {{ img.presentation.focal_point }}"{% endif %}>
+              {%- if img != blank -%}
+                {{ img
+                  | image_url: width: 600
+                  | image_tag:
+                    sizes: '(max-width: 749px) 67vw, (max-width: 989px) 33vw, min(240px, 20vw)',
+                    widths: '240, 400, 600',
+                    loading: 'lazy',
+                    alt: img.alt
+                }}
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag }}
+              {%- endif -%}
+            </div>
+            {%- if block.settings.title != blank -%}
+              <h4 class="esg-tg__title">{{ block.settings.title }}</h4>
+            {%- endif -%}
+            {%- if block.settings.desc != blank -%}
+              <p class="esg-tg__desc">{{ block.settings.desc }}</p>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ESG Track & Governance",
+  "tag": "section",
+  "class": "brb-esg-track-governance-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How we run, measure, and get checked" },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Regenerative claims only work when someone can check them. Our governance architecture makes that possible end-to-end, from the field where a crop is grown to the hand of the customer who eats it." },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "What we track" },
+    { "type": "header", "content": "Spacing & colour" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Desktop Padding Top", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Desktop Padding Btm", "default": 90 },
+    { "type": "range", "id": "mobile_padding_top", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Mobile Padding Top", "info": "Measured on the 321px mobile frame; scales with screen width.", "default": 50 },
+    { "type": "range", "id": "mobile_padding_bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Mobile Padding Btm", "info": "Measured on the 321px mobile frame; scales with screen width.", "default": 44 },
+    { "type": "color", "id": "color_background", "label": "Background Color", "default": "#FFFBEB" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Portrait 100:138, about 600 × 828." },
+        { "type": "text", "id": "title", "label": "Title", "default": "Sourcing" },
+        { "type": "textarea", "id": "desc", "label": "Description", "default": "Procurement spend split by farmer category (smallholder, FPC, aggregator)" }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "BRB ESG Track & Governance",
+      "blocks": [
+        { "type": "card", "settings": { "title": "Sourcing", "desc": "Procurement spend split by farmer category (smallholder, FPC, aggregator)" } },
+        { "type": "card", "settings": { "title": "Soil & inputs", "desc": "Volumes of compost, biogas slurry, and farmyard manure produced and deployed" } },
+        { "type": "card", "settings": { "title": "Water", "desc": "Rainwater harvested, water treated and recycled, and catchment practices adopted" } },
+        { "type": "card", "settings": { "title": "People", "desc": "Farmer count, women employment share, and community program reach" } },
+        { "type": "card", "settings": { "title": "Product", "desc": "Traceability from farm batch to retail and export SKU" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

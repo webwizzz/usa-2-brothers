@@ -1,0 +1,9 @@
+{% if product.metafields["custom"]["soil_input"] != blank %}
+  <div class="custom-field custom-field__soil-input custom-field__type--single-line-text-field">
+    <h3 class="custom-field--title">Soil input</h3>
+    <div class="custom-field--value">
+      {{ product.metafields["custom"]["soil_input"] }}
+
+    </div>
+  </div>
+{% endif %}

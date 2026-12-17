@@ -1,0 +1,103 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_QMCaN9": {
+      "type": "slideshow",
+      "blocks": {
+        "image_7FgmDg": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BYOB-INTL-Banner_web_2.jpg",
+            "mobile_image": "shopify://shop_images/BYOB-INTL-Banner_whatsap_3.jpg",
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_7FgmDg"
+      ],
+      "name": "Slideshow",
+      "settings": {
+        "section_height": "auto",
+        "transition_type": "sweep",
+        "autoplay": true,
+        "cycle_speed": 5,
+        "background": "rgba(0,0,0,0)"
+      }
+    },
+    "byob": {
+      "type": "tbrb-byob",
+      "blocks": {
+        "pack_3": {
+          "type": "pack",
+          "settings": {
+            "label": "Box of 3",
+            "size": 3,
+            "collection": "all",
+            "price": 100
+          }
+        },
+        "pack_5": {
+          "type": "pack",
+          "settings": {
+            "label": "Box of 5",
+            "size": 5,
+            "collection": "all",
+            "price": 150
+          }
+        }
+      },
+      "block_order": [
+        "pack_3",
+        "pack_5"
+      ],
+      "settings": {
+        "eyebrow": "Build your own box",
+        "title": "<p>Pick your favourites, <strong>save more</strong></p>",
+        "text": "<p>Choose a box size, fill it with any products you love and pay one fixed box price.</p>",
+        "packs_label": "Choose your box size",
+        "pack_price_label": "[count] for [price]",
+        "add_label": "Add to box",
+        "full_label": "Box is full",
+        "sold_out_label": "Sold out",
+        "empty_text": "No products available for this box right now.",
+        "box_title": "Your Box",
+        "subtotal_label": "Items total",
+        "saving_label": "You save",
+        "total_label": "Box total",
+        "note": "Box price is applied at checkout.",
+        "more_label": "Add [count] more to your box",
+        "cta_label": "Add box & checkout",
+        "padding_top": 60,
+        "padding_bottom": 80,
+        "mobile_padding_top": 32,
+        "mobile_padding_bottom": 40,
+        "color_text": "",
+        "color_background": ""
+      }
+    }
+  },
+  "order": [
+    "slideshow_QMCaN9",
+    "byob"
+  ]
+}

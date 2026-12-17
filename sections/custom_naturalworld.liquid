@@ -1,0 +1,143 @@
+{%- if section.settings.background != settings.background and section.settings.background != 'rgba(0,0,0,0)' -%}
+  {%- assign blends_with_background = false -%}
+{%- else -%}
+  {%- assign blends_with_background = true -%}
+{%- endif -%}
+
+<style>
+  #shopify-section-{{ section.id }}{
+    {%- if section.settings.background == 'rgba(0,0,0,0)' -%}
+      {%- assign section_background = settings.background -%}
+    {%- else -%}
+      {%- assign section_background = section.settings.background -%}
+    {%- endif -%}
+    --section-background: {{ section_background.red }}, {{ section_background.green }}, {{ section_background.blue }};
+  }
+  .margin--{{ section.id }} {
+    margin-top:{{ section.settings.margin_top }}px;
+  }
+
+@media only screen and (max-width: 1000px) {
+  .margin--{{ section.id }} {
+    margin-top:{{ section.settings.mobile_margin_top }}px;
+  }
+}
+</style>
+
+<section class="section {% unless blends_with_background %}section--flush{% endunless %} margin--{{ section.id }}">
+  <div class="natural_wrapper {% if section.settings.bottom_wave %}wave {% endif %}section__color-wrapper">
+      <div>
+        {%- if section.settings.title != blank -%}
+        <div class="natural_heading">    
+          <h2 class="{% if settings.custom_font == true %}custom_verveine_regularh2{% else %}heading h2{% endif %}">{{ section.settings.title }}</h2>
+        </div>
+        {%- endif -%}
+  
+         {%- if section.settings.button_text != blank -%}
+           <br>
+           <br>
+            <div class="button-wrapper ">
+              <a href="{{ section.settings.button_link }}" class="button button--primary">{{ section.settings.button_text }}</a>
+            </div>
+        {%- endif -%}
+      </div>
+        
+      <div>
+        {%- if section.settings.right_img != blank -%}
+          <img class="naturalhuman_img" loading="lazy" sizes="(max-width: 740px) calc(100vw - 48px), (max-width: 999px) calc(50vw - 60px), 480px" {% render 'image-attributes', image: section.settings.right_img, sizes: '200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400', crop: 'center' %}>
+        {%- endif -%}
+
+        {%- if section.settings.left_img != blank -%}
+          <img class="grass_img" loading="lazy" sizes="(max-width: 740px) calc(100vw - 48px), (max-width: 999px) calc(50vw - 60px), 480px" {% render 'image-attributes', image: section.settings.left_img, sizes: '200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400', crop: 'center' %}>
+        {%- endif -%}
+    </div>
+  </div>
+    {%- if section.settings.section_left_img != blank -%}
+        <img class="gallery_bird_lime" loading="lazy" sizes="(max-width: 740px) calc(100vw - 48px), (max-width: 999px) calc(50vw - 60px), 480px" {% render 'image-attributes', image: section.settings.section_left_img, sizes: '200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400', crop: 'center' %}>
+    {%- endif -%}
+
+    {%- if section.settings.section_right_img != blank -%}
+      <img class="gallery_bunch" loading="lazy" sizes="(max-width: 740px) calc(100vw - 48px), (max-width: 999px) calc(50vw - 60px), 480px" {% render 'image-attributes', image: section.settings.section_right_img, sizes: '200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400', crop: 'center' %}>
+    {%- endif -%}
+</section>
+
+{% schema %}
+  {
+    "name": "Custom Natural World",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Colors"
+      }, {
+        "type": "checkbox",
+        "id": "bottom_wave",
+        "label": "Add Bottom Wave BG",
+        "default": false
+      }, {
+        "type": "color",
+        "id": "background",
+        "label": "Background",
+        "default": "rgba(0,0,0,0)"
+      }, {
+        "type": "range",
+        "id": "margin_top",
+        "min": -200,
+        "max": 0,
+        "step": 10,
+        "unit": "px",
+        "label": "Desktop Top Margin",
+        "default": 0
+      }, {
+        "type": "range",
+        "id": "mobile_margin_top",
+        "min": -200,
+        "max": 0,
+        "step": 10,
+        "unit": "px",
+        "label": "Mobile Top Margin",
+        "default": 0
+      }, {
+        "type": "textarea",
+        "id": "title",
+        "label": "Title"
+      }, {
+        "type": "image_picker",
+        "id": "left_img",
+        "label": "Left Bottom Img"
+      }, {
+        "type": "image_picker",
+        "id": "right_img",
+        "label": "Right Bottom Img"
+      }, {
+        "type": "text",
+        "id": "button_text",
+        "label": "Button text"
+      }, {
+        "type": "url",
+        "id": "button_link",
+        "label": "Button link"
+      },
+      {
+        "type": "image_picker",
+        "id": "section_left_img",
+        "label": "Section Left Bottom Img"
+      }, 
+      {
+        "type": "image_picker",
+        "id": "section_right_img",
+        "label": "Section Center Bottom Img"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Custom Natural World"
+      }
+    ]  
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

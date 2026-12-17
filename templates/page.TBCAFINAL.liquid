@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TBCA</title>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+     <link rel="stylesheet" href="https://cdn.shopify.com/s/files/1/2598/1404/files/Gotham-BlackItalic.otf?v=1740117613" />
+ 
+<link rel="stylesheet" href="https://unpkg.com/swiper@9.4.1/swiper-bundle.css">
+
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"> -->
+</head>
+<style>
+
+
+:host {
+    --swiper-navigation-size: 28px;
+}
+  /* @font-face {
+  font-family: 'Gotham Black Italic';
+  src: url('https://cdn.shopify.com/s/files/1/2598/1404/files/Gotham-BlackItalic.otf?v=1740117613') format('opentype');
+  font-weight: normal;
+  font-style: italic;
+} */
+
+
+  
+
+ .swiper-button-next, .swiper-rtl .swiper-button-prev {
+    right: var(--swiper-navigation-sides-offset, 10px);
+    left: auto;
+    height: 33px;
+    width: 19px;
+}
+
+
+  
+.swiper-button-next svg, .swiper-button-prev svg {
+    width: 50%  !important;
+    height: 50% !important;
+    object-fit: contain;
+    transform-origin: center center;
+}
+
+  
+    .desktop{
+      display:none;
+    }
+    .greentext{
+        background-color: #1B320E;
+        border-radius: 10px;
+    }
+    .text1{
+        padding: 10px 5px;
+      padding-bottom:33px;
+       margin-bottom: 0;
+
+      font-weight:900!important;
+       margin-top:50px ;
+        color: white;
+      font-size: 16px;
+      line-height:40px;
+        text-align: center;
+        letter-spacing: 2px;
+      text-transform: uppercase;
+
+
+    }
+  
+    .images{
+margin-top: -20px;
+       
+        padding: 0;
+    }
+    .absu{
+        position:absolute;
+        top:85%;
+        left:0%;
+
+    }
+    .sectext{
+        padding: 20px 5px;
+    font-size:14px;
+    }
+    .sectext h4{
+        padding-bottom: 20px;
+        color: #011160;
+    }
+    .im{
+        margin-top: -60px;
+
+    }
+
+    /* slider */
+    swiper-container {
+        margin-top: 0;
+        padding: 0;
+      
+      width: 100%;
+      height: 100%;
+    }
+
+    swiper-slide {
+      text-align: center;
+      font-size: 18px;
+ 
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    swiper-slide img {
+      display: block;
+      width: 100%;
+      border-radius:10px;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    swiper-container {
+      width: 100%;
+      height: 300px;
+      margin: 20px auto;
+    }
+
+    .append-buttons {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .append-buttons button {
+      display: inline-block;
+      cursor: pointer;
+      border: 1px solid #007aff;
+      /* color: #007aff; */
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin: 0 10px;
+     
+      font-size: 13px;
+    }
+   .swiper-button-next,
+.swiper-button-prev {
+  color: white !imortant;
+}
+
+    
+
+/* mediaquery */
+@media screen and (min-width: 769px) {
+    #mycommm{
+    display: none !important;
+    }
+  
+  .desktop{
+      display:block;
+    }
+}
+/* @media screen and (min-device-width: 481px) and (max-device-width: 768px) { 
+   .mycon{
+    display: none;
+}
+} */
+
+  
+  .center {
+  display: block;
+  margin-left: auto;
+    /* margin-top:70% */
+   
+  margin-right: auto;
+  width: 100%;
+}
+   .full-width-image {
+            width: 100%;
+            height: auto; /* Maintain aspect ratio */
+            display: block; /* Remove any extra space below the image */
+        }
+
+
+   .body2 {
+          /* height: 100vh; */
+            margin-top: 7%;
+            display: flex;
+            justify-content: center; /* Horizontal centering */
+            align-items: center; 
+        }
+
+        /* Centered div */
+        .centered-div {
+            
+            padding: 20px;
+            background-color: #1B320E;
+            color: white;
+            text-align: center;
+        
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+
+
+/* sec 3 */
+     .container1 {
+            display: flex;
+            padding :7% 20px 10% 20px ;
+            height: 90vh;
+            background-color: #F7FBF3;
+            margin-top: -2.8%;
+            margin-left: 40px;
+            margin-right: 40px;
+            border-radius: 20px;
+            border: 2px solid;
+            /* align-items: center; */
+            justify-content: center;
+        }
+
+        /* Text section */
+        .text-section1 {
+            flex: 1;
+            /* padding: 40px; */
+            /* background-color: #007bff; */
+            /* color: white; */
+            color: black;
+            text-align: left;
+        }
+
+        /* Image section */
+        .image-section1 {
+            flex: 1;
+            display: flex;
+            /* align-items: center; */
+            justify-content: center;
+        }
+
+        /* Image styling */
+        .image-section1 img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container1 {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .text-section1, .image-section1 {
+                width: 100%;
+                padding: 20px;
+            }
+        }
+
+
+  
+/*sec3 end  */
+
+  /*  swiper  
+  */
+
+  swiper-container {
+      width: 100%;
+      height: 100%;
+    }
+
+    swiper-slide {
+      text-align: center;
+      font-size: 18px;
+      /* background: #fff; */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    swiper-slide img {
+      display: block;
+      width: 100%;
+      border-radius:10px;
+      height: 100%;
+      object-fit: cover;
+    }
+   .swiper-button-next,
+.swiper-button-prev {
+  color: white !imortant;
+}
+
+
+
+
+
+  /*ss  */
+   swiper-container {
+      width: 100%;
+      height: 400px;
+    }
+
+    swiper-slide {
+      text-align: center;
+      font-size: 20px;
+      
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+  .swiper-button-next,
+.swiper-button-prev {
+  color: white !imortant;
+}
+
+</style>
+
+
+<body>   
+  <div id="mycommm" >
+    
+  
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSd_b4J_dN6EGAwa4qgTRBCq7zYLaUEUErl3-Q8CvfqCt9DusQ/viewform"> 
+        <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/banner_TBCA_page-0001.jpg?v=1739882939" class="img-fluid" alt="..." Width="100%" style=" position: relative; padding-left:0px; padding-right:0px; z-index:3;padding-bottom:25px; border-radius:10px; " ></a>
+       <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Rectangle_34.png?v=1739968246" class="img-fluid" alt="..." Width="100%" style="position: relative; margin-top: -22%; z-index: 2;  padding-left:0px; padding-right:0px;" >
+     
+   <div class="mycon" style="padding:0 15px; margin-top:-5px;" id="mycon" >
+    <div class="greentext">
+        <h1 class="text1" style="font-family: 'Gotham Medium'; font-weight:1000">Global reach, local roots!</h1>
+
+    </div>
+<div class="images">
+    <!-- above image  -->
+   
+     <div class="absu">
+       <!-- <img class="center" src="https://cdn.shopify.com/s/files/1/2598/1404/files/Copy_of_TBOF_Chale_America-02_1_1.png?v=1739958316" class="img-fluid" alt="..." Width="100%" style="padding-left:10%; padding-right:10% "> -->
+    <!-- <img class="text-center" src="./asset/Copy of TBOF Chale America-02 1.png" class="img-fluid" alt="..." Width="100%"> -->
+</div>
+  
+    <!-- <img class="text-center" src="./asset/Copy of TBOF Chale America-02 1.png" class="img-fluid" alt="..." Width="100%"> -->
+    <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/image_18_1.png?v=1740114045" class="img-fluid" alt="..." Width="100%">
+   <!-- <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/america.jpg?v=1739952618" class="img-fluid" alt="..." Width="100%"  > -->
+</div>
+      
+ <!--  -->
+      
+  <img class="center" src="https://cdn.shopify.com/s/files/1/2598/1404/files/Copy_of_TBOF_Chale_America-02_1_4.png?v=1740113653" class="img-fluid" alt="..." Width="100%" style=" position: relative;padding-left:10%; padding-right:10% ; z-index: 3;  margin-top:-37%">
+<div class="imagewithtext" style="background-color: #EEFDEA; border:1px solid gray; border-radius:10px ;opcaty:36%; margin-top:-42%; padding-left:8px; padding-right:8px"  >
+    <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Vector_1.png?v=1739958188" class="img-fluid" alt="..." Width="100%" style=" position:relative; z-index: 2; padding-top:20px;">
+    <div class="sectext" style=" text-align: justify;" >
+    <h4 style="font-size:17px; font-weight:1000;     font-family: 'Gotham Medium';">It all started 7 years ago,</h4>
+    <p style="color:#273C73 ; font-weight:400;  font-family:'Gotham Book'!important ; text-align: justify; "  >with a call from Siddharth Shukla, an NRI from Michigan who insisted we ship our ghee to him in the US.<br> He was an Indian who knew what proper ghee-making was. Seeing our brand, he reached out. It wasn’t easy we needed 9 certifications, and the process was tedious. For months, he kept insisting. Ghee was an essential part of his childhood, and now, living alone in the US, it was his comfort. We finally gave in, went through the grind for 8-9 months, and shipped it to him.<br><br> He got the package, had the ghee, and recorded an 8-minute video to give feedback. That video led to a flood of messages—people asking if their children, friends, or family could get our products in the US too.</p>
+<h3 style="padding-bottom:84px; font-weight:1000;  font-family: 'Gotham Medium'; padding-top:20px ; color:#273C73; font-size:17px; text-align: justify; ">We thought, "Why not?" <br> And we opened orders for all!</h3>
+      <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Layer_1_12.png?v=1740147995" style="position: absolute; right: 63px; margin-top: -75px; height: 30px;  ">
+      </div>
+</div>
+
+    </div>
+<div class="imbg" style="background-color: #1B320E;">
+<img class="im"src="https://cdn.shopify.com/s/files/1/2598/1404/files/Vector_1_1.png?v=1739879158" class="img-fluid" alt="..." Width="100%">
+<img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Frame_2_e8fd363b-f840-404c-8a7d-036e4da789e3.png?v=1739971016" class="img-fluid" alt="..." Width="100%" style="margin-top:-15px">
+<p style="color: white; padding: 20px 20px; font-size:15px; font-family:'Gotham Book'!important    ">A few years in, in 2023, after our business settled in the US, we wanted to meet up with our community in the states. <span style="font-weight:1000; font-size:16px; font-family: 'Gotham Medium';">With just a single post sharing the idea, we got over 650 responses—that’s how we set off on our first trip with no hotel bookings for Two Brothers Chale America!</span></p>
+
+<!-- sider -->
+ <!-- <swiper-container class="mySwiper" pagination="true" pagination-clickable="true" space-between="30"
+    slides-per-view="3" style="backgroung-color:none !important ; width:100% !important">
+    <swiper-slide ><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/01_1_bb6731e9-b382-4750-a909-744b0a3d7400.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/02_2_fd4e0095-21bf-44a4-80f0-0b263a05291e.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/05_0c1e77df-e886-49af-905f-304de8070dd4.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/04_5aaca24b-2b7d-4f52-9e19-f3fdc07bd17f.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/06_e0cf19a9-903a-452a-9c11-40ff0d46cc1e.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/03_1_e71c7f4b-4c8f-4907-a2d6-493096ad690d.jpg?v=1740049054" alt="Full Width Example"></swiper-slide>
+    
+    <div class="swiper-button-prev" style="color:white"></div>
+   <div class="swiper-button-next" style="color:white"></div>
+  </swiper-container> -->
+
+  <swiper-container class="mySwiper1" pagination="true" navigation="true" space-between="30" slides-per-view="2" style="width:100% !important; height:70%; padding-left:10px;padding-right:10px; --swiper-navigation-color: #fff; --swiper-navigation-size: 28px;">
+<swiper-slide ><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/01_1_bb6731e9-b382-4750-a909-744b0a3d7400.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/02_2_fd4e0095-21bf-44a4-80f0-0b263a05291e.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/05_0c1e77df-e886-49af-905f-304de8070dd4.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/04_5aaca24b-2b7d-4f52-9e19-f3fdc07bd17f.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/06_e0cf19a9-903a-452a-9c11-40ff0d46cc1e.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/03_1_e71c7f4b-4c8f-4907-a2d6-493096ad690d.jpg?v=1740049054" alt="Full Width Example"></swiper-slide>
+    
+    </swiper-container>
+<!-- 
+<p class="append-buttons">
+<button class="prepend-2-slides">Prepend 2 Slides</button>
+<button class="prepend-slide">Prepend Slide</button>
+<button class="append-slide">Append Slide</button>
+<button class="append-2-slides">Append 2 Slides</button>
+</p> -->
+<!-- slider end -->
+
+<p style="color: white; padding: 10px 20px; font-size:14px;  font-family:'Gotham Book'!important     ">Starting from the East Coast, we traveled through Central America to the West Coast. In every city, people hosted us, opened their homes, cooked dinners for 10-15 people for days using our products, and brought their communities together to meet us. They drove us to our next destination and took leaves from work to show us around!</p>
+
+<p style="color: white; padding: 10px 20px; font-size:14px; font-family:'Gotham Book'!important    "> <span style="font-weight: 1000; font-size:17px;   font-family: 'Gotham Medium';">Chai-meets were organized </span> at their homes, and the warmth we received was beyond anything we imagined.
+</p>
+<h4 style="color: white; padding: 10px 20px; text-align:center; font-weight:1000; font-size:17px;  padding-bottom:40px;   font-family: 'Gotham Medium';  ">And that’s how our 40 days were! </h4>
+  <!-- <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Vector_2.png?v=1739965044" alt="" srcset="" style=" position: relative; left:79%; bottom:0; margin-top: -18%;"> -->
+  <!-- <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Vector_3.png?v=1739966209" alt="" srcset="" style=" position: relative; right: 22%; bottom:0; margin-top: -12%;"> -->
+</div>
+
+<div class="text2" style="border: 1px solid black; border-radius: 10px; padding: 10px;  background-color:#f8fef6; margin: 0 15px">
+    
+
+    <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Layer_1_7.png?v=1740114240" alt="" srcset="" style="position: relative;top: 0;left: 0; margin-top: -12px;margin-left:-23px; width:70px;height:50px">
+    <!-- <h2 Style="text-align:center; color:#011160; font-size:26px;padding-top:10px">TBCA 2- 2024</h2> -->
+  <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Frame_3_1.png?v=1739971609" alt="" srcset="" style="margin-top:-10px">
+
+  
+  <!-- reels slider -->
+   <!-- <swiper-container class="mySwiper1" pagination="true" pagination-clickable="true" space-between="30"
+    slides-per-view="3" style="backgroung-color:none !important ; width:100% !important">
+    <swiper-slide ><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/01_1_bb6731e9-b382-4750-a909-744b0a3d7400.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/02_2_fd4e0095-21bf-44a4-80f0-0b263a05291e.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/05_0c1e77df-e886-49af-905f-304de8070dd4.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/04_5aaca24b-2b7d-4f52-9e19-f3fdc07bd17f.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/06_e0cf19a9-903a-452a-9c11-40ff0d46cc1e.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/03_1_e71c7f4b-4c8f-4907-a2d6-493096ad690d.jpg?v=1740049054" alt="Full Width Example"></swiper-slide>
+  
+       <div class="swiper-button-prev" style="color:white"></div>
+   <div class="swiper-button-next" style="color:white"></div>
+  </swiper-container>
+ -->
+<f22-reels
+id="reels-root"
+boxSize="270"
+mobileBoxSize="220"
+header=""
+headerFontSize=""
+headerColor=""
+headerFontFamily=""
+headerFontWeight=""
+headerTopMargin=""
+headerBottomMargin=""
+buttonColor=""
+></f22-reels>
+   <!--
+<script src="https://prod.d1yk4uxnzrpbs1.amplifyapp.com/reels.iife.js" async></script>
+<swiper-container class="mySwiper1" pagination="true" navigation="true" space-between="30" slides-per-view="2" style=" width:100% !important; height:70%; padding-left:10px;padding-right:10px; --swiper-navigation-color: #fff">
+<swiper-slide ><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/01_1_bb6731e9-b382-4750-a909-744b0a3d7400.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/02_2_fd4e0095-21bf-44a4-80f0-0b263a05291e.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/05_0c1e77df-e886-49af-905f-304de8070dd4.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/04_5aaca24b-2b7d-4f52-9e19-f3fdc07bd17f.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/06_e0cf19a9-903a-452a-9c11-40ff0d46cc1e.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/03_1_e71c7f4b-4c8f-4907-a2d6-493096ad690d.jpg?v=1740049054" alt="Full Width Example"></swiper-slide>
+    </swiper-container>
+   -->
+  
+    <p style="font-size:14px; padding-left:10px; padding-right:10px; font-family:'Gotham Book'!important  "> <span style="font-weight: 1000; font-size:17px ;  font-family: 'Gotham Medium'; color:#011160   ">A year later,</span> we came across the opportunity to be a part of the <span style="font-weight: 700; font-size:17px; font-family:'Gotham Book'!important  "> BMM #KaayBe event in San Jose,</span> and that became TBCA 2.0 wherein we spent 15 days in the US meeting our supporters and being a part of a great event!</p>
+
+<p style="font-size:16px;padding-top:50px; padding-bottom:50px ;  padding-left:10px; padding-right:10px, font-family: 'Gotham Medium'; font-weight:1000; color:#011160">And this time we had people coming in to see us driving miles to attend the event, our old friends, alongside a new community that grabbed their favorite products, and bared their hearts out to a farmer!</p>
+
+</div>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSd_b4J_dN6EGAwa4qgTRBCq7zYLaUEUErl3-Q8CvfqCt9DusQ/viewform">
+    <!-- <img src="https://cdn.shopify.com/s/files/1/0662/0073/1832/files/Frame_43_1__page-0001_3.jpg?v=1740806651" class="img-fluid" alt="..." Width="100%"></a> -->
+    <img src="https://cdn.shopify.com/s/files/1/0662/0073/1832/files/Frame_2.png?v=1742189977" class="img-fluid" alt="..." Width="100%"></a>
+    
+  
+   <!-- <div class="body" style="margin-top:50px;padding-top:30px; text-align: left; height:450px; display: flex; justify-content: left; align-items: left; background: url('https://cdn.shopify.com/s/files/1/2598/1404/files/Layer_1_2.png?v=1739881142') no-repeat center center/cover; color: white;">
+    <div class="overlay" style=" padding:20px; border-radius: 10px; padding-top: 50px; ">
+        <h1 style="color: #8C5828;">TBCA 3- 2025</h1>
+        <p style="color: #8C5828; font-size:14px;">After all the good experiences, we’re now gearing up for our</p>
+<h1  style="color: #E7760D; padding-bottom: 20px; font-weight: 800; style="font-size:14px;" >3rd visit this year! <br> From March to April</h1>
+<p style="color: #8C5828;font-size:14px;">We’ll tour the states again, meet our old friends, and find newer ones too!</p>
+<p style="color: #8C5828; font-weight: 600;font-size:14px;"">There’s a lot planned and there’s a lot we’re yet to announce.</p>
+    </div>
+</div>
+         <div class="body" style="padding:10px 0px; text-align: left; display: flex; justify-content: left; align-items: left;; color: white;background-color:#7AA942; margin-top:-5px">
+    <div class="overlay" style=" padding:20px; border-radius: 10px; padding-top: 50px; ">
+   
+<p style="color: #011160; font-size:14px;">But if you’re someone who’d like to meet us on this visit- fill out this form and meet your Two Brothers soon! </p>
+<p style="color: #3B53C6; font-weight: 600; padding-top:20px; font-size:14px;" >TBCA 3.0 Registration form - Google Forms</p>
+    </div>
+</div> -->
+
+
+
+  </div>
+
+
+
+
+
+
+
+
+  
+
+
+<!-- desktop view -->
+<div class="desktop"  >
+  
+<main >
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSd_b4J_dN6EGAwa4qgTRBCq7zYLaUEUErl3-Q8CvfqCt9DusQ/viewform">
+    <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/banner_TBCA_page-0001.jpg?v=1739882939" alt="Full Width Example" class="full-width-image" style="position: relative; z-index: 2; height: auto; border-radius:10px">
+  </a>
+   
+
+  <div class="IMAGE1" style="margin-top: -5%; position: relative; z-index:1;">
+      
+    <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Frame_5.png?v=1740034206" alt="Full Width Example" class="full-width-image">
+      
+      
+</div>
+
+</main>
+<div class="spac" >
+<div class="abovediv" style="position: relative; z-index: 2;     margin-top: -20%;; " > 
+
+  <!--section2  -->
+    <div class="body2" >
+    <div class="centered-div">
+       <h2 style="font-size:2.5em; word-spacing:2px; letter-spacing:2px; font-weight:1000;  text-transform: uppercase; padding: 10px 30px;  font-family: 'Gotham Bold'"> Global reach, local roots!</h2>
+    </div>
+      </div
+  <!--section2 end -->
+  <!--section3  -->
+ 
+
+<div class="container1" style="height:90%">
+  
+       <!-- Image Section -->
+       <div class="image-section1" style="padding: padding: 2% 8%;; ">
+        <!-- <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/america.jpg?v=1739952618" alt=""style="max-width:70%"> -->
+        <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Frame_10.png?v=1740044794" alt=""style="     position: relative; z-index:3; width:80%" >
+        <!-- <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_2_1.png?v=1740463952" alt=""style=" width:100%;    position: relative; z-index:3" > -->
+    </div>
+    <!-- Text Section -->
+    <div class="text-section1" style="padding-right: 3%; padding-left:28px; word-spacing:2px; letter-spacing:1px;  ">
+        <h3 style="font-size: 1.5em; color:#011160 ;padding-top:10%; font-family: 'Gotham Book';; font-weight: 1000; padding:bottom :3%" >It all started 7 years ago,</h3>
+        <p  style="padding-top: 23px; Font-size :1.3em; color:#273C73; font-family:'Gotham Book'!important   ; ">with a call from Siddharth Shukla, an NRI from Michigan who insisted we ship our ghee to him in the US. <br><br>He was an Indian who knew what proper ghee-making was. Seeing our brand, he reached out. It wasn’t easy we needed 9 certifications, and the process was tedious. For months, he kept insisting. Ghee was an essential part of his childhood, and now, living alone in the US, it was his comfort. We finally gave in, went through the grind for 8-9 months, and shipped it to him. </p>
+        <p style="padding-top: 23px; Font-size :1.3em;  color:#273C73; font-family:'Gotham Book'!important   ;  ">He got the package, had the ghee, and recorded an 8-minute video to give feedback. That video led to a flood of messages—people asking if their children, friends, or family could get our products in the US too. <br>
+            </p>
+        <p style="padding-top: 25px; Font-size :1.5em;  color:#273C73 ;font-weight: 1000; font-family: 'Gotham Book';; line-height: inherit; ">We thought, "Why not?" <br>And we opened orders for all!</p>
+    </div>
+    
+</div>
+  <!-- vector image -->
+<img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Frame_6_1.png?v=1740035867" alt="Full Width Example" class="full-width-image" style="width: 72%;  ;  position: sticky;     margin-top: -24%;    margin-left: 76px;    z-index: 1;" >
+
+
+  
+  <!--section3  -->
+    </div>
+
+
+  <!--section 4  -->
+
+  <div class="section4" style="margin-left:40px; margin-right:40px; margin-top:-11%; position: relative; z-index:3">
+    
+ <!-- <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Layer_1_6.png?v=1740052684" alt="Full Width Example"> -->
+ <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Vector_1_7.png?v=1740129373" alt="Full Width Example" class="full-width-image" style="margin-top: 5%;">
+ <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Desktop_-_3_page-0001_2.jpg?v=1740056851" alt="Full Width Example" class="full-width-image" style="margin-top: -5%;">
+    
+  </div>
+  
+  <!--section 4 end  -->
+  <div class="section5" style="background-color: #18300e; margin-left:40px; margin-right:40px; " >
+
+ <div class="text-section1">
+        <!-- <h3 style="font-size: 18px; color:#011160">It all started 7 years ago,</h3> -->
+        <p  style="padding-top: 8px; Font-size :1.3em; color:#EDDEDE; padding-left:14%; padding-right:14%; letter-spacing:1px ; padding-bottom:3%; font-family:'Gotham Book'!important   ; word-spacing: 2px; letter-spacing: 1px;;">A few years in, in 2023, after our business settled in the US, we wanted to meet up with our community in the states.<span style="font-size:1.0em;font-weight: 1000; font-family: 'Gotham Book';" > With just a single post sharing the idea, we got over 650 responses—that’s how we set off on our first trip with no hotel bookings for Two Brothers Chale America!</span> </p>
+        <!-- <p style="padding-top: 15px; Font-size :15px;  color:#273C73">He got the package, had the ghee, and recorded an 8-minute video to give feedback. That video led to a flood of messages—people asking if their children, friends, or family could get our products in the US too. <br> -->
+            <!-- </p> -->
+        <!-- <p style="padding-top: 15px; Font-size :17px;  color:#273C73 ">We thought, "Why not?"And we opened orders for all!</p> -->
+
+
+     <!-- <swiper-container class="mySwiper" pagination="true" pagination-clickable="true" space-between="30"
+    slides-per-view="3" style="backgroung-color:none !important ; width:72% !important">
+    <swiper-slide ><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/01_1_bb6731e9-b382-4750-a909-744b0a3d7400.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/02_2_fd4e0095-21bf-44a4-80f0-0b263a05291e.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/05_0c1e77df-e886-49af-905f-304de8070dd4.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/04_5aaca24b-2b7d-4f52-9e19-f3fdc07bd17f.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/06_e0cf19a9-903a-452a-9c11-40ff0d46cc1e.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/03_1_e71c7f4b-4c8f-4907-a2d6-493096ad690d.jpg?v=1740049054" alt="Full Width Example"></swiper-slide>
+   
+    <div class="swiper-button-prev" style="color:white"></div>
+   <div class="swiper-button-next" style="color:white"></div>
+  </swiper-container> -->
+
+    <swiper-container class="mySwiper1" pagination="true" navigation="true" space-between="30" slides-per-view="3" style="--swiper-navigation-color: #fff; width:72% !important; --swiper-navigation-size: 28px;">
+<swiper-slide ><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/01_1_bb6731e9-b382-4750-a909-744b0a3d7400.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/02_2_fd4e0095-21bf-44a4-80f0-0b263a05291e.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/05_0c1e77df-e886-49af-905f-304de8070dd4.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/04_5aaca24b-2b7d-4f52-9e19-f3fdc07bd17f.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/06_e0cf19a9-903a-452a-9c11-40ff0d46cc1e.jpg?v=1740049054" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/03_1_e71c7f4b-4c8f-4907-a2d6-493096ad690d.jpg?v=1740049054" alt="Full Width Example"></swiper-slide>
+    </swiper-container>
+   
+     <p  style="padding-top: 3%; Font-size :1.3em; color:#EDDEDE; padding-left:14%; padding-right:14%; letter-spacing:1px; font-family:'Gotham Book'!important; word-spacing: 2px; letter-spacing: 1px;   ;">Starting from the East Coast, we traveled through Central America to the West Coast. In every city, people hosted us, opened their homes, cooked dinners for 10-15 people for days using our products, and brought their communities together to meet us. They drove us to our next destination and took leaves from work to show us around!</p>
+     <p  style="padding-top: 15px; Font-size :1.3em; color:#EDDEDE; padding-left:14%; padding-right:14%; letter-spacing:1px ; font-family:'Gotham Book'!important ; "> <span style="font-size:1.1em; font-weight:1000; font-family: 'Gotham Book';" >Chai-meets were organized </span> at their homes, and the warmth we received was beyond anything we imagined.</p>
+     <p  style="padding-top: 4%; Font-size :1.5em; color:#EDDEDE; padding-left:14%; padding-right:14%; letter-spacing:1px ; padding-bottom:6%; text-align:center; font-family: 'Gotham Book'; font-weight: 1000; "> And that’s how our 40 days were! </p>
+    </div>
+
+    
+  </div>
+
+  <!--section 5  -->
+
+
+  <!--section 6  -->
+
+  <div class="sec6" style="margin-left:40px; margin-right:40px ; background-color:#f8fef6; border: 2px solid;    border-radius: 10px;">
+
+   <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Desktop_-_3_page-0001_10.jpg?v=1740057160" alt="Full Width Example" class="full-width-image " style=" padding-bottom:1%">
+
+
+     <!-- <swiper-container class=" swiper mySwiper" pagination="true" pagination-clickable="true" space-between="30"
+    slides-per-view="3" style="backgroung-color:none !important ; width:72% !important">
+    <swiper-slide  ><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_4.png?v=1740038636" alt="Full Width Example"></swiper-slide>
+    <swiper-slide ><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_4.png?v=1740038636" alt="Full Width Example" "></swiper-slide>
+    <swiper-slide ><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_4.png?v=1740038636" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide ><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_4.png?v=1740038636" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_4.png?v=1740038636" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_4.png?v=1740038636" alt="Full Width Example"></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_4.png?v=1740038636" alt="Full Width Example" ></swiper-slide>
+    <div class="swiper-button-prev" style="color:white"></div>
+   <div class="swiper-button-next" style="color:white"></div>
+  </swiper-container>
+ -->
+<!-- <f22-reels
+id="reels-root"
+boxSize="270"
+mobileBoxSize="220"
+header=""
+headerFontSize=""
+headerColor=""
+headerFontFamily=""
+headerFontWeight=""
+headerTopMargin=""
+headerBottomMargin=""
+buttonColor=""
+></f22-reels> -->
+
+
+
+<!--new custom slider  -->
+     <!-- <main style="display: flex; overflow-x: auto; gap: 20px; padding: 20px;">
+  <div style="flex: 1; max-width: 32%; height: 550px;">
+    
+ <video controls>
+  <source src="https://cdn.shopify.com/videos/c/o/v/40df518b557c41b5aa7e474efd891e31.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+  </div>
+  <div style="flex: 1; max-width: 32%; height: 550px;">
+    <video src="https://cdn.shopify.com/videos/c/o/v/40df518b557c41b5aa7e474efd891e31.mp4" style="width: 100%; height: 100%; background-color: black;" controls autoplay></video>
+  </div>
+  <div style="flex: 1; max-width: 32%; height: 550px;">
+    <video src="https://cdn.shopify.com/videos/c/o/v/40df518b557c41b5aa7e474efd891e31.mp4" style="width: 100%; height: 100%; background-color: black;" controls autoplay></video>
+  </div>
+  <div style="flex: 1; max-width: 32%; height: 550px;">
+    <video src="https://cdn.shopify.com/videos/c/o/v/40df518b557c41b5aa7e474efd891e31.mp4" style="width: 100%; height: 100%; background-color: black;" controls></video>
+  </div>
+</main> -->
+
+<!--new custom slider end  -->
+
+    
+
+          <swiper-container class="mySwiper2" pagination="true" navigation="true" space-between="30" slides-per-view="3" style="--swiper-navigation-color: #fff; width:72% !important; height:auto; --swiper-navigation-size: 28px;">
+            
+  <swiper-slide  style="height:500px ;"  > <video controls="controls" autoplay  muted loop   > <source controls="controls" src="https://cdn.shopify.com/videos/c/o/v/40df518b557c41b5aa7e474efd891e31.mp4" type="video/mp4" style="border-raidus:20px "> </video></swiper-slide>
+ <swiper-slide  style="height:500px"  > <video controls autoplay  muted loop ><source src="https://cdn.shopify.com/videos/c/o/v/5d6aa4bd183140d7a2a46ca0d72e07ed.mp4" type="video/mp4" style="border-raidus:20px "></video></swiper-slide>
+ <swiper-slide  style="height:500px"  > <video controls autoplay  muted loop   ><source src="https://cdn.shopify.com/videos/c/o/v/05ce96cc17f04ffcbbe9252f023c9993.mp4" type="video/mp4" style="border-raidus:20px "> </video></swiper-slide>
+ <swiper-slide  style="height:500px" > <video controls  muted autoplay  loop ><source src="https://cdn.shopify.com/videos/c/o/v/46f0beec92f441978ae0fc737ade5bad.mp4" type="video/mp4" style="border-raidus:20px "> </video></swiper-slide>
+  <!-- <swiper-slide  style="height:500px ;"  > <video controls    > <source  src="https://cdn.shopify.com/videos/c/o/v/40df518b557c41b5aa7e474efd891e31.mp4" type="video/mp4" style="border-raidus:20px "> </video></swiper-slide>
+ <swiper-slide  style="height:500px"  > <video controls  ><source src="https://cdn.shopify.com/videos/c/o/v/5d6aa4bd183140d7a2a46ca0d72e07ed.mp4" type="video/mp4" style="border-raidus:20px "></video></swiper-slide>
+ <swiper-slide  style="height:500px"  > <video controls   ><source src="https://cdn.shopify.com/videos/c/o/v/05ce96cc17f04ffcbbe9252f023c9993.mp4" type="video/mp4" style="border-raidus:20px "> </video></swiper-slide>
+ <swiper-slide  style="height:500px" > <video controls  ><source src="https://cdn.shopify.com/videos/c/o/v/46f0beec92f441978ae0fc737ade5bad.mp4" type="video/mp4" style="border-raidus:20px "> </video></swiper-slide> -->
+
+
+            
+    <!-- <swiper-slide ><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_4.png?v=1740038636" alt="Full Width Example" "></swiper-slide>
+    <swiper-slide ><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_4.png?v=1740038636" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide ><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_4.png?v=1740038636" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_4.png?v=1740038636" alt="Full Width Example" ></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_4.png?v=1740038636" alt="Full Width Example"></swiper-slide>
+    <swiper-slide><img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_4.png?v=1740038636" alt="Full Width Example" ></swiper-slide> -->
+    </swiper-container>
+
+ <!-- <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const swiper = document.querySelector('.mySwiper2');
+    const videos = swiper.querySelectorAll('video');
+
+    swiper.addEventListener('slidechange', function () {
+      videos.forEach(video => video.pause());
+      const activeSlide = swiper.querySelector('swiper-slide-active');
+      const activeVideo = activeSlide?.querySelector('video');
+      if (activeVideo) activeVideo.play();
+    });
+
+    // Auto-play the first active video on load
+    const firstVideo = swiper.querySelector('swiper-slide-active video');
+    if (firstVideo) firstVideo.play();
+  });
+</script> -->
+
+
+    
+        <p  style="padding-top:0%; Font-size :1.3em; color:#011160; padding-left:14%; padding-right:14%; letter-spacing:1px ; font-family:'Gotham Book'!important   ;word-spacing: 2px; letter-spacing: 1px;">   <span style="font-size:1em; font-weight: 1000;font-family: 'Gotham Book';" >A year later,</span> we came across the opportunity to be a part of the <span style="font-size:1.1em; font-weight:1000 ;font-family: 'Gotham Book';">BMM #KaayBe event in San Jose,</span> and that became TBCA 2.0 wherein we spent 15 days in the US meeting our supporters and being a part of a great event!</p>
+    <p  style="padding-top: 2%; Font-size :1.5em; color:#011160; padding-left:14%; padding-right:14%; letter-spacing:1px ; padding-bottom:6%; font-family: 'Gotham Book'; font-weight: 1000; word-spacing: 2px;   letter-spacing: 1px;"> And this time we had people coming in to see us driving miles to attend the event, our old friends, alongside a new community that grabbed their favorite products, and bared their hearts out to a farmer!</p>
+    
+    
+  </div>
+  <!--section 6 end   -->
+<!--section 7  -->
+
+  <div class="sec7" style="margin-left:40px; margin-right:40px ; ">
+ 
+    <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Layer_1_5.png?v=1740052042" alt="Full Width Example" style="float: inline-end; position:relative; z-index:2;margin-top:-62px"> </a>
+     <!-- <a href="https://docs.google.com/forms/d/e/1FAIpQLSd_b4J_dN6EGAwa4qgTRBCq7zYLaUEUErl3-Q8CvfqCt9DusQ/viewform"><img src="https://cdn.shopify.com/s/files/1/0662/0073/1832/files/Desktop_-_5_page-0001_1.jpg?v=1740806117" alt="Full Width Example" style="width:100%; margin-top: -45px;"> </a> -->
+     <a href="https://docs.google.com/forms/d/e/1FAIpQLSd_b4J_dN6EGAwa4qgTRBCq7zYLaUEUErl3-Q8CvfqCt9DusQ/viewform"><img src="https://cdn.shopify.com/s/files/1/0662/0073/1832/files/Frame_2.png?v=1742189977" alt="Full Width Example" style="width:100%; margin-top: -45px;"> </a>
+  </div>
+  <!--section 7 end   -->
+
+</div>
+</div>
+
+<!--desktop view end   -->
+
+  
+ <script src="https://prod.d1yk4uxnzrpbs1.amplifyapp.com/reels.iife.js" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-element-bundle.min.js"></script>
+
+    
+     <script>
+    var swiper = new Swiper(".mySwiper", {
+      pagination: {
+        el: ".swiper-pagination",
+        type: "progressbar",
+      },
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+    });
+    </script>
+
+
+   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XND8NVRKVS"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XND8NVRKVS"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() {
+dataLayer.push(arguments);
+}
+gtag('js', new Date());
+
+gtag('config', 'G-XND8NVRKVS');
+</script>
+  
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() {
+dataLayer.push(arguments);
+}
+gtag('js', new Date());
+
+gtag('config', 'G-XND8NVRKVS');
+</script>
+<script src="https://unpkg.com/swiper@9.4.1/swiper-bundle.min.js" async></script>
+<script src="https://unpkg.com/swiper@9.4.1/swiper-bundle.min.js" async></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+if (window.Swiper) {
+window.Swiper.use([
+Swiper.Navigation,
+Swiper.EffectCoverflow,
+Swiper.Mousewheel,
+Swiper.FreeMode,
+Swiper.EffectFade,
+Swiper.Pagination,
+]);
+}
+});
+</script>
+</body>
+</html>

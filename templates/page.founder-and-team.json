@@ -1,0 +1,291 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "teams_hero_WFkz8r": {
+      "type": "teams-hero",
+      "name": "Teams hero",
+      "settings": {
+        "img": "shopify://shop_images/Group_111_1.webp",
+        "l": "#ourteam",
+        "timg": "shopify://shop_images/image_116.webp",
+        "tl": "#founders",
+        "bimg": "shopify://shop_images/Group_111.webp",
+        "bl": "#candc"
+      }
+    },
+    "our_story_XbCVpY": {
+      "type": "our-story",
+      "custom_css": [
+        "@media screen and (min-width: 1025px) {.os-i {position: relative; margin-top: -317px !important; } .way-f > svg {margin-top: 0px !important; }}",
+        "@media (max-width: 999px) {.way-f > svg {margin-top: 0px !important; }}"
+      ],
+      "name": "Our story",
+      "settings": {
+        "img": "shopify://shop_images/KUL2225_1.webp",
+        "t1": "<span class=\"osts1\">We often get asked</span>\n\n<span class=\"osts2\">Why we chose to leave behind well paying jobs, city comforts, and a stable life to return to our village in Bhodani ?</span>\n\n<span class=\"osts3\">The answer is simple, because home has a way of calling you back.</span>",
+        "t2": "<span class=\"osws1\">Growing up, our earliest memories are of the soil - its smell after the first monsoon rain, the sight of trees swaying under the sun, the sound of our elders telling stories about how food was grown in harmony with nature. Somewhere along the way, as we got caught in the rush of modern life, we realised that the food on our plates no longer tasted the way it used to. The health of our soil, our food, and our communities was changing - and not for the better.</span>\n\n<span class=\"osws2\">In 2014, we decided to take a leap of faith. We came back to our family farm with one goal in mind: to grow food the way it was meant to be grown - without chemicals, without shortcuts, and with deep respect for nature’s rhythms. It wasn’t easy.</span>\n\n<span class=\"osws1\">There were months when we failed more than we succeeded. There were days we questioned if we had made the right decision. But every time we saw a field come alive with earthworms, or tasted a papaya that reminded us of our childhood, we knew we were on the right path.</span>\n\n\n<span class=\"osws3\">Two Brothers India Farms was born from this belief - that food is more than just what we eat; it is a bridge between the earth and the body, between farmers and families. </span>",
+        "mt2": "<span class=\"osws1\">Growing up, our earliest memories are of the soil - its smell after the first monsoon rain, the sight of trees swaying under the sun, the sound of our elders telling stories about how food was grown in harmony with nature.</span>\n\n<span class=\"osws1\">Somewhere along the way, as we got caught in the rush of modern life, we realised that the food on our plates no longer tasted the way it used to.  The health of our soil, our food, and our communities was changing - and not for the better.</span>\n\n<span class=\"osws3\">In 2014, we decided to take a leap of faith. We came back to our family farm with one goal in mind: to grow food the way it was meant to be grown without chemicals, without shortcuts, and with deep respect for nature’s rhythms. It wasn’t easy. </span>",
+        "t3": "<span class=\"osws1\">Over the years, our work has grown beyond just our own fields. We now work with a community of farmers across India who share our vision of regenerative agriculture. Together, we are building an ecosystem where farmers are empowered, soil is nourished, and food is as honest as it is delicious.<br>Every jar of ghee, every packet of flour, every seed we sow carries a story. A story of soil that’s been cared for, of hands that have worked with love, and of a journey that values patience over speed. We believe you should know where your food comes from, how it is grown, and the people behind it. That’s why we’ve built our work on transparency - you can trace our products back to its source, and know it was made the way it should be.</span>\n\n<span class=\"osws2\">This journey is about more than farming. It’s about trust. It’s about preserving traditions while embracing innovation. And most importantly, it’s about reconnecting people to the source of their food.</span>\n\n<span class=\"osws1\">From our little village in Maharashtra to your kitchen, thank you for being part of this story. Every time you choose food that is grown with care, you’re not just nourishing yourself - you’re helping rebuild a food system that works for everyone.</span>",
+        "mt3": "<span class=\"osws1\">There were months when we failed more than we succeeded. There were days we questioned if we had made the right decision. But every time we saw a field come alive with earthworms, or tasted a papaya that reminded us of our childhood, we knew we were on the right path.</span>\n\n<span class=\"osws3\">Two Brothers Organic Farms was born from this belief - that food is more than just what we eat; it is a bridge between the earth and the body, between farmers and families. </span>\n\n<span class=\"osws1\">Over the years, our work has grown beyond just our own fields. We now work with a community of farmers across India who share our vision of regenerative agriculture. Together, we are building an ecosystem where farmers are empowered, soil is nourished, and food is as honest as it is delicious.</span>\n\n<span class=\"osws1\">Every jar of ghee, every packet of flour, every seed we sow carries a story. A story of soil that’s been cared for, of hands that have worked with love, and of a journey that values patience over speed. We believe you should know where your food comes from, how it is grown, and the people behind it. That’s why we’ve built our work on transparency - you can trace our products back to its source, and know it was made the way it should be.</span>\n\n<span class=\"osws2\">This journey is about more than farming. It’s about trust. It’s about preserving traditions while embracing innovation. And most importantly, it’s about reconnecting people to the source of their food.</span>\n<span class=\"osws1\">From our little village in Maharashtra to your kitchen, thank you for being part of this story. Every time you choose food that is grown with care, you’re not just nourishing yourself - you’re helping rebuild a food system that works for everyone.</span>"
+      }
+    },
+    "way_forward_BVWKy4": {
+      "type": "way-forward",
+      "custom_css": [
+        "@media screen and (min-width: 1025px) {.os-i {position: relative; margin-top: -317px !important; }}",
+        ".way-f h2 {margin-bottom: 5px !important;}"
+      ],
+      "name": "Way forward",
+      "settings": {
+        "t1": "Way Forward",
+        "t2": "Soil Regeneration",
+        "t3": "Expanding regenerative practices",
+        "t4": "Farmer Network",
+        "t5": "From 5,000 to 20,000 farmers",
+        "t6": "Transparency",
+        "t7": "Complete farm-to-fork transparency",
+        "t8": "We’re building a fully traceable, sustainable food system - expanding to more farms, supporting 20,000 more farmers (currently at 5K), and restoring soil health through regenerative practices. With transparency as the foundation, the journey ahead is about growth that nourishes people, protects the planet, and preserves farming traditions for generations.",
+        "t9": "Join Our Movement",
+        "t10": "Shop Our Products",
+        "t11": "Work With Us",
+        "t12": "Visit Our Farm",
+        "u1": "",
+        "u2": "",
+        "u3": ""
+      }
+    },
+    "our_team_p7tVgG": {
+      "type": "our-team",
+      "blocks": {
+        "member_RxUEWa": {
+          "type": "member",
+          "disabled": true,
+          "settings": {
+            "t1": "Anupam Kapoor",
+            "t2": "Chief Operating Officer",
+            "u": "#"
+          }
+        },
+        "member_ci9EwW": {
+          "type": "member",
+          "disabled": true,
+          "settings": {
+            "t1": "Arijit Gorai",
+            "t2": "Chief Growth Officer",
+            "u": "#"
+          }
+        },
+        "member_gJj7fj": {
+          "type": "member",
+          "disabled": true,
+          "settings": {
+            "t1": "Yash Maheshwari",
+            "t2": "VP Marketing",
+            "u": "#"
+          }
+        },
+        "member_3mhLnr": {
+          "type": "member",
+          "disabled": true,
+          "settings": {
+            "t1": "Sohil Wazir",
+            "t2": "VP Ecom & Retail",
+            "u": "#"
+          }
+        },
+        "member_PhmCmx": {
+          "type": "member",
+          "disabled": true,
+          "settings": {
+            "t1": "Dhirendra Nimbalkar",
+            "t2": "VP International Business",
+            "u": "#"
+          }
+        },
+        "member_RRnw7q": {
+          "type": "member",
+          "disabled": true,
+          "settings": {
+            "t1": "Meetu Ray",
+            "t2": "VP Finance",
+            "u": "#"
+          }
+        },
+        "member_iUCznB": {
+          "type": "member",
+          "disabled": true,
+          "settings": {
+            "t1": "Ashwin Shetty",
+            "t2": "Head of Digital Marketing",
+            "u": "#"
+          }
+        },
+        "member_NnqPUe": {
+          "type": "member",
+          "disabled": true,
+          "settings": {
+            "t1": "Abhishek Singh",
+            "t2": "Deputy GM Factory Operations",
+            "u": "#"
+          }
+        }
+      },
+      "block_order": [
+        "member_RxUEWa",
+        "member_ci9EwW",
+        "member_gJj7fj",
+        "member_3mhLnr",
+        "member_PhmCmx",
+        "member_RRnw7q",
+        "member_iUCznB",
+        "member_NnqPUe"
+      ],
+      "custom_css": [
+        ".our-team h2 {margin-bottom: 5px !important;}",
+        ".ot-i > p {margin-top: 0px !important;}"
+      ],
+      "name": "out team",
+      "settings": {
+        "t1": "OUR  TEAM",
+        "t2": "Meet the visionaries",
+        "img1": "shopify://shop_images/satyajit_sir-modified.avif",
+        "t3": "Satyajit Hange",
+        "t4": "Co-Founder Farmer",
+        "t5": "Farmer's son Satyajit is a graduate in Economics and has done his MBA from Pune. He has worked in the banking sector for a decade in companies like Kotak Life Insurance, Citicorp Finance and DBS. Satyajit oversees the farm operations with Ajinkya and also the Co-founding farmer at Two Brothers India Farm",
+        "u1": "https://www.linkedin.com/in/satyajit-hange-930b186/",
+        "img2": "shopify://shop_images/Ajinkya_sir-modified.webp",
+        "t6": "Ajinkya Hange",
+        "t7": "Co-Founder Farmer",
+        "t8": "Farmer's son Ajinkya is a graduate in computer science and has done his MBA from Indira College Pune. He has worked in the banking sector for almost 4 years with companies like HDFC and HSBC. Ajinkya oversees the farm's daily operations and is the Co-founding farmer at Two Brothers India Farm",
+        "u2": "https://www.linkedin.com/in/ajinkyahange/"
+      }
+    },
+    "our_culture_Hz3yVh": {
+      "type": "our-culture",
+      "blocks": {
+        "block_zUirKP": {
+          "type": "block",
+          "settings": {
+            "t1": "Our offices",
+            "img1": "shopify://shop_images/pune_HQ.webp",
+            "t2": "<span>Pune HQ</span> – The central hub for administration and finance, and home to the founders.",
+            "img2": "shopify://shop_images/mumbai_office.webp",
+            "t3": "<span>Mumbai Office</span> – 150 km away driving marketing, technology, and sales operations.",
+            "img3": "shopify://shop_images/indapur.webp",
+            "t4": "<span>Indapur Unit</span> – Dedicated production facility where farm produce is processed and packed.",
+            "img4": "shopify://shop_images/Manjiri.webp",
+            "t5": "<span>Manjri Facility</span> – Logistics and operations center ensuring smooth distribution across markets."
+          }
+        },
+        "block_JnhENf": {
+          "type": "block",
+          "settings": {
+            "t1": "Team outings",
+            "img1": "shopify://shop_images/sinhagad_trek.webp",
+            "t2": "<span>Sinhagad Trek, 2025</span> – An early morning adventure for the Pune team to bond and recharge.",
+            "img2": "shopify://shop_images/offsight.webp",
+            "t3": "<span>Offsite</span> - June 2024, Alibaug – All our teams came together in Alibaug for a warm, laughter-filled offsite that strengthened bonds and sparked new ideas.",
+            "t4": "<span>Women’s Day 2025</span> – Celebrated with a fun-filled day at a water park for the entire team.",
+            "t5": ""
+          }
+        },
+        "block_ULGhkP": {
+          "type": "block",
+          "settings": {
+            "t1": "Activities",
+            "img1": "shopify://shop_images/celebration.webp",
+            "t2": "<span>Celebrations</span> - Celebrations and events have brought us together as a community, to share joy and strengthen bonds",
+            "img2": "shopify://shop_images/farm_inducttion.webp",
+            "t3": "<span>Farm inductions</span> - The founders conduct detailed farm inductions every 2 months to familiarize the new hires with regenerative farming practices and the ethos of the brand",
+            "t4": "<span>Office and Warehouse openings</span>- Launching new offices and warehouse facilities with opening ceremonies to mark growth milestones and operational expansion",
+            "t5": "<span> Blood donation</span> - We’ve organized impactful blood donation drives to contribute to saving lives and supporting healthcare needs in the community"
+          }
+        }
+      },
+      "block_order": [
+        "block_zUirKP",
+        "block_JnhENf",
+        "block_ULGhkP"
+      ],
+      "name": "Our culture",
+      "settings": {
+        "t1": "Our Culture"
+      }
+    },
+    "careers_ihDWX4": {
+      "type": "careers",
+      "blocks": {
+        "job_hBngWk": {
+          "type": "job",
+          "settings": {
+            "t1": "Chief of Staff",
+            "t2": "Mumbai",
+            "u": "shopify://pages/chief-of-staff"
+          }
+        },
+        "job_xDhyNB": {
+          "type": "job",
+          "settings": {
+            "t1": "COO Office - Operations",
+            "t2": "Pune",
+            "u": "shopify://pages/coo-office"
+          }
+        },
+        "job_KzQUXL": {
+          "type": "job",
+          "settings": {
+            "t1": "Customer Relationship Associate",
+            "t2": "Hadapsar, Pune",
+            "u": "shopify://pages/customer-relationship-associate"
+          }
+        },
+        "job_8eLKNb": {
+          "type": "job",
+          "settings": {
+            "t1": "CSR Executive",
+            "t2": "Pune",
+            "u": "shopify://pages/csr-executive"
+          }
+        }
+      },
+      "block_order": [
+        "job_hBngWk",
+        "job_xDhyNB",
+        "job_KzQUXL",
+        "job_8eLKNb"
+      ],
+      "disabled": true,
+      "name": "Career",
+      "settings": {
+        "t1": "Career",
+        "t2": "Explore current job openings and find your place in our growing team.",
+        "bt": "To Apply, send in your applications and CV to <a href='mailto:hr@twobrothersindia.com'>hr@twobrothersindia.com</a> and cc <a href='mailto:vidisha@twobrothersindia.com'>vidisha@twobrothersindia.com</a>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "teams_hero_WFkz8r",
+    "our_story_XbCVpY",
+    "way_forward_BVWKy4",
+    "our_team_p7tVgG",
+    "our_culture_Hz3yVh",
+    "careers_ihDWX4"
+  ]
+}

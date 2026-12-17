@@ -1,0 +1,34 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "context": {
+    "market": "us"
+  },
+  "parent": "collection.ghee-template.json",
+  "sections": {
+    "slideshow_dMBwQ7": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {
+        "image_cjCw7i": {
+          "settings": {
+            "image": "shopify://shop_images/banner_1920x654_f69a7f17-b9f2-41af-a37f-f7606409b43d.jpg",
+            "mobile_image": "shopify://shop_images/banner_1360x680_644b0cd3-a099-4b4a-b118-c1763ae895b6.jpg"
+          }
+        }
+      }
+    },
+    "custom_collection_tile_7FgGm9": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    }
+  }
+}

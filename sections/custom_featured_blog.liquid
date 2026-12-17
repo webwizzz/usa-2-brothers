@@ -1,0 +1,267 @@
+{%- if section.settings.background_type == 'boxed' -%}
+  {%- assign is_boxed = true -%}
+{%- else -%}
+  {%- assign is_boxed = false -%}
+{%- endif -%}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    {%- if section.settings.text_color == 'rgba(0,0,0,0)' -%}
+      {%- assign heading_color = settings.heading_color -%}
+      {%- assign text_color = settings.text_color -%}
+    {%- else -%}
+      {%- assign heading_color = section.settings.text_color -%}
+      {%- assign text_color = section.settings.text_color -%}
+    {%- endif -%}
+
+    {%- if section.settings.button_background == 'rgba(0,0,0,0)' -%}
+      {%- assign button_background = settings.primary_button_background -%}
+    {%- else -%}
+      {%- assign button_background = section.settings.button_background -%}
+    {%- endif -%}
+
+    {%- if section.settings.button_text_color == 'rgba(0,0,0,0)' -%}
+      {%- assign button_text_color = settings.primary_button_text_color -%}
+    {%- else -%}
+      {%- assign button_text_color = section.settings.button_text_color -%}
+    {%- endif -%}
+
+    --heading-color: {{ heading_color.red }}, {{ heading_color.green }}, {{ heading_color.blue }};
+    --text-color: {{ text_color.red }}, {{ text_color.green }}, {{ text_color.blue }};
+    --primary-button-background: {{ button_background.red }}, {{ button_background.green }}, {{ button_background.blue }};
+    --primary-button-text-color: {{ button_text_color.red }}, {{ button_text_color.green }}, {{ button_text_color.blue }};
+
+    --section-accent-background: {{ section.settings.accent_background.red }} {{ section.settings.accent_background.green }} {{ section.settings.accent_background.blue }} / {{ section.settings.accent_background.alpha }};
+    --section-autoplay-duration: {{ section.settings.cycle_speed }}s;
+    --section-animation-play-state: paused;
+  }
+
+  {%- if section.settings.background_overlap != 'both' -%}
+    /* We have to remove some extra spacing adding in non-overlap mode */
+    @media screen and (max-width: 999px) {
+      {%- if section.settings.background_overlap == 'image' -%}
+        {%- unless is_boxed -%}
+          #shopify-section-{{ section.id }} .section {
+            margin-top: 0;
+          }
+
+          #shopify-section-{{ section.id }} .image-with-text {
+            margin-bottom: calc(-1 * var(--vertical-breather)) !important;
+          }
+        {%- else -%}
+          #shopify-section-{{ section.id }} .image-with-text {
+            margin-bottom: calc(-1 * var(--container-gutter)) !important;
+          }
+        {%- endunless -%}
+      {%- elsif section.settings.background_overlap == 'text' -%}
+        {%- unless is_boxed -%}
+          #shopify-section-{{ section.id }} .section {
+            margin-bottom: 0;
+          }
+
+          #shopify-section-{{ section.id }} .image-with-text {
+            margin-top: calc(-1 * var(--vertical-breather)) !important;
+          }
+        {%- else -%}
+          #shopify-section-{{ section.id }} .image-with-text {
+            margin-top: calc(-1 * var(--container-gutter)) !important;
+          }
+        {%- endunless -%}
+      {%- endif -%}
+    }
+  {%- endif -%}
+
+.margin--{{ section.id }} {
+  margin-top:{{ section.settings.margin_top }}px;
+}
+
+@media only screen and (max-width: 1000px) {
+  .margin--{{ section.id }} {
+    margin-top:{{ section.settings.mobile_margin_top }}px;
+  }
+}
+</style>
+
+{%- assign blog = blogs[section.settings.blog] -%}
+
+<section class="margin--{{ section.id }}">
+  {%- if section.settings.title != blank -%}
+  <header class="container text-container">
+    <h3 class="featured_blog_heading {% if settings.custom_font == true %}custom_gotham_natural{% else %}heading h2{% endif %}">
+      {{ section.settings.title }}
+    </h3>
+  </header>
+{%- endif -%}
+
+  <div>
+    {%- assign first_block = section.blocks.first -%}
+    <image-with-text reveal-on-scroll class="image-with-text">
+      <div>
+        <div class="custom image-with-text__wrapper">
+          {%- assign first_image_aspect_ratio = first_block.settings.image.aspect_ratio | default: 1 -%}
+          {%- assign image_count = 0 -%}
+
+
+          {%- unless blog.empty? or blog.articles.size == 0 -%}
+          {%- for article in blog.articles limit: 1 -%}
+          {%- liquid
+                assign featured_image_src = ''
+        
+                if article.image
+                  assign featured_image_src = article | img_url: '1024x1024'
+                endif
+              -%}
+
+            
+          <div class="image-with-text__image-wrapper">
+            <div class="article__image-wrap">
+              {%- unless article.image == blank -%}
+                <div class="article__image image-wrap">
+                  <img src="{{ article.image | img_url: 'master' }}">
+                  <noscript>
+                    <div class="article__image--image animate-me lazyloaded"
+                      style="background-image: url({{ article.image | img_url: '500x' }})">
+                    </div>
+                  </noscript>
+                </div>
+              {%- endunless -%}
+            </div>
+          </div>
+
+          <div class="image-with-text__content-wrapper">
+            <div class="text--left">
+               <div class="article__date {% if settings.custom_font == true %}custom_gotham_medium_small{% endif %}">
+                  {%- assign first_item = true -%}
+                  {%- if section.settings.blog_show_date -%}
+                    {%- unless first_item -%} &middot; {%- endunless -%}
+                    {%- assign first_item = false -%}
+                    {{ article.published_at | date: "%b %d, %y"  }}
+                  {%- endif -%}
+              </div>
+            
+              <h2 class="{% if settings.custom_font == true %}custom_gotham_medium_para{% else %}h3 article__h3{% endif %}">
+                <a href="{{ article.url }}">{{ article.title }}</a>
+              </h2>
+    
+              {%- if section.settings.blog_show_author -%}
+                <div class="article__author {% if settings.custom_font == true %}custom_gotham_medium_small{% endif %}">by {{ article.author }}</div>
+              {%- endif -%}
+            
+              <div class="rte rte--block blog_excerpt {% if settings.custom_font == true %}custom_gotham_regular_small{% endif %}">
+                {%- if article.excerpt.size > 0 -%}
+                  {{ article.excerpt }}
+                {%- else -%}
+                  {{ article.content | strip_html | truncatewords: 32 }}
+                {%- endif -%}
+              </div>
+
+              <div class="button-wrapper">
+                <a href="{{ article.url }}" class="button button--primary">
+                   Read More
+                </a>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+        {%- endunless -%}
+        </div>
+      </div>
+    </image-with-text>
+  </div>
+  {%- if section.settings.view_all -%}
+    <div class="featured_view_all">
+      {%- if section.settings.view_img != blank -%}
+        <img class="blog_view_all" loading="lazy" sizes="(max-width: 740px) calc(100vw - 48px), (max-width: 999px) calc(50vw - 60px), 480px" {% render 'image-attributes', image: section.settings.view_img, sizes: '200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400', crop: 'center' %}>
+      {%- endif -%}
+      <a href="{{ blog.url }}"  class="featured_link">View All</a>
+      <div class="bottom_strip_blog"></div>
+    </div>
+  {%- endif -%}
+</section>
+
+
+{% schema %}
+  {
+    "name": "Custom Featured Blog",
+    "class": "index-section featured-blog",
+    "settings": [
+      {
+        "type": "color",
+        "id": "button_background",
+        "label": "Button background",
+        "default": "rgba(0,0,0,0)"
+      },
+      {
+        "type": "color",
+        "id": "button_text_color",
+        "label": "Button text",
+        "default": "rgba(0,0,0,0)"
+      },
+      {
+        "type": "checkbox",
+        "id": "divider",
+        "label": "Show section divider",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "margin_top",
+        "min": -200,
+        "max": 0,
+        "step": 10,
+        "unit": "px",
+        "label": "Desktop Top Margin",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "mobile_margin_top",
+        "min": -200,
+        "max": 100,
+        "step": 10,
+        "unit": "px",
+        "label": "Mobile Top Margin",
+        "default": 0
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading",
+        "default": "Blog posts"
+      },
+      {
+        "id": "blog",
+        "type": "blog",
+        "label": "Blog"
+      },
+      {
+        "type": "checkbox",
+        "id": "blog_show_date",
+        "label": "Show date",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "blog_show_author",
+        "label": "Show author"
+      },
+      {
+        "type": "checkbox",
+        "id": "view_all",
+        "label": "Show 'View all' button",
+        "default": true
+      },
+      {
+        "type": "image_picker",
+        "id": "view_img",
+        "label": "View All Img"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Custom Featured Blog",
+        "category": "Blog"
+      }
+    ]
+  }
+{% endschema %}

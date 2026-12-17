@@ -1,0 +1,9 @@
+{% if product.metafields["custom"]["video_link"] != blank %}
+  <div class="custom-field custom-field__video-link custom-field__type--single-line-text-field">
+    <h3 class="custom-field--title">Video Link</h3>
+    <div class="custom-field--value">
+      {{ product.metafields["custom"]["video_link"] }}
+
+    </div>
+  </div>
+{% endif %}

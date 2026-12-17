@@ -1,0 +1,62 @@
+{% style %}
+.eventsbgsec{
+    position:relative;
+}
+  .events-bg{
+    z-index:1;
+    position: absolute;
+    top: 200px;
+  }
+  .events-bg svg{
+    max-width:100%;
+    height:auto;
+  }
+  @media(max-width:999px){
+    .events-bg svg {
+    max-width: 100vw;
+    height: auto;
+    width: 100vw;
+}
+.events-bg {
+    top: -60px;
+}
+svg.events-bg-svg2.hidedesk {
+  margin-top: -143px;
+  height: 200px;
+}
+.eventcont p {
+    font-size: 16px;
+    line-height: 1.2;
+}.eventcont .evet-t2{
+  font-size: 18px;
+}
+  }
+{% endstyle %}
+
+<div class="events-bg">
+  
+<svg class="hidemob" width="1920" height="2497" viewBox="0 0 1920 2497" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path opacity="0.26" d="M1914 1121.31L-117 1131V-3.10774e-05C700.328 210.755 1073.08 216.526 1914 0V1121.31Z" fill="#FFEBB0"/>
+<path d="M81.4568 1087.79C854.537 1151.98 1309.55 993.482 2076.6 1087.79C2843.64 1182.1 2455.82 2349.66 2020.18 2475.56C1584.53 2601.45 1555.61 2121.03 653.474 2373.61C-248.66 2626.19 -691.623 1023.6 81.4568 1087.79Z" fill="#FFF4D2"/>
+</svg>
+<svg class="hidedesk" width="320" height="1100" viewBox="0 0 320 1100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path opacity="0.26" d="M497 493.733L-254 498V-1.3684e-05C48.2223 92.7993 186.054 95.3402 497 0V493.733Z" fill="#FFEBB0"/>
+<path d="M-180.096 479.557C105.644 507.818 273.823 438.034 557.33 479.557C840.838 521.079 697.496 1035.13 536.477 1090.56C375.459 1145.99 364.767 934.467 31.3286 1045.67C-302.11 1156.88 -465.835 451.296 -180.096 479.557Z" fill="#FFF4D2"/>
+</svg>
+
+<svg class="events-bg-svg2 hidedesk" width="320" height="634" viewBox="0 0 320 634" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M-180.096 13.5569C105.644 41.8179 273.823 -27.9657 557.33 13.5569C840.838 55.0795 697.496 569.132 536.477 624.559C375.459 679.987 364.767 468.467 31.3286 579.673C-302.11 690.879 -465.835 -14.7041 -180.096 13.5569Z" fill="#FFF4D2"/>
+</svg>
+
+</div>
+{% schema %}
+{
+    "name": "events bg",
+    "class": "eventsbgsec",
+    "presets": [
+        {
+        "name": "events bg"
+        }
+    ]
+}
+{% endschema %}

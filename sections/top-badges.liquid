@@ -1,0 +1,47 @@
+{% capture asyncLoad %}<div class="topb">
+  <div class="topb-i">
+     {%- for block in section.blocks -%}
+<a href="{{ block.settings.l }}">
+    <img src="{{ block.settings.img | image_url:width:1000 }}" alt="{{ block.settings.t }}">
+  <p>{{- block.settings.t -}}</p>
+    </a>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% endcapture %}{{ asyncLoad }}
+
+
+{% schema %}
+  {
+    "name": "Top badges",
+    "settings": [],
+    "blocks": [
+      {
+        "type": "badge",
+        "name":"badge",
+        "settings": [
+           {
+        "type": "image_picker",
+        "id": "img",
+        "label": "banner",
+      },
+          {
+            "type": "text",
+            "id": "t",
+            "label": "title"
+          },{
+        "type": "url",
+        "id": "l",
+        "label": "banner link"
+      }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Top badges"
+      }
+    ]
+  }
+{% endschema %}

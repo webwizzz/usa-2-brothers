@@ -1,0 +1,211 @@
+{%- comment -%}
+  BRB ESG Pillar Slider: looping autoplay slider; each slide = image + tinted card
+  (big number · title · intro · bullet list). Figma: M19lXUqHCVKnvWfSXxKHeN, desktop 668:1069, mobile 668:1070.
+  BEM prefix: .esg-ps · uses the theme's Splide (layout/theme.liquid, deferred) · mobile sizes are
+  321-frame px × --m. Slides are blocks; numbers are automatic.
+{%- endcomment -%}
+
+{%- assign pillars = section.blocks | where: 'type', 'pillar' -%}
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --m: min(calc(100vw / 321), 1.5px);
+    --esg-ps-pad-t: {{ section.settings.padding_top }}px;
+    --esg-ps-pad-b: {{ section.settings.padding_bottom }}px;
+    --esg-ps-pad-t-m: {{ section.settings.mobile_padding_top }};
+    --esg-ps-pad-b-m: {{ section.settings.mobile_padding_bottom }};
+    --esg-ps-bg: {{ section.settings.color_background }};
+  }
+
+  .esg-ps { display: block; box-sizing: border-box; background: var(--esg-ps-bg); padding: var(--esg-ps-pad-t) 40px var(--esg-ps-pad-b); }
+  .esg-ps__inner { max-width: 1200px; margin: 0 auto; }
+  .esg-ps .splide__track { padding-top: 30px; padding-bottom: 24px; }
+  .esg-ps__slide { display: flex; align-items: stretch; height: 412px; }
+  .esg-ps__media { flex: 0 0 48%; max-width: 48%; min-width: 0; border-radius: 17px; overflow: hidden; background: rgba(100, 116, 0, 0.08); }
+  .esg-ps__media img,
+  .esg-ps__media svg { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--esg-ps-focal, center); }
+  .esg-ps__card { position: relative; flex: 1 1 auto; min-width: 0; box-sizing: border-box; border-radius: 17px; border: 1px solid #e5e7eb; padding: 74px 33px 28px; text-align: left; background: var(--esg-ps-card, #fff4e7); box-shadow: 11px 11px 10px -1px rgba(0, 0, 0, 0.1); }
+  .esg-ps__num { position: absolute; top: -26px; left: 18px; margin: 0; font-family: 'Gilroy-Heavy', sans-serif; font-weight: 400; font-size: 80px; line-height: 90px; letter-spacing: 1.4px; color: #6a5933; pointer-events: none; }
+  .esg-ps__title { margin: 0 0 8px; font-family: 'Gilroy-Heavy', sans-serif; font-weight: 400; font-size: 29px; line-height: 35px; letter-spacing: 0.4px; color: #6a5933; }
+  .esg-ps__intro { margin: 0 0 18px; font-family: 'Gilroy-Medium', sans-serif; font-weight: 400; font-size: 15px; line-height: 21px; letter-spacing: -0.3px; color: #7e6b3e; }
+  .esg-ps__list ul { margin: 0; padding: 0; list-style: none; }
+  .esg-ps__list p { margin: 0; }
+  .esg-ps__list li { margin: 0 0 10px; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 13.5px; line-height: 21px; letter-spacing: -0.3px; color: #7e6b3e; }
+  .esg-ps__list li::before { content: '\2022\00a0'; }
+  .esg-ps__list b,
+  .esg-ps__list strong { font-family: 'Gilroy-Bold', sans-serif; font-weight: 400; font-size: 15px; color: #6a5933; }
+
+  @media screen and (max-width: 749px) {
+    .esg-ps { padding: calc(var(--esg-ps-pad-t-m) * var(--m)) 0 calc(var(--esg-ps-pad-b-m) * var(--m)) calc(14 * var(--m)); }
+    .esg-ps .splide__track { padding-top: calc(18 * var(--m)); padding-bottom: calc(12 * var(--m)); }
+    .esg-ps__slide { flex-direction: column; height: auto; gap: calc(18 * var(--m)); }
+    .esg-ps__media { flex: none; max-width: none; width: 100%; height: calc(280 * var(--m)); border-radius: calc(11 * var(--m)); }
+    .esg-ps__card {
+      flex: none;
+      min-height: 370px;
+      border-radius: calc(11 * var(--m));
+      border-width: calc(0.4 * var(--m));
+      padding: calc(47 * var(--m)) calc(21 * var(--m)) calc(21 * var(--m));
+      box-shadow: calc(7 * var(--m)) calc(7 * var(--m)) calc(6 * var(--m)) calc(-0.4 * var(--m)) rgba(0, 0, 0, 0.1);
+    }
+    .esg-ps__num { top: calc(-30 * var(--m)); left: calc(13 * var(--m)); font-size: calc(50 * var(--m)); line-height: calc(80 * var(--m)); letter-spacing: calc(0.9 * var(--m)); }
+    .esg-ps__title { margin-bottom: calc(3 * var(--m)); font-size: calc(17 * var(--m)); line-height: calc(22 * var(--m)); letter-spacing: calc(0.2 * var(--m)); }
+    .esg-ps__intro { margin-bottom: calc(14 * var(--m)); font-size: calc(10 * var(--m)); line-height: calc(14 * var(--m)); letter-spacing: calc(-0.2 * var(--m)); }
+    .esg-ps__list li { margin-bottom: calc(8 * var(--m)); font-size: calc(10 * var(--m)); line-height: calc(13 * var(--m)); letter-spacing: calc(-0.2 * var(--m)); }
+    .esg-ps__list b,
+    .esg-ps__list strong { font-size: calc(10 * var(--m)); }
+  }
+{% endstyle %}
+
+{%- if pillars.size > 0 -%}
+  <brb-esg-pillar-slider class="esg-ps anchor" data-interval="{{ section.settings.autoplay_interval | times: 1000 }}">
+    <div class="esg-ps__inner">
+      <div class="splide" aria-label="{{ section.settings.aria_label | escape }}">
+        <div class="splide__track">
+          <ul class="splide__list">
+            {%- for block in pillars -%}
+              {%- assign img = block.settings.image -%}
+              <li class="splide__slide" {{ block.shopify_attributes }}>
+                <div class="esg-ps__slide">
+                  <div class="esg-ps__media"{% if img != blank %} style="--esg-ps-focal: {{ img.presentation.focal_point }}"{% endif %}>
+                    {%- if img != blank -%}
+                      {{ img
+                        | image_url: width: 900
+                        | image_tag:
+                          sizes: '(max-width: 749px) 84vw, min(430px, 36vw)',
+                          widths: '300, 450, 600, 900',
+                          loading: 'lazy',
+                          alt: img.alt
+                      }}
+                    {%- else -%}
+                      {{ 'image' | placeholder_svg_tag }}
+                    {%- endif -%}
+                  </div>
+                  <div class="esg-ps__card" style="--esg-ps-card: {{ block.settings.card_color }}">
+                    <p class="esg-ps__num" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</p>
+                    {%- if block.settings.title != blank -%}
+                      <h3 class="esg-ps__title">{{ block.settings.title }}</h3>
+                    {%- endif -%}
+                    {%- if block.settings.intro != blank -%}
+                      <p class="esg-ps__intro">{{ block.settings.intro }}</p>
+                    {%- endif -%}
+                    {%- if block.settings.points != blank -%}
+                      <div class="esg-ps__list">{{ block.settings.points }}</div>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </brb-esg-pillar-slider>
+{%- endif -%}
+
+<script>
+  (function () {
+    if (customElements.get('brb-esg-pillar-slider')) return;
+
+    class BrbEsgPillarSlider extends HTMLElement {
+      connectedCallback() {
+        let tries = 0;
+        this.pollId = setInterval(() => {
+          if (typeof Splide !== 'undefined') this.mount();
+          if (typeof Splide !== 'undefined' || ++tries > 60) {
+            clearInterval(this.pollId);
+            this.pollId = null;
+          }
+        }, 50);
+        this.onBlockSelect = (e) => {
+          if (!this.splide) return;
+          const slide = e.target.closest('.splide__slide');
+          if (!slide) return;
+          this.splide.Components.Autoplay?.pause();
+          this.splide.go(Array.from(slide.parentNode.querySelectorAll('.splide__slide:not(.splide__slide--clone)')).indexOf(slide));
+        };
+        this.onBlockDeselect = () => this.splide?.Components.Autoplay?.play();
+        this.addEventListener('shopify:block:select', this.onBlockSelect);
+        this.addEventListener('shopify:block:deselect', this.onBlockDeselect);
+      }
+
+      mount() {
+        const el = this.querySelector('.splide');
+        if (!el || this.splide) return;
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.splide = new Splide(el, {
+          type: 'loop',
+          perPage: 1,
+          perMove: 1,
+          fixedWidth: '74%',
+          gap: '30px',
+          padding: { left: 0, right: '24px' },
+          pagination: false,
+          arrows: false,
+          autoplay: !still,
+          interval: Number(this.dataset.interval) || 2000,
+          speed: 600,
+          pauseOnHover: true,
+          pauseOnFocus: false,
+          breakpoints: {
+            989: { fixedWidth: '80%' },
+            749: { fixedWidth: '84%', gap: '18px', padding: { left: 0, right: '3.74vw' } }
+          }
+        }).mount();
+      }
+
+      disconnectedCallback() {
+        if (this.pollId) clearInterval(this.pollId);
+        this.pollId = null;
+        if (this.splide) { this.splide.destroy(true); this.splide = null; }
+        this.removeEventListener('shopify:block:select', this.onBlockSelect);
+        this.removeEventListener('shopify:block:deselect', this.onBlockDeselect);
+      }
+    }
+
+    customElements.define('brb-esg-pillar-slider', BrbEsgPillarSlider);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "ESG Pillar Slider",
+  "tag": "section",
+  "class": "brb-esg-pillar-slider-section",
+  "settings": [
+    { "type": "text", "id": "aria_label", "label": "Slider label (screen readers)", "default": "Our four pillars" },
+    { "type": "range", "id": "autoplay_interval", "min": 1, "max": 8, "step": 0.5, "unit": "s", "label": "Autoplay interval", "default": 2 },
+    { "type": "header", "content": "Spacing & colour" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Desktop Padding Top", "default": 30 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Desktop Padding Btm", "default": 60 },
+    { "type": "range", "id": "mobile_padding_top", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Mobile Padding Top", "info": "Measured on the 321px mobile frame; scales with screen width.", "default": 0 },
+    { "type": "range", "id": "mobile_padding_bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Mobile Padding Btm", "info": "Measured on the 321px mobile frame; scales with screen width.", "default": 40 },
+    { "type": "color", "id": "color_background", "label": "Background Color", "default": "#FFFFFF" }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Pillar",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Portrait, about 900 × 980." },
+        { "type": "color", "id": "card_color", "label": "Card color", "default": "#FFF4E7" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Regenerating the Land" },
+        { "type": "textarea", "id": "intro", "label": "Intro", "default": "The land is being restored through measurable regenerative action." },
+        { "type": "richtext", "id": "points", "label": "Points", "info": "Use a bulleted list. Bold text is highlighted.", "default": "<ul><li><strong>5,000+ tons</strong> of organic inputs and compost produced annually</li></ul>" }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "BRB ESG Pillar Slider",
+      "blocks": [
+        { "type": "pillar", "settings": { "card_color": "#FFF4E7", "title": "Regenerating the Land", "intro": "The land is being restored through measurable regenerative action.", "points": "<ul><li><strong>5,000+ tons</strong> of organic inputs and compost produced annually</li><li><strong>~4,000 tons of biogas slurry</strong> produced annually</li><li><strong>~1,350 tons of farmyard</strong> compost produced annually</li><li><strong>100+ pollinator-support</strong> bee boxes installed</li><li><strong>Region-specific native crop</strong> varieties cultivated with 7,000+ farmers</li></ul>" } },
+        { "type": "pillar", "settings": { "card_color": "#F3FBFF", "title": "Water resilience", "intro": "Every drop used, caught, cleaned, and returned. Regenerative agriculture falls without water security.", "points": "<ul><li><strong>3 crore+ litres of rainwater harvested</strong> annually on our own farms</li><li><strong>~20,000 litres of water treated and recycled</strong> daily</li><li><strong>Catchment-level water practices extended to</strong> partner farms in our 7,000+ farmer network</li></ul>" } },
+        { "type": "pillar", "settings": { "card_color": "#FFEFDB", "title": "Farmer Livelihoods & Inclusion", "intro": "Putting real money behind farmer livelihoods.", "points": "<ul><li><strong>7,000+ farmers</strong> connected through a regenerative sourcing ecosystem</li><li><strong>70%+ of procurement spend</strong> directed to smallholders, FPCs, and local aggregators</li><li><strong>Long-term offtake relationships</strong> that de-risk the transition to regenerative practices</li><li><strong>Technical support, training, and access to 5,000+ tons</strong> of organic inputs produced in-network</li></ul>" } },
+        { "type": "pillar", "settings": { "card_color": "#F5D9BB", "title": "Farmer Livelihoods & Inclusion", "intro": "Putting real money behind farmer livelihoods.", "points": "<ul><li><strong>7,000+ farmers</strong> connected through a regenerative sourcing ecosystem</li><li><strong>70%+ of procurement spend</strong> directed to smallholders, FPCs, and local aggregators</li><li><strong>Long-term offtake relationships</strong> that de-risk the transition to regenerative practices</li><li><strong>Technical support, training, and access to 5,000+ tons</strong> of organic inputs produced in-network</li></ul>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

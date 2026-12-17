@@ -1,0 +1,364 @@
+{{ 'custom-account-page.css' | asset_url | stylesheet_tag }}
+<style>
+  .account-page__shopify-{{ section.id }} {
+      margin-top: {{ section.settings.margin_top }}px;
+      margin-bottom: {{ section.settings.margin_bottom }}px;
+  }
+  @media screen and (min-width: 749px) {
+      .account-page__shopify-{{ section.id }} {
+          margin-top: {{ section.settings.margin_top_desktop }}px;
+          margin-bottom: {{ section.settings.margin_bottom_desktop }}px;
+      }
+  }
+</style>
+<div class="account-page account-page__shopify-{{ section.id }}">
+  <div class="container">
+    <div class="account-page__container">
+      <div class="account-page__user account-page__user-section fold-1">
+        <div class="account-page__user-info-section fold-1-1">
+          <div class="account-page__user-info">
+            <div class="account-page__user-logo">
+              {% render 'icon' with 'user-icon' %}
+            </div>
+            <div class="account-page__user-name">
+              <p class="account-page__para-text">{{ customer.name }}</p>
+              <p class="account-page__para-text">{{ customer.email }}</p>
+            </div>
+          </div>
+          <div class="account-page__popcoin-container">
+            <div class="account-page__popcoin-text-section">
+              <p class="account-page__heading-text">{{ section.settings.nectorcoin_title }}</p>
+              <p class="account-page__description-text">{{ section.settings.nectorcoin_description }}</p>
+            </div>
+            <div class="account-page__popcoin-reward">
+              <div class="popcoin__logo">
+                {% render 'icon' with 'nector-svg' %}
+              </div>
+              <div class="account-page__popcoin-reward-container">
+                <p class="account-page__heading-text">
+                  {{ customer.metafields.nector.custom_properties.value.nector_user_available_balance }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="account-page__customer-segment fold-1-2">
+          <div class="account-page__menu-section">
+            <ul class="account-page__menu-options">
+              <li class="account-page__menu is-open" data-target="#orders">
+                <div class="account-page__menu-details">
+                  <div class="svg-container">
+                    {% render 'icon' with 'my-orders' %}
+                  </div>
+                  <div class="account-page__menu-content">
+                    <p class="account-page__heading-text">My orders</p>
+                    <span class="account-page__description-text ">order history and details</span>
+                  </div>
+                </div>
+              </li>
+     {% comment %} shubham add {% endcomment %}
+             <a href="https://twobrothersfood.com/pages/referral-program" style="text-decoration:none"> <li class="account-page__menu is-open" data-target="">
+                <div class="account-page__menu-details">
+                  <div class="svg-container">
+                    {% render 'icon' with 'star1' %}
+                  </div>
+                  <div class="account-page__menu-content">
+                    {% comment %} <p class="account-page__heading-text"> <a href="https://twobrothersfood.com/pages/referral-program" style="text-decoration:none">TBOF Referral</a></p> {% endcomment %}
+                    <p class="account-page__heading-text"> TBOF Referral</p>
+                    <span class="account-page__description-text "> Win a Coupon for You and Them Both!</span>
+                    {% comment %} <span class="account-page__description-text "><a href="https://twobrothersfood.com/pages/referral-program"  style="text-decoration:none"> Win a Coupon for You and Them Both!</a></span> {% endcomment %}
+                  </div>
+                </div>
+              </li></a>
+
+              {% comment %} shubham add {% endcomment %}
+              <li class="account-page__menu" data-target="#customer_address">
+                <div class="account-page__menu-details">
+                  <div class="svg-container">
+                    {% render 'icon' with 'manage-address' %}
+                  </div>
+
+                  <div class="account-page__menu-content">
+                    <p class="account-page__heading-text">Manage address</p>
+                    <span class="account-page__description-text ">Billing address here</span>
+                  </div>
+                </div>
+              </li>
+              <li
+                class="account-page__menu"
+                onclick="window.showNectorRewards()"
+                data-target="#membership_rewards"
+              >
+                <div class="account-page__menu-details">
+                  <div class="svg-container">
+                    {% render 'icon' with 'rewards' %}
+                  </div>
+                  <div class="account-page__menu-content">
+                    <p class="account-page__heading-text">TBOF Rewards</p>
+                    <span class="account-page__description-text ">Check & Boost your Coins</span>
+                  </div>
+                </div>
+              </li>
+              <li class="account-page__menu" onclick="trackOrder()" data-target="#order_tracking">
+                <div class="account-page__menu-details">
+                  <div class="svg-container">
+                    {% render 'icon' with 'track-order' %}
+                  </div>
+                  <div class="account-page__menu-content">
+                    <p class="account-page__heading-text">Track order</p>
+                    <span class="account-page__description-text ">track your order here</span>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="account-page__help-section">
+            <a
+              {% if section.settings.help_support %}
+              href="{{ section.settings.help_support }}"
+              {% endif %}
+              class="account-page__anchor-text"
+              >help & support</a
+            >
+           {% comment %} <a
+              {% if section.settings.store_locator_url %}
+                href="{{ section.settings.store_locator_url }}"
+              {% endif %}
+              class="account-page__anchor-text"
+              >Store locator
+            </a>{% endcomment %}
+            <a
+              {% if section.settings.store_policy %}
+                href="{{ section.settings.store_policy }}"
+              {% endif %}  
+             class="account-page__anchor-text"
+              >Shipping and delivery policy</a
+            >
+          </div>
+          <div class="account-page__sign-out">
+            <a href="/account/logout" class="customer__sign-out">{% render 'icon' with 'sign-out' %}Sign out</a>
+          </div>
+        </div>
+      </div>
+      <div class="account-page__user account-page__display-section fold-2">
+        <button class="account-page__back-button-mobile">
+          {% render 'icon' with 'back-svg' %}
+          <p class="back-button account-page__heading-text">Back</p>
+        </button>
+        <div data-content id="orders" class="account-page__content-details is-open">
+          <div class="account-page__orders-container">
+            <div class="account-page__order-heading">
+              <p class="account-page__heading-text content-heading">Order history</p>
+            </div>
+            <div class="account-page__orders-list">
+              {% for order in customer.orders %}
+                <div class="account-page__order">
+                  <div class="account-page__order-details">
+                    <div class="account-page__order-name">
+                      {% render 'icon' with 'address-svg' %}
+                      <div class="account-page__order-id">
+                        <p class="account-page__description-text">order number</p>
+                        <p class="account-page__para-text">{{ order.name }}</p>
+                      </div>
+                    </div>
+                    <a href="{{ order.customer_url }}" class="order-detail__link">view</a>
+                  </div>
+                  <div class="account-page__order-amount">
+                    <p class="account-page__description-text">Order total</p>
+                    <p class="account-page__para-text">{{ order.total_net_amount | money_without_trailing_zeros }}</p>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        <div data-content id="customer_address" class="account-page__content-details">
+          <div class="account-page__addresses-container">
+            <div class="account-page__address-heading">
+              <p class="account-page__heading-text content-heading">Saved addresses</p>
+            </div>
+            <div class="account-page__address-list">
+              {% for address in customer.addresses %}
+                <div class="account-page__address">
+                  <div class="account-page__address-para">{{ address | format_address }}</div>
+                  <div class="account__address-actions">
+                    <button
+                      class="link text--subdued"
+                      is="toggle-button"
+                      aria-controls="drawer-address-{{ address.id }}"
+                      aria-expanded="false"
+                    >
+                      {{ 'customer.addresses.edit' | t }}
+                    </button>
+
+                    <form method="post" action="{{ address.url }}">
+                      <input type="hidden" name="_method" value="delete">
+                      <button
+                        class="link text--subdued"
+                        is="confirm-button"
+                        data-message="{{ 'customer.addresses.delete_confirm' | t | escape }}"
+                      >
+                        {{ 'customer.addresses.delete' | t }}
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+            <div class="account-page__new-address-container">
+              <button
+                is="toggle-button"
+                class="account-page__new-address-button"
+                aria-controls="drawer-new-address"
+                aria-expanded="false"
+              >
+                {{- 'customer.addresses.add_new' | t -}}
+              </button>
+            </div>
+          </div>
+        </div>
+        <div data-content id="membership_rewards" class="account-page__content-details">
+          <div class="account-page__popcoin-container-content">
+            <div class="popcoin-text-container">
+              <p class="account-page__popcoin-text">hey!</p>
+              <p class="account-page__popcoin-text name-text">
+                {{ customer.name }}
+                <img
+                  src="https://cdn.shopify.com/s/files/1/0390/2985/files/Group_1171275677.png?v=1707214338"
+                  height="auto"
+                  width="auto"
+                >
+              </p>
+            </div>
+            <div class="account-page__popcoin-details">
+              <div class="account-page__popcoin-image">
+                <img
+                  class="popcoin-image"
+                  loading="lazy"
+                  src="{% if section.settings.nectorcoin_image != blank %}{{ section.settings.nectorcoin_image }}{% else %}https://cdn.shopify.com/s/files/1/2598/1404/files/2021_07_11_TBOF_Profile_Logo_1200x1200_copy_1.jpg?v=1707391519{% endif %}"
+                  height="80"
+                  width="80"
+                >
+              </div>
+              <div class="account-page__popcoin-coins">
+                <p class="account-page__para-text">NectorCoins</p>
+                <div class="popcoin__container">
+                  {% render 'icon' with 'nector-svg' %}
+                  <p class="account-page__popcoin-text" style="margin:0;">{{ customer.metafields.nector.custom_properties.value.nector_user_available_balance }}</p>
+                </div>
+                <p class="account-page__para-text">( 1 Coin = $1 )</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-content id="order_tracking" class="account-page__content-details">
+          <div class="account-page__order-tracking-container">
+            <h2 class="account-page__heading-text">Please add tracking here</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% render 'address-forms' %}
+</div>
+<script src="{{ 'custom-account-page.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "Custom account page",
+  "class": "custom-account-page",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section margin"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin top mobile",
+      "min": 0,
+      "max": 50,
+      "step": 10,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin bottom mobile",
+      "min": 0,
+      "max": 50,
+      "step": 10,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "label": "Margin top desktop",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "label": "Margin bottom desktop",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "NectorCoins"
+    },
+    {
+      "type": "text",
+      "id": "nectorcoin_title",
+      "label": "Nectorcoin title",
+      "default": "NectorCoins"
+    },
+    {
+      "type": "text",
+      "id": "nectorcoin_description",
+      "label": "NectorCoins Description",
+      "default": "earn extra NectorCoins every time you place an order"
+    },
+    {
+      "type": "image_picker",
+      "id": "nectorcoin_image",
+      "label": "Nectorcoin image openable content"
+    },
+    {
+      "type": "header",
+      "content": "Quick Links"
+    },
+    {
+      "type": "url",
+      "id": "help_support",
+      "label": "Help and support URL",
+      "default": "/"
+    },
+    {
+      "type": "url",
+      "id": "store_locator_url",
+      "label": "Store locator Url",
+      "default": "/"
+    },
+    {
+      "type": "url",
+      "id": "store_policy",
+      "label": "Store Policy",
+      "default": "/"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom account page"
+    }
+  ]
+}
+{% endschema %}

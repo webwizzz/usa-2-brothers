@@ -1,0 +1,928 @@
+<span class="drawer__overlay"></span>
+<cart-drawer
+  section="{{ section.id }}"
+  id="mini-cart"
+  class="mini-cart drawer drawer--large custom-scrollbar"
+  data-cart-total="{{ cart.total_price | divided_by: 100 }}"
+  {% capture freebieIds %} {% endcapture %}
+  {% for item in cart.items %}
+    {%- if item.properties._freeSample -%}
+      data-free-sample-id="{{ item.variant.id }}"
+    {%- elsif item.properties._freebieItem -%}
+      {% capture freebieIds %}{{ freebieIds | append: item.variant.id | append: ',' }}{% endcapture %}
+    {%- endif -%}
+  {% endfor %}
+  data-gift-ids="{{ freebieIds }}"
+  data-variants-Ids="{{ freeBeeIds }}"
+  {% for block in section.blocks %}
+    {% if block.type == 'cart-free-gift' %}
+      {%- if block.settings.freegift__threshold_01 and block.settings['free_product-01'] %}
+        {% assign productID = block.settings['free_product-01'] %}
+        data-eligible-price-1="{{ block.settings.freegift__threshold_01 }}"
+        data-eligible-variantIds-1="{{ productID.selected_or_first_available_variant.id }}"
+      {%- endif -%}
+      {%- if block.settings.freegift__threshold_02 and block.settings['free_product-02'] -%}
+        {% assign productID02 = block.settings['free_product-02'] %}
+        data-eligible-price-2="{{ block.settings.freegift__threshold_02 }}"
+        data-eligible-variantIds-2="{{ productID02.selected_or_first_available_variant.id }}"
+      {%- endif -%}
+      {%- if block.settings.freegift__threshold_03 and block.settings['free_product-03'] -%}
+        {% assign productID03 = block.settings['free_product-03'] %}
+        data-eligible-price-3="{{ block.settings.freegift__threshold_03 }}"
+        data-eligible-variantIds-3="{{ productID03.selected_or_first_available_variant.id  }}"
+      {%- endif -%}
+    {% elsif block.type == 'cart-free-sample' %}
+      {% if block.settings.free_sample_threshold_price %}
+        data-free-sample-price="{{ block.settings.free_sample_threshold_price }}"
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+>
+  <header class="drawer__header">
+    <p class="drawer__title heading h6">
+      {%- case settings.cart_icon -%}
+        {%- when 'shopping_bag' -%}
+          {%- render 'icon' with 'header-cart' -%}
+
+        {%- when 'shopping_cart' -%}
+          {%- render 'icon' with 'header-shopping-cart' -%}
+
+        {%- when 'tote_bag' -%}
+          {%- render 'icon' with 'header-tote-bag' -%}
+      {%- endcase -%}
+
+      {%- if cart.item_count == 0 -%}
+        {{- 'cart.general.title' | t -}}
+      {%- else -%}
+        Your Cart ({{ cart.item_count }})
+      {%- endif -%}
+    </p>
+    <a href="/account/login" role="button" aria-label="Login" class="login-button">Login</a>
+    <button
+      type="button"
+      class="drawer__close-button tap-area"
+      data-action="close"
+      title="{{ 'general.accessibility.close' | t | escape }}"
+    >
+      {%- render 'icon' with 'close' -%}
+    </button>
+  </header>
+  
+    <div
+      class="sbt"
+      speed="{{- section.settings.speed -}}000"
+      {% assign country_name = localization.country.name %}
+
+{% case country_name %}
+  {% when 'United States' %}
+    {% assign country_text = section.settings.tt1 %}
+
+  {% when 'United Kingdom' %}
+    {% assign country_text = section.settings.tt2 %}
+
+  {% when 'Canada' %}
+    {% assign country_text = section.settings.tt3 %}
+
+  {% when 'Australia' %}
+    {% assign country_text = section.settings.tt4 %}
+
+  {% when 'Singapore' %}
+    {% assign country_text = section.settings.tt5 %}
+
+  {% when 'United Arab Emirates' %}
+    {% assign country_text = section.settings.tt6 %}
+
+  {% else %}
+    {% assign country_text = "Get Ghar Jaisa Khana in " | append: country_name %}
+{% endcase %}
+      t1="{{ country_text }}" ccc="{{country_name }}"
+      
+    >
+      <span>{{ country_text }}</span>
+    </div>
+    <script>
+      (function () {
+        function startRotation(el) {
+          if (el.dataset.running === 'true') return;
+
+          const texts = [
+            el.getAttribute('t1'),
+            el.getAttribute('t2'),
+            el.getAttribute('t3'),
+            el.getAttribute('t4'),
+          ].filter(Boolean);
+
+          if (texts.length < 2) return;
+
+          let index = 0;
+          const speed = parseInt(el.getAttribute('speed')) || 3000;
+
+          el.dataset.running = 'true';
+
+          setInterval(function () {
+            const currentEl = document.querySelector('.sbt');
+            if (!currentEl) return;
+
+            const span = currentEl.querySelector('span');
+            if (!span) return;
+
+            span.classList.add('fade-out');
+
+            setTimeout(function () {
+              index = (index + 1) % texts.length;
+              span.textContent = texts[index];
+              span.classList.remove('fade-out');
+            }, 400);
+          }, speed);
+        }
+
+        function init() {
+          const el = document.querySelector('.sbt');
+          if (el) startRotation(el);
+        }
+
+        init();
+        document.addEventListener('shopify:section:load', init);
+      })();
+    </script>
+  
+  {%- if cart.item_count == 0 -%}
+    <div class="drawer__content drawer__content--center">
+      <p>{{ 'cart.general.empty' | t }}</p>
+
+      <div class="button-wrapper">
+        <a href="{{ section.settings.empty_button_link }}" class="button button--primary">
+          {{- 'cart.general.start_shopping' | t -}}
+        </a>
+      </div>
+    </div>
+  {%- else -%}
+    {% for block in section.blocks %}
+      {% if block.type == 'cart-shipping-bar' %}
+        {% render 'cart-shipping-bar', cart: cart %}
+      {% endif %}
+    {% endfor %}
+    <div class="drawer__content">
+      <form id="mini-cart-form" action="{{ routes.cart_url }}" novalidate method="post">
+        <input type="hidden" name="checkout">
+
+        {%- for line_item in cart.items -%}
+          <line-item class="line-item">
+            <div class="line-item__content-wrapper">
+              <a
+                {% unless line_item.properties._freebieItem or line_item.properties._freeSample %}
+                  href="{{ line_item.url }}"
+                {% endunless %}
+                class="line-item__image-wrapper"
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                <span class="line-item__loader" hidden>
+                  <span class="line-item__loader-spinner spinner" hidden>
+                    {%- render 'icon' with 'spinner', width: 16, height: 16, stroke_width: 6 -%}
+                  </span>
+                  <span class="line-item__loader-mark" hidden>
+                    {%- render 'icon' with 'check', width: 20, height: 20 -%}
+                  </span>
+                </span>
+
+                {%- if line_item.image != blank -%}
+                  {{-
+                    line_item.image
+                    | image_url: width: line_item.image.width
+                    | image_tag:
+                      loading: 'lazy',
+                      sizes: '(max-width: 740px) 80px, 92px',
+                      widths: '80,92,160,184,240,276',
+                      class: 'line-item__image'
+                  -}}
+                {%- endif -%}
+              </a>
+
+              {%- capture unit_price -%}
+                {%- if line_item.unit_price_measurement -%}
+                  <div class="price text--subdued">
+                    <div class="unit-price-measurement">
+                      <span class="unit-price-measurement__price">{{ line_item.unit_price | money }}</span>
+                      <span class="unit-price-measurement__separator">/</span>
+
+                      {%- if line_item.unit_price_measurement.reference_value != 1 -%}
+                        <span class="unit-price-measurement__reference-value">{{ line_item.unit_price_measurement.reference_value }}</span>
+                      {%- endif -%}
+
+                      <span class="unit-price-measurement__reference-unit">{{ line_item.unit_price_measurement.reference_unit }}</span>
+                    </div>
+                  </div>
+                {%- endif -%}
+              {%- endcapture -%}
+
+              {%- capture line_price -%}
+                <span class="price {% if line_item.original_line_price > line_item.final_line_price or line_item.final_line_price == 0 or line_item.variant.compare_at_price > line_item.variant.price %}price--highlight{% endif %}">
+                  <span class="visually-hidden">{{ 'product.general.sale_price' | t }}</span>
+
+                  {%- if line_item.final_line_price == 0 -%}
+                    {{- 'cart.general.free' | t -}}
+                  {%- else -%}
+                    {{- line_item.final_line_price | money -}}
+                  {%- endif -%}
+                </span>
+
+                {%- if line_item.original_line_price > line_item.final_line_price or line_item.variant.compare_at_price > line_item.variant.price -%}
+                  <span class="price price--compare">
+                    <span class="visually-hidden">{{ 'product.general.regular_price' | t }}</span>
+
+                    {%- if line_item.original_line_price > line_item.final_line_price -%}
+                      {{- line_item.original_line_price | money -}}
+                    {%- else -%}
+                      {{- line_item.variant.compare_at_price | times: line_item.quantity | money -}}
+                    {%- endif -%}
+                  </span>
+                {%- endif -%}
+              {%- endcapture -%}
+
+              <div class="line-item__info">
+                <div class="product-item-meta">
+                  {%- if settings.show_vendor -%}
+                    {%- assign vendor_handle = line_item.vendor | handle -%}
+                    {%- assign collection_for_vendor = collections[vendor_handle] -%}
+
+                    {%- unless collection_for_vendor.empty? -%}
+                      <a
+                        class="product-item-meta__vendor heading heading--xxsmall"
+                        href="{{ collection_for_vendor.url }}"
+                      >
+                        {{- line_item.vendor -}}
+                      </a>
+                    {%- else -%}
+                      <a
+                        class="product-item-meta__vendor heading heading--xxsmall"
+                        href="{{ line_item.vendor | url_for_vendor }}"
+                      >
+                        {{- line_item.vendor -}}
+                      </a>
+                    {%- endunless -%}
+                  {%- endif -%}
+                  <div class="ancext">
+                    <a
+                      {% unless line_item.properties._freebieItem or line_item.properties._freeSample %}
+                        href="{{ line_item.url }}"
+                      {% endunless %}
+                      class="product-item-meta__title text--small"
+                    >
+                      {{- line_item.product.title -}}
+                    </a>
+                    <a
+                      href="{{ line_item.url_to_remove }}"
+                      class="remove-item line-item__remove-button link text--subdued text--xxsmall"
+                      data-no-instant data-key="{{ line_item.key }}" 
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 64 72"
+                        width="64"
+                        height="72"
+                        fill="none"
+                        stroke="#A0A0A0"
+                        stroke-width="7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <line x1="4" y1="16" x2="60" y2="16"/>
+
+                        <path d="M 20 16 L 25 4 L 39 4 L 44 16"/>
+
+                        <path d="M 12 16 L 15 61 C 15.5 66 18 68 22 68 L 42 68 C 46 68 48.5 66 49 61 L 52 16"/>
+                      </svg>
+                    </a>
+                  </div>
+                  {%- capture line_item_properties -%}
+                    {%- unless line_item.product.has_only_default_variant -%}
+                      <span class="product-item-meta__property text--subdued">{{ line_item.variant.title }}</span>
+                    {%- endunless -%}
+
+                    {%- if line_item.selling_plan_allocation -%}
+                      <span class="product-item-meta__property text--subdued text--xsmall">{{ line_item.selling_plan_allocation.selling_plan.name }}</span>
+                    {%- endif -%}
+
+                    {%- unless line_item.properties == blank -%}
+                      <ul class="product-item-meta__property list--unstyled text--subdued text--xsmall" role="list">
+                        {%- for property in line_item.properties -%}
+                          {%- assign first_character_in_key = property.first | truncate: 1, '' -%}
+
+                          {%- if property.last == blank or first_character_in_key == '_' -%}
+                            {%- continue -%}
+                          {%- endif -%}
+
+                          <li>{{ property.first }}: {{ property.last }}</li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- endunless -%}
+                  {%- endcapture -%}
+
+                  {%- if line_item_properties != blank -%}
+                    <div class="product-item-meta__property-list">
+                      {{- line_item_properties -}}
+                    </div>
+                  {%- endif -%}
+                </div>
+
+                {%- if line_item.line_level_discount_allocations != blank -%}
+                  <ul class="line-item__discount-list list--unstyled" role="list">
+                    {%- for discount_allocation in line_item.line_level_discount_allocations -%}
+                      <li class="line-item__discount-badge discount-badge">
+                        {%- render 'icon' with 'discount-badge' -%}
+                        {{ discount_allocation.discount_application.title }} (-{{ discount_allocation.amount | money }})
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+
+                {%- assign max_allowed_quantity = '' -%}
+                {%- assign allow_more = true -%}
+
+                {%- if line_item.variant.inventory_management == 'shopify'
+                  and line_item.variant.inventory_policy == 'deny'
+                  and line_item.variant.inventory_quantity <= line_item.quantity
+                -%}
+                  {%- assign max_allowed_quantity = line_item.variant.inventory_quantity -%}
+                  {%- assign allow_more = false -%}
+                {%- endif -%}
+                {% unless line_item.properties._freebieItem or line_item.properties._freeSample %}
+                  <line-item-quantity
+                    class="line-item__quantity"
+                    data-variant-id="{{ line_item.variant_id}}"
+                    data-handle="{{ line_item.product.handle }}"
+                  >
+                    <div class="quantity-selector quantity-selector--small">
+                      <a
+                        href="{{ routes.cart_change_url }}?quantity={{ line_item.quantity | minus: 1 }}&key={{ line_item.key }}"
+                        class="quantity-selector__button"
+                        aria-label="{{ 'cart.general.decrease_quantity' | t | escape }}"
+                        data-no-instant
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="1em" height="1em">
+                          <path fill="#232323" d="M416 256c0 13.3-10.7 24-24 24H56c-13.3 0-24-10.7-24-24s10.7-24 24-24h336c13.3 0 24 10.7 24 24z"/>
+                        </svg>
+                      </a>
+
+                      <input
+                        is="input-number"
+                        class="quantity-selector__input text--xsmall"
+                        autocomplete="off"
+                        type="text"
+                        inputmode="numeric"
+                        name="updates[]"
+                        data-key="{{ line_item.key }}"
+                        value="{{ line_item.quantity }}"
+                        {% if max_allowed_quantity != '' %}
+                          max="{{ max_allowed_quantity }}"
+                        {% endif %}
+                        size="{{ line_item.quantity | append: '' | size | at_least: 2 }}"
+                        aria-label="{{ 'cart.general.change_quantity' | t | escape }}"
+                      >
+
+                      {%- if allow_more -%}
+                        <a
+                          href="{{ routes.cart_change_url }}?quantity={{ line_item.quantity | plus: 1 }}&key={{ line_item.key }}"
+                          class="quantity-selector__button"
+                          aria-label="{{ 'cart.general.increase_quantity' | t | escape }}"
+                          data-no-instant
+                        >
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="1em" height="1em">
+                            <path fill="#232323" d="M416 256c0 13.3-10.7 24-24 24H248v144c0 13.3-10.7 24-24 24s-24-10.7-24-24V280H56c-13.3 0-24-10.7-24-24s10.7-24 24-24h144V88c0-13.3 10.7-24 24-24s24 10.7 24 24v144h144c13.3 0 24 10.7 24 24z"/>
+                          </svg>
+                        </a>
+                      {%- else -%}
+                        <span
+                          class="quantity-selector__button"
+                          aria-label="{{ 'cart.general.no_more_stock' | t | escape }}"
+                          data-tooltip="{{ 'cart.general.no_more_stock' | t | escape }}"
+                        >
+                          {%- render 'icon' with 'plus' -%}
+                        </span>
+                      {%- endif -%}
+                    </div>
+                    <div class="product-item-meta__price-list-container {% if settings.custom_font == true %}custom_bold_para{% endif %}">
+                      <div class="price-list">
+                        {{- line_price -}}
+                        {{- unit_price -}}
+                      </div>
+
+                      {%- if unit_price != blank -%}
+                        <div class="price-list hidden-phone">
+                          {{- unit_price -}}
+                        </div>
+                      {%- endif -%}
+                    </div>
+                  </line-item-quantity>
+                {% endunless %}
+              </div>
+
+              <div class="line-item__price-list-container text--small hidden-phone hidden">
+                {%- if settings.show_vendor -%}
+                  s
+                  <span class="product-item-meta__vendor heading heading--xxsmall" style="visibility: hidden">x</span>
+                {%- endif -%}
+
+                <div class="price-list price-list--stack {% if settings.custom_font == true %}custom_bold_para{% endif %}">
+                  {{- line_price -}}
+                </div>
+              </div>
+            </div>
+          </line-item>
+        {%- endfor -%}
+      </form>
+
+      {%- if section.settings.show_recommendations -%}
+        <cart-drawer-recommendations
+          section-id="{{ section.id }}"
+          product-id="{{ cart.items.first.product_id }}"
+          class="mini-cart__recommendations"
+        >
+          {%- assign acceptable_recommendations_count = 0 -%}
+
+          {%- for product in recommendations.products -%}
+            {%- assign matching_product = cart.items | where: 'product_id', product.id | first -%}
+
+            {%- if matching_product == blank -%}
+              {%- assign acceptable_recommendations_count = acceptable_recommendations_count | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+          {%- if recommendations.performed -%}
+            {%- if acceptable_recommendations_count > 0 -%}
+              <div class="mini-cart__recommendations-inner">
+                {%- if section.settings.recommendations_title != blank -%}
+                  <p class="heading recommended-heading hidden-pocket">
+                    {{ section.settings.recommendations_title | escape }}
+                  </p>
+                  <p class="heading recommended-heading hidden-lap-and-up">
+                    {{ section.settings.recommendations_title | escape }}
+                  </p>
+                {%- endif -%}
+
+                <div class="scroller">
+                  <div class="scroller__inner">
+                    <div class="mini-cart__recommendations-list">
+                      {%- assign shown_products_count = 0 -%}
+
+                      {%- for product in recommendations.products -%}
+                        {%- if shown_products_count >= 6 -%}
+                          {%- break -%}
+                        {%- endif -%}
+
+                        {%- assign matching_product = cart.items | where: 'product_id', product.id -%}
+                        {%- if product.tags contains 'samplers' -%}
+                          {%- continue -%}
+                        {%- endif -%}
+                        {%- if product.tags contains 'BYOB' -%}
+                          {%- continue -%}
+                        {%- endif -%}
+
+                        {%- if matching_product.size == 0 -%}
+                          {%- assign shown_products_count = shown_products_count | plus: 1 -%}
+                          {%- render 'product-item-cart',
+                            product: product,
+                            reduced_content: true,
+                            hide_secondary_image: true,
+                            sizes_attribute: '(max-width: 740px) 65px, 92px',
+                            show_cta_plus_icon: true,
+                            show_cta: true
+                          -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+          {%- else -%}
+            <style>
+              cart-drawer-recommendations .mini-cart__recommendations-inner {
+                display: flex;
+                justify-content: center;
+              }
+            </style>
+            <div class="mini-cart__recommendations-inner">
+              <div class="spinner">
+                {%- render 'icon' with 'spinner', stroke_width: 3, width: 40, height: 40 -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </cart-drawer-recommendations>
+      {%- endif -%}
+    </div>
+    {% if localization.country.iso_code == 'IN' %}
+      {% for block in section.blocks %}
+        {% if block.type == 'cart-free-sample' %}
+          {% render 'cart-free-sample',
+            cart: cart,
+            free_sample_threshold: block.settings.free_sample_threshold_price,
+            section_title: block.settings.free_sample_heading
+          %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+    {% if localization.country.iso_code == 'IN' %}
+      {% for block in section.blocks %}
+        {% if block.type == 'cart-free-gift' %}
+          {% render 'cart-free-gift', cart: cart, section_title: block.settings['block-heading'] %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+    <footer class="mini-cart__drawer-footer drawer__footer drawer__footer--tight drawer__footer--bordered">
+      {%- capture shipping_tax_note -%}{{ 'cart.general.shipping_tax_note' | t }}{%- endcapture -%}
+
+      {%- if cart.cart_level_discount_applications != blank -%}
+        <ul class="mini-cart__discount-list list--unstyled" role="list">
+          {%- for discount_application in cart.cart_level_discount_applications -%}
+            <li class="mini-cart__discount">
+              <span class="mini-cart__discount-badge discount-badge">
+                {%- render 'icon' with 'discount-badge' -%}
+                {{ discount_application.title -}}
+              </span>
+              <span class="mini-cart__discount-price text--xsmall text--subdued"
+                >-{{ discount_application.total_allocated_amount | money -}}
+              </span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if section.settings.show_order_note or shipping_tax_note != '' -%}
+        <div class="mini-cart__actions text--subdued">
+          {% render 'icon' with 'add-note' %}
+          {%- if section.settings.show_order_note -%}
+            <button
+              type="button"
+              is="toggle-button"
+              id="order-note-toggle"
+              class="link"
+              data-action="toggle-order-note"
+              aria-controls="mini-cart-note"
+              aria-expanded="false"
+            >
+              {%- if cart.note == blank -%}
+                {{- 'cart.general.add_order_note' | t -}}
+              {%- else -%}
+                {{- 'cart.general.edit_order_note' | t -}}
+              {%- endif -%}
+            </button>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_checkout_button -%}
+        <button
+          form="mini-cart-form"
+          type="submit"
+          class="checkout-button button button--primary button--full"
+          name="checkout"
+        >
+          {{- 'cart.general.checkout' | t }} →
+        </button>
+        <img
+          class="cart-footer-trusbadge"
+          src="https://cdn.shopify.com/s/files/1/0662/0073/1832/files/Upcart_Trust_Badge_1753200803690.png?v=1753200807"
+        >
+
+      {%- else -%}
+        <a href="{{ routes.cart_url }}" class="button button--primary button--full" data-no-instant>
+          {{- 'cart.general.go_to_cart' | t -}}
+        </a>
+      {%- endif -%}
+    </footer>
+  {%- endif -%}
+
+  {%- if section.settings.show_order_note -%}
+    <openable-element id="mini-cart-note" class="mini-cart__order-note">
+      <span class="openable__overlay"></span>
+      <label for="cart[note]" class="mini-cart__order-note-title heading heading--xsmall">
+        {{- 'cart.general.add_order_note' | t -}}
+      </label>
+      <textarea
+        is="cart-note"
+        name="note"
+        id="cart[note]"
+        rows="3"
+        aria-owns="order-note-toggle"
+        class="input__field input__field--textarea"
+        placeholder="{{ 'cart.general.order_note_placeholder' | t }}"
+      >{{ cart.note }}</textarea>
+      <button type="button" data-action="close" class="form__submit form__submit--closer button button--secondary">
+        {{ 'cart.general.order_note_save' | t }}
+      </button>
+    </openable-element>
+  {%- endif -%}
+</cart-drawer>
+<script>
+  const overlay = document.querySelector('.drawer__overlay');
+  const miniCart = document.querySelector('#mini-cart');
+
+  new MutationObserver(() => {
+    overlay.style.opacity = miniCart.hasAttribute('open') ? '0.7' : '0';
+    overlay.style.visibility = miniCart.hasAttribute('open') ? 'visible' : 'hidden';
+  }).observe(miniCart, { attributes: true, attributeFilter: ['open'] });
+</script>
+{% schema %}
+{
+  "name": "Cart drawer",
+  "class": "shopify-section--mini-cart",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tt1",
+      "label": "United States",
+      "default": "IT'S OFFICIAL! NO MORE TARIFFS! Get Ghar Jaisa Khana in USA",
+    },
+    {
+      "type": "text",
+      "id": "tt2",
+      "label": "United Kingdom",
+      "default": "Enjoy Ghar Jaisa Khana in UK",
+    },
+    {
+      "type": "text",
+      "id": "tt3",
+      "label": "Canada",
+      "default": "Fresh Ghar Jaisa Khana now in Canada",
+    },
+    {
+      "type": "text",
+      "id": "tt4",
+      "label": "Australia",
+      "default": "Taste Ghar Jaisa Khana in Australia",
+    },
+    {
+      "type": "text",
+      "id": "tt5",
+      "label": "Singapore",
+      "default": "Authentic Ghar Jaisa Khana in Singapore",
+    },
+    {
+      "type": "text",
+      "id": "tt6",
+      "label": "United Arab Emirates",
+      "default": "Get Ghar Jaisa Khana in UAE",
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 2,
+      "unit": "ANC",
+      "label": "auto change speed(seconds)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Free shipping notice can be configured in global cart settings."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_order_note",
+      "label": "Show order note",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_checkout_button",
+      "label": "Show checkout button",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "empty_button_link",
+      "label": "Empty button link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "header",
+      "content": "Cross-sell",
+      "info": "Dynamic recommendations are based on the items in your cart. They change and improve with time. [Learn more](https://help.shopify.com/en/themes/development/recommended-products)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_recommendations",
+      "label": "Show cart recommendations",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "recommendations_title",
+      "label": "Recommendations heading",
+      "default": "Recommended for you"
+    }
+  ],
+  "max_blocks": 2,
+  "blocks": [
+    {
+      "name": "cart shipping bar",
+      "type": "cart-shipping-bar",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "number",
+          "id": "shipping_threshold",
+          "label": "Enter the eligible shipping price."
+        },
+        {
+          "type": "number",
+          "id": "shipping_threshold_us",
+          "label": "Enter the eligible shipping price for US market.",
+          "info": "Rate should be in USD"
+        },
+        {
+          "type": "number",
+          "id": "conversion_rate",
+          "label": "Enter conversion rate for US dollar to INR Example (84)₹.",
+          "info": "Conversion rate should be a number only"
+        },
+        {
+          "type": "text",
+          "id": "gif_movable_icon",
+          "label": "Gif for free shipping movable icon"
+        },
+        {
+          "type": "text",
+          "id": "svg_path_free_shipping",
+          "label": "Svg for Free shipping static icon",
+          "info": "Suggested size 40 x 40"
+        },
+        {
+          "type": "text",
+          "id": "svg_path_free_shipping_after",
+          "label": "Svg for Free shipping after icon",
+          "info": "Suggested size 40 x 40"
+        },
+        {
+          "type": "richtext",
+          "id": "pre_arrival_message",
+          "label": "Text that appears when user is close to qualify for free shipping.",
+          "info": "Add '$' symobol in place of showing the remaining balance of free shipping."
+        },
+        {
+          "type": "richtext",
+          "id": "post_arrival_message",
+          "label": "The text that appears when the user qualifies for free shipping."
+        },
+        {
+          "type": "richtext",
+          "id": "post_arrival_message_non_indian",
+          "label": "You're eligible for free shipping on your order! not India."
+        },
+        {
+          "type": "header",
+          "content": "Free sample"
+        },
+        {
+          "type": "number",
+          "id": "sample_shipping_threshold",
+          "label": "Enter the eligible shipping price for sample product."
+        },
+        {
+          "type": "number",
+          "id": "US_sample_shipping_threshold",
+          "label": "Enter the eligible shipping price for sample product for US market."
+        },
+        {
+          "type": "text",
+          "id": "svg_path_one",
+          "label": "Svg for Sample Gift static icon",
+          "info": "Suggested size 40 x 40"
+        },
+        {
+          "type": "text",
+          "id": "svg_path_one_after",
+          "label": "Svg for Sample Gift after icon",
+          "info": "Suggested size 40 x 40"
+        },
+        {
+          "type": "richtext",
+          "id": "free_sample_message",
+          "label": "The text that appears when the user qualifies for free sample."
+        },
+        {
+          "type": "header",
+          "content": "Free gift"
+        },
+        {
+          "type": "number",
+          "id": "free_gift_shipping_threshold",
+          "label": "Enter the eligible shipping price for free gift."
+        },
+        {
+          "type": "number",
+          "id": "US_free_gift_shipping_threshold",
+          "label": "Enter the eligible shipping price for free gift for US market."
+        },
+        {
+          "type": "text",
+          "id": "svg_path_two",
+          "label": "Svg for free gift static icon",
+          "info": "Suggested size 40 x 40"
+        },
+        {
+          "type": "text",
+          "id": "svg_path_two_after",
+          "label": "Svg for free Gift after",
+          "info": "Suggested size 40 x 40"
+        },
+        {
+          "type": "richtext",
+          "id": "free_gift_message",
+          "label": "The text that appears when the user qualifies for free gift."
+        }
+      ]
+    },
+    {
+      "name": "Cart free sample",
+      "type": "cart-free-sample",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "free_sample_heading",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "pre_qualify_message_sample",
+          "label": "Text that appears when user is close to qualify for a Free Sample.",
+          "info": "Add '$' symobol in place of threshold price."
+        },
+        {
+          "type": "richtext",
+          "id": "post_qualify_message_sample",
+          "label": "The text that appears when the user qualifies for the Free sample."
+        },
+        {
+          "type": "number",
+          "id": "free_sample_threshold_price",
+          "label": "Enter the eligible amount for free sample"
+        },
+        {
+          "type": "product_list",
+          "id": "free_sample_products",
+          "label": "Select products for free sampler",
+          "limit": 5
+        }
+      ]
+    },
+    {
+      "name": "cart free gift",
+      "type": "cart-free-gift",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "block-heading",
+          "label": "Free gift block heading"
+        },
+        {
+          "type": "richtext",
+          "id": "pre_arrival_message",
+          "label": "Text that appears when user is close to qualify for a discount.",
+          "info": "Add '$' symobol in place of showing the remaining balance of free shipping."
+        },
+        {
+          "type": "richtext",
+          "id": "post_arrival_message",
+          "label": "The text that appears when the user qualifies for the discount."
+        },
+        {
+          "type": "number",
+          "id": "freegift__threshold_01",
+          "label": "Enter the eligible shipping price."
+        },
+        {
+          "type": "product",
+          "id": "free_product-01",
+          "label": "Add free Product for the first threshold"
+        },
+        {
+          "type": "number",
+          "id": "freegift__threshold_02",
+          "label": "Enter the eligible shipping price."
+        },
+        {
+          "type": "product",
+          "id": "free_product-02",
+          "label": "Add free Product for the second threshold"
+        },
+        {
+          "type": "number",
+          "id": "freegift__threshold_03",
+          "label": "Enter the eligible shipping price."
+        },
+        {
+          "type": "product",
+          "id": "free_product-03",
+          "label": "Add free Product for the third threshold"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

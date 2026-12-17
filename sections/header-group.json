@@ -1,0 +1,184 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "popup": {
+      "type": "popup",
+      "disabled": true,
+      "settings": {
+        "enable": false,
+        "apparition_delay": 5,
+        "show_only_on_index": true,
+        "show_only_for_visitors": true,
+        "show_only_once": true,
+        "image": "shopify://shop_images/pop-up-2.png",
+        "link_url": "https://twobrothersfood.com/products/amorearth-desi-cow-a2-ghee"
+      }
+    },
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "message_QggXGF": {
+          "type": "message",
+          "disabled": true,
+          "settings": {
+            "text": "They’re finally back✨! After 3 months, your favorite Khapli & Multigrain Atta are Back In Stock - Order Today",
+            "learn_more_text": "",
+            "title": "",
+            "content": "",
+            "button_text": "",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        "f3e2fd70-3dac-499b-afc4-9f4864652779": {
+          "type": "message",
+          "settings": {
+            "text": "🚚 Enjoy FREE Shipping on all orders above $99!",
+            "learn_more_text": "",
+            "title": "",
+            "content": "",
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "message_JVjUzt": {
+          "type": "message",
+          "disabled": true,
+          "settings": {
+            "text": "For SUPPORT please WhatsApp on +1 (341) 217-2425",
+            "learn_more_text": "",
+            "title": "",
+            "content": "",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "message_QggXGF",
+        "f3e2fd70-3dac-499b-afc4-9f4864652779",
+        "message_JVjUzt"
+      ],
+      "settings": {
+        "announcement_bar_position": "sticky",
+        "announcement_text_size": "normal",
+        "autoplay": true,
+        "cycle_speed": 6,
+        "enable_button": false,
+        "mobile_marquee": true,
+        "marquee_speed": 25,
+        "marquee_pause_on_hover": true,
+        "background": "#2a431c",
+        "text_color": "#ffffff",
+        "button_background": "#fcfaf8",
+        "button_text_color": "#2a431c"
+      }
+    },
+    "left_right_announcement_d9BqTV": {
+      "type": "left-right-announcement",
+      "blocks": {
+        "left_block_6PNEaG": {
+          "type": "left_block",
+          "disabled": true,
+          "settings": {
+            "svg_picker": "",
+            "text": "",
+            "text_link": ""
+          }
+        },
+        "right_block_EeiqqC": {
+          "type": "right_block",
+          "disabled": true,
+          "settings": {
+            "svg_picker": "",
+            "text": "",
+            "text_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "left_block_6PNEaG",
+        "right_block_EeiqqC"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".right-barss {display: none;}"
+      ],
+      "settings": {
+        "font_size": 12,
+        "scroll_time": 15,
+        "pause_text": "initial",
+        "padding_top": 10,
+        "padding_bottom": 10,
+        "background": "#ffffff",
+        "text_color": "#000000"
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "5517017b-21e8-4c3f-9254-29a1ce806f25": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Shop",
+            "images_position": "right",
+            "image_1_heading": "",
+            "image_1_text": "",
+            "image_1_link": "",
+            "image_2_heading": "",
+            "image_2_text": "",
+            "image_2_link": "",
+            "image_3_heading": "",
+            "image_3_text": "",
+            "image_3_link": "",
+            "image_4_heading": "",
+            "image_4_text": "",
+            "image_4_link": "",
+            "image_5_heading": "",
+            "image_5_text": "",
+            "image_5_link": "",
+            "image_6_heading": "",
+            "image_6_text": "",
+            "image_6_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "5517017b-21e8-4c3f-9254-29a1ce806f25"
+      ],
+      "settings": {
+        "enable_sticky_header": true,
+        "logo": "shopify://shop_images/LOGO_US.png",
+        "logo_max_width": 110,
+        "mobile_logo_max_width": 75,
+        "navigation_menu": "header",
+        "sidebar_navigation_menu": "header",
+        "app_link1": "",
+        "app_link2": "",
+        "header_layout": "logo_center_navigation_inline",
+        "show_icons": true,
+        "reduce_desktop_padding": true,
+        "show_locale_selector": false,
+        "show_country_selector": false,
+        "enable_transparent_header": false,
+        "transparent_header_text_color": "#ffffff",
+        "search_menu": "header"
+      }
+    }
+  },
+  "order": [
+    "popup",
+    "announcement-bar",
+    "left_right_announcement_d9BqTV",
+    "header"
+  ]
+}

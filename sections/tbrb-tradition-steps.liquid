@@ -1,0 +1,364 @@
+{%- liquid
+  # content comes only from product metafield custom.tlpc_tradition_steps
+  assign title = blank
+  assign steps = blank
+  if product
+    assign mo = product.metafields.custom.tlpc_tradition_steps.value
+    if mo != blank
+      if mo.title.value != blank
+        assign title = mo.title | metafield_tag
+      endif
+      assign steps = mo.steps.value
+    endif
+  endif
+-%}
+
+{%- if title != blank or steps.size > 0 or request.design_mode -%}
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --pad-t: {{ section.settings.padding_top }}px;
+    --pad-b: {{ section.settings.padding_bottom }}px;
+    --pad-t-m: {{ section.settings.mobile_padding_top }}px;
+    --pad-b-m: {{ section.settings.mobile_padding_bottom }}px;
+    {% if section.settings.color_text != blank %}--c-text: {{ section.settings.color_text }};{% endif %}
+    {% if section.settings.color_background != blank %}--c-bg: {{ section.settings.color_background }};{% endif %}
+    {% if section.settings.color_blob != blank %}--c-blob: {{ section.settings.color_blob }};{% endif %}
+    {% if section.settings.color_line != blank %}--c-line: {{ section.settings.color_line }};{% endif %}
+    {% if section.settings.color_dot != blank %}--c-dot: {{ section.settings.color_dot }};{% endif %}
+    --blob: url('{{ 'tbrb-steps-blob.svg' | asset_url }}');
+        margin-top: -30px;
+  }
+
+  .tbrb-steps { display: block; position: relative; color: var(--c-text, #2a431c); }
+  .tbrb-steps__panel { overflow: clip; background: inherit; }
+  .tbrb-steps__inner-parents{
+      background: var(--c-bg, transparent);
+  }
+  .tbrb-ben__leaf {z-index: 1; position: absolute;   bottom: -18%; left: 0; width: max(72px, 10.5vw); pointer-events: none; }
+  /* subtle drift top → bottom while the leaf crosses the viewport (scroll-driven, no JS; static where unsupported) */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .tbrb-ben__leaf { animation: tbrb-leaf-drift linear both; animation-timeline: view(); }
+    }
+  }
+  @keyframes tbrb-leaf-drift { from { transform: translateY(-24px); } to { transform: translateY(24px); } }
+  .tbrb-ben__leaf img { display: block; width: 100%; height: auto; }
+  /* pinned while the extra scroll distance (set on the host by JS) plays the animation */
+  .tbrb-steps--pin .tbrb-steps__panel { position: sticky; top: var(--pin-top, 0px); }
+  .tbrb-steps * { box-sizing: border-box; }
+  .tbrb-steps__edge img { display: block; width: 100%; height: auto; }
+  .tbrb-steps__inner { padding: var(--pad-t) 16px var(--pad-b); }
+
+  .tbrb-steps__head { display: grid; justify-items: center; text-align: center; }
+  .tbrb-steps__title { margin: 0; font: 400 clamp(28px, 1rem + 2.1vw, 56px)/1.3 'Gotham Book', var(--heading-font-family), sans-serif; letter-spacing: -.03em; color: inherit; }
+  .tbrb-steps__title p { margin: 0; }
+  .tbrb-steps__title strong { font-family: 'Gotham Bold', var(--heading-font-family), sans-serif; font-weight: 700; }
+  .tbrb-steps__underline { width: clamp(230px, 24vw, 458px); translate: clamp(0px, 9.5vw, 182px) 0; }
+  .tbrb-steps__underline img { display: block; width: 100%; height: auto; }
+
+  .tbrb-steps__stage {
+    --m: clamp(110px, 9.5vw, 182px);
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(32, minmax(0, 1fr));
+    row-gap: clamp(32px, 3.65vw, 70px); /* wide row gap + smaller top margin: 1/3 sit higher, 2/4 lower; path is % of stage so it follows */
+    max-width: 1520px;
+    margin: clamp(32px, 3.5vw, 68px) auto 0;
+    padding: 0;
+  }
+  .tbrb-steps__path {display:block; position: absolute; z-index: 0; left: 2.7%; top: 29.1%; width: 93.5%; height: 55.3%; pointer-events: none; }
+  .tbrb-steps__path--m { display: none; }
+  .tbrb-steps__path svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .tbrb-steps__path path { fill: none; stroke-width: 1.5; }
+  .tbrb-steps__base { stroke: #422411; opacity: .2; }
+  .tbrb-steps__line { stroke: var(--c-line, #fbc24e); stroke-width: 2.5; }
+  .tbrb-steps__dot { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--c-dot, #f4870c); box-shadow: 0 0 0 5px color-mix(in srgb, var(--c-line, #fbc24e) 45%, transparent); opacity: 0; transition: opacity .3s; }
+  .tbrb-steps.is-drawing .tbrb-steps__dot { opacity: 1; }
+
+  .tbrb-steps__step { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; }
+  .tbrb-steps__step--even { flex-direction: row-reverse; justify-self: end; text-align: right; }
+  .tbrb-steps__step--1 { grid-area: 1 / 1 / 2 / 10; }
+  .tbrb-steps__step--2 { grid-area: 2 / 5 / 3 / 14; align-items: flex-end; }
+  .tbrb-steps__step--3 { grid-area: 1 / 18 / 2 / 29; align-items: flex-start; }
+  .tbrb-steps__step--4 { grid-area: 2 / 22 / 3 / 33; align-items: flex-end; }
+  /* text bottom offsets set by Dharmil after review */
+  .tbrb-steps__step--2 .tbrb-steps__text { margin-bottom: -10px; }
+  .tbrb-steps__step--4 .tbrb-steps__text { margin-bottom: 10px; }
+
+  .tbrb-steps__media { position: relative; flex: none; width: var(--m); aspect-ratio: 1; }
+  .tbrb-steps__blob { position: absolute; left: 50%; bottom: -10%; width: 90.5%; aspect-ratio: 1; translate: -50% 0; background: var(--c-blob, #fbc24e); -webkit-mask: var(--blob) center / contain no-repeat; mask: var(--blob) center / contain no-repeat; }
+  .tbrb-steps__media > :not(.tbrb-steps__blob) { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+
+  .tbrb-steps__text { display: grid; gap: clamp(8px, .65vw, 12px); max-width: 26em; color: #000; }
+  /* Figma 3115:2465 — num 28, name 22, desc 16; text column widths per step keep copy clear of the curve */
+  .tbrb-steps__num { color: var(--c-text, #2a431c); opacity: .3; font: 700 clamp(22px, 1.46vw, 28px)/1.2 'Gotham Bold', var(--heading-font-family), sans-serif; letter-spacing: -.03em; }
+  .tbrb-steps__name { margin: 0; font: 500 clamp(18px, 1.15vw, 22px)/1.2 'Gotham Medium', var(--heading-font-family), sans-serif; letter-spacing: -.03em; color: inherit; }
+  .tbrb-steps__desc { margin: 0; font: 400 clamp(14px, .83vw, 16px)/1.2 'Gotham Book', var(--text-font-family), sans-serif; letter-spacing: -.03em; }
+  @media only screen and (min-width: 1025px) {
+    .tbrb-steps__step--1 .tbrb-steps__text { width: clamp(170px, 12.24vw, 235px); }
+    .tbrb-steps__step--2 .tbrb-steps__text { width: clamp(160px, 10.31vw, 198px); }
+    .tbrb-steps__step--3 .tbrb-steps__text { width: clamp(190px, 14.48vw, 278px); }
+    .tbrb-steps__step--3 .tbrb-steps__name { max-width: 75%; }
+    .tbrb-steps__step--4 .tbrb-steps__text { width: clamp(220px, 16.15vw, 310px); }
+    .tbrb-steps__step--4 .tbrb-steps__text { gap: clamp(6px, .42vw, 8px); }
+  }
+
+  /* hidden states only exist once JS adds --anim */
+  .tbrb-steps--anim .tbrb-steps__head { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .tbrb-steps--anim.is-visible .tbrb-steps__head { opacity: 1; transform: none; }
+  .tbrb-steps--anim .tbrb-steps__blob { scale: .4; rotate: -40deg; opacity: 0; transition: scale .55s cubic-bezier(.34, 1.56, .64, 1), rotate .55s ease, opacity .3s; }
+  .tbrb-steps--anim .tbrb-steps__media > :not(.tbrb-steps__blob) { opacity: 0; transform: translateY(18%) scale(.85); transform-origin: center bottom; transition: opacity .4s ease .12s, transform .55s cubic-bezier(.34, 1.56, .64, 1) .12s; }
+  .tbrb-steps--anim .tbrb-steps__text > * { opacity: 0; transform: translateY(16px); transition: opacity .45s ease, transform .45s ease; transition-delay: calc(180ms + var(--d, 0) * 90ms); }
+  .tbrb-steps--anim .is-active .tbrb-steps__blob { scale: 1; rotate: 0deg; opacity: 1; }
+  .tbrb-steps--anim .is-active .tbrb-steps__media > :not(.tbrb-steps__blob) { opacity: 1; transform: none; }
+  .tbrb-steps--anim .is-active .tbrb-steps__text > * { opacity: 1; transform: none; }
+  .tbrb-steps--anim .is-active .tbrb-steps__num { opacity: .3; }
+
+  @media only screen and (max-width: 1024px) {
+    .tbrb-steps__stage { --m: 90px; display: flex; flex-direction: column; gap: 60px; max-width: 420px; margin-top: clamp(40px, 4.5vw, 88px); padding-inline: 6%; }
+    .tbrb-steps__step, .tbrb-steps__step--even { align-items: center; }
+    .tbrb-steps__step--even { align-self: flex-end; }
+    .tbrb-steps__step--2 .tbrb-steps__text, .tbrb-steps__step--4 .tbrb-steps__text { margin-bottom: 0; }
+    .tbrb-steps__text { gap: 8px; max-width: 230px; }
+    .tbrb-steps__path--d { display: none; }
+    .tbrb-steps__path--m { display: block; left: 18%; top: 11%; width: 62%; height: 81.5%; }
+  }
+
+  @media only screen and (max-width: 767px) {
+    .tbrb-steps__inner { padding-top: var(--pad-t-m); padding-bottom: var(--pad-b-m); }
+    .tbrb-steps__title strong { display: block; }
+    .tbrb-steps__underline { width: 60%; max-width: 240px; translate: none; }
+    .tbrb-steps__stage { padding-inline: 2%; }
+    /* Figma 3115:6005 — num 22, name 14, desc 14 */
+    .tbrb-steps__num { font-size: 22px; }
+    .tbrb-steps__name { font-size: 14px; }
+    .tbrb-steps__desc { font-size: 14px; }
+    .tbrb-ben__leaf{bottom: -6%;}
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tbrb-steps *, .tbrb-steps *::before { transition: none; }
+  }
+{% endstyle %}
+
+<tbrb-steps class="tbrb-steps" data-scroll="{{ section.settings.scroll_length }}" data-scroll-m="{{ section.settings.mobile_scroll_length }}">
+  <div class="tbrb-steps__panel" data-panel>
+  {%- if section.settings.top_edge != blank -%}
+    <div class="tbrb-steps__edge" aria-hidden="true">
+      {{ section.settings.top_edge | image_url: width: 2400 | image_tag: sizes: '100vw', widths: '750, 1200, 1800, 2400', loading: 'lazy', alt: '' }}
+    </div>
+  {%- endif -%}
+  <div class="tbrb-steps__inner-parents" data-panel>
+  <div class="tbrb-steps__inner">
+    {%- if title != blank -%}
+      <div class="tbrb-steps__head">
+        <h2 class="tbrb-steps__title">{{ title }}</h2>
+        {%- if section.settings.underline != blank -%}
+          <div class="tbrb-steps__underline" aria-hidden="true">
+            {{ section.settings.underline | image_url: width: 920 | image_tag: sizes: '(max-width: 767px) 240px, 458px', loading: 'lazy', alt: '' }}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if steps.size > 0 -%}
+      <ol class="tbrb-steps__stage" role="list" data-stage>
+        {%- for block in steps limit: 4 -%}
+          {%- liquid
+            assign s_image = block.image.value
+            assign s_title = block.title.value
+            assign s_text = block.text.value | newline_to_br
+          -%}
+          <li
+            class="tbrb-steps__step tbrb-steps__step--{{ forloop.index }}{% if forloop.index0 == 1 or forloop.index0 == 3 %} tbrb-steps__step--even{% endif %}"
+            data-step
+          >
+            <div class="tbrb-steps__media">
+              <span class="tbrb-steps__blob" aria-hidden="true"></span>
+              {%- if s_image != blank -%}
+                {{ s_image | image_url: width: 400 | image_tag: sizes: '(max-width: 1024px) 90px, 182px', widths: '180, 270, 364, 400', loading: 'lazy', alt: s_title }}
+              {%- endif -%}
+            </div>
+            <div class="tbrb-steps__text">
+              <span class="tbrb-steps__num" style="--d: 0">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+              {%- if s_title != blank -%}
+                <h3 class="tbrb-steps__name" style="--d: 1">{{ s_title }}</h3>
+              {%- endif -%}
+              {%- if s_text != blank -%}
+                <p class="tbrb-steps__desc" style="--d: 2">{{ s_text }}</p>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+
+        <li class="tbrb-steps__path tbrb-steps__path--d" aria-hidden="true" data-path>
+          <svg viewBox="0 0 1421.53 218.526" preserveAspectRatio="none">
+            <path class="tbrb-steps__base" d="M0.41 5.377C55.949 85.026 191.044 205.206 404.194 217.459C617.344 229.713 663.996 39.435 821.91 5.027C1029.56 -40.218 1089.91 270.527 1421.41 191.067"/>
+            <path class="tbrb-steps__line" data-line d="M0.41 5.377C55.949 85.026 191.044 205.206 404.194 217.459C617.344 229.713 663.996 39.435 821.91 5.027C1029.56 -40.218 1089.91 270.527 1421.41 191.067"/>
+          </svg>
+          <span class="tbrb-steps__dot" data-dot></span>
+        </li>
+        <li class="tbrb-steps__path tbrb-steps__path--m" aria-hidden="true" data-path>
+          <svg viewBox="0 0 217.857 448.938" preserveAspectRatio="none">
+            <path class="tbrb-steps__base" d="M18.818 0.147C47.318 93.142 220.318 63.644 217.318 160.139C214.318 256.635 34.149 180.336 2.477 304.647C-17.523 383.147 118.477 441.147 217.818 448.439"/>
+            <path class="tbrb-steps__line" data-line d="M18.818 0.147C47.318 93.142 220.318 63.644 217.318 160.139C214.318 256.635 34.149 180.336 2.477 304.647C-17.523 383.147 118.477 441.147 217.818 448.439"/>
+          </svg>
+          <span class="tbrb-steps__dot" data-dot></span>
+        </li>
+      </ol>
+    {%- elsif request.design_mode -%}
+      <p style="text-align: center; opacity: .6;">Set product metafield custom.tlpc_tradition_steps to show this section.</p>
+    {%- endif -%}
+  </div>
+  </div>
+  {%- if section.settings.bottom_edge != blank -%}
+    <div class="tbrb-steps__edge" aria-hidden="true">
+      {{ section.settings.bottom_edge | image_url: width: 2400 | image_tag: sizes: '100vw', widths: '750, 1200, 1800, 2400', loading: 'lazy', alt: '' }}
+    </div>
+  {%- endif -%}
+  </div>
+  {%- if section.settings.leaf != blank -%}
+    <div class="tbrb-ben__leaf" aria-hidden="true">
+      {{ section.settings.leaf | image_url: width: 520 | image_tag: sizes: '(max-width: 767px) 72px, 11vw', widths: '150, 260, 520', loading: 'lazy', alt: '' }}
+    </div>
+  {%- endif -%}
+</tbrb-steps>
+
+<script>
+  (function () {
+    if (customElements.get('tbrb-steps')) return;
+
+    class TbrbSteps extends HTMLElement {
+      connectedCallback() {
+        this.stage = this.querySelector('[data-stage]');
+        this.panel = this.querySelector('[data-panel]');
+        if (!this.stage || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        this.steps = [...this.stage.querySelectorAll('[data-step]')];
+        this.mq = matchMedia('(max-width: 767px)');
+        this.classList.add('tbrb-steps--anim');
+
+        this.onFrame = () => { this.raf = 0; this.update(); };
+        this.onScroll = () => { if (!this.raf) this.raf = requestAnimationFrame(this.onFrame); };
+        this.onResize = () => { this.measure(); this.onScroll(); };
+
+        this.ro = new ResizeObserver(this.onResize);
+        this.ro.observe(this.panel);
+        this.mq.addEventListener('change', this.onResize);
+
+        this.io = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) {
+            this.classList.add('is-visible');
+            this.onResize();
+            window.addEventListener('scroll', this.onScroll, { passive: true });
+            window.addEventListener('resize', this.onResize);
+          } else {
+            this.unbind();
+          }
+        }, { threshold: 0 });
+        this.io.observe(this);
+      }
+
+      disconnectedCallback() {
+        this.io?.disconnect();
+        this.ro?.disconnect();
+        this.mq?.removeEventListener('change', this.onResize);
+        this.unbind();
+      }
+
+      unbind() {
+        window.removeEventListener('scroll', this.onScroll);
+        window.removeEventListener('resize', this.onResize);
+        if (this.raf) cancelAnimationFrame(this.raf);
+        this.raf = 0;
+      }
+
+      // same offset the theme uses for its own sticky elements
+      headerOffset() {
+        const css = getComputedStyle(document.documentElement);
+        const n = (name) => parseInt(css.getPropertyValue(name) || 0, 10) || 0;
+        return n('--header-height') * n('--enable-sticky-header') + n('--announcement-bar-height') * n('--enable-sticky-announcement-bar');
+      }
+
+      measure() {
+        const vh = window.innerHeight;
+        const panelH = this.panel.offsetHeight;
+        const offset = this.headerOffset();
+
+        // extra scroll distance while pinned; a panel taller than the screen pins once its bottom is in view
+        this.extra = vh * (Number(this.mq.matches ? this.dataset.scrollM : this.dataset.scroll) || 0) / 100;
+        this.pinTop = Math.min(offset, vh - panelH);
+        this.classList.toggle('tbrb-steps--pin', this.extra > 0);
+        this.style.setProperty('--pin-top', this.pinTop + 'px');
+        this.style.height = this.extra > 0 ? panelH + this.extra + 'px' : '';
+
+        const wrap = [...this.stage.querySelectorAll('[data-path]')].find((el) => el.offsetParent !== null);
+        this.line = wrap ? wrap.querySelector('[data-line]') : null;
+        if (!this.line) return;
+        this.dot = wrap.querySelector('[data-dot]');
+        this.box = wrap.querySelector('svg').viewBox.baseVal;
+        this.len = this.line.getTotalLength();
+        this.line.style.strokeDasharray = this.len;
+      }
+
+      // drawing starts while the section scrolls in (lead) and completes at the end of the pinned distance
+      update() {
+        const vh = window.innerHeight;
+        const top = this.getBoundingClientRect().top;
+        let p;
+        if (this.extra > 0) {
+          const lead = vh * 0.35;
+          p = (this.pinTop + lead - top) / (this.extra + lead);
+        } else {
+          const rect = this.stage.getBoundingClientRect();
+          p = (vh * 0.85 - rect.top) / (rect.height + vh * 0.3);
+        }
+        p = Math.min(1, Math.max(0, p));
+        const last = Math.max(1, this.steps.length - 1);
+
+        this.steps.forEach((step, i) => step.classList.toggle('is-active', p >= 0.02 + (i / last) * 0.9));
+        this.classList.toggle('is-drawing', p > 0 && p < 1);
+        if (!this.line) return;
+
+        this.line.style.strokeDashoffset = this.len * (1 - p);
+        const pt = this.line.getPointAtLength(this.len * p);
+        this.dot.style.left = (pt.x / this.box.width) * 100 + '%';
+        this.dot.style.top = (pt.y / this.box.height) * 100 + '%';
+      }
+    }
+
+    customElements.define('tbrb-steps', TbrbSteps);
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "TBRB Tradition steps",
+  "tag": "section",
+  "class": "tbrb-steps-section",
+  "settings": [
+    { "type": "paragraph", "content": "Content comes from product metafield custom.tlpc_tradition_steps." },
+    { "type": "image_picker", "id": "underline", "label": "Heading underline image" },
+    { "type": "image_picker", "id": "top_edge", "label": "Top edge image", "info": "Full-width torn-paper edge." },
+    { "type": "image_picker", "id": "bottom_edge", "label": "Bottom edge image" },
+        { "type": "image_picker", "id": "leaf", "label": "Bottom-left decoration" },
+    { "type": "header", "content": "Scroll animation" },
+    { "type": "range", "id": "scroll_length", "min": 0, "max": 150, "step": 10, "unit": "%", "label": "Desktop pinned scroll", "info": "How long the section stays pinned while the line draws, as % of screen height. 0 = no pin.", "default": 60 },
+    { "type": "range", "id": "mobile_scroll_length", "min": 0, "max": 150, "step": 10, "unit": "%", "label": "Mobile pinned scroll", "default": 70 },
+    { "type": "header", "content": "Spacing & colours" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 220, "step": 4, "unit": "px", "label": "Desktop Padding Top", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 220, "step": 4, "unit": "px", "label": "Desktop Padding Btm", "default": 100 },
+    { "type": "range", "id": "mobile_padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Mobile Padding Top", "default": 40 },
+    { "type": "range", "id": "mobile_padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Mobile Padding Btm", "default": 48 },
+    { "type": "color", "id": "color_text", "label": "Heading & number colour", "default": "#2A431C" },
+    { "type": "color", "id": "color_background", "label": "Background Color", "default": "#F8EFDC" },
+    { "type": "color", "id": "color_blob", "label": "Step blob colour", "default": "#FBC24E" },
+    { "type": "color", "id": "color_line", "label": "Path fill line colour", "default": "#FBC24E", "info": "Also tints the glow around the moving dot." },
+    { "type": "color", "id": "color_dot", "label": "Path dot colour", "default": "#F4870C" }
+  ],
+  "presets": [
+    { "name": "TBRB Tradition steps" }
+  ]
+}
+{% endschema %}

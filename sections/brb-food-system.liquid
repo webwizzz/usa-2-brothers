@@ -1,0 +1,295 @@
+{%- comment -%}
+  BRB Food System: "We chose to fix / the food system, from the soil up" over a full-bleed photo,
+  with stat cards. Figma: M19lXUqHCVKnvWfSXxKHeN, desktop 655:609 (1920), mobile 655:1057 (320).
+  BEM prefix: .brb-fs · every size is a Figma px value × --u, so each layout scales from its frame.
+{%- endcomment -%}
+
+{%- liquid
+  assign stats = section.blocks | where: 'type', 'stat'
+  assign img = section.settings.image
+  assign img_m = section.settings.image_mobile
+  if section.index <= 2
+    assign img_loading = 'eager'
+  else
+    assign img_loading = 'lazy'
+  endif
+-%}
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --brb-fs-pad-t: {{ section.settings.padding_top }}px;
+    --brb-fs-pad-b: {{ section.settings.padding_bottom }}px;
+    --brb-fs-pad-t-m: {{ section.settings.mobile_padding_top }}px;
+    --brb-fs-pad-b-m: {{ section.settings.mobile_padding_bottom }}px;
+    --brb-fs-accent: {{ section.settings.eyebrow_color }};
+    --brb-fs-cols: {{ stats.size | at_least: 1 }};
+    {% if section.settings.color_text != blank %}--brb-fs-text: {{ section.settings.color_text }};{% endif %}
+    {% if section.settings.color_background != blank %}--brb-fs-bg: {{ section.settings.color_background }};{% endif %}
+  }
+
+  .brb-fs {
+    --u: min(calc(100vw / 1920), 1px);
+    --brb-fs-card-bg: rgba(255, 255, 255, 0.1);
+    display: block;
+    padding-top: var(--brb-fs-pad-t);
+    padding-bottom: var(--brb-fs-pad-b);
+    background-color: var(--brb-fs-bg, transparent);
+  }
+  .brb-fs__box {
+    position: relative;
+    isolation: isolate;
+    width: min(1738px, calc(100% - 162 * var(--u)));
+    aspect-ratio: 1738 / 765;
+    margin-inline: auto;
+    border-radius: calc(20 * var(--u));
+    overflow: hidden;
+    background-color: #0d0b08;
+    color: var(--brb-fs-text, #fff);
+  }
+  .brb-fs__media,
+  .brb-fs__media img {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .brb-fs__content {
+    width: calc(931 * var(--u));
+    margin-left: calc(120.42 * var(--u));
+    padding: calc(97 * var(--u)) 0 calc(112 * var(--u));
+    text-align: center;
+  }
+  .brb-fs__eyebrow {
+    margin: 0;
+    font-family: "Verveine Regular", cursive;
+    font-size: calc(95.457 * var(--u));
+    line-height: 0.906;
+    letter-spacing: calc(-1.7271 * var(--u));
+    text-transform: capitalize;
+    color: var(--brb-fs-accent);
+  }
+  .brb-fs__heading {
+    max-width: calc(707 * var(--u));
+    margin: calc(17.9 * var(--u)) auto 0;
+    font-family: "Gilroy-Bold", sans-serif;
+    font-weight: normal;
+    font-size: calc(70.741 * var(--u));
+    line-height: 1.0964;
+    letter-spacing: calc(-1.7271 * var(--u));
+    text-transform: uppercase;
+    color: inherit;
+  }
+  .brb-fs__stats {
+    display: grid;
+    grid-template-columns: repeat(var(--brb-fs-cols), minmax(0, 1fr));
+    gap: calc(33.25 * var(--u));
+    margin: calc(88.6 * var(--u)) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .brb-fs__stat {
+    display: flex;
+    flex-direction: column;
+    gap: calc(8.314 * var(--u));
+    min-height: calc(207.85 * var(--u));
+    padding: calc(24.942 * var(--u));
+    border-radius: calc(10.393 * var(--u));
+    background-color: var(--brb-fs-card-bg);
+  }
+  .brb-fs__value {
+    font-family: "Gilroy-Bold", sans-serif;
+    font-size: calc(62.355 * var(--u));
+    line-height: 1;
+    letter-spacing: calc(0.274 * var(--u));
+    white-space: nowrap;
+  }
+  .brb-fs__label {
+    margin: 0;
+    font-family: "Gilroy-Medium", sans-serif;
+    font-size: max(11px, calc(18.707 * var(--u)));
+    line-height: 1.5556;
+    letter-spacing: calc(-0.4567 * var(--u));
+  }
+
+  .brb-fs--anim [data-reveal] {
+    opacity: 0;
+    transition: opacity 0.6s ease calc(var(--i, 0) * 90ms);
+  }
+  .brb-fs--anim [data-reveal].is-visible { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .brb-fs--anim [data-reveal] { opacity: 1; transition: none; }
+  }
+
+  @media only screen and (max-width: 767px) {
+    .brb-fs {
+      --u: calc(100vw / 320);
+      --brb-fs-card-bg: rgba(255, 255, 255, 0.28);
+      padding-top: var(--brb-fs-pad-t-m);
+      padding-bottom: var(--brb-fs-pad-b-m);
+    }
+    .brb-fs__box {
+      width: 100%;
+      aspect-ratio: 320 / 314;
+      border-radius: 0;
+    }
+    .brb-fs__content {
+      width: auto;
+      margin: 0;
+      padding: calc(13 * var(--u)) calc(19 * var(--u)) calc(19 * var(--u));
+    }
+    .brb-fs__eyebrow {
+      font-size: calc(26.511 * var(--u));
+      letter-spacing: calc(-0.4796 * var(--u));
+    }
+    .brb-fs__heading {
+      max-width: calc(168.6 * var(--u));
+      margin-top: calc(4.98 * var(--u));
+      font-size: calc(19.646 * var(--u));
+      letter-spacing: calc(-0.4796 * var(--u));
+    }
+    .brb-fs__stats {
+      gap: calc(10.07 * var(--u));
+      margin-top: calc(8.92 * var(--u));
+    }
+    .brb-fs__stat {
+      gap: calc(2.518 * var(--u));
+      min-height: calc(62.946 * var(--u));
+      padding: calc(7.554 * var(--u));
+      border-radius: calc(3.147 * var(--u));
+    }
+    .brb-fs__value {
+      font-size: calc(18.884 * var(--u));
+      letter-spacing: calc(0.083 * var(--u));
+    }
+    .brb-fs__label {
+      font-size: calc(5.665 * var(--u));
+      letter-spacing: calc(-0.1383 * var(--u));
+    }
+  }
+{% endstyle %}
+
+<brb-food-system class="brb-fs">
+  <div class="brb-fs__box">
+    <picture class="brb-fs__media">
+      {%- if img_m != blank -%}
+        <source
+          media="(max-width: 767px)"
+          srcset="{{ img_m | image_url: width: 400 }} 400w, {{ img_m | image_url: width: 800 }} 800w, {{ img_m | image_url: width: 1200 }} 1200w"
+          sizes="100vw"
+        >
+      {%- elsif img == blank -%}
+        <source media="(max-width: 767px)" srcset="{{ 'brb-food-system-mobile.jpg' | asset_url }}">
+      {%- endif -%}
+      {%- if img != blank -%}
+        {{ img
+          | image_url: width: 3480
+          | image_tag:
+            sizes: '(max-width: 767px) 100vw, min(1738px, 92vw)',
+            widths: '800, 1200, 1600, 2000, 2600, 3480',
+            loading: img_loading,
+            alt: img.alt
+        }}
+      {%- else -%}
+        {{ 'brb-food-system-desktop.jpg'
+          | asset_url
+          | image_tag: width: 2782, height: 1224, loading: img_loading, alt: ''
+        }}
+      {%- endif -%}
+    </picture>
+
+    <div class="brb-fs__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="brb-fs__eyebrow" data-reveal style="--i: 0">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="brb-fs__heading" data-reveal style="--i: 1">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if stats.size > 0 -%}
+        <ul class="brb-fs__stats" role="list">
+          {%- for block in stats -%}
+            <li class="brb-fs__stat" data-reveal style="--i: {{ forloop.index | plus: 1 }}" {{ block.shopify_attributes }}>
+              {%- if block.settings.value != blank -%}
+                <span class="brb-fs__value">{{ block.settings.value }}</span>
+              {%- endif -%}
+              {%- if block.settings.label != blank -%}
+                <p class="brb-fs__label">{{ block.settings.label }}</p>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</brb-food-system>
+
+<script>
+  (function () {
+    if (customElements.get('brb-food-system')) return;
+
+    class BrbFoodSystem extends HTMLElement {
+      connectedCallback() {
+        if (!('IntersectionObserver' in window)) return;
+        this.classList.add('brb-fs--anim');
+        this.observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            this.observer.unobserve(entry.target);
+          });
+        }, { threshold: 0, rootMargin: '0px 0px -35% 0px' });
+        this.querySelectorAll('[data-reveal]').forEach((el) => this.observer.observe(el));
+      }
+
+      disconnectedCallback() {
+        if (this.observer) this.observer.disconnect();
+        this.observer = null;
+      }
+    }
+
+    customElements.define('brb-food-system', BrbFoodSystem);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "BRB Food System",
+  "tag": "section",
+  "class": "brb-fs-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image (desktop)", "info": "Leave blank to use the built-in photo. Recommended 2800 × 1230." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Background image (mobile)", "info": "Square-ish crop with the subject in the lower half. Recommended 1200 × 1180." },
+    { "type": "text", "id": "eyebrow", "label": "Script heading", "default": "We chose to fix" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The food system, from the soil up" },
+    { "type": "color", "id": "eyebrow_color", "label": "Script heading color", "default": "#FFEC64" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Desktop Padding Top", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Desktop Padding Btm", "default": 36 },
+    { "type": "range", "id": "mobile_padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Mobile Padding Top", "default": 0 },
+    { "type": "range", "id": "mobile_padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Mobile Padding Btm", "default": 0 },
+    { "type": "color", "id": "color_text", "label": "Text Color", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_background", "label": "Background Color" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Value", "default": "7,000+" },
+        { "type": "textarea", "id": "label", "label": "Label", "default": "farmers connected through a regenerative sourcing ecosystem" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "BRB Food System",
+      "blocks": [
+        { "type": "stat", "settings": { "value": "7,000+", "label": "farmers connected through a regenerative sourcing ecosystem" } },
+        { "type": "stat", "settings": { "value": "70%+", "label": "of procurement spend directed to smallholders, FPCs, and local aggregators" } },
+        { "type": "stat", "settings": { "value": "3 crore+", "label": "litres of rainwater harvested annually on our own farms" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

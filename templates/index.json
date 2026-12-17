@@ -1,0 +1,795 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "top_badges_TMDddw": {
+      "type": "top-badges",
+      "blocks": {
+        "badge_CCzwBk": {
+          "type": "badge",
+          "disabled": true,
+          "settings": {
+            "img": "shopify://shop_images/Diwali_icon_7b22e3aa-86ed-435f-9799-6533fc8f3554.png",
+            "t": "Diwali Delights",
+            "l": "shopify://collections/diwali-celebration"
+          }
+        },
+        "badge_WFb7Yr": {
+          "type": "badge",
+          "name": "New Launches",
+          "settings": {
+            "img": "shopify://shop_images/Group_97.svg",
+            "t": "New Launches",
+            "l": "shopify://collections/newly-launched-1"
+          }
+        },
+        "badge_c96ixc": {
+          "type": "badge",
+          "name": "Bestsellers",
+          "settings": {
+            "img": "shopify://shop_images/Group_98.svg",
+            "t": "Bestsellers",
+            "l": "shopify://collections/our-best-sellers"
+          }
+        },
+        "badge_TCRAqC": {
+          "type": "badge",
+          "name": "Under $49",
+          "settings": {
+            "img": "shopify://shop_images/49_1.png",
+            "t": "Under $49",
+            "l": "shopify://collections/under-49"
+          }
+        },
+        "badge_TyH7iR": {
+          "type": "badge",
+          "name": "All Products",
+          "settings": {
+            "img": "shopify://shop_images/Group_99.svg",
+            "t": "All Products",
+            "l": "shopify://collections/all"
+          }
+        },
+        "badge_cFQnTi": {
+          "type": "badge",
+          "name": "concern",
+          "settings": {
+            "img": "shopify://shop_images/Group_98_564915f8-bd99-4d26-bf4c-be896b01d3b8.svg",
+            "t": "Shop By Concern",
+            "l": "shopify://pages/shop-by-concern"
+          }
+        }
+      },
+      "block_order": [
+        "badge_CCzwBk",
+        "badge_WFb7Yr",
+        "badge_c96ixc",
+        "badge_TCRAqC",
+        "badge_TyH7iR",
+        "badge_cFQnTi"
+      ],
+      "name": "Top badges",
+      "settings": {}
+    },
+    "new_index_hero_GHfRw4": {
+      "type": "new-index-hero",
+      "blocks": {
+        "slide_CKq4nb": {
+          "type": "slide",
+          "settings": {
+            "img": "shopify://shop_images/Khapli_and_multigrain_banner_1920x654_563f7908-26df-4ca2-b2ed-5964ece98b30.jpg",
+            "l": "shopify://collections/flours"
+          }
+        },
+        "slide_6qnkFt": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "img": "shopify://shop_images/Amlaprash_1184x654_copy.jpg",
+            "l": "shopify://products/immunity-ehancing-herbal-mix-gooseberry"
+          }
+        },
+        "slide_YBtwme": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "img": "shopify://shop_images/USA.png",
+            "l": "shopify://products/amorearth-desi-cow-a2-ghee"
+          }
+        }
+      },
+      "block_order": [
+        "slide_CKq4nb",
+        "slide_6qnkFt",
+        "slide_YBtwme"
+      ],
+      "disabled": true,
+      "name": "New hero",
+      "settings": {
+        "tl": "",
+        "tl2": "",
+        "tl3": "",
+        "tl4": "",
+        "bl": "",
+        "bl2": "",
+        "bl3": "",
+        "bl4": ""
+      }
+    },
+    "new_index_hero_eDhCUF": {
+      "type": "new-index-hero",
+      "blocks": {
+        "slide_ieYr9q": {
+          "type": "slide",
+          "settings": {
+            "img": "shopify://shop_images/1920x654-with-CTA_2.jpg",
+            "img_m": "shopify://shop_images/1360x680-with-CTA_1.jpg",
+            "l": "shopify://collections/winter-collection"
+          }
+        },
+        "slide_npjwEa": {
+          "type": "slide",
+          "settings": {
+            "img": "shopify://shop_images/website-CTA_55.jpg",
+            "img_m": "shopify://shop_images/whatsapp-CTA_18.jpg",
+            "l": "shopify://collections/flours"
+          }
+        },
+        "slide_jkjPTF": {
+          "type": "slide",
+          "settings": {
+            "img": "shopify://shop_images/website-CTA_57.jpg",
+            "img_m": "shopify://shop_images/whatsapp-CTA_20.jpg",
+            "l": "shopify://products/immunity-ehancing-herbal-mix-gooseberry"
+          }
+        },
+        "slide_9xQjYc": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "img": "shopify://shop_images/USA.png",
+            "l": "shopify://products/amorearth-desi-cow-a2-ghee"
+          }
+        }
+      },
+      "block_order": [
+        "slide_ieYr9q",
+        "slide_npjwEa",
+        "slide_jkjPTF",
+        "slide_9xQjYc"
+      ],
+      "name": "New hero",
+      "settings": {
+        "tl": "",
+        "tl2": "",
+        "tl3": "",
+        "tl4": "",
+        "bl": "",
+        "bl2": "",
+        "bl3": "",
+        "bl4": ""
+      }
+    },
+    "featured_inn_t7RqmV": {
+      "type": "featured-inn",
+      "blocks": {
+        "block_UQYnE6": {
+          "type": "block",
+          "settings": {
+            "link": "",
+            "img": "shopify://shop_images/Vogue_New_1.png"
+          }
+        },
+        "block_tqJWcj": {
+          "type": "block",
+          "settings": {
+            "link": "",
+            "img": "shopify://shop_images/GQ_new_1.png"
+          }
+        },
+        "block_yTDf6D": {
+          "type": "block",
+          "settings": {
+            "link": "https://www.thebetterindia.com/166480/pune-farmer-profit-lakhs-mba-news/",
+            "img": "shopify://shop_images/The_Better_India_new_1.png"
+          }
+        },
+        "block_6AQTnU": {
+          "type": "block",
+          "settings": {
+            "link": "https://www.hindustantimes.com/pune-news/alumni-connect-summer-internships-honed-my-skills-says-satyajit-hange-of-two-brothers-organic-farms/story-mX4vQEJEkMrhXVWep9rXyM.html",
+            "img": "shopify://shop_images/Hindustan_Times_New_1.png"
+          }
+        },
+        "block_4KwxJ4": {
+          "type": "block",
+          "settings": {
+            "link": "https://economictimes.indiatimes.com/news/economy/agriculture/strawberry-fields-forever-a-crop-of-elite-indian-farmers-are-inviting-guests-on-day-trips-to-their-organic-farms/articleshow/74020658.cms",
+            "img": "shopify://shop_images/The_economic_times_new_1.png"
+          }
+        },
+        "block_TBYKw9": {
+          "type": "block",
+          "settings": {
+            "link": "",
+            "img": "shopify://shop_images/The_hindu_new_1.png"
+          }
+        },
+        "block_PXqawe": {
+          "type": "block",
+          "settings": {
+            "link": "https://yourstory.com/socialstory/2020/09/two-brothers-organic-farm-help-farmerss",
+            "img": "shopify://shop_images/Your_story_new_1.png"
+          }
+        },
+        "block_6MDRKA": {
+          "type": "block",
+          "settings": {
+            "link": "",
+            "img": "shopify://shop_images/Krishi_Jagran_new_1.png"
+          }
+        },
+        "block_FRWRFF": {
+          "type": "block",
+          "settings": {
+            "link": "",
+            "img": "shopify://shop_images/My_Gov_new.png"
+          }
+        },
+        "block_hm9KxH": {
+          "type": "block",
+          "settings": {
+            "link": "",
+            "img": "shopify://shop_images/Untold_Story_new.png"
+          }
+        }
+      },
+      "block_order": [
+        "block_UQYnE6",
+        "block_tqJWcj",
+        "block_yTDf6D",
+        "block_6AQTnU",
+        "block_4KwxJ4",
+        "block_TBYKw9",
+        "block_PXqawe",
+        "block_6MDRKA",
+        "block_FRWRFF",
+        "block_hm9KxH"
+      ],
+      "name": "Featured in",
+      "settings": {}
+    },
+    "rich_text_7maXfw": {
+      "type": "rich-text",
+      "disabled": true,
+      "custom_css": [
+        ".custom_medium_para h1 {margin-top: 40px;}"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<h1>100% Organic Food, Fresh From Our Farms</h1>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "most_loved_NzmW3b": {
+      "type": "most-loved",
+      "settings": {
+        "mlw": 116,
+        "snw": 68,
+        "sn": "shopify://collections/all",
+        "collection": "all",
+        "limit": 10
+      }
+    },
+    "17782322000c9e0ae7": {
+      "type": "apps",
+      "blocks": {
+        "reelv_reels_block_TN8Qrz": {
+          "type": "shopify://apps/reelv/blocks/reels-block/3e1966d7-6699-4585-8e17-b6489cc8c055",
+          "settings": {
+            "playlistId": "",
+            "sectionName": "none",
+            "boxSize": 250,
+            "mobileBoxSize": 200,
+            "header": "",
+            "headerColor": "",
+            "headerFontFamily": "",
+            "headerFontWeight": 600,
+            "headerTopMargin": 9,
+            "headerBottomMargin": 20,
+            "reelsTopMargin": 0,
+            "reelsBottomMargin": 0,
+            "reelsPaddingBottom": 35,
+            "buttonColor": "#000000",
+            "buttonSecondaryColor": "#ffffff",
+            "fontFamily": "inherit",
+            "fontColor": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "reelv_reels_block_TN8Qrz"
+      ],
+      "settings": {
+        "include_horizontal_margins": true,
+        "include_vertical_margins": true
+      }
+    },
+    "1730298349a3be0463": {
+      "type": "apps",
+      "disabled": true,
+      "settings": {
+        "include_horizontal_margins": false,
+        "include_vertical_margins": false
+      }
+    },
+    "deals_of_week_w3BWhm": {
+      "type": "deals-of-week",
+      "blocks": {
+        "slide_JnajTy": {
+          "type": "slide",
+          "settings": {
+            "img": "shopify://shop_images/Rectangle_4300.svg",
+            "l": "#"
+          }
+        },
+        "slide_RhQUF3": {
+          "type": "slide",
+          "settings": {
+            "img": "shopify://shop_images/Rectangle_4300.svg",
+            "l": "#"
+          }
+        },
+        "slide_BNCxxH": {
+          "type": "slide",
+          "settings": {
+            "img": "shopify://shop_images/Rectangle_4300.svg",
+            "l": "#"
+          }
+        }
+      },
+      "block_order": [
+        "slide_JnajTy",
+        "slide_RhQUF3",
+        "slide_BNCxxH"
+      ],
+      "disabled": true,
+      "name": "Deals of week",
+      "settings": {}
+    },
+    "top_picks_cAfLBm": {
+      "type": "top-picks",
+      "blocks": {
+        "tab_pqFmJD": {
+          "type": "tab",
+          "name": "Ghee",
+          "settings": {
+            "t": "Ghee",
+            "vl": "https://cdn.shopify.com/videos/c/o/v/d72b4fd22a2c4a2bbbca850395e2b581.mp4",
+            "textted": "<h4><strong>India's #1 Source Traceable Ghee</strong></h4><p>Only Brand Who Makes 100% Natural Cultured A2 Ghee In-House</p>",
+            "collection": "ghee",
+            "limit": 6
+          }
+        },
+        "tab_hkA8z8": {
+          "type": "tab",
+          "name": "Oil",
+          "settings": {
+            "t": "Oil",
+            "vl": "https://d2bk74ju08wklq.cloudfront.net/offline_two-brothers-organic-farms-amorearth.myshopify.com/dd967528-050d-406f-90fc-efccd99f829f/compressed.mp4",
+            "textted": "<h4><strong>okuytfc rfd</strong></h4><p>Integer id venenatis magna. Integer sit amet consequat elit. Integer sit amet purus erat</p>",
+            "collection": "wood-pressed-oils",
+            "limit": 6
+          }
+        },
+        "tab_JFgnyf": {
+          "type": "tab",
+          "name": "Atta",
+          "settings": {
+            "t": "Flours",
+            "vl": "https://d2bk74ju08wklq.cloudfront.net/offline_two-brothers-organic-farms-amorearth.myshopify.com/af494114-7179-45eb-a21d-c3a6e01fc9a1/compressed.mp4",
+            "textted": "<h4>Kya Loge - Roti, Phulka, ya Paratha?</h4><p>Stone-Grounded Atta, 100% Natural, Heirloom Variety. Making Meals Healthy, 1 Roti At a Time</p>",
+            "collection": "flours",
+            "limit": 6
+          }
+        },
+        "tab_n7hdnM": {
+          "type": "tab",
+          "name": "Natural  Sweeters",
+          "settings": {
+            "t": "Natural Sweeteners",
+            "vl": "https://d2bk74ju08wklq.cloudfront.net/offline_two-brothers-organic-farms-amorearth.myshopify.com/6939df65-d618-437b-93e1-4807f235986a/compressed.mp4",
+            "textted": "<h4>Gurr Ka Meetha Mana Nahi</h4><p>Zero Chemical, 100% Natural, Paraben Free - Sweetness</p>",
+            "collection": "natural-sweetners",
+            "limit": 6
+          }
+        },
+        "tab_WcRL8a": {
+          "type": "tab",
+          "name": "Newly  Launched",
+          "settings": {
+            "t": "Newly Launched",
+            "vl": "https://d2bk74ju08wklq.cloudfront.net/offline_two-brothers-organic-farms-amorearth.myshopify.com/8be0a68e-0baa-459b-b689-d1f9afa92220/compressed.mp4",
+            "textted": "<h4>Fresh Out of Farms</h4><p>Say hello to our latest, cleanest groceries. Hot and trending groceries from our farms. </p>",
+            "collection": "newly-launched-1",
+            "limit": 6
+          }
+        },
+        "tab_GK68MY": {
+          "type": "tab",
+          "name": "Summer Essentials ",
+          "settings": {
+            "t": "Winter Special",
+            "vl": "https://d2bk74ju08wklq.cloudfront.net/offline_two-brothers-organic-farms-amorearth.myshopify.com/726d3d05-5087-4b7b-81c2-fe75f0bfb281/compressed.mp4",
+            "textted": "<h4><strong>Summer Specials</strong></h4><p>Wholesome protein laddoos? Light, feel-good treats? We’ve got your summer cravings sorted.</p>",
+            "collection": "winter-collection",
+            "limit": 6
+          }
+        }
+      },
+      "block_order": [
+        "tab_pqFmJD",
+        "tab_hkA8z8",
+        "tab_JFgnyf",
+        "tab_n7hdnM",
+        "tab_WcRL8a",
+        "tab_GK68MY"
+      ],
+      "name": "Top Picks",
+      "settings": {}
+    },
+    "index_video_KA3wJX": {
+      "type": "index-video",
+      "disabled": true,
+      "name": "Index video",
+      "settings": {
+        "vl": "https://cdn.shopify.com/videos/c/o/v/b7ce64c7330b47b1bad5b27c040925b0.mp4"
+      }
+    },
+    "certificates_3UFC7T": {
+      "type": "certificates",
+      "blocks": {
+        "certificate_nYxVDr": {
+          "type": "certificate",
+          "settings": {
+            "image_1": "shopify://shop_images/f900f89be3fa2197351b79d5e219ffb3d862198d.avif",
+            "text": "<p>Independently tested and certified to be completely free from glyphosate, a harmful weedicide linked to serious health risks and banned in 20+ countries.</p>",
+            "image_2": "shopify://shop_images/10c51ec5b46f4152432ff81e78bdb8c6d3c56f2f.webp"
+          }
+        },
+        "certificate_PCrGDy": {
+          "type": "certificate",
+          "settings": {
+            "image_1": "shopify://shop_images/8572b2a84dec5452c5132c4971545eb7e7f63c0e.webp",
+            "text": "<p>Our facility follows internationally recognized standards for cleanliness, safety, and quality at every step of the manufacturing process.</p>",
+            "image_2": "shopify://shop_images/e61e0136262cc76ef49a7174787e8ebd84f51813.webp"
+          }
+        },
+        "certificate_nDrqKF": {
+          "type": "certificate",
+          "settings": {
+            "image_1": "shopify://shop_images/695255a85d3d8f1673aab1f9d6f41250cf9a9964.webp",
+            "text": "<p>Our products meet Islamic dietary standards and are certified permissible for consumption by Muslim communities worldwide.</p>",
+            "image_2": "shopify://shop_images/8c4d1953866c9f24341a3fb56a634fef9901deae.webp"
+          }
+        },
+        "certificate_G4D4TU": {
+          "type": "certificate",
+          "settings": {
+            "image_1": "shopify://shop_images/65587dd9d96abae8b3616bbeb77e64affa48e40e.webp",
+            "text": "<p>A globally respected food safety certification that guarantees our processes, ingredients, and packaging meet the highest international standards for safe, quality food production.</p>",
+            "image_2": "shopify://shop_images/e61e0136262cc76ef49a7174787e8ebd84f51813.webp"
+          }
+        }
+      },
+      "block_order": [
+        "certificate_nYxVDr",
+        "certificate_PCrGDy",
+        "certificate_nDrqKF",
+        "certificate_G4D4TU"
+      ],
+      "disabled": true,
+      "name": "Certifications",
+      "settings": {
+        "title": "Good Food Backed by Proof",
+        "bg_color": "#fcf9f5"
+      }
+    },
+    "top_concer_cAfLBm": {
+      "type": "concern",
+      "blocks": {
+        "tab_pqFmJD": {
+          "type": "tab",
+          "name": "Ghee",
+          "settings": {
+            "t": "Diabetes Care",
+            "collection": "diabetes-care",
+            "limit": 6
+          }
+        },
+        "tab_hkA8z8": {
+          "type": "tab",
+          "name": "Oil",
+          "settings": {
+            "t": " Gut Health",
+            "collection": "gluten-free-gut-health",
+            "limit": 6
+          }
+        },
+        "tab_JFgnyf": {
+          "type": "tab",
+          "name": "Atta",
+          "settings": {
+            "t": "Immunity",
+            "collection": "immunity",
+            "limit": 6
+          }
+        },
+        "tab_n7hdnM": {
+          "type": "tab",
+          "name": "Natural  Sweeters",
+          "disabled": true,
+          "settings": {
+            "t": "Weight Loss",
+            "collection": "weight-loss",
+            "limit": 6
+          }
+        },
+        "tab_WcRL8a": {
+          "type": "tab",
+          "name": "Newly  Launched",
+          "disabled": true,
+          "settings": {
+            "t": "Newly Launched",
+            "collection": "new-launches",
+            "limit": 6
+          }
+        },
+        "tab_GK68MY": {
+          "type": "tab",
+          "name": "Summer Essentials ",
+          "disabled": true,
+          "settings": {
+            "t": "Summer Essentials",
+            "collection": "summer",
+            "limit": 6
+          }
+        },
+        "tab_GK68MYr": {
+          "type": "tab",
+          "name": "Gut Health ",
+          "disabled": true,
+          "settings": {
+            "t": "Gut Health",
+            "collection": "new-launches",
+            "limit": 6
+          }
+        }
+      },
+      "block_order": [
+        "tab_pqFmJD",
+        "tab_hkA8z8",
+        "tab_JFgnyf",
+        "tab_n7hdnM",
+        "tab_WcRL8a",
+        "tab_GK68MY",
+        "tab_GK68MYr"
+      ],
+      "name": "Shop by Concern",
+      "settings": {
+        "cpw": 184
+      }
+    },
+    "spot_light_HMDipJ": {
+      "type": "spot-light",
+      "blocks": {
+        "tab_qjJN3b": {
+          "type": "tab",
+          "settings": {
+            "vl": "https://d2bk74ju08wklq.cloudfront.net/offline_two-brothers-organic-farms-amorearth.myshopify.com/6939df65-d618-437b-93e1-4807f235986a/compressed.mp4"
+          }
+        },
+        "tab_gXk6GY": {
+          "type": "tab",
+          "settings": {
+            "vl": "https://d2bk74ju08wklq.cloudfront.net/offline_two-brothers-organic-farms-amorearth.myshopify.com/dd967528-050d-406f-90fc-efccd99f829f/compressed.mp4"
+          }
+        },
+        "tab_DtHxxt": {
+          "type": "tab",
+          "settings": {
+            "vl": "https://d2bk74ju08wklq.cloudfront.net/offline_two-brothers-organic-farms-amorearth.myshopify.com/af494114-7179-45eb-a21d-c3a6e01fc9a1/compressed.mp4"
+          }
+        },
+        "tab_P8rDgQ": {
+          "type": "tab",
+          "settings": {
+            "vl": "https://d2bk74ju08wklq.cloudfront.net/offline_two-brothers-organic-farms-amorearth.myshopify.com/6939df65-d618-437b-93e1-4807f235986a/compressed.mp4"
+          }
+        },
+        "tab_jMRpnn": {
+          "type": "tab",
+          "settings": {
+            "vl": "https://d2bk74ju08wklq.cloudfront.net/offline_two-brothers-organic-farms-amorearth.myshopify.com/8be0a68e-0baa-459b-b689-d1f9afa92220/compressed.mp4"
+          }
+        },
+        "tab_6kfV8t": {
+          "type": "tab",
+          "settings": {
+            "vl": "https://d2bk74ju08wklq.cloudfront.net/offline_two-brothers-organic-farms-amorearth.myshopify.com/726d3d05-5087-4b7b-81c2-fe75f0bfb281/compressed.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "tab_qjJN3b",
+        "tab_gXk6GY",
+        "tab_DtHxxt",
+        "tab_P8rDgQ",
+        "tab_jMRpnn",
+        "tab_6kfV8t"
+      ],
+      "disabled": true,
+      "name": "Spot light",
+      "settings": {}
+    },
+    "1753809805f7b75244": {
+      "type": "apps",
+      "custom_css": [],
+      "settings": {
+        "include_horizontal_margins": false,
+        "include_vertical_margins": false
+      }
+    },
+    "reviews_UXyqTa": {
+      "type": "reviews",
+      "blocks": {
+        "review_DyWeWM": {
+          "type": "review",
+          "settings": {
+            "img": "shopify://shop_images/Untitled_design__3_-removebg.png",
+            "t1": "Nithin Kamath",
+            "t2": "Founder, Rainmatter",
+            "t3": "At Rainmatter Health, we care deeply about what we eat. Two Brothers India Farms stood out—clean food, deep purpose, and a clear mission to support farmer livelihoods. We’re investors, but also proud customers."
+          }
+        },
+        "review_cznreF": {
+          "type": "review",
+          "settings": {
+            "img": "shopify://shop_images/Sonam_Kapoor.png",
+            "t1": "ANAND S AHUJA",
+            "t2": "Founder Bhaane",
+            "t3": "Pure love, pure taste, pure intention. Every product from Two Brothers feels authentic and full of heart—from how it’s grown to how it tastes. It inspires mindful consumption."
+          }
+        },
+        "review_C8izQV": {
+          "type": "review",
+          "settings": {
+            "img": "shopify://shop_images/Shahid_Kapoor_1_239cd280-b8b1-412e-a267-c13cfb7a5d5d.png",
+            "t1": "Mira Kapoor",
+            "t2": "India",
+            "t3": "One of the few brands that makes ghee the traditional way—from dahi, not malai. That alone won me over. Delicious, wholesome, and always a repeat buy."
+          }
+        },
+        "review_4hrfTX": {
+          "type": "review",
+          "settings": {
+            "img": "shopify://shop_images/Akshay-Kumar_1.png",
+            "t1": "Akshay Kumar",
+            "t2": "Bollywood Superstar, India",
+            "t3": "I’m thrilled to support Two Brothers India Farms in their journey towards a healthier, cleaner India. What they stand for is exactly what our future needs."
+          }
+        },
+        "review_j6Nzrk": {
+          "type": "review",
+          "settings": {
+            "img": "shopify://shop_images/Two_brothers_circle.png",
+            "t1": "VIRENDER SEHWAG",
+            "t2": "Indian Cricketer",
+            "t3": "I’ve been personally consuming their products and even spent an entire day at their farms. It’s rare to see this level of honesty and commitment in farming today."
+          }
+        }
+      },
+      "block_order": [
+        "review_DyWeWM",
+        "review_cznreF",
+        "review_C8izQV",
+        "review_4hrfTX",
+        "review_j6Nzrk"
+      ],
+      "name": "Reviews",
+      "settings": {}
+    },
+    "in_the_media_TKAkBB": {
+      "type": "in-the-media",
+      "blocks": {
+        "slide_PqE4U4": {
+          "type": "slide",
+          "settings": {
+            "img": "shopify://shop_images/homepage_banner_brand-05.webp",
+            "l": "shopify://pages/quality-assurance"
+          }
+        },
+        "slide_eiyGkW": {
+          "type": "slide",
+          "settings": {
+            "img": "shopify://shop_images/homepage_banner_brand-0.jpg",
+            "l": "shopify://pages/team-on-ground"
+          }
+        },
+        "slide_Pxe9iY": {
+          "type": "slide",
+          "settings": {
+            "img": "shopify://shop_images/homepage_banner_brand-02.webp",
+            "l": "shopify://pages/farmers-markets"
+          }
+        }
+      },
+      "block_order": [
+        "slide_PqE4U4",
+        "slide_eiyGkW",
+        "slide_Pxe9iY"
+      ],
+      "name": "In the media",
+      "settings": {}
+    },
+    "custom_liquid_cGt9iF": {
+      "type": "custom-liquid",
+      "name": "Custom Liquid",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "liquid": "{% if section.settings.hero_video_url %}\n  {% assign vurl = section.settings.hero_video_url %}\n  {% assign logo_url = shop.logo | default: 'https://cdn.shopify.com/s/files/1/0000/0001/files/default-logo.png' %}\n  \n  <script type=\"application/ld+json\">\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"VideoObject\",\n    \"name\": {{ shop.name | append: \" – Hero Video\" | json }},\n    \"description\": {{ shop.meta_description | json }},\n    \"thumbnailUrl\": {{ logo_url | img_url: '600x600' | json }},\n    \"uploadDate\": {{ 'now' | date: \"%Y-%m-%d\" | json }},\n    \"contentUrl\": {{ vurl | json }},\n    \"embedUrl\": {{ vurl | json }},\n    \"publisher\": {\n      \"@type\": \"Organization\",\n      \"name\": {{ shop.name | json }},\n      \"logo\": {\n        \"@type\": \"ImageObject\",\n        \"url\": {{ logo_url | img_url: '200x200' | json }}\n      }\n    }\n  }\n  </script>\n{% endif %}",
+        "add_vertical_spacing": true,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "home_read_more_3Vj7dh": {
+      "type": "home-read-more",
+      "name": "Home Read More Section",
+      "settings": {
+        "content": "<p>There’s something deeply comforting about food that connects us to the earth-food that carries the warmth of the sun, the richness of living soil, and the care of hands that truly understand what nourishment means. In a world where labels can be confusing and buzzwords often replace real intention, Two Brothers India Farms stands as a quiet reminder of what food once was-and what it can still be.<br/><br/>When you choose Two Brothers India Farms, you’re not just buying food; you’re becoming part of a movement that honours the land, respects time-tested traditions, and believes that what we put into our bodies should be grown with integrity and care. This is the story of Two Brothers India Farms-a brand rooted in heritage, transparency, and an unwavering commitment to your well-being.</p><h2><strong>What Makes Two Brothers India Farms Different?</strong></h2><h3><strong>The Promise of Purity in Every Jar</strong></h3><p>In an era where food production often prioritizes speed over substance, <strong>Two Brothers India Farms</strong> has chosen a different path. Every product begins with one simple question:<br/><strong>Would we feed this to our own families?<br/></strong><br/>That question shapes everything-from how crops are grown to how each jar is sealed. Everything relies on traditional, chemical-free farming methods passed down through generations, avoiding synthetic pesticides, chemical fertilizers, artificial additives, and shortcuts. The result is food grown with patience, intention, and respect for the land.<br/><br/>Transparency is central to the Two Brothers philosophy. Every product is source-traceable, meaning it can be tracked back to the specific farm and farming practices behind it. In today’s food system, that level of accountability is rare-but for Two Brothers, it’s essential.</p><h2><strong>No Tariffs. Just Tradition</strong></h2><p>With operations in the United States, Two Brothers USA offers zero import tariffs on its products.<br/><br/>That means:<br/><br/>* No inflated markups<br/>* No unnecessary intermediaries<br/>* Just farm-direct, traditionally crafted food<br/><br/>Exactly as it was meant to be.</p><h2><strong>The Heart of Two Brothers: A2 Cultured Ghee</strong></h2><h3><strong>India's #1 Source-Traceable Certified Glyphosate Free Ghee, Now in America</strong></h3><p>At the heart of <strong>Two Brothers India Farms</strong> is its most celebrated offering: <a href=\"https://twobrothersfood.com/products/amorearth-desi-cow-a2-ghee?utm_source=Blog&utm_medium=organic&utm_campaign=interlinking\" title=\"https://twobrothersfood.com/products/amorearth-desi-cow-a2-ghee?utm_source=Blog&utm_medium=organic&utm_campaign=interlinking\"><strong>A2 Gir Cow Cultured Ghee</strong></a>, recognized as India’s leading source-traceable ghee.<br/><br/>Made from the milk of free-grazing Gir cows that naturally produce A2 beta-casein protein, this ghee is prepared using the traditional <strong>Bilona method</strong>. Cultured curd is hand-churned to extract butter, which is then slowly simmered over a firewood flame to preserve nutrients and develop deep, natural flavor.<br/><br/>The result is a golden, aromatic ghee that is 100% lactose-free, certified GMO-free, and <strong>Certified Glyphosate Free</strong>, offering an added layer of assurance for families seeking clean, carefully crafted fats.<br/><br/>With over <strong>2,000 customer reviews</strong> and a <strong>4.91-star rating</strong>, A2 Gir Cow Cultured Ghee has become a trusted staple in health-conscious American kitchens.</p><h3><strong>Beyond Basic Ghee: Herbal-Infused Wellness</strong></h3><p>Two Brothers India Farms takes ghee to a higher level by combining it with traditional Ayurvedic herbs. These specialty ghee are designed to support specific wellness needs:</p><ul><li><a href=\"https://twobrothersfood.com/products/anxiety-healing-brahmi-ghee?utm_source=Blog&utm_medium=organic&utm_campaign=interlinking\"><span style=\"text-decoration:underline\"><strong>Brahmi Ghee</strong></span></a> pairs the nourishing properties of A2 ghee with Brahmi herb, traditionally used to support mental clarity and reduce anxiety<br/></li><li><a href=\"https://twobrothersfood.com/products/women-wellness-shatavari-ghee?utm_source=Blog&utm_medium=organic&utm_campaign=interlinking\"><span style=\"text-decoration:underline\"><strong>Shatavari Ghee</strong></span></a> blends A2 ghee with Shatavari, an herb celebrated in Ayurveda for women's wellness and hormonal balance<br/></li><li><a href=\"https://twobrothersfood.com/products/health-improving-ghee?utm_source=Blog&utm_medium=organic&utm_campaign=interlinking\"><span style=\"text-decoration:underline\"><strong>Full Moon Cultured Ghee</strong></span></a> <strong>(Certified Glyphosate Free</strong>) is crafted according to Ayurvedic recipes during the full moon phase, believed to enhance the ghee's healing properties<br/></li></ul><p>Each variant maintains the brand's commitment to purity while offering targeted benefits for modern wellness goals.</p><p><a href=\"https://twobrothersfood.com/products/immunity-ehancing-herbal-mix-gooseberry\" target=\"_blank\" title=\"https://twobrothersfood.com/products/immunity-ehancing-herbal-mix-gooseberry\"><strong>Amlaprash</strong></a>: Traditional Immune Support<br/>Amlaprash is a time-honored formulation made with over 40 herbs and 52% Amla (Indian gooseberry), traditionally valued for its antioxidant and immune-supporting properties. Thoughtfully prepared and Certified Glyphosate Free, Amlaprash reflects the same commitment to careful sourcing and traditional preparation as every Two Brothers product.</p><h2><strong>Ancient Grains for Modern Bodies</strong></h2><h3><strong>Why Khapli Atta Is Changing American Kitchens</strong></h3><p><strong>Khapli Atta (Emmer wheat)</strong> is an ancient, unhybridized grain cultivated for thousands of years. Two Brothers’ Khapli Atta is stone-ground to preserve nutrients and is <strong>Certified Glyphosate Free</strong>, offering reassurance in a category where chemical residues are often a concern.<br/><br/>This flour is:<br/><br/>* 50% higher in dietary fiber than modern wheat<br/>* 50% lower in gluten<br/>* Low on the glycemic index<br/>* Naturally supportive of digestion<br/><br/>With over 3,000 reviews and a 4.92-star rating, Khapli Atta has become a preferred choice for families seeking traditional breads and rotis without digestive discomfort.</p><h2><strong>The Two Brothers Philosophy: It Takes a Village</strong></h2><h3><strong>Farm-to-Table with Heart</strong></h3><p>Behind every jar and every bag of flour is a community of small-scale farmers treated as partners, not suppliers. Fair compensation, soil-first farming, and respect for traditional knowledge form the foundation of Two Brothers India Farms.<br/><br/>By choosing Two Brothers, you support:<br/><br/>* Sustainable farming communities in India<br/>* Preservation of heirloom crops<br/>* Responsible, chemical-free agriculture<br/>* A food system built on trust and transparency</p><h2>Why Americans Are Choosing Two Brothers India Farms</h2><p>Based in New Jersey, Two Brothers USA ensures that these traditional foods reach American homes with freshness and integrity intact. Whether you’re part of the Indian diaspora or someone seeking cleaner, more intentional food choices, Two Brothers India Farms offers a trusted source rooted in tradition and care.</p><h2><strong>Key Health Benefits of Two Brothers India Farms Products</strong></h2><p><strong>Top Reasons Health Enthusiasts Choose Two Brothers:</strong></p><ol><li><strong>Higher Nutrient Density</strong>: Stone-ground flours and traditional ghee-making methods help retain naturally occurring vitamins, minerals, and beneficial compounds that are often lost in modern, high-heat processing.</li><li><strong>Better Digestibility</strong>: A2 dairy, lower-gluten ancient grains, and natural fermentation make these foods gentler on sensitive digestive systems.</li><li><strong>Blood Sugar Support</strong>: Low-glycemic grains paired with quality fats help support steady energy levels and reduce sharp blood sugar spikes.</li><li><strong>Clean Ingredient Lists</strong>: No hidden additives, preservatives, or processing agents-just simple ingredients prepared the way they’ve been for generations.</li><li><strong>Sustainable Energy</strong>: Complex carbohydrates from ancient grains combined with naturally occurring fats provide long-lasting fuel for both body and mind.</li><li><strong>Inflammatory Support</strong>: Naturally occurring butyrate in cultured ghee and fiber from whole grains may help support the body’s natural inflammatory balance</li></ol><h3><strong>Frequently Asked Questions&nbsp;</strong></h3><p><strong>Q1. Is Two Brothers ghee suitable for people with lactose intolerance?</strong></p><p>Yes. A2 cultured ghee from Two Brothers India Farms is 100% lactose-free. During the clarification process, milk solids-which contain lactose-are removed, leaving only pure butterfat. Many people who are sensitive to dairy find they can enjoy ghee without digestive discomfort.</p><p><strong>Q2. How is Khapli wheat different from regular whole wheat?</strong></p><p>Khapli wheat (also known as Emmer wheat) is an ancient, unhybridized grain that has been cultivated for thousands of years. It contains approximately 50% less gluten and significantly more dietary fiber than modern wheat varieties. It also has a lower glycemic index, making it a preferred choice for those focused on balanced blood sugar and easier digestion.</p><p><strong>Q3. Where do Two Brothers India Farms source their products?</strong></p><p>Products are sourced from a network of traceable farms in India. Each product can be traced back to its origin, and the brand maintains direct relationships with farmers to ensure quality, transparency, and fair practices. Products are then carefully packaged and shipped to the United States.</p><p><strong>Q4. Are Two Brothers products suitable for children?</strong></p><p>Yes. The nutrient-dense nature of these foods makes them well suited for growing children. Khapli flour supports digestion and sustained energy, while A2 cultured ghee provides naturally occurring fat-soluble vitamins important for growth and development. As with any new food, introduce it gradually and consult your pediatrician if you have specific concerns.</p><p><strong>Q5. How should I store Two Brothers ghee and flour?</strong></p><p>Ghee is shelf-stable and does not require refrigeration. Store it in a cool, dry place away from direct sunlight, and always use a clean, dry spoon to prevent moisture contamination.<br/><br/>Flours should be stored in airtight containers in a cool, dry place. For longer freshness-especially in warm or humid climates-refrigeration is recommended.<br/></p>"
+      }
+    }
+  },
+  "order": [
+    "top_badges_TMDddw",
+    "new_index_hero_GHfRw4",
+    "new_index_hero_eDhCUF",
+    "featured_inn_t7RqmV",
+    "rich_text_7maXfw",
+    "most_loved_NzmW3b",
+    "17782322000c9e0ae7",
+    "1730298349a3be0463",
+    "deals_of_week_w3BWhm",
+    "top_picks_cAfLBm",
+    "index_video_KA3wJX",
+    "certificates_3UFC7T",
+    "top_concer_cAfLBm",
+    "spot_light_HMDipJ",
+    "1753809805f7b75244",
+    "reviews_UXyqTa",
+    "in_the_media_TKAkBB",
+    "custom_liquid_cGt9iF",
+    "home_read_more_3Vj7dh"
+  ]
+}

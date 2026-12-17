@@ -1,0 +1,9 @@
+{% if product.metafields["custom"]["faq"] != blank %}
+  <div class="custom-field custom-field__faq custom-field__type--multi-line-text-field">
+    <h3 class="custom-field--title">FAQ</h3>
+    <div class="custom-field--value">
+      {{ product.metafields["custom"]["faq"] }}
+
+    </div>
+  </div>
+{% endif %}

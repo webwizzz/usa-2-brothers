@@ -1,0 +1,104 @@
+{% style %}
+.khapli-header{
+  background:{{section.settings.bgc}};
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:13px 40px;
+  gap:10px;
+  position: fixed;
+    top: 0;
+    z-index: 2;
+    width: 100%;
+}
+
+  .kh-c2 img{
+    width:23px;
+  }.kah-logo {
+    width: 121px;
+}
+  .kh-c2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+}
+ .kh-c3 a.swbt {
+    background: #2a431c;
+    color: #fff;
+    padding: 10px 30px;
+    font-size: 22px;
+    border-radius: 7px;
+}
+
+ kh-c3 a.swbt button {
+    font-family: 'Gotham Medium' !important;
+  }
+.kh-c2 p{
+  margin:0;
+}
+  @media(max-width:768px){
+    .kh-c2 {
+      font-size:14px;width: calc(100% - 110px);
+    }
+     .kh-c3 a.swbt{
+       font-size:14px;
+       padding: 7px 15px;
+     }
+    .khapli-header{
+      padding:10px;
+    }
+  }
+{% endstyle %}  
+<div class="khapli-header">
+  <div class="colkm kh-c1 hidemob">
+    <a href="/">
+      <img class="kah-logo" src="https://cdn.shopify.com/s/files/1/0662/0073/1832/files/white-logo_81a29c4b-82d2-46d8-92e2-861bfe902b18.png?v=1741686008">
+    </a>
+  </div>
+  <div class="colkm kh-c2">
+   <span><img src="https://cdn.shopify.com/s/files/1/0662/0073/1832/files/Star-gif_e4007b6a-879d-4012-9a99-fe7605bd4188.webp?v=1741677140"></span>
+    <p>{{ section.settings.t }}</p>
+       <span><img src="https://cdn.shopify.com/s/files/1/0662/0073/1832/files/Star-gif_e4007b6a-879d-4012-9a99-fe7605bd4188.webp?v=1741677140"></span>
+  </div>
+  <div class="colkm kh-c3">
+    <a href="#" class="swbt">
+<button>{{ section.settings.bt }}</button>
+    </a>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Khapli header",
+    "settings": [
+      {
+        "type": "color",
+        "id":"bgc",
+        "label": "background",
+        "default":"#66442D"
+      },
+      {
+        "type": "liquid",
+        "id": "t",
+        "label": "text",
+        "default":"CHANGE YOUR ATTA CHALLENGE"
+      },
+      {
+        "type": "text",
+        "id": "bt",
+        "label": "button text",
+        "default":"TRY NOW"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Khapli header"
+      }
+    ]
+  }
+{% endschema %}

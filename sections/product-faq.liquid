@@ -1,0 +1,92 @@
+
+{{ 'product-faq.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .section--{{ section.id }}{
+    background: {{ section.settings.section_background }};
+    padding-top: 30px;
+    padding-bottom: 35px;
+    max-width: 100%
+  }
+
+
+  @media screen and (min-width: 768px){
+    .section--{{ section.id }}{
+      padding-top: 55px;
+    }
+  }
+</style>
+
+
+
+{% if product.metafields.custom.product_faq %}
+  <section class="container section--{{ section.id }}">
+    <div class="section-heading product-faq__section-heading">{{ section.settings.section_heading }}</div>
+    <div class="product-faq--container">
+      {% for faq in product.metafields.custom.product_faq.value %}
+        <details class="product-faq">
+          <summary>
+            <span>{{ faq.summary }}</span>
+            <span>
+              {% render 'icon' with 'icon-plus' %}
+              {% render 'icon' with 'icon-minus' %}
+            </span>
+          </summary>
+          <div class="product-faq--content">
+            {{ faq.details | metafield_tag }}
+          </div>
+        </details>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %} 
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for faq in faqs %}
+      {
+        "@type": "Question",
+        "name": {{ faq.question.value | default: faq.question | strip_html | json }},
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": {{ faq.answer.value | default: faq.answer | strip_html | json }}
+        }
+      }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>
+
+
+
+{% schema %}
+{
+  "name": "Product FAQ",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "color",
+      "id": "section_background",
+      "label": "Background",
+      "default": "#FFFFF2"
+    },
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Heading",
+      "default": "FAQ"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product FAQ"
+    }
+  ]
+}
+{% endschema %}

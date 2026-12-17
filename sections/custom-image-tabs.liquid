@@ -1,0 +1,1005 @@
+{%- liquid
+  assign s = section.settings
+  assign uid = section.id
+
+  assign vis = s.visibility | default: 'both'
+  assign show_d = true
+  assign show_m = true
+  if vis == 'desktop'
+    assign show_m = false
+  elsif vis == 'mobile'
+    assign show_d = false
+  endif
+
+  assign side_d = s.side_img_d | default: s.side_img_m
+  assign side_m = s.side_img_m | default: s.side_img_d
+  unless show_d
+    assign side_d = nil
+  endunless
+  unless show_m
+    assign side_m = nil
+  endunless
+
+  assign has_side = false
+  if side_d != blank
+    assign has_side = true
+  endif
+  if side_m != blank
+    assign has_side = true
+  endif
+  for block in section.blocks
+    if block.settings.side_img_d != blank
+      assign has_side = true
+    endif
+    if block.settings.side_img_m != blank
+      assign has_side = true
+    endif
+  endfor
+
+  assign blank_px = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+  assign cdn_widths = '400,600,750,900,1100,1300,1500,1800,2100,2400,2800,3200,3800,4400,5000,5760' | split: ','
+-%}
+
+{%- capture panel_sizes -%}
+  {%- if show_m -%}(max-width: 767px) 100vw, {%- endif -%}
+  {%- if s.full_d -%}100vw{%- else -%}min(100vw, {{ s.maxw_d }}px){%- endif -%}
+{%- endcapture -%}
+
+{%- capture side_sizes -%}
+  {%- if show_m -%}(max-width: 767px) 100vw, {%- endif -%}
+  min({{ s.side_w }}px, 45vw)
+{%- endcapture -%}
+
+{%- if section.blocks.size > 0 -%}
+<style>
+  .ctab-{{ uid }} {
+    padding: {{ s.pt_d }}px {{ s.pr_d }}px {{ s.pb_d }}px {{ s.pl_d }}px;
+    {% if s.bg != blank %}background: {{ s.bg }};{% endif %}    
+    display: flex;
+    flex-direction: column;
+  }
+  .ctab-{{ uid }} .ctab-i {
+    {% if s.full_d %}max-width: 100%;{% else %}max-width: {{ s.maxw_d }}px;{% endif %}
+    {% if s.ml_d == 0 and s.mr_d == 0 %}
+      margin: {{ s.mt_d }}px auto {{ s.mb_d }}px auto;
+    {% else %}
+      margin: {{ s.mt_d }}px {{ s.mr_d }}px {{ s.mb_d }}px {{ s.ml_d }}px;
+    {% endif %}
+  }
+  {%- unless show_m %}
+  @media (max-width: 767px) {
+    .ctab-{{ uid }} {
+      display: none !important;
+    }
+  }
+  {%- endunless %}
+  {%- unless show_d %}
+  @media (min-width: 768px) {
+    .ctab-{{ uid }} {
+      display: none !important;
+    }
+  }
+  {%- endunless %}
+  .ctab-{{ uid }} .ctab-head {
+    display: flex;
+    align-items: {{ s.head_align }};
+    gap: {{ s.head_gap }}px;
+    margin-bottom: {{ s.head_space }}px;
+    padding-left: 55px;
+  }
+  .ctab-{{ uid }} .ctab-sides {
+    flex: 0 0 auto;
+    width: {{ s.side_w }}px;
+    max-width: 45%;    
+    aspect-ratio: 500 / 370;
+    max-height: 370px;
+  }
+  .ctab-{{ uid }} .ctab-side[hidden] {
+    display: none;
+  }
+  .ctab-{{ uid }} .ctab-side img {
+    border-radius: {{ s.radius }}px;
+  }
+  .ctab-{{ uid }} .ctab-headings {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .ctab-{{ uid }} .ctab-title {
+    font-family: 'Gotham Bold', 'Gotham Book', system-ui, sans-serif;
+    font-size: {{ s.title_size_d }}px;
+    line-height: 1.15;
+    color: {{ s.title_color }};
+    margin: 0 0 {{ s.title_space }}px;
+  }
+  .ctab-{{ uid }} .ctab-tablist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: {{ s.pill_gap }}px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .ctab-{{ uid }} .ctab-tab {
+    font-family: 'Gotham Bold', 'Gotham Book', system-ui, sans-serif;
+    font-size: {{ s.pill_size_d }}px;
+    line-height: 1.2;
+    color: {{ s.pill_color }};
+    background: {{ s.pill_bg }};
+    border: 0;
+    border-radius: 999px;
+    padding: {{ s.pill_py }}px {{ s.pill_px }}px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .2s ease, color .2s ease;
+  }
+  .ctab-{{ uid }} .ctab-tab[aria-selected="true"] {
+    background: {{ s.pill_bg_active }};
+    color: {{ s.pill_color_active }};
+  }
+  .ctab-{{ uid }} .ctab-panel img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    border-radius: {{ s.radius }}px;
+  }
+  .ctab-{{ uid }} .ctab-panel[hidden] {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    .ctab-{{ uid }} {
+      padding: {{ s.pt_m }}px {{ s.pr_m }}px {{ s.pb_m }}px {{ s.pl_m }}px;
+    }
+    .ctab-{{ uid }} .ctab-i {
+      {% if s.full_m %}max-width: 100%;{% else %}max-width: {{ s.maxw_m }}px;{% endif %}
+      {% if s.ml_m == 0 and s.mr_m == 0 %}
+        margin: {{ s.mt_m }}px auto {{ s.mb_m }}px auto;
+      {% else %}
+        margin: {{ s.mt_m }}px {{ s.mr_m }}px {{ s.mb_m }}px {{ s.ml_m }}px;
+      {% endif %}
+    }
+    .ctab-{{ uid }} .ctab-head {
+      align-items: stretch;
+      gap: {{ s.head_gap_m }}px;
+      margin-bottom: {{ s.head_space_m }}px;
+      padding-left: 0px;
+    }
+    .ctab-{{ uid }} .ctab-sides {
+        width: 110px;
+        height: 110px;
+        aspect-ratio: 1 / 1;
+    }
+    .ctab-{{ uid }} .ctab-side {
+        height: 100%;
+    }
+    .ctab-{{ uid }} .ctab-side img {
+        height: 100%;
+        object-fit: cover;
+    }
+    .ctab-{{ uid }} .ctab-title {
+      font-size: {{ s.title_size_m }}px;
+    margin: 0 0 14px;
+    }
+    .ctab-{{ uid }} .ctab-tablist {
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ctab-{{ uid }} .ctab-tablist::-webkit-scrollbar {
+      display: none;
+    }
+    .ctab-{{ uid }} .ctab-tab {
+      font-size: {{ s.pill_size_m }}px;
+      padding: {{ s.pill_py_m }}px {{ s.pill_px_m }}px;
+      flex: none;
+    }
+  }
+  @media (max-width: 400px) {
+    .ctab-{{ uid }}{
+        .ctab-tab {
+            font-size: 12px;
+        }
+        .ctab-tablist {
+            gap: 8px 4px;
+        }
+         .ctab-title {
+            font-size: 18px;
+         }
+        .ctab-side img {
+            border-radius: 8px;
+        }
+        .ctab-head{
+           gap: 14px;
+        }
+        .ctab-sides {
+            width: 110px;
+            height: 100%;
+            aspect-ratio: 1 / 1;
+        }
+    }
+}
+
+</style>
+
+<ctab-tabs class="ctab ctab-{{ uid }}">
+  <div class="ctab-i">
+      <div class="ctab-head">
+        {%- if has_side -%}
+          <div class="ctab-sides">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign bsd = block.settings.side_img_d | default: block.settings.side_img_m | default: side_d
+                assign bsm = block.settings.side_img_m | default: block.settings.side_img_d | default: side_m
+                unless show_d
+                  assign bsd = nil
+                endunless
+                unless show_m
+                  assign bsm = nil
+                endunless
+              -%}
+              <div class="ctab-side" data-side="{{ forloop.index }}" {% unless forloop.first %}hidden{% endunless %}>
+                {%- if bsd != blank or bsm != blank -%}
+                  {%- capture side_srcset_d -%}
+                    {%- if bsd != blank -%}
+                      {%- for w in cdn_widths -%}
+                        {%- assign wn = w | plus: 0 -%}
+                        {%- if wn < bsd.width -%}{{ bsd | image_url: width: wn }} {{ wn }}w, {% endif -%}
+                      {%- endfor -%}
+                      {{ bsd | image_url }} {{ bsd.width }}w
+                    {%- endif -%}
+                  {%- endcapture -%}
+                  {%- capture side_srcset_m -%}
+                    {%- if bsm != blank -%}
+                      {%- for w in cdn_widths -%}
+                        {%- assign wn = w | plus: 0 -%}
+                        {%- if wn < bsm.width -%}{{ bsm | image_url: width: wn }} {{ wn }}w, {% endif -%}
+                      {%- endfor -%}
+                      {{ bsm | image_url }} {{ bsm.width }}w
+                    {%- endif -%}
+                  {%- endcapture -%}
+                  <picture>
+                    {%- if bsm != blank -%}
+                      <source media="(max-width: 767px)" srcset="{{ side_srcset_m | strip_newlines | strip }}" width="{{ bsm.width }}" height="{{ bsm.height }}">
+                    {%- endif -%}
+                    {%- if bsd != blank -%}
+                      <source {% unless show_m %}media="(min-width: 768px)"{% endunless %} srcset="{{ side_srcset_d | strip_newlines | strip }}" width="{{ bsd.width }}" height="{{ bsd.height }}">
+                    {%- endif -%}
+                    <img
+                      src="{% if show_d and show_m %}{{ bsd | default: bsm | image_url: width: 1000 }}{% else %}{{ blank_px }}{% endif %}"
+                      sizes="{{ side_sizes | strip_newlines | strip }}"
+                      width="{{ bsd.width | default: bsm.width }}"
+                      height="{{ bsd.height | default: bsm.height }}"
+                      alt="{{ block.settings.side_alt | default: s.side_alt | default: bsd.alt | default: bsm.alt | default: shop.name | escape }}"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                  </picture>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        <div class="ctab-headings">
+          {%- if s.title != blank -%}
+            <h2 class="ctab-title">{{ s.title }}</h2>
+          {%- endif -%}
+          <div class="ctab-tablist" role="tablist">
+            {%- for block in section.blocks -%}
+              <button
+                type="button"
+                class="ctab-tab"
+                role="tab"
+                id="ctab-{{ uid }}-tab-{{ forloop.index }}"
+                aria-controls="ctab-{{ uid }}-panel-{{ forloop.index }}"
+                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+                {{ block.shopify_attributes }}
+              >
+                {{ block.settings.label | default: block.settings.img_d.alt | default: 'Tab' }}
+              </button>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+
+    <div class="ctab-panels">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign img_d = block.settings.img_d | default: block.settings.img_m
+          assign img_m = block.settings.img_m | default: block.settings.img_d
+          unless show_d
+            assign img_d = nil
+          endunless
+          unless show_m
+            assign img_m = nil
+          endunless
+        -%}
+        <div
+          class="ctab-panel"
+          role="tabpanel"
+          id="ctab-{{ uid }}-panel-{{ forloop.index }}"
+          aria-labelledby="ctab-{{ uid }}-tab-{{ forloop.index }}"
+          {% unless forloop.first %}hidden{% endunless %}
+        >
+          {%- if img_d != blank or img_m != blank -%}
+            {%- capture srcset_d -%}
+              {%- if img_d != blank -%}
+                {%- for w in cdn_widths -%}
+                  {%- assign wn = w | plus: 0 -%}
+                  {%- if wn < img_d.width -%}{{ img_d | image_url: width: wn }} {{ wn }}w, {% endif -%}
+                {%- endfor -%}
+                {{ img_d | image_url }} {{ img_d.width }}w
+              {%- endif -%}
+            {%- endcapture -%}
+            {%- capture srcset_m -%}
+              {%- if img_m != blank -%}
+                {%- for w in cdn_widths -%}
+                  {%- assign wn = w | plus: 0 -%}
+                  {%- if wn < img_m.width -%}{{ img_m | image_url: width: wn }} {{ wn }}w, {% endif -%}
+                {%- endfor -%}
+                {{ img_m | image_url }} {{ img_m.width }}w
+              {%- endif -%}
+            {%- endcapture -%}
+            {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{%- endif -%}
+            <picture>
+              {%- if img_m != blank -%}
+                <source media="(max-width: 767px)" srcset="{{ srcset_m | strip_newlines | strip }}" width="{{ img_m.width }}" height="{{ img_m.height }}">
+              {%- endif -%}
+              {%- if img_d != blank -%}
+                <source {% unless show_m %}media="(min-width: 768px)"{% endunless %} srcset="{{ srcset_d | strip_newlines | strip }}" width="{{ img_d.width }}" height="{{ img_d.height }}">
+              {%- endif -%}
+              <img
+                src="{% if show_d and show_m %}{{ img_d | default: img_m | image_url: width: 1800 }}{% else %}{{ blank_px }}{% endif %}"
+                sizes="{{ panel_sizes | strip_newlines | strip }}"
+                width="{{ img_d.width | default: img_m.width }}"
+                height="{{ img_d.height | default: img_m.height }}"
+                alt="{{ block.settings.alt | default: img_d.alt | default: img_m.alt | default: block.settings.label | escape }}"
+                {% if forloop.first and s.eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy" fetchpriority="auto"{% endif %}
+                decoding="async"
+              >
+            </picture>
+            {%- if block.settings.link != blank -%}</a>{%- endif -%}
+          {%- elsif request.design_mode -%}
+            {{ 'image' | placeholder_svg_tag }}
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</ctab-tabs>
+
+<script>
+  (function () {
+    if (customElements.get('ctab-tabs')) return;
+
+    class CtabTabs extends HTMLElement {
+      connectedCallback() {
+        this.tabs = Array.from(this.querySelectorAll('.ctab-tab'));
+        this.panels = Array.from(this.querySelectorAll('.ctab-panel'));
+        this.sides = Array.from(this.querySelectorAll('.ctab-side'));
+        if (!this.tabs.length) return;
+
+        this.onClick = this.handleClick.bind(this);
+        this.onKey = this.handleKey.bind(this);
+        this.tabs.forEach(function (tab) {
+          tab.addEventListener('click', this.onClick);
+          tab.addEventListener('keydown', this.onKey);
+        }, this);
+      }
+
+      disconnectedCallback() {
+        if (!this.tabs) return;
+        this.tabs.forEach(function (tab) {
+          tab.removeEventListener('click', this.onClick);
+          tab.removeEventListener('keydown', this.onKey);
+        }, this);
+        this.tabs = null;
+        this.panels = null;
+        this.sides = null;
+      }
+
+      handleClick(event) {
+        this.select(this.tabs.indexOf(event.currentTarget), false);
+      }
+
+      handleKey(event) {
+        const current = this.tabs.indexOf(event.currentTarget);
+        const last = this.tabs.length - 1;
+        let next = -1;
+
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+          next = current === last ? 0 : current + 1;
+        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+          next = current === 0 ? last : current - 1;
+        } else if (event.key === 'Home') {
+          next = 0;
+        } else if (event.key === 'End') {
+          next = last;
+        }
+
+        if (next < 0) return;
+        event.preventDefault();
+        this.select(next, true);
+      }
+
+      select(index, focus) {
+        if (index < 0) return;
+
+        this.tabs.forEach(function (tab, i) {
+          const on = i === index;
+          tab.setAttribute('aria-selected', on ? 'true' : 'false');
+          tab.tabIndex = on ? 0 : -1;
+        });
+
+        this.panels.forEach(function (panel, i) {
+          panel.hidden = i !== index;
+        });
+
+        this.sides.forEach(function (side, i) {
+          side.hidden = i !== index;
+        });
+
+        if (focus) this.tabs[index].focus();
+      }
+    }
+
+    customElements.define('ctab-tabs', CtabTabs);
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Image tabs",
+  "tag": "section",
+  "class": "index-section custom-image-tabs",
+  "settings": [
+    {
+      "type": "select",
+      "id": "visibility",
+      "label": "Show on",
+      "options": [
+        { "value": "both", "label": "Desktop and mobile" },
+        { "value": "desktop", "label": "Desktop only" },
+        { "value": "mobile", "label": "Mobile only" }
+      ],
+      "default": "both",
+      "info": "Switches at 767px. The hidden version downloads no images at all."
+    },
+    {
+      "type": "checkbox",
+      "id": "eager",
+      "label": "Load first tab's image immediately",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Who is This Roti For?"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Heading colour",
+      "default": "#E26926"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Section background"
+    },
+    {
+      "type": "range",
+      "id": "title_size_d",
+      "label": "Heading size — desktop",
+      "unit": "px",
+      "min": 20,
+      "max": 90,
+      "step": 2,
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "title_size_m",
+      "label": "Heading size — mobile",
+      "unit": "px",
+      "min": 16,
+      "max": 48,
+      "step": 1,
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "title_space",
+      "label": "Space below heading",
+      "unit": "px",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Side image",
+      "info": "Each tab carries its own side image. These are the fallbacks, used for any tab that has none."
+    },
+    {
+      "type": "image_picker",
+      "id": "side_img_d",
+      "label": "Fallback desktop image"
+    },
+    {
+      "type": "image_picker",
+      "id": "side_img_m",
+      "label": "Fallback mobile image",
+      "info": "Leave empty to reuse the desktop image."
+    },
+    {
+      "type": "text",
+      "id": "side_alt",
+      "label": "Fallback alt text"
+    },
+    {
+      "type": "range",
+      "id": "side_w",
+      "label": "Width — desktop",
+      "unit": "px",
+      "min": 200,
+      "max": 800,
+      "step": 10,
+      "default": 500
+    },
+    {
+      "type": "select",
+      "id": "head_align",
+      "label": "Vertical alignment",
+      "options": [
+        { "value": "flex-start", "label": "Top" },
+        { "value": "center", "label": "Middle" },
+        { "value": "flex-end", "label": "Bottom" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "head_gap",
+      "label": "Gap image / heading — desktop",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "head_gap_m",
+      "label": "Gap image / heading — mobile",
+      "unit": "px",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "head_space",
+      "label": "Space above tab content — desktop",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "head_space_m",
+      "label": "Space above tab content — mobile",
+      "unit": "px",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Tab pills"
+    },
+    {
+      "type": "color",
+      "id": "pill_bg",
+      "label": "Pill background",
+      "default": "#FFE2AC"
+    },
+    {
+      "type": "color",
+      "id": "pill_color",
+      "label": "Pill text",
+      "default": "#BC7500"
+    },
+    {
+      "type": "color",
+      "id": "pill_bg_active",
+      "label": "Pill background — active",
+      "default": "#F88D3D"
+    },
+    {
+      "type": "color",
+      "id": "pill_color_active",
+      "label": "Pill text — active",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "pill_gap",
+      "label": "Gap between pills",
+      "unit": "px",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "pill_size_d",
+      "label": "Pill text size — desktop",
+      "unit": "px",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "pill_px",
+      "label": "Pill side padding — desktop",
+      "unit": "px",
+      "min": 8,
+      "max": 60,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "pill_py",
+      "label": "Pill top/bottom padding — desktop",
+      "unit": "px",
+      "min": 4,
+      "max": 40,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "pill_size_m",
+      "label": "Pill text size — mobile",
+      "unit": "px",
+      "min": 10,
+      "max": 28,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "pill_px_m",
+      "label": "Pill side padding — mobile",
+      "unit": "px",
+      "min": 6,
+      "max": 40,
+      "step": 2,
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "pill_py_m",
+      "label": "Pill top/bottom padding — mobile",
+      "unit": "px",
+      "min": 4,
+      "max": 30,
+      "step": 2,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Image corner radius",
+      "unit": "px",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Desktop — size"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_d",
+      "label": "Full width (edge to edge)",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "maxw_d",
+      "label": "Max width",
+      "unit": "px",
+      "min": 400,
+      "max": 2000,
+      "step": 20,
+      "default": 1700
+    },
+    {
+      "type": "header",
+      "content": "Desktop — padding (inside)"
+    },
+    {
+      "type": "range",
+      "id": "pt_d",
+      "label": "Padding top",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pb_d",
+      "label": "Padding bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pl_d",
+      "label": "Padding left",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "pr_d",
+      "label": "Padding right",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Desktop — margin (outside)",
+      "info": "Left and right both at 0 keeps the section centred."
+    },
+    {
+      "type": "range",
+      "id": "mt_d",
+      "label": "Margin top",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mb_d",
+      "label": "Margin bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "ml_d",
+      "label": "Margin left",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mr_d",
+      "label": "Margin right",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile — size"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_m",
+      "label": "Full width (edge to edge)",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "maxw_m",
+      "label": "Max width",
+      "unit": "px",
+      "min": 240,
+      "max": 800,
+      "step": 10,
+      "default": 500
+    },
+    {
+      "type": "header",
+      "content": "Mobile — padding (inside)"
+    },
+    {
+      "type": "range",
+      "id": "pt_m",
+      "label": "Padding top",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pb_m",
+      "label": "Padding bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pl_m",
+      "label": "Padding left",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "pr_m",
+      "label": "Padding right",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Mobile — margin (outside)",
+      "info": "Left and right both at 0 keeps the section centred."
+    },
+    {
+      "type": "range",
+      "id": "mt_m",
+      "label": "Margin top",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mb_m",
+      "label": "Margin bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "ml_m",
+      "label": "Margin left",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mr_m",
+      "label": "Margin right",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Tab label",
+          "default": "Above 40s"
+        },
+        {
+          "type": "header",
+          "content": "Side image (beside the heading)"
+        },
+        {
+          "type": "image_picker",
+          "id": "side_img_d",
+          "label": "Desktop image"
+        },
+        {
+          "type": "image_picker",
+          "id": "side_img_m",
+          "label": "Mobile image",
+          "info": "Leave empty to reuse this tab's desktop image."
+        },
+        {
+          "type": "text",
+          "id": "side_alt",
+          "label": "Side image alt text"
+        },
+        {
+          "type": "header",
+          "content": "Tab content"
+        },
+        {
+          "type": "image_picker",
+          "id": "img_d",
+          "label": "Desktop image"
+        },
+        {
+          "type": "image_picker",
+          "id": "img_m",
+          "label": "Mobile image",
+          "info": "Leave empty to reuse the desktop image."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Image link"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image tabs",
+      "blocks": [
+        { "type": "tab", "settings": { "label": "Above 40s" } },
+        { "type": "tab", "settings": { "label": "30s - 40s" } },
+        { "type": "tab", "settings": { "label": "Below 30" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

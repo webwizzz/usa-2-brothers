@@ -1,0 +1,334 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "nector_loyalty_rewards_earn_coins_ftANMk": {
+          "type": "shopify://apps/nector-loyalty-rewards/blocks/earn_coins/1c1144ea-67f0-4232-93c6-0d8fbb8c8d3a",
+          "disabled": true,
+          "settings": {
+            "type": "product",
+            "redirect_url": "",
+            "view_type": "default",
+            "background_color": "",
+            "text_color": "",
+            "earn_coins_classes": "",
+            "custom_text": ""
+          }
+        },
+        "judge_me_reviews_preview_badge_pfM3xP": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "disabled": true,
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "hide_sold_out_variants": false,
+            "selector_mode": "block",
+            "color_mode": "swatch",
+            "variant_image_options": "",
+            "size_chart_page": ""
+          }
+        },
+        "seal_subscriptions_subscription_widget_VcTiew": {
+          "type": "shopify://apps/seal-subscriptions/blocks/subscription-widget/13b25004-a140-4ab7-b5fe-29918f759699",
+          "disabled": true,
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "special_offer_ptnVNd": {
+          "type": "special_offer",
+          "disabled": true,
+          "settings": {
+            "offer_heading": "Special Offer",
+            "offer": "APP7$Get 7% off for App Users Download now"
+          }
+        },
+        "product_usp_8nWb6k": {
+          "type": "product_usp",
+          "settings": {
+            "desk_image_width": 90,
+            "tab_image_width": 75,
+            "mob_image_width": 50,
+            "s_mob_image_width": 45
+          }
+        },
+        "text_kfgHa6": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<h3>Ships in 2 -3 days</h3>"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "disabled": true,
+          "settings": {
+            "show_payment_button": false,
+            "show_gift_card_recipient": true,
+            "atc_button_background": "rgba(0,0,0,0)",
+            "atc_button_text_color": "rgba(0,0,0,0)",
+            "buy_now_button_background": "rgba(0,0,0,0)",
+            "buy_now_button_text_color": "rgba(0,0,0,0)",
+            "custom-offers": ""
+          }
+        }
+      },
+      "block_order": [
+        "nector_loyalty_rewards_earn_coins_ftANMk",
+        "judge_me_reviews_preview_badge_pfM3xP",
+        "variant_picker",
+        "seal_subscriptions_subscription_widget_VcTiew",
+        "special_offer_ptnVNd",
+        "product_usp_8nWb6k",
+        "text_kfgHa6",
+        "buy_buttons"
+      ],
+      "settings": {
+        "show_vendor": false,
+        "show_sku": false,
+        "show_taxes_included": false,
+        "show_product_rating": false,
+        "show_sticky_add_to_cart": false,
+        "show_share_buttons": false,
+        "show_quantity_selector": false,
+        "help_page": "",
+        "enable_video_autoplay": false,
+        "enable_video_looping": false,
+        "enable_image_zoom": false,
+        "show_thumbnails_on_mobile": false,
+        "desktop_thumbnails_position": "left",
+        "transition_effect": "slide"
+      }
+    },
+    "product-content": {
+      "type": "product-content",
+      "blocks": {
+        "description": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "description"
+      ],
+      "disabled": true,
+      "settings": {
+        "show_tag_tabs": false
+      }
+    },
+    "1736406506dd3356ba": {
+      "type": "apps",
+      "disabled": true,
+      "settings": {
+        "include_horizontal_margins": false,
+        "include_vertical_margins": false
+      }
+    },
+    "custom_liquid_f6YezG": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "{{ product.metafields.custom.recipe_story_videoit.value }}",
+        "liquid": "",
+        "add_vertical_spacing": false,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "174230453156c9f0a2": {
+      "type": "apps",
+      "disabled": true,
+      "settings": {
+        "include_horizontal_margins": false,
+        "include_vertical_margins": false
+      }
+    },
+    "custom_liquid_fd7a6p": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "{{ product.metafields.custom.know_more_videoit.value }}",
+        "liquid": "",
+        "add_vertical_spacing": false,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "1740492368e06f1477": {
+      "type": "apps",
+      "disabled": true,
+      "settings": {
+        "include_horizontal_margins": false,
+        "include_vertical_margins": false
+      }
+    },
+    "product_details_CQG4qb": {
+      "type": "product-details",
+      "blocks": {
+        "accordion_myaCJh": {
+          "type": "accordion",
+          "settings": {
+            "summary": "Description",
+            "details": "<p>description</p>"
+          }
+        },
+        "accordion_kXznTK": {
+          "type": "accordion",
+          "settings": {
+            "summary": "What's Inside The Box",
+            "details": "{{ product.metafields.custom.what_s_inside_box | metafield_tag }}"
+          }
+        },
+        "accordion_UVdM9A": {
+          "type": "accordion",
+          "settings": {
+            "summary": "Ingredients",
+            "details": "<p>{{ product.metafields.custom.ingredients | metafield_tag }}</p>"
+          }
+        },
+        "accordion_QnEPkN": {
+          "type": "accordion",
+          "settings": {
+            "summary": "Usage Info",
+            "details": "<p>{{ product.metafields.custom.usage_info | metafield_tag }}</p>"
+          }
+        },
+        "accordion_TwNLeX": {
+          "type": "accordion",
+          "settings": {
+            "summary": "Benefits",
+            "details": "<p>{{ product.metafields.custom.benefits | metafield_tag }}</p>"
+          }
+        },
+        "accordion_mKTrL4": {
+          "type": "accordion",
+          "settings": {
+            "summary": "Storage Info",
+            "details": "{{ product.metafields.custom.product_storage_info | metafield_tag }}"
+          }
+        }
+      },
+      "block_order": [
+        "accordion_myaCJh",
+        "accordion_kXznTK",
+        "accordion_UVdM9A",
+        "accordion_QnEPkN",
+        "accordion_TwNLeX",
+        "accordion_mKTrL4"
+      ],
+      "disabled": true,
+      "settings": {
+        "section_background": "#fffff2"
+      }
+    },
+    "product_video_3MdEWX": {
+      "type": "product-video",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "video_url": "{{ product.metafields.custom.product_feature_video.value }}",
+        "background_type": "full_width",
+        "video_size": "auto",
+        "autoplay": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "custom_liquid_BAzKD3": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "{{ product.metafields.custom.recipe_videos_videoit.value }}",
+        "liquid": "",
+        "add_vertical_spacing": false,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "17404923947dfcda8d": {
+      "type": "apps",
+      "disabled": true,
+      "settings": {
+        "include_horizontal_margins": false,
+        "include_vertical_margins": false
+      }
+    },
+    "product_faq_NKx3xr": {
+      "type": "product-faq",
+      "disabled": true,
+      "settings": {
+        "section_background": "#ffffff",
+        "section_heading": "FAQ"
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "RECOMMENDED",
+        "recommendations_count": 10,
+        "show_cta": true,
+        "background": "#fdf3eb",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "1722425335423b8a35": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_UtfMMz": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_UtfMMz"
+      ],
+      "disabled": true,
+      "settings": {
+        "include_horizontal_margins": true,
+        "include_vertical_margins": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "product-content",
+    "1736406506dd3356ba",
+    "custom_liquid_f6YezG",
+    "174230453156c9f0a2",
+    "custom_liquid_fd7a6p",
+    "1740492368e06f1477",
+    "product_details_CQG4qb",
+    "product_video_3MdEWX",
+    "custom_liquid_BAzKD3",
+    "17404923947dfcda8d",
+    "product_faq_NKx3xr",
+    "product-recommendations",
+    "1722425335423b8a35"
+  ]
+}

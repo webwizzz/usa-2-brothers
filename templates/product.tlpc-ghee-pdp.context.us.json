@@ -1,0 +1,75 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "context": {
+    "market": "us"
+  },
+  "parent": "product.tlpc-ghee-pdp.json",
+  "sections": {
+    "slideshow_JXmae": {
+      "type": "slideshow",
+      "disabled": false,
+      "settings": {
+        "section_height": "auto",
+        "transition_type": "sweep",
+        "autoplay": true,
+        "cycle_speed": 5,
+        "background": "rgba(0,0,0,0)",
+        "image_token": null
+      },
+      "blocks": {
+        "image_gDyiF": {
+          "type": "image",
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/AOV_Strip_Banner-01.jpg",
+            "split_image": null,
+            "mobile_image": "shopify://shop_images/AOV_Strip_Banner_mobile_version.jpg",
+            "header-003f4d82567df65f8cbbf3be265f6324": null,
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "header-9938cfdadee6dc0819ae7abeda95265b": null,
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_gDyiF"
+      ],
+      "name": "Slideshow"
+    }
+  },
+  "order": [
+    "slideshow_JXmae",
+    "main",
+    "tbrb_marquee_xjEMMG",
+    "bought_together",
+    "tradition_steps",
+    "benefits",
+    "cooks_banner",
+    "1792063117db9779c0",
+    "compare",
+    "testimonials",
+    "1722425335423b8a35",
+    "faq",
+    "recommendations",
+    "tbrb_cooks_banner_6cqf9h",
+    "product-content"
+  ]
+}

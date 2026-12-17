@@ -1,0 +1,276 @@
+{% style %}
+.anc-cert-section {
+  padding: 50px 0;
+ 
+}
+.anc-cert-title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 42px;
+    font-family: 'gothamblack';
+    font-weight: 700;
+    color: rgba(29, 77, 1, 1);
+}
+.anc-cert-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+.anc-cert-block {
+  background-color: #ffffff;
+  padding: 20px 20px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.anc-cert-block:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+.anc-cert-block img {
+  max-width: 140px;
+  height: auto;
+  margin-bottom: 20px;
+  object-fit: contain;
+}
+.anc-cert-text {
+  font-size: 15px;
+  color: rgba(29, 77, 1, 1);
+  font-family: 'Gotham book';
+    line-height: 1.1;
+}
+.anc-cert-text p {
+  margin: 0;
+}
+.anc-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.75);
+  z-index: 999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+.anc-popup-overlay.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+.anc-popup-content {
+  position: relative;
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 8px;
+  width:95vw;
+  max-width: 768px;
+  max-height: 90vh;
+  transform: scale(0.85) translateY(20px);
+  opacity: 0;
+  overflow: auto;
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+}
+.anc-popup-overlay.is-active .anc-popup-content {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+.anc-popup-content img {
+  max-width: 100%;
+  display: block;
+  border-radius: 4px;
+}
+.anc-popup-close {
+    position: sticky;
+    top: 0;
+    right: 0;
+    left: auto;
+    background-color: #000;
+    margin-left: auto;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 2px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.anc-popup-close:hover {
+  background-color: #f0f0f0;
+  transform: scale(1.05);
+}
+@media (min-width: 991px) {
+.anc-container.cert{
+    max-width: 78%;
+}
+
+}
+@media (max-width: 991px) {
+  .anc-cert-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .anc-cert-section {
+    padding: 25px 0;
+}
+h2.anc-cert-title {
+    font-size: 16px;
+    line-height: 1;
+    margin-bottom: 21px;
+}
+.anc-cert-text {
+    font-size: 10px;
+}
+}
+@media (max-width: 480px) {
+  .anc-cert-block {
+    padding: 20px 10px;
+    border-radius: 7px;
+  }
+ .anc-cert-block img {
+    height: 80px;
+    width: 80px;
+}
+  .anc-cert-text {
+    font-size: 7px;
+}
+}
+{% endstyle %}
+
+<div class="anc-cert-section" style="background-color: {{ section.settings.bg_color }};z-index: 2; position: relative;">
+  <div class="anc-container cert">
+    {% if section.settings.title != blank %}
+      <h2 class="anc-cert-title">{{ section.settings.title }}</h2>
+    {% endif %}
+    
+    <div class="anc-cert-grid">
+      {% for block in section.blocks %}
+        <div class="anc-cert-block" data-popup-target="popup-{{ section.id }}-{{ block.id }}" {{ block.shopify_attributes }}>
+          {% if block.settings.image_1 != blank %}
+            <img src="{{ block.settings.image_1 | image_url: width: 300 }}" alt="{{ block.settings.image_1.alt | escape }}">
+          {% endif %}
+          {% if block.settings.text != blank %}
+            <div class="anc-cert-text">
+              {{ block.settings.text }}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% for block in section.blocks %}
+  {% if block.settings.image_2 != blank %}
+    <div class="anc-popup-overlay" id="popup-{{ section.id }}-{{ block.id }}">
+      <div class="anc-popup-content">
+        <button class="anc-popup-close">&times;</button>
+        <img src="{{ block.settings.image_2 | image_url: width: 1200 }}" alt="{{ block.settings.image_2.alt | escape }}">
+      </div>
+    </div>
+  {% endif %}
+{% endfor %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const blocks = document.querySelectorAll('.anc-cert-block');
+  const overlays = document.querySelectorAll('.anc-popup-overlay');
+  const closeBtns = document.querySelectorAll('.anc-popup-close');
+
+  blocks.forEach(block => {
+    block.addEventListener('click', function() {
+      const targetId = this.getAttribute('data-popup-target');
+      const popup = document.getElementById(targetId);
+      if (popup) {
+        popup.classList.add('is-active');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+  });
+
+  closeBtns.forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.closest('.anc-popup-overlay').classList.remove('is-active');
+      document.body.style.overflow = '';
+    });
+  });
+
+  overlays.forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === this) {
+        this.classList.remove('is-active');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Certifications",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Good Food Backed by Proof"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#fcf9f5"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "certificate",
+      "name": "Certificate",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_1",
+          "label": "Grid Image (Badge)"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Description Text"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "Popup Image (Full Certificate)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Certifications",
+      "blocks": [
+        { "type": "certificate" },
+        { "type": "certificate" },
+        { "type": "certificate" },
+        { "type": "certificate" }
+      ]
+    }
+  ]
+}
+{% endschema %}

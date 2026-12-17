@@ -1,0 +1,203 @@
+{{ 'shop-by-concern.css' | asset_url | stylesheet_tag }}
+{{ 'new-custom-style.css' | asset_url | stylesheet_tag }}
+
+{% style %}
+  .shop-by-concern--{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | divided_by: 2 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | divided_by: 2 }}px;
+  }
+  @media screen and (min-width: 749px) {
+    .shop-by-concern--{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  #shopify-section-{{ section.id }}.section {
+    margin: 10px 0px;
+  }
+{% endstyle %}
+
+<div class="shop-by-concern shop-by-concern--{{ section.id }}"> 
+  <div class="page-width container">
+    <br>
+    <h1 style="text-align:center">Shop by Concern</h1>
+    <div id="round_tab" class="shop-by-concern--collections-list splide">
+      <div class="shop-by-concern--splide-arrows splide__arrows splide__arrows--ltr">
+        <button
+          class="splide__arrow splide__arrow--prev"
+          type="button"
+          aria-label="Previous slide"
+          aria-controls="round_tab-track"
+        >
+          {% render 'icon' with 'slider-arrow' %}
+        </button>
+        <button
+          class="splide__arrow splide__arrow--next"
+          type="button"
+          aria-label="Next slide"
+          aria-controls="round_tab-track"
+        >
+          {% render 'icon' with 'slider-arrow' %}
+        </button>
+      </div>
+      <div class="shop-by-concern--splide--track splide__track">
+        <ul class="shop-by-concern--splide--list splide__list">
+          {% for block in section.blocks %}
+            <li class="shop-by-concern--splide--slide splide__slide " data-index="{{ forloop.index }}">
+              <div class="shop-by-concern--slide-wrapper  {% if forloop.first %}active{% endif %}">
+                <div class="shop-by-concern--svg-wrapper hidden">
+                  {% render 'icon' with 'check-shop', className: 'check-svg' %}
+                </div>
+                {% if block.settings.collection_image != blank %}
+                  <img
+                    class="shop-by-concern--collection-image"
+                    src="{{ block.settings.collection_image | image_url }}"
+                    alt="{{ block.settings.collection.title }}"
+                    height=""
+                    width=""
+                  >
+                {% else %}
+                  {% assign value = forloop.index0 | modulo: 3 | plus: 1 %}
+                  {{ 'collection-apparel-' | append: value | placeholder_svg_tag: 'shop-by-concern--placeholder-svg' }}
+                {% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    {% for block in section.blocks %}
+      <div
+        class="Shop-by-concern--collection tab-slider-{{ forloop.index }} {% unless forloop.first %}hidden{% endunless %}"
+        data-index="{{ forloop.index }}"
+      >
+        <div class="Shop-by-concern--collection-wrapper">
+          <div class="Shop-by-concern--collection-header">
+            <div class="Shop-by-concern--heading-container">
+              <h2 class="Shop-by-concern--heading">{{ block.settings.collection.title }}</h2>
+            </div>
+            <div class="Shop-by-concern--anchor-wrapper {% if section.settings.is_grid %} hidden{% endif %}">
+              <a
+                class="Shop-by-concern--anchor button"
+                href="/collections/{{ block.settings.collection.title | handleize }}"
+                >View all</a
+              >
+            </div>
+          </div>
+          <div
+            class="Shop-by-concern--collection-splide {% unless section.settings.is_grid %}splide {% endunless %}"
+            data-is-grid="{{ section.settings.is_grid }}"
+          >
+            <div class="splide__track">
+              <ul
+                class="{% if section.settings.is_grid %}shop-by-concern__splide-list{% else %}splide__list{% endif %}"
+                data-grid="{{ section.settings.is_grid }}"
+              >
+                {% for product in block.settings.collection.products %}
+                  {%- if product.tags contains 'BYOB'-%}
+                    {%- unless template.suffix contains "build-your-own-bundle" -%}
+                      {%- continue -%}
+                    {%- endunless -%}
+                  {%- endif -%} 
+                  {%- if product.tags contains 'samplers' -%}
+                    {%- continue -%}
+                  {%- endif -%}
+                  <li class="splide__slide custom-border-radius">
+                    {% render 'tbrb-pick-card', product: product %}
+                  </li>
+                {% else %}
+                  {% for i in (1..4) %}
+                    <li class="splide__slide custom-border-radius">
+                      {{ 'product-' | append: i | placeholder_svg_tag }}
+                    </li>
+                  {% endfor %}
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+<script src="{{ "shop-by-concern.js" | asset_url}}" defer></script>
+
+{% schema %}
+{
+  "name": "Shop by concern",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Change view to grid"
+    },
+    {
+      "type": "checkbox",
+      "id": "is_grid",
+      "label": "Change view",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta",
+      "label": "Show add to cart below info",
+      "info": "If enabled, we recommend using 4 products per row at maximum.",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Collection tab",
+      "type": "product_collections",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Select Collection"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "collection_image",
+          "label": "Collection image",
+          "info": "240 x 240px .jpg recommended"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Shop by concern"
+    }
+  ]
+}
+{% endschema %}

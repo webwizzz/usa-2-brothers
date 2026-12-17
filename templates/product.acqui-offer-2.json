@@ -1,0 +1,451 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "nector_loyalty_rewards_earn_coins_ftANMk": {
+          "type": "shopify://apps/nector-loyalty-rewards/blocks/earn_coins/1c1144ea-67f0-4232-93c6-0d8fbb8c8d3a",
+          "settings": {
+            "type": "product",
+            "redirect_url": "",
+            "view_type": "default",
+            "background_color": "",
+            "text_color": "",
+            "earn_coins_classes": "",
+            "custom_text": ""
+          }
+        },
+        "judge_me_reviews_preview_badge_pfM3xP": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "disabled": true,
+          "settings": {}
+        },
+        "seal_subscriptions_subscription_widget_VcTiew": {
+          "type": "shopify://apps/seal-subscriptions/blocks/subscription-widget/13b25004-a140-4ab7-b5fe-29918f759699",
+          "disabled": true,
+          "settings": {
+            "product": ""
+          }
+        },
+        "special_offer_ptnVNd": {
+          "type": "special_offer",
+          "disabled": true,
+          "settings": {
+            "offer_heading": "Special Offer",
+            "offer": "APP7$Get 7% off for App Users Download now"
+          }
+        },
+        "product_usp_8nWb6k": {
+          "type": "product_usp",
+          "settings": {
+            "desk_image_width": 120,
+            "tab_image_width": 75,
+            "mob_image_width": 80,
+            "s_mob_image_width": 65
+          }
+        },
+        "variant_picker_new_FYxdjt": {
+          "type": "variant_picker_new",
+          "settings": {
+            "hide_sold_out_variants": false,
+            "selector_mode": "block",
+            "color_mode": "color",
+            "variant_image_options": "",
+            "size_chart_page": ""
+          }
+        },
+        "text_kfgHa6": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<h3>Ships in 2 -3 days</h3>"
+          }
+        },
+        "dis_code_t9BQUw": {
+          "type": "dis_code",
+          "settings": {
+            "c1t1": "GHEE OFFER",
+            "c1t2": "Get $50 off on A2 Cow 5Ltr Ghee",
+            "c1t3": "GHEE50",
+            "c2t1": "",
+            "c2t2": "",
+            "c2t3": "",
+            "c3t1": "",
+            "c3t2": "",
+            "c3t3": "",
+            "c4t1": "",
+            "c4t2": "",
+            "c4t3": ""
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": false,
+            "show_gift_card_recipient": true,
+            "atc_button_background": "rgba(0,0,0,0)",
+            "atc_button_text_color": "rgba(0,0,0,0)",
+            "buy_now_button_background": "rgba(0,0,0,0)",
+            "buy_now_button_text_color": "rgba(0,0,0,0)",
+            "custom-offers": ""
+          }
+        },
+        "trust_icons_HeEM4h": {
+          "type": "trust_icons",
+          "settings": {
+            "c1img": "shopify://shop_images/icons_-03.webp",
+            "c1t": "Free shipping<br>above USD 99",
+            "c2img": "shopify://shop_images/icons_-04.webp",
+            "c2t": "Secure<br>Payments",
+            "c3img": "shopify://shop_images/icons_-05_1.webp",
+            "c3t": "Farmers<br>Empowerment",
+            "c4img": "shopify://shop_images/icons_-06_1.webp",
+            "c4t": "Easy Help<br>& Support"
+          }
+        },
+        "image_6BL4jm": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/1000198808.jpg",
+            "image_alignment": "left",
+            "image_width": 500
+          }
+        },
+        "tbrb_addons": {
+          "type": "tbrb_addons",
+          "settings": {
+            "title": "Popular with other customers",
+            "products": [
+              "women-wellness-shatavari-ghee",
+              "nachni-satva-calcium-rich-flour",
+              "rajgira-atta",
+              "truemato-ketchup",
+              "amorearth-desi-cow-a2-ghee",
+              "protein-laddoos",
+              "colostrum-powder",
+              "antioxdant-moringa-powder",
+              "two-brothers-organic-farms-amorearth-jaggery",
+              "cold-pressed-peanut-oil"
+            ],
+            "limit": 2,
+            "total_label": "Total Price:"
+          }
+        }
+      },
+      "block_order": [
+        "nector_loyalty_rewards_earn_coins_ftANMk",
+        "judge_me_reviews_preview_badge_pfM3xP",
+        "seal_subscriptions_subscription_widget_VcTiew",
+        "special_offer_ptnVNd",
+        "product_usp_8nWb6k",
+        "variant_picker_new_FYxdjt",
+        "tbrb_addons",
+        "text_kfgHa6",
+        "dis_code_t9BQUw",
+        "buy_buttons",
+        "trust_icons_HeEM4h",
+        "image_6BL4jm"
+      ],
+      "settings": {
+        "show_vendor": false,
+        "show_sku": false,
+        "show_taxes_included": true,
+        "show_product_rating": true,
+        "show_sticky_add_to_cart": false,
+        "show_share_buttons": false,
+        "show_quantity_selector": true,
+        "help_page": "",
+        "enable_video_autoplay": true,
+        "enable_video_looping": false,
+        "enable_image_zoom": true,
+        "show_thumbnails_on_mobile": false,
+        "desktop_thumbnails_position": "bottom",
+        "transition_effect": "slide"
+      }
+    },
+    "product-content": {
+      "type": "product-content",
+      "blocks": {
+        "description": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "description"
+      ],
+      "disabled": true,
+      "settings": {
+        "show_tag_tabs": false
+      }
+    },
+    "1736406506dd3356ba": {
+      "type": "apps",
+      "disabled": true,
+      "settings": {
+        "include_horizontal_margins": false,
+        "include_vertical_margins": false
+      }
+    },
+    "custom_liquid_f6YezG": {
+      "type": "custom-liquid",
+      "settings": {
+        "subheading": "",
+        "title": "{{ product.metafields.custom.recipe_story_videoit.value }}",
+        "liquid": "",
+        "add_vertical_spacing": false,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "custom_liquid_fd7a6p": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "{{ product.metafields.custom.know_more_videoit.value }}",
+        "liquid": "",
+        "add_vertical_spacing": false,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "product_details_CQG4qb": {
+      "type": "product-details",
+      "blocks": {
+        "accordion_myaCJh": {
+          "type": "accordion",
+          "settings": {
+            "summary": "Description",
+            "details": "<p>description</p>"
+          }
+        },
+        "accordion_UVdM9A": {
+          "type": "accordion",
+          "settings": {
+            "summary": "Ingredients",
+            "details": "<p>{{ product.metafields.custom.ingredients | metafield_tag }}</p>"
+          }
+        },
+        "accordion_QnEPkN": {
+          "type": "accordion",
+          "settings": {
+            "summary": "Usage Info",
+            "details": "<p>{{ product.metafields.custom.usage_info | metafield_tag }}</p>"
+          }
+        },
+        "accordion_TwNLeX": {
+          "type": "accordion",
+          "settings": {
+            "summary": "Benefits",
+            "details": "<p>{{ product.metafields.custom.benefits | metafield_tag }}</p>"
+          }
+        },
+        "accordion_mKTrL4": {
+          "type": "accordion",
+          "settings": {
+            "summary": "Storage Info",
+            "details": "<p>{{ product.metafields.custom.storage_info | metafield_tag }}</p>"
+          }
+        }
+      },
+      "block_order": [
+        "accordion_myaCJh",
+        "accordion_UVdM9A",
+        "accordion_QnEPkN",
+        "accordion_TwNLeX",
+        "accordion_mKTrL4"
+      ],
+      "settings": {
+        "section_background": "#fffff2"
+      }
+    },
+    "product_video_3MdEWX": {
+      "type": "product-video",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "video_url": "{{ product.metafields.custom.product_feature_video.value }}",
+        "background_type": "full_width",
+        "video_size": "auto",
+        "autoplay": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "custom_liquid_BAzKD3": {
+      "type": "custom-liquid",
+      "settings": {
+        "subheading": "",
+        "title": "{{ product.metafields.custom.recipe_videos_videoit.value }}",
+        "liquid": "",
+        "add_vertical_spacing": false,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "custom_liquid_fw8PFK": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "a+ image",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "liquid": "{% if product and product.metafields.custom.a_image.value != blank %}\n  <div class=\"a-plus-wrapper\">\n    <img \n      src=\"{{ product.metafields.custom.a_image | image_url }}\" \n      alt=\"A+ Content\" \n      class=\"a-plus-img\">\n  </div>\n{% endif %}\n\n<style>\n.a-plus-wrapper {\n  width: 100%;\n  margin: 20px 0;\n}\n.a-plus-img {\n  width: 100%;\n  height: auto;\n  display: block;\n}\n</style>",
+        "add_vertical_spacing": true,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "17404923947dfcda8d": {
+      "type": "apps",
+      "settings": {
+        "include_horizontal_margins": false,
+        "include_vertical_margins": false
+      }
+    },
+    "176544171083ef2155": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_5fc0a5c_HUnjCt": {
+          "type": "ai_gen_block_5fc0a5c",
+          "settings": {
+            "image": "{{ closest.product.metafields.custom.a_image.value }}"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_5fc0a5c_HUnjCt"
+      ],
+      "settings": {}
+    },
+    "product_faq_NKx3xr": {
+      "type": "product-faq",
+      "settings": {
+        "section_background": "#ffffff",
+        "section_heading": "FAQ"
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "subheading": "",
+        "title": "RECOMMENDED",
+        "recommendations_count": 10,
+        "show_cta": true,
+        "background": "#fdf3eb",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "1722425335423b8a35": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_UtfMMz": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_UtfMMz"
+      ],
+      "settings": {
+        "include_horizontal_margins": true,
+        "include_vertical_margins": true
+      }
+    },
+    "slideshow_bCYf33": {
+      "type": "slideshow",
+      "blocks": {
+        "image_cJQqyM": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/1000198809.jpg",
+            "mobile_image": "shopify://shop_images/1000198808.jpg",
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "rgba(0,0,0,0)",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_cJQqyM"
+      ],
+      "name": "Slideshow",
+      "settings": {
+        "section_height": "auto",
+        "transition_type": "sweep",
+        "autoplay": true,
+        "cycle_speed": 5,
+        "background": "rgba(0,0,0,0)"
+      }
+    },
+    "tbrb_fbt": {
+      "type": "tbrb-pdp-fbt",
+      "settings": {
+        "title": "Frequently Bought Together",
+        "products": [
+          "protein-laddoos",
+          "truemato-ketchup",
+          "spicy-mango-pickle",
+          "aliv-laddoo-for-hair-growth",
+          "curcumin-turmeric-powder",
+          "health-improving-ghee",
+          "antioxdant-moringa-powder",
+          "instant-coffee-from-araku-valley",
+          "amorearth-desi-cow-a2-ghee",
+          "two-brothers-organic-farms-amorearth-jaggery"
+        ],
+        "limit": 3,
+        "total_label": "Total Price:",
+        "button_label": "Add selected to cart"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "product-content",
+    "1736406506dd3356ba",
+    "custom_liquid_f6YezG",
+    "custom_liquid_fd7a6p",
+    "tbrb_fbt",
+    "product_details_CQG4qb",
+    "product_video_3MdEWX",
+    "custom_liquid_BAzKD3",
+    "custom_liquid_fw8PFK",
+    "17404923947dfcda8d",
+    "176544171083ef2155",
+    "product_faq_NKx3xr",
+    "product-recommendations",
+    "1722425335423b8a35",
+    "slideshow_bCYf33"
+  ]
+}

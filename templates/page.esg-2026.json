@@ -1,0 +1,384 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "brb_food_system_BkeFap": {
+      "type": "brb-food-system",
+      "blocks": {
+        "stat_9PJj8m": {
+          "type": "stat",
+          "settings": {
+            "value": "7,000+",
+            "label": "farmers connected through a regenerative sourcing ecosystem"
+          }
+        },
+        "stat_NN9ndr": {
+          "type": "stat",
+          "settings": {
+            "value": "70%+",
+            "label": "of procurement spend directed to smallholders, FPCs, and local aggregators"
+          }
+        },
+        "stat_DBBUxR": {
+          "type": "stat",
+          "settings": {
+            "value": "3 crore+",
+            "label": "litres of rainwater harvested annually on our own farms"
+          }
+        }
+      },
+      "block_order": [
+        "stat_9PJj8m",
+        "stat_NN9ndr",
+        "stat_DBBUxR"
+      ],
+      "name": "BRB Food System",
+      "settings": {
+        "image": "shopify://shop_images/Mask_group_7596fef9-98e6-4e2d-a50e-f15833c62ec2.webp",
+        "image_mobile": "shopify://shop_images/VIV0328_2_1.webp",
+        "eyebrow": "We chose to fix",
+        "heading": "The food system, from the soil up",
+        "eyebrow_color": "#ffec64",
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0,
+        "color_text": "#ffffff",
+        "color_background": ""
+      }
+    },
+    "brb_story_nth4Tz": {
+      "type": "brb-story",
+      "name": "BRB Story",
+      "settings": {
+        "image": "shopify://shop_images/768fbd3e-1aec-4e6d-97c6-de3e810dd1e8_1.webp",
+        "heading": "This story begins with a crisis, not a trend",
+        "body": "<p><strong>The turning point was hearing repeated stories of farmer suicides. A moment that pushed them to return to the land and build a different model of agriculture. What started on one farm in Bhodani is now a regenerative ecosystem.</strong></p><p>We did not set out to build a food brand. We set out to answer a question: if farming is failing the people who feed us, what would it take to rebuild it for them, for the land, and for future generations?</p>",
+        "show_ornament": true,
+        "heading_color": "#6a5933",
+        "heading_color_mobile": "#885e00",
+        "padding_top": 100,
+        "padding_bottom": 48,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 40,
+        "color_text": "#6c5050",
+        "color_background": ""
+      }
+    },
+    "brb_quote_gallery_fV4UVq": {
+      "type": "brb-quote-gallery",
+      "blocks": {
+        "slide_PmFrx6": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/DSC01792_1.webp"
+          }
+        },
+        "slide_xDpxHr": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/IMG_8978_1.webp"
+          }
+        },
+        "slide_WpfbMK": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/KUL2225_1_62d5e130-543b-4022-ba31-0430bf640403.webp"
+          }
+        },
+        "slide_4YU8Uc": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/image_1_c3a5a195-7ce5-4388-9898-d781c7184f48.webp"
+          }
+        },
+        "slide_iRpjhY": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/image_3_02677ab9-ae87-44fe-a4e9-94edb115733a.webp"
+          }
+        },
+        "slide_3NfATe": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/image_2_27cdcfaa-27d4-4e2f-900b-b8673e3d552d.webp"
+          }
+        }
+      },
+      "block_order": [
+        "slide_PmFrx6",
+        "slide_xDpxHr",
+        "slide_WpfbMK",
+        "slide_4YU8Uc",
+        "slide_iRpjhY",
+        "slide_3NfATe"
+      ],
+      "name": "BRB Quote Gallery",
+      "settings": {
+        "quote": "Agriculture is not a problem to be optimized. It is a relationship to be restored — with the soil, with water, and with the people who farm.",
+        "autoplay_delay": 3,
+        "padding_top": 54,
+        "padding_bottom": 140,
+        "mobile_padding_top": 31,
+        "mobile_padding_bottom": 40,
+        "color_text": "#647400",
+        "color_background": "#fffbeb"
+      }
+    },
+    "brb_table_XrQX4E": {
+      "type": "brb-table",
+      "blocks": {
+        "pillar_rN3pTX": {
+          "type": "pillar",
+          "settings": {
+            "icon": "shopify://shop_images/Isolation_Mode_1.avif",
+            "label": "Regenerating the Land",
+            "means": "Rebuilding soil, biodiversity, and on-farm nutrient cycles so food is grown in systems that improve the earth instead of depleting it.",
+            "impact": "5,000+ tons of organic inputs and compost annually · 100+ pollinator bee boxes · region-specific native crops"
+          }
+        },
+        "pillar_Dk4nUy": {
+          "type": "pillar",
+          "settings": {
+            "icon": "shopify://shop_images/Isolation_Mode_2.avif",
+            "label": "Water Resilience",
+            "means": "Harvesting, recycling, and reusing every drop so farms become net contributors to local water security rather than net extractors.",
+            "impact": "3 crore+ litres of rainwater harvested annually on own farms · ~20,000 litres treated and recycled daily"
+          }
+        },
+        "pillar_wbz8Bk": {
+          "type": "pillar",
+          "settings": {
+            "icon": "shopify://shop_images/Container_10_5b828258-d0e5-4dc8-969d-c8a3e24a50af.avif",
+            "label": "Farmer Livelihoods & Inclusion",
+            "means": "Putting real money behind farmers & directing the majority of procurement spend to smallholders, FPCs, and local aggregators.",
+            "impact": "7,000+ farmers associated · 70%+ of procurement spend to smallholders, FPCs, and local aggregators"
+          }
+        },
+        "pillar_XaCR7P": {
+          "type": "pillar",
+          "settings": {
+            "icon": "shopify://shop_images/Isolation_Mode_3.avif",
+            "label": "Rural Dignity & Community",
+            "means": "Ecological repair linked to social repair income, employment, nutrition, water, housing, education, and healthcare for rural communities.",
+            "impact": "70%+ women employed from local villages · community programs across nutrition, water, housing, education, and healthcare"
+          }
+        }
+      },
+      "block_order": [
+        "pillar_rN3pTX",
+        "pillar_Dk4nUy",
+        "pillar_wbz8Bk",
+        "pillar_XaCR7P"
+      ],
+      "name": "BRB Table",
+      "settings": {
+        "heading": "Four pillars to restore trust in food & farmer dignity",
+        "col_1": "Pillar",
+        "col_2": "What it means for Two Brothers",
+        "col_3": "Real Impact",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "mobile_padding_top": 30,
+        "mobile_padding_bottom": 20,
+        "color_background": "#ffffff"
+      }
+    },
+    "brb_esg_pillar_slider_ApKKTC": {
+      "type": "brb-esg-pillar-slider",
+      "blocks": {
+        "pillar_rmcgBR": {
+          "type": "pillar",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group_14_446x_9868c9e4-4d9e-457d-9df4-a32397c6711a.webp",
+            "card_color": "#fff4e7",
+            "title": "Regenerating the Land",
+            "intro": "The land is being restored through measurable regenerative action.",
+            "points": "<ul><li><strong>5,000+ tons</strong> of organic inputs and compost produced annually</li><li><strong>~4,000 tons of biogas slurry</strong> produced annually</li><li><strong>~1,350 tons of farmyard</strong> compost produced annually</li><li><strong>100+ pollinator-support</strong> bee boxes installed</li><li><strong>Region-specific native crop</strong> varieties cultivated with 7,000+ farmers</li></ul>"
+          }
+        },
+        "pillar_4BzHfX": {
+          "type": "pillar",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group_15_446x_ab2d3a7c-4322-4a7b-9fef-8fd458bf6a20.webp",
+            "card_color": "#f3fbff",
+            "title": "Water resilience",
+            "intro": "Every drop used, caught, cleaned, and returned. Regenerative agriculture falls without water security.",
+            "points": "<ul><li><strong>3 crore+ litres of rainwater harvested</strong> annually on our own farms</li><li><strong>~20,000 litres of water treated and recycled</strong> daily</li><li><strong>Catchment-level water practices extended to</strong> partner farms in our 7,000+ farmer network</li></ul>"
+          }
+        },
+        "pillar_DY7g7H": {
+          "type": "pillar",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group_16_446x_89589802-7b2a-496a-8ccc-fc44b473f91e.webp",
+            "card_color": "#ffefdb",
+            "title": "Farmer Livelihoods & Inclusion",
+            "intro": "Putting real money behind farmer livelihoods.",
+            "points": "<ul><li><strong>7,000+ farmers</strong> connected through a regenerative sourcing ecosystem</li><li><strong>70%+ of procurement spend</strong> directed to smallholders, FPCs, and local aggregators</li><li><strong>Long-term offtake relationships</strong> that de-risk the transition to regenerative practices</li><li><strong>Technical support, training, and access to 5,000+ tons</strong> of organic inputs produced in-network</li></ul>"
+          }
+        },
+        "pillar_YiYgJp": {
+          "type": "pillar",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group_17_446x_034a3031-827c-44a1-a38e-69d978963f97.webp",
+            "card_color": "#f5d9bb",
+            "title": "Farmer Livelihoods & Inclusion",
+            "intro": "Putting real money behind farmer livelihoods.",
+            "points": "<ul><li><strong>7,000+ farmers</strong> connected through a regenerative sourcing ecosystem</li><li><strong>70%+ of procurement spend</strong> directed to smallholders, FPCs, and local aggregators</li><li><strong>Long-term offtake relationships</strong> that de-risk the transition to regenerative practices</li><li><strong>Technical support, training, and access to 5,000+ tons</strong> of organic inputs produced in-network</li></ul>"
+          }
+        }
+      },
+      "block_order": [
+        "pillar_rmcgBR",
+        "pillar_4BzHfX",
+        "pillar_DY7g7H",
+        "pillar_YiYgJp"
+      ],
+      "name": "BRB ESG Pillar Slider",
+      "settings": {
+        "aria_label": "Our four pillars",
+        "autoplay_interval": 2,
+        "padding_top": 30,
+        "padding_bottom": 60,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 40,
+        "color_background": "#ffffff"
+      }
+    },
+    "brb_esg_track_governance_zTeTjA": {
+      "type": "brb-esg-track-governance",
+      "blocks": {
+        "card_YPJjAP": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/33a093399547c774bfc1552e5f0e0a11533bcb89_600x_2b9123a0-ee63-4506-bf98-66a137770210.webp",
+            "title": "Sourcing",
+            "desc": "Procurement spend split by farmer category (smallholder, FPC, aggregator)"
+          }
+        },
+        "card_8FGhRy": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/a04166050fd5b1843d6171c9dbe764fff005e857_600x_1be181d5-9ce0-4926-b15c-bb04e12115b8.webp",
+            "title": "Soil & inputs",
+            "desc": "Volumes of compost, biogas slurry, and farmyard manure produced and deployed"
+          }
+        },
+        "card_4qeQWH": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group_13_310x_3ca9a422-1aaf-4f9b-8d15-1683c33e5a5b.webp",
+            "title": "Water",
+            "desc": "Rainwater harvested, water treated and recycled, and catchment practices adopted"
+          }
+        },
+        "card_XCa9Rz": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/6f49ccebb9cb8fe0c77438141f28647c4e07a07f_600x_70b17041-e0eb-410f-8f5f-9982c43aca12.webp",
+            "title": "People",
+            "desc": "Farmer count, women employment share, and community program reach"
+          }
+        },
+        "card_mgETb6": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/3e536404e3bec0a03a55d55e11836f0292b2b9a1_600x_450a6fdb-2192-4040-908d-4801534ad248.webp",
+            "title": "Product",
+            "desc": "Traceability from farm batch to retail and export SKU"
+          }
+        }
+      },
+      "block_order": [
+        "card_YPJjAP",
+        "card_8FGhRy",
+        "card_4qeQWH",
+        "card_XCa9Rz",
+        "card_mgETb6"
+      ],
+      "name": "BRB ESG Track & Governance",
+      "settings": {
+        "heading": "How we run, measure, and get checked",
+        "intro": "Regenerative claims only work when someone can check them. Our governance architecture makes that possible end-to-end, from the field where a crop is grown to the hand of the customer who eats it.",
+        "subheading": "What we track",
+        "padding_top": 72,
+        "padding_bottom": 90,
+        "mobile_padding_top": 50,
+        "mobile_padding_bottom": 44,
+        "color_background": "#fffbeb"
+      }
+    },
+    "brb_esg_who_checks_6TVYdW": {
+      "type": "brb-esg-who-checks",
+      "blocks": {
+        "card_Edhmed": {
+          "type": "card",
+          "settings": {
+            "icon": "shopify://shop_images/esg-2026-icon-doc.png",
+            "icon_width": 58,
+            "title": "Annual sustainability disclosure",
+            "text": "Aligned over time with GRI and SASB-style food & agriculture standards for transparent reporting"
+          }
+        },
+        "card_XPp7nq": {
+          "type": "card",
+          "settings": {
+            "icon": "shopify://shop_images/esg-2026-icon-search.webp",
+            "icon_width": 79,
+            "title": "Internal ESG committee",
+            "text": "Continuous internal monitoring and governance oversight to ensure we meet our regenerative agriculture commitments"
+          }
+        }
+      },
+      "block_order": [
+        "card_Edhmed",
+        "card_XPp7nq"
+      ],
+      "name": "BRB ESG Who Checks",
+      "settings": {
+        "heading": "Who checks us",
+        "box_heading": "Read the receipts",
+        "box_text": "Every claim on this site sits on top of an underlying report or data disclosure. Download the full set here.",
+        "placeholder": "Email ID",
+        "button_text": "Get Report",
+        "note": "Two Brothers Sustainability Report 2026 - We'll send you a copy of the full PDF",
+        "success_text": "Thank you! We've sent the report to your inbox.",
+        "success_link_text": "Open the PDF",
+        "pdf_url": "https://cdn.shopify.com/s/files/1/0662/0073/1832/files/Final_ESG_report__compressed_1.pdf?v=1790936407",
+        "open_new_tab": true,
+        "script_url": "https://script.google.com/macros/s/AKfycbwZze0W6KVSnnZbzwvEoxf_OMH8-dQJL70GjjrMw5clBs-EdXk40BFNPj06cW5V7Mr_/exec",
+        "tag": "esg-report",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "mobile_padding_top": 22,
+        "mobile_padding_bottom": 24,
+        "color_background": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "brb_food_system_BkeFap",
+    "brb_story_nth4Tz",
+    "brb_quote_gallery_fV4UVq",
+    "brb_table_XrQX4E",
+    "brb_esg_pillar_slider_ApKKTC",
+    "brb_esg_track_governance_zTeTjA",
+    "brb_esg_who_checks_6TVYdW"
+  ]
+}

@@ -1,0 +1,15 @@
+{%- comment -%} Wizzy search result (mustache) — card markup lives in snippets/tbrb-wizzy-card.liquid {%- endcomment -%}
+<li
+  class="
+    wizzy-result-product wizzy-product-[[id]]
+    [[#groupId]]has-variations wizzy-group-product-[[groupId]][[/groupId]]
+  "
+  title="[[& name ]]"
+  data-id="[[id]]"
+  data-groupId="[[#groupId]][[groupId]][[/groupId]][[#singleVarientGroupId]][[singleVarientGroupId]][[/singleVarientGroupId]]"
+>
+  <span class="wizzy-product-variation-loader-bg"></span>
+  <span class="wizzy-product-variation-loader"></span>
+  {% render 'tbrb-wizzy-card' %}
+</li>
+<!-- ending of wizzy-result-product -->

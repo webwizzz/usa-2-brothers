@@ -1,0 +1,102 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "index.json",
+  "context": {
+    "market": "uae"
+  },
+  "sections": {
+    "slideshow_tq9NE": {
+      "type": "slideshow",
+      "disabled": false,
+      "settings": {
+        "section_height": "auto",
+        "transition_type": "sweep",
+        "autoplay": true,
+        "cycle_speed": 5,
+        "background": "rgba(0,0,0,0)",
+        "image_token": null
+      },
+      "blocks": {
+        "image_am6Wt": {
+          "type": "image",
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/website_6.jpg",
+            "split_image": null,
+            "mobile_image": "shopify://shop_images/whatsapp_4.jpg",
+            "header-025a9b4ff98975b3779758d0cd8e3fcb": null,
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "https://www.twobrothersindiashop.ae/",
+            "button_2_text": "",
+            "button_2_link": "",
+            "header-59207f7e32bf743b6e8e8d3812ec9298": null,
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "rgba(0,0,0,0)",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_am6Wt"
+      ],
+      "name": "Slideshow"
+    },
+    "top_badges_TMDddw": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "new_index_hero_GHfRw4": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {
+        "slide_WyhHz": {
+          "type": "slide",
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/Main-DUBAI-banners.png",
+            "l": "https://www.twobrothersindiashop.ae/"
+          }
+        },
+        "slide_YBtwme": {
+          "disabled": true,
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "slide_WyhHz",
+        "slide_YBtwme"
+      ]
+    }
+  },
+  "order": [
+    "top_badges_TMDddw",
+    "new_index_hero_GHfRw4",
+    "slideshow_tq9NE",
+    "most_loved_NzmW3b",
+    "1730298349a3be0463",
+    "deals_of_week_w3BWhm",
+    "top_picks_cAfLBm",
+    "index_video_KA3wJX",
+    "top_concer_cAfLBm",
+    "spot_light_HMDipJ",
+    "1753809805f7b75244",
+    "featured_inn_t7RqmV",
+    "reviews_UXyqTa",
+    "in_the_media_TKAkBB",
+    "custom_liquid_cGt9iF"
+  ]
+}

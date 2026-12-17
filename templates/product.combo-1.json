@@ -1,0 +1,386 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "custom_liquid_dXmjNH": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "Custom Liquid",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "liquid": "<div style=\"full-width: 100%; background: linear-gradient(90deg, #fff3e0, #ffe0b2); color: #e65100; padding: 14px 20px; text-align: center; font-size: 14px; font-weight: 600; letter-spacing: 0.5px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);\">\n  🚫 <span style=\"color: #bf360c;\">Don’t Commit!</span> — Spend Only <strong>$65</strong> on a <strong>Trial Pack</strong> 🎯\n</div>",
+        "add_vertical_spacing": false,
+        "background_type": "boxed",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "nector_loyalty_rewards_earn_coins_ftANMk": {
+          "type": "shopify://apps/nector-loyalty-rewards/blocks/earn_coins/1c1144ea-67f0-4232-93c6-0d8fbb8c8d3a",
+          "disabled": true,
+          "settings": {
+            "type": "product",
+            "redirect_url": "",
+            "view_type": "default",
+            "background_color": "",
+            "text_color": "",
+            "earn_coins_classes": "",
+            "custom_text": ""
+          }
+        },
+        "liquid_8YXedL": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "<style>\n  .clean-fuel-stack {\n    width: 100%;\n    padding: 22px 18px 24px;\n    margin-top: 12px;\n    background: linear-gradient(135deg, #f8faf5 0%, #f1f5ed 100%);\n    border: 1px solid #dfe6d9;\n    border-radius: 12px;\n    box-sizing: border-box;\n    text-align: center;\n  }\n\n  .clean-fuel-stack .stack-tag {\n    display: inline-block;\n    padding: 5px 11px;\n    margin-bottom: 8px;\n    background: #2A431C;\n    color: #fff;\n    border-radius: 20px;\n    font-size: 11px;\n    font-weight: 700;\n    letter-spacing: .4px;\n    text-transform: uppercase;\n  }\n\n  .clean-fuel-stack h2 {\n    margin: 0 0 6px;\n    color: #1b5e20;\n    font-size: 25px;\n    font-weight: 800;\n    line-height: 1.25;\n  }\n\n  .clean-fuel-stack .stack-intro {\n    max-width: 620px;\n    margin: 0 auto 14px;\n    color: #4b4b4b;\n    font-size: 14px;\n    line-height: 1.45;\n  }\n\n  .clean-fuel-stack .stack-items {\n    display: flex;\n    justify-content: center;\n    gap: 8px;\n    margin: 0 auto 15px;\n    max-width: 650px;\n  }\n\n  .clean-fuel-stack .stack-item {\n    flex: 1;\n    padding: 9px 8px;\n    background: #fff;\n    border: 1px solid #e1e6dc;\n    border-radius: 7px;\n    color: #333;\n    font-size: 12px;\n    font-weight: 600;\n    line-height: 1.3;\n  }\n\n  .clean-fuel-stack .stack-item span {\n    display: block;\n    font-size: 18px;\n    margin-bottom: 3px;\n  }\n\n  .clean-fuel-stack .stack-value {\n    display: inline-flex;\n    flex-direction: column;\n    gap: 2px;\n    padding: 8px 16px;\n    margin-bottom: 14px;\n    background: #fff3d6;\n    border: 1px solid #e8d29a;\n    border-radius: 7px;\n    color: #765100;\n    font-size: 15px;\n    font-weight: 700;\n    line-height: 1.3;\n  }\n\n  .clean-fuel-stack .stack-value span {\n    font-size: 12px;\n    font-weight: 500;\n  }\n\n  .clean-fuel-stack .stack-benefits {\n    display: flex;\n    justify-content: center;\n    gap: 18px;\n    flex-wrap: wrap;\n  }\n\n  .clean-fuel-stack .benefit {\n    color: #555;\n    font-size: 12px;\n    font-weight: 500;\n  }\n\n  .clean-fuel-stack .benefit strong {\n    color: #2A431C;\n  }\n\n  @media screen and (max-width: 600px) {\n\n    .clean-fuel-stack {\n      padding: 18px 11px 20px;\n      margin-top: 8px;\n      border-radius: 10px;\n    }\n\n    .clean-fuel-stack .stack-tag {\n      font-size: 10px;\n      padding: 4px 9px;\n      margin-bottom: 7px;\n    }\n\n    .clean-fuel-stack h2 {\n      font-size: 21px;\n    }\n\n    .clean-fuel-stack .stack-intro {\n      font-size: 13px;\n      margin-bottom: 12px;\n    }\n\n    .clean-fuel-stack .stack-items {\n      gap: 5px;\n      margin-bottom: 12px;\n    }\n\n    .clean-fuel-stack .stack-item {\n      padding: 7px 4px;\n      font-size: 10px;\n    }\n\n    .clean-fuel-stack .stack-item span {\n      font-size: 16px;\n    }\n\n    .clean-fuel-stack .stack-value {\n      font-size: 14px;\n      padding: 7px 12px;\n      margin-bottom: 12px;\n    }\n\n    .clean-fuel-stack .stack-value span {\n      font-size: 11px;\n    }\n\n    .clean-fuel-stack .stack-benefits {\n      gap: 7px 12px;\n    }\n\n    .clean-fuel-stack .benefit {\n      font-size: 11px;\n    }\n  }\n</style>\n\n<section class=\"clean-fuel-stack\">\n\n  <span class=\"stack-tag\">🌿 3 Bestsellers · One Bundle</span>\n\n  <p class=\"stack-intro\">\n    A simple everyday trio designed to bring wholesome, traditional goodness\n    into your daily meals.\n  </p>\n\n  <div class=\"stack-items\">\n\n    <div class=\"stack-item\">\n      <span>💪</span>\n      Protein-Rich Goodness\n    </div>\n\n    <div class=\"stack-item\">\n      <span>🥜</span>\n      Naturally Nutritious\n    </div>\n\n    <div class=\"stack-item\">\n      <span>🌾</span>\n      Traditional Energy Boost\n    </div>\n\n  </div>\n\n  <div class=\"stack-value\">\n    🔥 <strong>Save 16% on the Everyday Protein Bundle</strong>\n    <span>Get all 3 bestsellers together & save</span>\n  </div>\n\n  <div class=\"stack-benefits\">\n\n    <div class=\"benefit\">\n      ✓ <strong>3 Bestsellers</strong>\n    </div>\n\n    <div class=\"benefit\">\n      ✓ Everyday Essentials\n    </div>\n\n    <div class=\"benefit\">\n      ✓ Better Bundle Value\n    </div>\n\n  </div>\n\n</section>"
+          }
+        },
+        "liquid_gpiMkP": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "liquid": "{% comment %}\n  Highlighted message: Trial Pack Free Shipping for 24 Hours\n{% endcomment %}\n<div style=\"background-color: #e8f5e9; color: #1b5e20; padding: 12px 16px; margin-top: 16px; border-left: 4px solid #43a047; border-radius: 4px; font-size: 16px; font-weight: 600;\">\n  🚚 Get <strong>FREE SHIPPING</strong> On Your Trial Pack <br> <span style=\"font-weight: normal;\">For The Next <strong>24-Hours Only</strong> — Just For You!</span>\n</div>"
+          }
+        },
+        "judge_me_reviews_preview_badge_pfM3xP": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "disabled": true,
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "disabled": true,
+          "settings": {
+            "hide_sold_out_variants": false,
+            "selector_mode": "block",
+            "color_mode": "swatch",
+            "variant_image_options": "",
+            "size_chart_page": ""
+          }
+        },
+        "seal_subscriptions_subscription_widget_VcTiew": {
+          "type": "shopify://apps/seal-subscriptions/blocks/subscription-widget/13b25004-a140-4ab7-b5fe-29918f759699",
+          "disabled": true,
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "special_offer_ptnVNd": {
+          "type": "special_offer",
+          "disabled": true,
+          "settings": {
+            "offer_heading": "Special Offer",
+            "offer": "APP7$Get 7% off for App Users Download now"
+          }
+        },
+        "product_usp_8nWb6k": {
+          "type": "product_usp",
+          "disabled": true,
+          "settings": {
+            "desk_image_width": 90,
+            "tab_image_width": 75,
+            "mob_image_width": 50,
+            "s_mob_image_width": 45
+          }
+        },
+        "text_kfgHa6": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<h3>Ships in 2 -3 days</h3>"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": false,
+            "show_gift_card_recipient": false,
+            "atc_button_background": "rgba(0,0,0,0)",
+            "atc_button_text_color": "rgba(0,0,0,0)",
+            "buy_now_button_background": "rgba(0,0,0,0)",
+            "buy_now_button_text_color": "rgba(0,0,0,0)",
+            "custom-offers": ""
+          }
+        }
+      },
+      "block_order": [
+        "nector_loyalty_rewards_earn_coins_ftANMk",
+        "liquid_8YXedL",
+        "liquid_gpiMkP",
+        "judge_me_reviews_preview_badge_pfM3xP",
+        "variant_picker",
+        "seal_subscriptions_subscription_widget_VcTiew",
+        "special_offer_ptnVNd",
+        "product_usp_8nWb6k",
+        "text_kfgHa6",
+        "buy_buttons"
+      ],
+      "custom_css": [
+        "h2 {font-size: 26px !important; line-height: 1.3 !important; white-space: normal !important;}",
+        "span.price.price--large {font-size: 28px !important; font-weight: 700 !important; color: #2a431c !important;}",
+        ".price--compare {font-size: 18px !important; color: #777 !important; text-decoration: line-through !important;}",
+        "@media (max-width: 749px) {h2 {font-size: 20px !important; } span.price.price--large {font-size: 24px !important; } .price--compare {font-size: 16px !important; }}"
+      ],
+      "settings": {
+        "show_vendor": false,
+        "show_sku": false,
+        "show_taxes_included": false,
+        "show_product_rating": true,
+        "show_sticky_add_to_cart": true,
+        "show_share_buttons": false,
+        "show_quantity_selector": true,
+        "help_page": "",
+        "enable_video_autoplay": false,
+        "enable_video_looping": false,
+        "enable_image_zoom": false,
+        "show_thumbnails_on_mobile": false,
+        "desktop_thumbnails_position": "left",
+        "transition_effect": "slide"
+      }
+    },
+    "product-content": {
+      "type": "product-content",
+      "blocks": {
+        "description": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "description"
+      ],
+      "disabled": true,
+      "settings": {
+        "show_tag_tabs": false
+      }
+    },
+    "custom_liquid_qgxH4c": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "Custom Liquid",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "liquid": "<section style=\"padding: 30px 20px; background-color: #f1f8e9; border-top: 1px solid #c5e1a5;\">\n  <h2 style=\"font-size: 22px; font-weight: 700; color: #33691e;\">🚚 Get FREE SHIPPING On Your Trial Pack</h2>\n\n\n  <p style=\"font-size: 15px; line-height: 1.6; margin-bottom: 20px;\">\n    Just sabzi, roti, chai? Try a better way without changing your entire pantry. This sampler brings you our best-sellers: Ghee that’s easy on your gut, atta that keeps you light yet full, and jaggery that sweetens without chemicals. <strong>Small switch. Low commitment. Big difference.</strong>\n  </p>\n\n  <ul style=\"text-align: left; font-size: 15px; padding-left: 20px; line-height: 1.8;\">\n    <li>✅ Lactose Free Cultured A2 Ghee From India</li>\n    <li>✅ High-Protein Atta For Stronger Muscles</li>\n    <li>✅ Minimum-Gluten & High-Fiber Atta — No More Acidity or Bloating</li>\n    <li>✅ Zero-Chemically Refined Jaggery — No White Sugar Dependency</li>\n    <li>✅ Single-origin Lakadong Turmeric from Meghalaya (Highest Curcumin)</li>\n  </ul>\n</section>",
+        "add_vertical_spacing": true,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "custom_liquid_RE7Ae7": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "custom_css": [],
+      "name": "Custom Liquid",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "liquid": "<style>\n  .comparison-section * {\n    box-sizing: border-box;\n  }\n\n  .comparison-section {\n    background: #f9fbe7;\n    padding: 60px 20px;\n    font-family: 'Segoe UI', sans-serif;\n    color: #333;\n    text-align: center;\n  }\n\n  .comparison-section h2 {\n    font-size: 32px;\n    font-weight: 800;\n    color: #2e7d32;\n    margin-bottom: 50px;\n  }\n\n  .comparison-block {\n    margin-bottom: 60px;\n  }\n\n  .comparison-title {\n    font-size: 24px;\n    font-weight: 700;\n    color: #4e342e;\n    margin-bottom: 20px;\n  }\n\n  .comparison-columns {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: center;\n    gap: 24px;\n    align-items: stretch;\n  }\n\n  .comparison-list {\n    flex: 1 1 450px;\n    background: #e8f5e9;\n    border: 2px solid #c8e6c9;\n    border-radius: 12px;\n    padding: 24px 24px 30px;\n    font-size: 16px;\n    text-align: left;\n    display: flex;\n    flex-direction: column;\n    justify-content: space-between;\n    list-style: none;\n    margin: 0;\n  }\n\n  .comparison-list.bad {\n    background: #ffebee;\n    border-color: #ffcdd2;\n  }\n\n  .comparison-list li {\n    margin-bottom: 14px;\n    padding-left: 28px;\n    position: relative;\n    line-height: 1.5;\n  }\n\n  .comparison-list li::before {\n    content: \"✅\";\n    position: absolute;\n    left: 0;\n    top: 0;\n    font-size: 18px;\n    color: #2e7d32;\n  }\n\n  .comparison-list.bad li::before {\n    content: \"❌\";\n    color: #c62828;\n  }\n\n  .comparison-section a.cta-btn {\n    display: inline-block;\n    background-color: #2a431c;\n    color: #fff;\n    padding: 14px 28px;\n    border-radius: 8px;\n    text-decoration: none;\n    font-weight: 700;\n    font-size: 16px;\n    margin-top: 30px;\n    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);\n    transition: background-color 0.3s ease;\n  }\n\n  .comparison-section a.cta-btn:hover {\n    background-color: #1e3014;\n  }\n\n  @media screen and (max-width: 768px) {\n    .comparison-columns {\n      flex-direction: column;\n    }\n\n    .comparison-list {\n      width: 100%;\n    }\n\n    .comparison-section h2 {\n      font-size: 24px;\n    }\n\n    .comparison-title {\n      font-size: 20px;\n    }\n  }\n</style>\n\n<section class=\"comparison-section\">\n  <h2>WHY DO YOU NEED THIS TRIAL PACK IN YOUR LIFE</h2>\n\n  <!-- Cultured A2 Ghee -->\n  <div class=\"comparison-block\">\n    <h3 class=\"comparison-title\">Cultured A2 Ghee vs Regular Ghee</h3>\n    <div class=\"comparison-columns\">\n      <ul class=\"comparison-list\">\n        <li>Lactose Free; Much Easier To Digest</li>\n        <li>A2 Milk Of Free-Grazing Gir Cows</li>\n        <li>Zero Preservatives. Zero Color. Zero Deodorisers</li>\n        <li>Made With Makhkhan</li>\n        <li>Ayurveda Approved 5-Step Process</li>\n        <li>Made In Small Batches During Brahma Mahurat</li>\n        <li>Daanedaar Texture & Nutty Aroma</li>\n      </ul>\n      <ul class=\"comparison-list bad\">\n        <li>Trace Lactose; Can Irritate Your Gut</li>\n        <li>Jersey Cow’s Milk Of Non-Free Grazing Cows</li>\n        <li>Made With Cream Of Pasteurised Milk</li>\n        <li>Heat and Pack</li>\n        <li>Made In Factories</li>\n        <li>May Contain Preservatives & Deodorisers</li>\n        <li>Flat Texture. Underwhelming Aroma</li>\n      </ul>\n    </div>\n  </div>\n\n  <!-- Sugarcane Jaggery -->\n  <div class=\"comparison-block\">\n    <h3 class=\"comparison-title\">Sugarcane Jaggery vs White Sugar</h3>\n    <div class=\"comparison-columns\">\n      <ul class=\"comparison-list\">\n        <li>100% Natural</li>\n        <li>Zero Chemicals</li>\n        <li>Zero Preservatives</li>\n        <li>No Added Colors</li>\n        <li>Minerals Along With Sweetness</li>\n        <li>Non-Addictive</li>\n      </ul>\n      <ul class=\"comparison-list bad\">\n        <li>100% Factory Made</li>\n        <li>10+ Chemicals</li>\n        <li>Preservatives & Stabilisers</li>\n        <li>Bleached White</li>\n        <li>Empty Calories</li>\n        <li>Addictive</li>\n      </ul>\n    </div>\n  </div>\n\n  <!-- Khapli Atta -->\n  <div class=\"comparison-block\">\n    <h3 class=\"comparison-title\">Khapli Atta vs Regular Wheat</h3>\n    <div class=\"comparison-columns\">\n      <ul class=\"comparison-list\">\n        <li>Heirloom Atta</li>\n        <li>25% more protein than regular wheat</li>\n        <li>Grown by farmers; sold by farmers</li>\n        <li>50% more fibre</li>\n        <li>50% less gluten</li>\n        <li>Rotis stay soft for longer</li>\n      </ul>\n      <ul class=\"comparison-list bad\">\n        <li>Hybrid Atta</li>\n        <li>25% less protein than khapli atta</li>\n        <li>Grown by farmers; sold by factories</li>\n        <li>Lower in fibre</li>\n        <li>Higher in gluten</li>\n        <li>Rotis get brittle faster</li>\n      </ul>\n    </div>\n  </div>\n\n  <!-- Lakadong Turmeric -->\n  <div class=\"comparison-block\">\n    <h3 class=\"comparison-title\">Lakadong Turmeric vs Regular Turmeric</h3>\n    <div class=\"comparison-columns\">\n      <ul class=\"comparison-list\">\n        <li>High Curcumin Content (7–9%)</li>\n        <li>Single-Origin from Meghalaya Hills</li>\n        <li>100% Natural; No Adulteration</li>\n        <li>Sun-Dried & Hand-Ground</li>\n        <li>Bold Aroma & Deep Golden Hue</li>\n        <li>Anti-Inflammatory & Immunity-Supporting</li>\n      </ul>\n      <ul class=\"comparison-list bad\">\n        <li>Low Curcumin Content (2–3%)</li>\n        <li>Sourced from Mixed Regions</li>\n        <li>Often Adulterated with Chalk Powder</li>\n        <li>Machine-Dried, Mass-Processed</li>\n        <li>Weak Aroma & Pale Yellow</li>\n        <li>Minimal Health Benefits</li>\n      </ul>\n    </div>\n  </div>\n\n<a href=\"https://drive.google.com/drive/folders/129k-NFCVW10C1zyCdqYx9P887hpbS5OK\" class=\"cta-btn\" target=\"_blank\" rel=\"noopener noreferrer\">Check Our Lab Reports 🔬</a>\n\n</section>",
+        "add_vertical_spacing": false,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "1736406506dd3356ba": {
+      "type": "apps",
+      "disabled": true,
+      "settings": {
+        "include_horizontal_margins": false,
+        "include_vertical_margins": false
+      }
+    },
+    "custom_liquid_f6YezG": {
+      "type": "custom-liquid",
+      "settings": {
+        "subheading": "",
+        "title": "{{ product.metafields.custom.recipe_story_videoit.value }}",
+        "liquid": "",
+        "add_vertical_spacing": false,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "174230453156c9f0a2": {
+      "type": "apps",
+      "settings": {
+        "include_horizontal_margins": false,
+        "include_vertical_margins": false
+      }
+    },
+    "custom_liquid_fd7a6p": {
+      "type": "custom-liquid",
+      "settings": {
+        "subheading": "",
+        "title": "{{ product.metafields.custom.know_more_videoit.value }}",
+        "liquid": "",
+        "add_vertical_spacing": false,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "1740492368e06f1477": {
+      "type": "apps",
+      "settings": {
+        "include_horizontal_margins": false,
+        "include_vertical_margins": false
+      }
+    },
+    "product_details_CQG4qb": {
+      "type": "product-details",
+      "blocks": {
+        "accordion_myaCJh": {
+          "type": "accordion",
+          "settings": {
+            "summary": "Description",
+            "details": "<p>description</p>"
+          }
+        },
+        "accordion_UVdM9A": {
+          "type": "accordion",
+          "settings": {
+            "summary": "Ingredients",
+            "details": "<p>{{ product.metafields.custom.ingredients | metafield_tag }}</p>"
+          }
+        },
+        "accordion_QnEPkN": {
+          "type": "accordion",
+          "settings": {
+            "summary": "Usage Info",
+            "details": "<p>{{ product.metafields.custom.usage_info | metafield_tag }}</p>"
+          }
+        },
+        "accordion_TwNLeX": {
+          "type": "accordion",
+          "settings": {
+            "summary": "Benefits",
+            "details": "<p>{{ product.metafields.custom.benefits | metafield_tag }}</p>"
+          }
+        },
+        "accordion_mKTrL4": {
+          "type": "accordion",
+          "settings": {
+            "summary": "Storage Info",
+            "details": "<p>{{ product.metafields.custom.storage_info | metafield_tag }}</p>"
+          }
+        }
+      },
+      "block_order": [
+        "accordion_myaCJh",
+        "accordion_UVdM9A",
+        "accordion_QnEPkN",
+        "accordion_TwNLeX",
+        "accordion_mKTrL4"
+      ],
+      "settings": {
+        "section_background": "#fffff2"
+      }
+    },
+    "product_video_3MdEWX": {
+      "type": "product-video",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "video_url": "{{ product.metafields.custom.product_feature_video.value }}",
+        "background_type": "full_width",
+        "video_size": "auto",
+        "autoplay": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "custom_liquid_BAzKD3": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "{{ product.metafields.custom.recipe_videos_videoit.value }}",
+        "liquid": "",
+        "add_vertical_spacing": false,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "17404923947dfcda8d": {
+      "type": "apps",
+      "disabled": true,
+      "settings": {
+        "include_horizontal_margins": false,
+        "include_vertical_margins": false
+      }
+    },
+    "product_faq_NKx3xr": {
+      "type": "product-faq",
+      "settings": {
+        "section_background": "#ffffff",
+        "section_heading": "FAQ"
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "subheading": "",
+        "title": "RECOMMENDED",
+        "recommendations_count": 10,
+        "show_cta": true,
+        "background": "#fdf3eb",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "1722425335423b8a35": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_UtfMMz": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_UtfMMz"
+      ],
+      "settings": {
+        "include_horizontal_margins": true,
+        "include_vertical_margins": true
+      }
+    }
+  },
+  "order": [
+    "custom_liquid_dXmjNH",
+    "main",
+    "product-content",
+    "custom_liquid_qgxH4c",
+    "custom_liquid_RE7Ae7",
+    "1736406506dd3356ba",
+    "custom_liquid_f6YezG",
+    "174230453156c9f0a2",
+    "custom_liquid_fd7a6p",
+    "1740492368e06f1477",
+    "product_details_CQG4qb",
+    "product_video_3MdEWX",
+    "custom_liquid_BAzKD3",
+    "17404923947dfcda8d",
+    "product_faq_NKx3xr",
+    "product-recommendations",
+    "1722425335423b8a35"
+  ]
+}

@@ -1,0 +1,808 @@
+<!doctype html>
+
+{%- assign direction = 'ltr' -%}
+{%- case request.locale.iso_code -%}
+  {%- when 'ar' or 'arc' or 'dv' or 'fa' or 'ha' or 'he' or 'kwh' or 'ks' or 'ku' or 'ps' or 'ur' or 'yi' -%}
+    {%- assign direction = 'rtl' -%}
+{%- endcase -%}
+
+<html class="no-js" lang="{{ request.locale.iso_code }}" dir="{{ direction }}">
+  <head>
+{%- comment -%}
+  SEO hreflang: every page points to ITSELF (was hard-coded to the homepage on every page).
+  India store pairing only on the homepage: it is a separate store, other URLs have no known equivalent.
+{%- endcomment -%}
+{%- assign hreflang_url = canonical_url -%}
+{%- if request.page_type == 'page' -%}{%- assign hreflang_url = canonical_url | split: '?' | first -%}{%- endif -%}
+<link rel="alternate" hreflang="en-US" href="{{ hreflang_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ hreflang_url }}">
+{%- if request.page_type == 'index' %}
+<link rel="alternate" hreflang="en-IN" href="https://twobrothersindiashop.com/">
+{%- endif %}
+
+    <meta name="msvalidate.01" content="15AE24C3217DF8D2C25CD34F6B7A5265" />
+    <meta name="msvalidate.01" content="56386782196EEDF7C7E46782565CFE9D" />
+
+
+{% if template.name == 'index' %}
+
+  <title>Two Brothers Organic Farm USA – No Tariff | Official TBOF Store</title>
+  <meta name="description" content="Shop authentic A2 Ghee, Khapli aata, cold-pressed oils, snacks and wellness foods from Two Brothers Food USA. No Tariff, faster delivery and free shipping on orders over $99.">
+
+{% else %}
+
+  {%- comment -%} SEO: skip the shop-name suffix when the title already carries the brand {%- endcomment -%}
+  {%- assign seo_title = page_title | default: shop.name -%}
+  <title>{{ seo_title }}{% unless seo_title contains 'Two Brothers' %} – {{ shop.name }}{% endunless %}</title>
+
+  {% if page_description %}
+    {% if template == 'list-collections' %}
+      <meta name="description" content="At Two Brothers' range of organic food products in the USA. Shop flours, snacks, ghee, oils, sweeteners, millets, and wellness items for a healthier lifestyle. Order now!">
+    {% else %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+  {% endif %}
+
+{% endif %}
+
+{% if request.path == '/collections/all-products-lc' %}
+  <script>
+    window.location.href = '/collections/all';
+  </script>
+{% endif %}
+
+{% if request.path == '/products/instant-coffee-from-araku-valley-byob' %}
+  <script>
+    window.location.href = '/products/instant-coffee-from-araku-valley';
+  </script>
+{% endif %}
+
+{% if request.path == '/blogs/all-blogs/truth-about-ghee-and-cholesterol' %}
+  <script>
+    window.location.href = 'https://twobrothersfood.com/blogs/all-blogs/is-desi-ghee-raising-cholesterol';
+  </script>
+{% endif %}
+
+
+
+<meta name="msvalidate.01" content="56386782196EEDF7C7E46782565CFE9D" />
+
+<meta name="msvalidate.01" content="15AE24C3217DF8D2C25CD34F6B7A5265" />
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=1.0">
+    <meta name="theme-color" content="{{ settings.header_background }}">
+   {%- if settings.favicon -%}
+   <link rel="shortcut icon" href="{{ settings.favicon | img_url: '96x96' }}" type="image/png">
+   {%- endif -%}{% render 'social-meta-tags' %}  <meta name="google-site-verification" content="HB9HcTuRHi12_BlTj_4g-Fzv2eBXjpoah3UwNrbEMY4" /> 
+
+
+
+    {% comment %} <title>{% if page_title == blank %}{{ shop.name }}{% else %}{{ page_title }}{% if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif %}{% endif %}</title> {% endcomment %}
+{%- comment -%}
+  SEO title + meta description
+
+   <script>
+  fetch('https://ipapi.co/country/')
+    .then(r => r.text())
+    .then(code => {
+      if (code.trim() === 'US') {
+        const s = document.createElement('style');
+        s.textContent = `.isusa{display:block!important}.ef-pr{display:flex!important}`;
+        document.head.appendChild(s);
+      }
+    })
+    .catch(() => {});
+</script>
+{%- endcomment -%}
+{%- comment -%}
+  GTM-TFNDKKCZ: off. `j.data-src=` was a SyntaxError ("Invalid left-hand side in assignment"), so this container never
+  loaded (live too). To turn it on, restore this snippet with `j.src=` — check with marketing first (GTM-WXFN77V loads below).
+{%- endcomment -%}
+
+    {% render 'ultimate-datalayer' %}
+    
+     <style>
+      
+    @font-face {
+      font-family: 'Gotham Book';
+      src: url('https://cdn.shopify.com/s/files/1/0662/0073/1832/files/Gotham-Book.woff2?v=1740718398') format('woff2');
+      font-weight: normal;
+      font-style: normal;
+    }
+  </style>
+  
+     
+      <script>
+        var currentUrl = window.location.href;
+
+        if (currentUrl.includes('en-us/collections/healthy-snacks')) {
+          window.location.href = "https://twobrothersfood.com/en-us/collections/vegan-gluten-free";
+        } else if (currentUrl.includes('en-us/collections/millets')) {
+            window.location.href = "https://twobrothersfood.com/en-us/collections/immunity-boosters";
+        }
+        else if (currentUrl.includes('en-us/collections/beat-the-summer-heat')) {
+            window.location.href = "https://twobrothersfood.com/en-us/collections/nutri-snacks-and-breakfast";
+        }
+      </script>
+     
+
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "n0mjhkz50i");
+</script>
+
+    {% include 'moe.liquid' %} 
+    {%- if shop.metafields.bis.email_custom_info -%}
+        <script>{{shop.metafields.bis.email_custom_info}}</script>
+    {%- endif -%}
+
+
+
+
+
+
+
+
+
+
+    <!-- Google tag (gtag.js) -->
+    <script async data-src="https://www.googletagmanager.com/gtag/js?id=UA-114445693-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    
+      gtag('config', 'UA-114445693-1');
+    </script>
+
+    <script async="" src="https://www.googletagmanager.com/gtm.js?id=GTM-WXFN77V"></script>
+    
+    <script async="" src="https://www.googletagmanager.com/gtm.js?id=GTM-WXFN77V&l=ceDataLayer"></script>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async data-src="https://www.googletagmanager.com/gtag/js?id=G-15STKDRP2W"></script> 
+    <script> 
+      window.dataLayer = window.dataLayer || []; 
+      function gtag(){dataLayer.push(arguments);} 
+      gtag('js', new Date()); 
+      gtag('config', 'G-15STKDRP2W',{ 'groups': 'GA4'}); 
+    </script>
+
+   
+    {%- comment -%} SEO: pages are cached without the query string, so canonical_url can carry a stray ?q=/utm from whoever filled the cache — pages never paginate, strip it {%- endcomment -%}
+    <link rel="canonical" href="{% if request.page_type == 'page' %}{{ canonical_url | split: '?' | first }}{% else %}{{ canonical_url }}{% endif %}">
+    {%- comment -%} SEO: Wizzy internal search results (/pages/search?q=…) stay crawlable but out of the index {%- endcomment -%}
+    {%- comment -%} SEO: blog tag listings (/blogs/*/tagged/*) are near-duplicates of their blog — out of the index, links still followed {%- endcomment -%}
+    {%- liquid
+      assign seo_noindex = false
+      if request.page_type == 'page' and page.handle == 'search'
+        assign seo_noindex = true
+      endif
+      if request.page_type == 'blog' and current_tags
+        assign seo_noindex = true
+      endif
+    -%}
+    {%- if seo_noindex %}
+    <meta name="robots" content="noindex, follow">
+    {%- endif %}
+    
+    {%- comment -%}Few prefech to increase performance on commonly used third-parties{%- endcomment -%}
+    <link rel="preconnect" href="https://cdn.shopify.com">
+    <link rel="dns-prefetch" href="https://productreviews.shopifycdn.com">
+    <link rel="dns-prefetch" href="https://www.google-analytics.com">
+
+    {%- unless settings.heading_font.system? and settings.text_font.system? -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endunless -%}
+{%- comment -%} Swiper: JS + CSS same pinned version; defer is safe — every section init waits for DOMContentLoaded/load or polls for window.Swiper {%- endcomment -%}
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
+    {%- comment -%}Preload important resources{%- endcomment -%}
+    <link rel="preload" as="style" href="{{ 'theme.css' | asset_url }}">
+    <link rel="preload" as="style" href="{{ 'style.css' | asset_url }}">
+    <link rel="preload" as="style" href="{{ 'new-custom-style.css' | asset_url }}">
+    <link rel="preload" as="script" href="{{ 'vendor.js' | asset_url }}">
+    <link rel="preload" as="script" href="{{ 'theme.js' | asset_url }}">
+    {%- if template.name == 'product' -%}
+       {%- if template.suffix contains 'new-pdp' -%}
+        <link rel="preload" as="style" href="{{ 'revamp-a2-new.css' | asset_url | append: '&enable_css_minification=1'}}">
+        <link rel="stylesheet" href="{{ 'revamp-a2-new.css' | asset_url | append: '&enable_css_minification=1' }}">
+       {% else %}
+      <link rel="preload" as="style" href="{{ 'revamp-a2.css' | asset_url | append: '&enable_css_minification=1'}}">
+      <link rel="stylesheet" href="{{ 'revamp-a2.css' | asset_url | append: '&enable_css_minification=1' }}">
+       {% endif %}
+    {%- endif -%}
+    <link rel="stylesheet" href="{{ 'cart-drawer.css' | asset_url | append: '&enable_css_minification=1'}}">
+    
+
+    {%- comment -%}
+      IMPLEMENTATION NOTE: for improving performance, Focal tries to preload images on known pages (such as blog page,
+      product or collection pages). In order to keep a main JS file size minimal, the theme also lazyloads non-essential
+      libraries (such as PhotoSwipe or Flickity) and only loads them on demand.
+    {%- endcomment -%}
+    {%- if request.page_type == 'product' -%}
+      {%- assign selected_media = product.selected_variant.featured_media | default: product.featured_media -%}
+
+      <link rel="preload" as="fetch" href="{{ product.url }}.js" crossorigin>
+      <link rel="preload" as="image" imagesizes="(max-width: 999px) calc(100vw - 48px), 640px" imagesrcset="{% render 'image-attributes', image: selected_media, sizes: '400,500,600,700,800,900,1000,1100,1200,1300,1400,1500,1600,1700,1800', sizes_only: true %}">
+
+      {%- if product.media.size > 1 -%}
+        <link rel="preload" as="script" href="{{ 'flickity.js' | asset_url }}">
+      {%- endif -%}
+    {%- elsif request.page_type == 'collection' and collection.image -%}
+      <link rel="preload" as="image" media="(max-width: 740px)" imagesizes="100vw" imagesrcset="{% render 'image-attributes', image: collection.image, sizes: '400,500,600,700,800,900,1000', height_constraint: 600, crop: 'center', sizes_only: true %}">
+      <link rel="preload" as="image" media="(min-width: 741px)" imagesizes="100vw" imagesrcset="{% render 'image-attributes', image: collection.image, sizes: '600,700,800,1000,1200,1400,1600,1800,2000,2200,2400,2600', sizes_only: true %}">
+    {%- endif -%}
+
+    {% render 'microdata-schema' %}
+    {% render 'css-variables', direction: direction %}
+    {% render 'js-variables', direction: direction %}
+
+    <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'style.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'new-custom-style.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'splide.min.css' | asset_url | append: '&enable_css_minification=1'}}">
+    
+    <script src="{{ 'vendor.js' | asset_url }}" defer></script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    {% comment %}
+    <script src="{{ 'devx-scripts.js' | asset_url }}" defer></script>
+    {% endcomment %}
+    <script src="{{ 'custom.js' | asset_url }}" defer></script>
+    <script src="{{ 'splide.min.js' | asset_url | append: '&enable_js_minification=1' }}" defer></script>
+    <link rel="stylesheet" href="{{ 'tbrb-pick-card.css' | asset_url }}">
+    <script src="{{ 'tbrb-pick-card.js' | asset_url }}" defer></script>
+    
+    {% comment %}
+    <link rel="alternate" hreflang="x-default" href="twobrothersfood.com" />
+    <link rel="alternate" hreflang="en-us" href="twobrothersfood.com/en-us" />
+    <link rel="alternate" hreflang="x-default" href="twobrothersfood.com/collections/{collection-name}" />
+    <link rel="alternate" hreflang="en-us" href="twobrothersfood.com/en-us/collections/{collection-name}" />
+    <link rel="alternate" hreflang="x-default" href="twobrothersfood.com/products/{product-name}" />
+    <link rel="alternate" hreflang="en-us" href="twobrothersfood.com/en-us/products/{product-name}" />
+
+  {% endcomment %}
+    {% if template contains 'collection' %}{{ 'https://cdn.shopify.com/s/files/1/0382/4185/files/ajaxinate.js?937' | script_tag }}{% endif %}
+
+    {%- comment -%}BEGINNING OF FlashSpeed. DO NOT EDIT! Autogenerated by FlashSpeed. ANY CHANGES WILL BE OVERWRITTEN AND/OR CAN BREAK THEME.{%- endcomment -%}
+{% assign pagespeed_template_suffix_liquid = template.suffix | append: ".liquid" %}
+{% assign pagespeed_page_type = template.name | replace: template_suffix_liquid, "" %}
+{{ content_for_header }}
+{%- comment -%}END OF FlashSpeed. {%- endcomment -%}
+
+<!-- Global site tag (gtag.js) - Google Ads: 822011156 -->
+<script async data-src="https://www.googletagmanager.com/gtag/js?id=AW-822011156"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-822011156');
+</script>
+
+<!-- google dynamic remarketing tag for theme.liquid -->
+{% if template.name == 'product' %}
+<script type="text/javascript">
+  var json_product = {{ product | json }};
+</script>
+<script>
+  var ecomm_prodid=[];
+  for(var i=0;i<json_product.variants.length;i++)
+    ecomm_prodid.push('shopify_IN_{{product.id}}_'+json_product.variants[i].id);
+</script>
+<script type="text/javascript">
+  var google_tag_params = {
+    ecomm_prodid: ecomm_prodid,
+    ecomm_pagetype: 'product',
+    ecomm_totalvalue: parseFloat('{{ product.price | money_without_currency | remove: ","}}')
+  };
+</script>
+{% elsif template contains 'collection' %}
+<script type="text/javascript">
+  var google_tag_params = {
+    ecomm_pagetype: 'category'
+  };
+</script>
+{% elsif template contains 'cart' %}
+<script type="text/javascript">
+  var id = new Array();
+  {% for item in cart.items %}
+  id.push('shopify_IN_{{item.product.id}}_{{item.variant.id}}');
+   {% endfor %}
+
+   var google_tag_params = {
+     ecomm_prodid: id,
+     ecomm_pagetype: 'cart',
+     ecomm_totalvalue: parseFloat('{{ cart.total_price | money_without_currency | remove: ","}}')
+   };
+</script>
+{% elsif template contains 'search' %}
+<script type="text/javascript">
+  var google_tag_params = {
+    ecomm_pagetype: 'searchresults'
+  };
+</script>
+{% elsif template contains 'index' %}
+<script type="text/javascript">
+  var google_tag_params = {
+    ecomm_pagetype: 'home'
+  };
+</script>
+{% else %}
+<script type="text/javascript">
+  var google_tag_params = {
+    ecomm_pagetype: 'other'
+  };
+</script>
+{% endif %}
+<script>
+  gtag('event', 'page_view', {'send_to': 'AW-822011156',
+                              'ecomm_prodid':window.google_tag_params.ecomm_prodid,
+                              'ecomm_pagetype': window.google_tag_params.ecomm_pagetype,
+                              'ecomm_totalvalue':window.google_tag_params.ecomm_totalvalue
+                             });
+</script>
+  
+{{ 'custom-fields.css' | asset_url | stylesheet_tag }}
+{%- if template.name == 'page' and template.suffix == 'esg-2026' -%}
+  {{ 'brb-gilroy.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="{{ 'custom-fields-widgets.js' | asset_url }}" defer="defer"></script>
+{% include 'bucks-cc' %}
+  {% render "geo" %}{% include 'kart_discount' %}  {% if template == 'cart' %}{% include "revy-bundle-script" %}{% endif %}
+    
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "iuizs43cb0");
+</script>
+
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "iz2mqoh54i");
+</script> 
+
+
+
+<!-- DO NOT MODIFY -->
+
+{%- comment -%} Booster snippet crashes on null asset_urls when the app's config metafield is gone {%- endcomment -%}
+{% if shop.metafields.pop_global.config != blank %}{% capture boostersnippet %}{% include "booster-apps-common" %}{% endcapture %}{% unless boostersnippet contains "Liquid error" %}{{ boostersnippet }}{% endunless %}{% endif %}
+  {% comment %}<script src="{{ 'pop-club-embed.js' | asset_url }}" defer></script>{% endcomment %}
+
+<!-- Google tag (gtag.js) --> 
+<script async data-src="https://www.googletagmanager.com/gtag/js?id=G-1NWH7MW8J7"></script>
+<script>   
+  window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('js', new Date());   gtag('config', 'G-1NWH7MW8J7'); 
+  gtag('config', 'AW-16610106789');
+</script>
+
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2109519702781940');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" alt="" style="display:none"
+src="https://www.facebook.com/tr?id=2109519702781940&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "n0mjhkz50i");
+</script>
+
+<!-- Google tag (gtag.js) --> 
+<script async data-src="https://www.googletagmanager.com/gtag/js?id=AW-16610106789"></script> 
+<script> 
+  window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'AW-16610106789'); 
+  gtag('config', 'AW-16610106789');
+</script>
+
+    <script>
+      window.OpusNoATC = true;
+    </script>
+    
+
+    
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Two Brothers Organic Farm",
+  "alternateName": ["TBOF USA", "Two Brothers Food"],
+  "description": "Official USA distributor of certified organic food products from Two Brothers Organic Farms, specializing in traditional organic A2 ghee, organic vegetables, and natural food products.",
+  "url": "https://twobrothersfood.com",
+
+  "logo": "https://cdn.shopify.com/s/files/1/0662/0073/1832/files/TBOF_logo_Updated_1.png?v=1714415236",
+
+  "foundingDate": "2019",
+
+  "sameAs": [
+    "https://www.facebook.com/twobrothersorganicfarms/",
+    "https://www.instagram.com/twobrothersorganicfarms",
+    "https://www.youtube.com/channel/UCA0vf7vasw1D1PvUPVYDGOA",
+    "https://www.linkedin.com/company/two-brothers-organic-farms/"
+  ],
+
+  "areaServed": {
+    "@type": "Country",
+    "name": "United States"
+  },
+
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "295 Pierson Ave",
+    "addressLocality": "Edison",
+    "addressRegion": "New Jersey",
+    "postalCode": "08837",
+    "addressCountry": "US"
+  },
+
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "40.5187",
+    "longitude": "-74.4121"
+  },
+
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "+1-341-217-2425",
+      "contactType": "customer service",
+      "areaServed": "US",
+      "availableLanguage": ["English"]
+    },
+    {
+      "@type": "ContactPoint",
+      "email": "care@twobrothersfood.com",
+      "contactType": "customer service",
+      "areaServed": "US"
+    }
+  ],
+
+  "currenciesAccepted": "USD",
+
+  "paymentAccepted": [
+    "Credit Card",
+    "Debit Card",
+    "PayPal",
+    "Apple Pay",
+    "Google Pay"
+  ],
+
+  "priceRange": "$$",
+
+  "hasCredential": [
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "certification",
+      "name": "USDA Organic Equivalent Recognition"
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "certification",
+      "name": "FDA Import Compliance"
+    }
+  ],
+
+  "knowsAbout": [
+    "Organic Food Import",
+    "Traditional Indian Superfoods",
+    "Sustainable Food Distribution",
+    "Authentic A2 Ghee Products"
+  ]
+}
+</script>
+
+
+
+{% assign redirect_url = '' %}
+
+{% if request.path == '/pages/khapli-atta' %}
+  {% assign redirect_url = '/collections/flours' %}
+{% endif %}
+
+{% if redirect_url != '' %}
+  <meta http-equiv="refresh" content="0; url={{ redirect_url }}">
+{% endif %}
+
+    
+</head>
+{%- assign feature_classes = '' -%}
+
+  {%- if settings.show_image_zoom -%}
+    {% assign feature_classes = feature_classes | append: ' features--image-zoom' %}
+  {%- endif -%}
+
+  <body class="no-focus-outline template-{{ template.name }} {{ feature_classes }}{% if template contains 'khapli-atta' %} khapli{% endif %}" data-instant-allow-query-string theme_id="{{ theme.id }}">
+  
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe data-src="https://www.googletagmanager.com/ns.html?id=GTM-TFNDKKCZ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    {%- comment -%}Common SVG definitions that we are re-using in several places{%- endcomment -%}
+    <svg class="visually-hidden">
+      <linearGradient id="rating-star-gradient-half">
+        <stop offset="50%" stop-color="rgb(var(--product-star-rating))" />
+        <stop offset="50%" stop-color="rgb(var(--product-star-rating))" stop-opacity="0.4" />
+      </linearGradient>
+    </svg>
+
+    <a href="#main" class="visually-hidden skip-to-content">{{ 'general.accessibility.skip_to_content' | t }}</a>
+    <loading-bar class="loading-bar"></loading-bar>
+
+    {%- if request.page_type != 'gift_card' and request.page_type != 'password' -%}
+      {% unless template contains 'khapli-atta' %}
+      {%- sections 'header-group' -%}
+        {% endunless %}
+      {%- sections 'overlay-group' -%}
+      {%- section 'tbrb-utm-discount' -%}
+      {%- comment -%} {% render 'kwikpass-add-button' %} -->{%- endcomment -%}
+      {%- comment -%} Also on /cart: there it never opens, it only adds/removes milestone gifts (data-cart-page) {%- endcomment -%}
+      {%- unless settings.cart_type == 'page' -%}
+        {%- comment -%}{%- section 'mini-cart' -%}{%- endcomment -%}
+        {%- section 'tbrb-cart-drawer' -%}
+      {%- endunless -%}
+    {%- endif -%}
+    {% if template == 'index' %}
+      {%- section 'whatsapp' -%}
+    {% endif %}
+    <div id="main" role="main" class="anchor">
+      {%- comment -%}
+      IMPLEMENTATION NOTE: on collection and search page, the theme was designed to show on mobile the filter bar and/or sort
+        by at the very top of the page. However, due to the fact that sections are isolated, I had to move the code
+        here. Then, the collection section, based on the selected settings, will eventually hide those elements in CSS
+      {%- endcomment -%}
+      {%- if request.page_type == 'search' -%}
+        {%- assign active_filters_count = 0 -%}
+
+        {%- if request.page_type == 'collection' -%}
+          {%- assign filters = collection.filters -%}
+        {%- else -%}
+          {%- assign filters = search.filters -%}
+        {%- endif -%}
+
+        {%- for filter in filters -%}
+          {%- if filter.type == 'list' -%}
+            {%- assign active_filters_count = active_filters_count | plus: filter.active_values.size -%}
+          {%- elsif filter.type == 'price_range' and filter.min_value.value or filter.max_value.value -%}
+            {%- assign active_filters_count = active_filters_count | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- assign is_toolbar_collapsed = false -%}
+
+        {%- if request.page_type == 'search' and search.results.first.object_type != 'product' and search.results_count > 0 -%}
+          {%- assign is_toolbar_collapsed = true -%}
+        {%- endif -%}
+        
+        <div id="mobile-facet-toolbar" class="mobile-toolbar {% if is_toolbar_collapsed %}is-collapsed{% endif %} hidden-lap-and-up">
+          <button is="toggle-button" class="mobile-toolbar__item mobile-toolbar__item--filters {% if active_filters_count > 0 %}has-filters{% endif %}" aria-expanded="false" aria-controls="facet-filters" style="display: none">
+            {%- render 'icon' with 'filters' -%}
+            <span class="mobile-toolbar__item-label">{{- 'collection.general.filters' | t -}}</span>
+          </button>
+
+          <button is="toggle-button" class="mobile-toolbar__item mobile-toolbar__item--sort" aria-expanded="false" aria-controls="sort-by-popover" style="display: none">
+            <span class="mobile-toolbar__item-label">{{- 'collection.general.sort_by' | t -}}</span>
+            {%- render 'icon' with 'chevron' -%}
+          </button>
+        </div>
+      {%- endif -%}
+      {%- if request.page_type == 'index' -%}
+        {%- comment -%} SEO: homepage hero text is inside banner images, so the page H1 is screen-reader/crawler text {%- endcomment -%}
+        <h1 class="visually-hidden">Two Brothers Organic Farms USA: A2 Ghee, Khapli Atta, Cold-Pressed Oils &amp; Organic Foods</h1>
+      {%- endif -%}
+      {{ content_for_layout }}
+      {%- unless request.page_type == 'index' or request.page_type == 'password' or request.page_type == 'gift_card' -%}
+        {%- section 'static-text-with-icons' -%}
+        {%- section 'static-newsletter' -%}
+      {%- endunless -%}
+    </div>
+
+
+    
+    <div id="wizzy-main" role="main" class="anchor"> </div>
+
+      {% if settings.show_snowflex %}
+      {% if template == 'index' %}
+        <div
+          class="snow-container"
+          data-time="{{ settings.snow_time | times: 1000 }}"
+          data-snow-effect="{{ settings.snow_effect }}"
+        ></div>
+        <script src="{{ 'snowfall.js' | asset_url | append: '&enable_js_minification=1' }}" defer></script>
+      {% endif %}
+    {% endif %}
+
+    {%- if request.page_type != 'gift_card' and request.page_type != 'password' -%}
+      
+      {% unless template contains 'khapli-atta' %}
+      {%- section 'footer' -%}
+        {% endunless %}
+    {%- endif -%}
+
+        <div id="notification">Added to Cart!</div>
+
+{% render 'special-offers' %}
+
+{% include "scm-currency-switcher" %}
+{% include "scm-currency" %}
+<!-- WPD Start -->
+{%- comment -%}
+  Cart redirect only for real WPD wholesale customers (tag matches an active WPD discount — same test as
+  snippets/wcp_cart.liquid). Was customer.tags.size > 0, which caught every Nector-tagged shopper and sent
+  the drawer's checkout to /cart.
+{%- endcomment -%}
+{%- liquid
+  assign tb_wpd = false
+  if customer and shop.metafields.wcp_status.wcp_status != 'disabled'
+    assign tb_tags = customer.tags | join: ',' | downcase | split: ','
+    assign tb_keys = shop.metafields.wcp_active_discounts.wcp_active_discounts | split: ','
+    for key in tb_keys
+      assign tb_parts = key | split: '-'
+      if tb_parts.size > 2
+        assign tb_tail = tb_parts.last | prepend: '-'
+        assign tb_tag = key | remove_last: tb_tail | downcase
+      else
+        assign tb_tag = tb_parts[0] | downcase
+      endif
+      if tb_tags contains tb_tag
+        assign tb_wpd = true
+        break
+      endif
+    endfor
+  endif
+-%}
+{% if tb_wpd and template != 'cart' %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+      let checkoutbtninterval = setInterval(function(){
+        var x=document.querySelectorAll("input[name='checkout'], button[name='checkout'], input[name='goto_pp'], button[name='goto_pp'], input[name='goto_gc'], button[name='goto_gc'], [href$='checkout']");
+        var WPD_RedirectToCart = function(e) {
+            e.stopPropagation();
+            e.preventDefault();
+            window.location = '/cart';
+            };
+            for (var i = 0; i < x.length; i++) {
+                x[i].addEventListener('click', WPD_RedirectToCart, false);
+            }
+        },500)
+});
+</script>
+{% endif %}
+
+
+              {% if customer.tags.size > 0 and template == 'cart' %}
+               {% include 'wcp_cart' %}
+              {% endif %}
+              <!-- WPD End -->
+          <script>
+            window.addEventListener('icartAddToCartEvent', function(e){
+               console.log('add-cart-trigerred');
+                document.getElementById("notification").classList.add("show");
+                setTimeout(function () {
+                  document.getElementById("notification").classList.remove("show");
+                }, 1000);
+            });
+          </script>
+
+           <!-- <script src="https://app.embed.im/snow.js" defer></script> -->
+ 
+{%- comment -%}{% render 'kwikpass' %} {%- endcomment -%}
+<script type="text/javascript">
+var _learnq = _learnq || [];
+  var classname = document.getElementsByClassName("product-form__add-button");
+var addToCart = function() {
+_learnq.push(['track', 'Added to Cart', item]);
+}; for (var i = 0; i < classname.length; i++) {
+classname[i].addEventListener('click', addToCart, false);
+}
+</script>
+<script type="text/javascript" async="" src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=Se3Gen"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (window.location.pathname.indexOf('/checkout/thank_you') !== -1) {
+    var transactionId = "{{ order.name | escape }}"; 
+    var conversionValue = "{{ order.total_price | money_without_currency }}"; 
+    var currency = "{{ shop.currency }}"; 
+    console.log(transactionId);
+    console.log(conversionValue);
+    console.log(currency);
+    gtag('event', 'conversion', {
+      'send_to': 'AW-16610106789/zd-eCMCs-MUZEKW7qPA9',
+      'transaction_id': transactionId,
+      'value': conversionValue,
+      'currency': currency
+    });
+  }
+});
+</script>
+
+<script>
+
+  (async () => {
+    const res = await fetch(
+    window.Shopify.routes.root
+          + 'browsing_context_suggestions.json'
+          + '?country[enabled]=true'
+          + `&country[exclude]=${window.Shopify.country}`
+          + '&language[enabled]=true'
+          + `&language[exclude]=${window.Shopify.language}`
+    );
+
+    const data = await res.json();
+    console.log(data,"wizz data");
+
+    const detectedCountry = data?.detected_values?.country?.handle; // e.g. "AE"
+    console.log(detectedCountry,"wizz detectedCountry");
+    if(detectedCountry){
+      window.detectedCountryName = detectedCountry;
+    }
+
+  })();
+</script>
+
+
+        {% render "wizzy.search.filters.styles" %}
+        {% render "wizzy.search.filters.scripts" %}
+
+          
+    <!-- Lucent OTP Login Code -->
+      {% if template == 'customers/login' %}
+      <style>
+        body .simply-otp-wrapper .olWrapper .ol .login-header, .sotp-widget .olWrapper .ol .login-header {
+          font-size: 36px !important;
+          color: #2a431c;
+        }
+        /* body .shopify-app-block {
+          --vertical-breather: 0;
+        } */
+        body .simply-otp-wrapper .olWrapper .ol, .sotp-widget .olWrapper .ol {
+          margin-top: 0 !important;
+          padding-top: 0 !important;
+        }
+        body .oxi-social-login ~ div {
+          margin: 0 !important;
+        }
+        @media (min-width: 741px) {
+          :root {
+            --vertical-breather: 15px;
+          }
+        }
+        @media screen and (min-width: 741px) {
+           #login-form-container .page-header__text-wrapper {
+              margin-block-start: 68px;
+              margin-block-end: 0;
+          }
+        }
+
+         
+      </style>
+      {% endif %}
+
+
+</body> 
+</html>

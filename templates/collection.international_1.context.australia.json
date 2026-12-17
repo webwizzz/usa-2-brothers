@@ -1,0 +1,28 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "collection.international_1.json",
+  "context": {
+    "market": "australia"
+  },
+  "sections": {
+    "slideshow_6QywT3": {
+      "settings": {},
+      "blocks": {
+        "image_8Gf9RF": {
+          "settings": {
+            "image": "shopify://shop_images/website_6d1a5ac2-1586-4c95-9977-f05b1c2c1935.jpg",
+            "mobile_image": "shopify://shop_images/mobile_33fffbb3-ada9-4c58-bba0-cc12fed61466.jpg"
+          }
+        }
+      }
+    }
+  }
+}

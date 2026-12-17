@@ -1,0 +1,321 @@
+{%- if section.settings.background != settings.background and section.settings.background != 'rgba(0,0,0,0)' -%}
+  {%- assign blends_with_background = false -%}
+{%- else -%}
+  {%- assign blends_with_background = true -%}
+{%- endif -%}
+
+<style>
+    #shopify-section-{{ section.id }} {
+      {%- if section.settings.background == 'rgba(0,0,0,0)' -%}
+        {%- assign section_background = settings.background -%}
+      {%- else -%}
+        {%- assign section_background = section.settings.background -%}
+      {%- endif -%}
+
+      {%- if section.settings.text_color == 'rgba(0,0,0,0)' -%}
+        {%- assign heading_color = settings.heading_color -%}
+        {%- assign text_color = settings.text_color -%}
+      {%- else -%}
+        {%- assign heading_color = section.settings.text_color -%}
+        {%- assign text_color = section.settings.text_color -%}
+      {%- endif -%}
+
+      {%- if section.settings.button_background == 'rgba(0,0,0,0)' -%}
+        {%- assign button_background = settings.primary_button_background -%}
+      {%- else -%}
+        {%- assign button_background = section.settings.button_background -%}
+      {%- endif -%}
+
+      {%- if section.settings.button_text_color == 'rgba(0,0,0,0)' -%}
+        {%- assign button_text_color = settings.primary_button_text_color -%}
+      {%- else -%}
+        {%- assign button_text_color = section.settings.button_text_color -%}
+      {%- endif -%}
+
+      --heading-color: {{ heading_color.red }}, {{ heading_color.green }}, {{ heading_color.blue }};
+      --text-color: {{ text_color.red }}, {{ text_color.green }}, {{ text_color.blue }};
+      --primary-button-background: {{ button_background.red }}, {{ button_background.green }}, {{ button_background.blue }};
+      --primary-button-text-color: {{ button_text_color.red }}, {{ button_text_color.green }}, {{ button_text_color.blue }};
+
+      --prev-next-button-background: {{ settings.background.red }}, {{ settings.background.green }}, {{ settings.background.blue }};
+      --prev-next-button-color: {{ settings.text_color.red }}, {{ settings.text_color.green }}, {{ settings.text_color.blue }};
+
+      --section-background: {{ section_background.red }}, {{ section_background.green }}, {{ section_background.blue }};
+      --section-logo-background: {{ section.settings.logo_background.red }} {{ section.settings.logo_background.green }} {{ section.settings.logo_background.blue }} / {{ section.settings.logo_background.alpha }};
+      --section-logo-count: {{ section.blocks.size | default: 6 }};
+    }
+      .logo-list__item {
+    text-align: center; /* Center content horizontally */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center content vertically */
+  }
+    .logo-list__image--placeholder{display:none;}
+
+    .collection-list--carousel .tile_padding img {
+      width: 100px;
+    }
+
+     @media screen and (max-width:750px) {
+      .collection-list--carousel .tile_padding img {
+        width: 65px;
+      }
+     }
+</style>
+
+<div class="container desktop-breadcrumb">
+  <nav aria-label="{{ 'general.breadcrumb.title' | t }}" class="breadcrumb breadcrumb text--xsmall text--subdued">
+    <ol class="breadcrumb__list" role="list">
+      <li class="breadcrumb__item">
+        <a class="breadcrumb__link" href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t }}</a>
+      </li>
+
+      <li class="breadcrumb__item">
+        <span class="breadcrumb__link breadcrumb_color" aria-current="page">
+          {%- if collection.handle == 'all' -%}
+            {{- 'collection.general.all_products' | t -}}
+          {%- else -%}
+            {{- collection.title -}}
+          {%- endif -%}
+        </span>
+      </li>
+    </ol>
+  </nav>
+</div>
+<section
+  class="{% unless blends_with_background or is_boxed %}section--flush{% endunless %}"
+  style="margin-top:{{ section.settings.margin_top }}px"
+>
+  <div class="section__color-wrapper {% if template.suffix == 'new-template' %}new-collection-logos{% endif %}">
+    <div class="collection-tile_container {% unless blends_with_background %}vertical-breather{% endunless %}">
+      <header class="section__header text-container">
+        {%- if section.settings.subheading != blank -%}
+          <h2 class="heading heading--small">{{ section.settings.subheading | escape }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.title != blank -%}
+          <h3 class="{% if settings.custom_font == true %}custom_verveine_regularh1{% else %}heading h2{% endif %} logo-heading {% if section.settings.title_gif %}logo-gif{% endif %}">
+            {{ section.settings.title | escape }}
+          </h3>
+        {%- endif -%}
+      </header>
+
+      {%- capture section_content -%}
+          <div class="{% if section.settings.stack_logos == false %}collection-list--carousel {% else %}logo-list__list{% endif %}">
+            {%- for block in section.blocks -%}
+              {%- capture logo_content -%}
+                {%- if block.settings.logo != blank -%}
+                  {%- assign logo_max_size = block.settings.logo.width  -%}
+                  {%- capture logo_sizes -%}{{ logo_max_size }},{{ logo_max_size | times: 2 }}{%- endcapture -%}
+                  <img loading="lazy" sizes="{{ logo_max_size }}px" class="logo-list__image" {% render 'image-attributes', image: block.settings.logo, sizes: logo_sizes %}>
+                {%- else -%}
+                  {{- 'image' | placeholder_svg_tag: 'logo-list__image logo-list__image--placeholder' -}}
+                {%- endif -%}
+              {%- endcapture -%}
+  
+              <a href="{{ block.settings.link }}" {% if section.settings.reveal_on_scroll %}reveal{% endif %} class="{% if section.settings.stack_logos == true %}logo-list__item{% else %}tile_padding{% endif %}" {{ block.shopify_attributes }}>
+                <div class="{% if section.settings.stack_logos == true %}logo-list__item{% else %}tile_padding{% endif %}" {% if section.settings.reveal_on_scroll %}reveal{% endif %} {{ block.shopify_attributes }}>
+                   {{- logo_content -}}
+            {%- if block.settings.b_head != blank -%}
+             <h2 class="heading heading--small">
+                 {% assign headings = block.settings.b_head | split: ',' %}
+               {% for heading in headings %}
+                 {{ heading | strip | escape }}<br>
+               {% endfor %}
+             </h2>
+           {%- endif -%}
+                 </div>
+   
+                </a>
+            {%- else -%}
+              {%- for i in (1..6) -%}
+                <div class="{% if section.settings.stack_logos == true %}logo-list__item{% else %}tile_padding{% endif %}" {% if section.settings.reveal_on_scroll %}reveal{% endif %}>
+                  {{- 'image' | placeholder_svg_tag: 'logo-list__image logo-list__image--placeholder' -}}
+                </div>
+              {%- endfor -%}
+            {%- endfor -%}
+          </div>
+        {%- endcapture -%}
+
+      <logo-list
+        {% if section.settings.reveal_on_scroll %}
+          reveal-on-scroll
+        {% endif %}
+        {%- if section.settings.stack_logos -%}
+          class="logo-list logo-list--grid"
+        {%- endif -%}
+      >
+        {{- section_content -}}
+      </logo-list>
+
+      {%- if section.settings.button_text != blank -%}
+        <div class="section__footer">
+          <a class="button button--primary" href="{{ section.settings.button_link }}">
+            {{- section.settings.button_text -}}
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+<div class="container mobile-breadcrumb">
+  <nav aria-label="{{ 'general.breadcrumb.title' | t }}" class="breadcrumb breadcrumb text--xsmall text--subdued">
+    <ol class="breadcrumb__list" role="list">
+      <li class="breadcrumb__item">
+        <a class="breadcrumb__link" href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t }}</a>
+      </li>
+
+      <li class="breadcrumb__item">
+        <span class="breadcrumb__link breadcrumb_color" aria-current="page">
+          {%- if collection.handle == 'all' -%}
+            {{- 'collection.general.all_products' | t -}}
+          {%- else -%}
+            {{- collection.title -}}
+          {%- endif -%}
+        </span>
+      </li>
+    </ol>
+  </nav>
+</div>
+{% schema %}
+{
+  "name": "Custom Collection Tile",
+  "class": "shopify-section--logo-list",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "reveal_on_scroll",
+      "label": "Reveal on scroll",
+      "info": "Show animation when section becomes visible.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "title_gif",
+      "label": "Add Title Gif",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": -200,
+      "max": 0,
+      "step": 10,
+      "unit": "px",
+      "label": "Negative Top Margin",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Brands"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "stack_logos",
+      "label": "Stack logos",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Button background",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "logo_background",
+      "label": "Logo background",
+      "default": "rgba(0,0,0,0)"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Logo",
+      "type": "logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Image",
+          "info": "450 x 150px .png recommended"
+        },
+
+        {
+          "type": "text",
+          "id": "b_head",
+          "label": "Block Subheading"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Collection Tile",
+      "blocks": [
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

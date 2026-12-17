@@ -1,0 +1,43 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "collection.json",
+  "context": {
+    "market": "us"
+  },
+  "sections": {
+    "slideshow_dMBwQ7": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {
+        "image_cjCw7i": {
+          "settings": {
+            "image": "shopify://shop_images/website_64.jpg",
+            "mobile_image": "shopify://shop_images/whatsapp_51.jpg"
+          }
+        }
+      }
+    },
+    "custom_collection_tile_7FgGm9": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {
+        "logo_aJThBN": {
+          "disabled": false,
+          "settings": {}
+        },
+        "logo_hK9dx4": {
+          "disabled": true,
+          "settings": {}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,187 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "3021185c-371d-46e3-a7d9-f6c1da80f09a": {
+      "type": "image-with-text-overlay",
+      "custom_css": [
+        "@media (min-width: 720px) {h3 {font-size: 35px; line-height: 1; }}"
+      ],
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "medium",
+        "image": "shopify://shop_images/KUL1520-Edit_1_copy.jpg",
+        "mobile_image": "shopify://shop_images/KUL1520-Edit_1_b8698452-7706-4071-9deb-3e1158071a79.jpg",
+        "subheading": "",
+        "title": "POWER TO HOMEGROWN PARTNERSHIPS!",
+        "content": "<p>COMMUNITY • GROWTH • WELLNESS</p>",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 16
+      }
+    },
+    "394140f9-6218-4261-a65e-e8ce295be63d": {
+      "type": "featured-collections",
+      "blocks": {
+        "template--16024141562018__394140f9-6218-4261-a65e-e8ce295be63d-166921105952a4c06c-0": {
+          "type": "collection",
+          "settings": {
+            "collection": "natural-sweetners",
+            "label": "",
+            "button_text": "Shop All",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16024141562018__394140f9-6218-4261-a65e-e8ce295be63d-166921105952a4c06c-0"
+      ],
+      "settings": {
+        "subheading": "",
+        "background_title": false,
+        "title": "TOGETHER WE GROW",
+        "content": "",
+        "products_count": 5,
+        "products_per_row": 3,
+        "stack_products": true,
+        "show_cta": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "#2a431c",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "8f29cc88-b00f-402e-83b6-fb097e4cebd6": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16024141562018__8f29cc88-b00f-402e-83b6-fb097e4cebd6-166927953261362d96-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Mask_group_77a995e7-24e4-4f86-8483-81c641cbffa0.png",
+            "tab_label": "",
+            "subheading": "",
+            "title": "TBOF X NAC",
+            "content": "<p>We are proud to collaborate with Native Araku Coffee (NAC). They work closely with the Adivasis & tribal community around the dense forests for bringing the best coffee from wild cherries of the Araku valley. The Coffee beans have been custom roasted and bagged by NAC for TBOF.</p>",
+            "button_text": "Read more",
+            "button_link": "shopify://pages/tbof-coffee",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16024141562018__8f29cc88-b00f-402e-83b6-fb097e4cebd6-166927953261362d96-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "#224416",
+        "button_text_color": "#ffffff"
+      }
+    },
+    "11c5df67-2846-40cd-9d01-ddb28859be72": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16024141562018__11c5df67-2846-40cd-9d01-ddb28859be72-166927953261362d96-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Mask_group_1.png",
+            "tab_label": "",
+            "subheading": "",
+            "title": "TBOF X ZISHTA",
+            "content": "<p>We are truly humbled and proud to launch this initiative jointly as it serves many purposes – revival of an ancient craft and design and supporting a community and reviving them in the times of need</p>",
+            "button_text": "Buy Now",
+            "button_link": "shopify://products/dates-almond-rajgira-nutri-bar-pack-3-9-bars",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16024141562018__11c5df67-2846-40cd-9d01-ddb28859be72-166927953261362d96-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "right",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "#224416",
+        "button_text_color": "#ffffff"
+      }
+    },
+    "5298be4e-f078-4759-ba63-07e7d2c1854b": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16024141562018__5298be4e-f078-4759-ba63-07e7d2c1854b-166927953261362d96-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Mask_group-1_9e6a6bfa-991b-4e21-a49e-bfffeb6eec75.png",
+            "tab_label": "",
+            "subheading": "",
+            "title": "TBOF X PAUL AND MIKE",
+            "content": "<p>Special edition chocolate through a collaboration with Artisanal Fine chocolate makers Paul and Mike </p><p>- Farmers and Fermenters.</p>",
+            "button_text": "BUY NOW",
+            "button_link": "shopify://products/anxiety-healing-brahmi-ghee",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16024141562018__5298be4e-f078-4759-ba63-07e7d2c1854b-166927953261362d96-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "#224416",
+        "button_text_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "3021185c-371d-46e3-a7d9-f6c1da80f09a",
+    "394140f9-6218-4261-a65e-e8ce295be63d",
+    "8f29cc88-b00f-402e-83b6-fb097e4cebd6",
+    "11c5df67-2846-40cd-9d01-ddb28859be72",
+    "5298be4e-f078-4759-ba63-07e7d2c1854b"
+  ]
+}

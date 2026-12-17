@@ -1,0 +1,9 @@
+{% if product.metafields["custom"]["recipe_3_link"] != blank %}
+  <div class="custom-field custom-field__recipe-3-link custom-field__type--url">
+    <h3 class="custom-field--title">Recipe 3 Link</h3>
+    <div class="custom-field--value">
+{{ product.metafields["custom"]["recipe_3_link"] | metafield_tag }}
+
+    </div>
+  </div>
+{% endif %}

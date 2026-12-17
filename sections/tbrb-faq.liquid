@@ -1,0 +1,238 @@
+{%- liquid
+  # content comes only from product metafield custom.tlpc_faq; decor/design stays in settings
+  assign mo = nil
+  if product
+    assign mo = product.metafields.custom.tlpc_faq.value
+  endif
+
+  assign faq_title = ''
+  if mo.title.value != blank
+    assign faq_title = mo.title | metafield_tag
+  endif
+  assign faqs = mo.items.value
+  assign group = 'tbrb-faq-' | append: section.id
+
+  assign has_content = false
+  if faq_title != blank or faqs.size > 0
+    assign has_content = true
+  endif
+-%}
+{%- if has_content or request.design_mode -%}
+{% style %}
+  #shopify-section-{{ section.id }} {
+    {% if section.settings.color_text != blank %}--c-text: {{ section.settings.color_text }};{% endif %}
+    --faq-chevron: url('{{ 'tbrb-faq-chevron.svg' | asset_url }}');
+    z-index: 1;
+    position: relative;    
+    margin-bottom: -30px;
+  }
+
+  .tbrb-faq { display: block; position: relative; overflow: clip; color: var(--c-text, #422411);  }
+  .tbrb-faq * { box-sizing: border-box; }
+  /* the background artwork carries the torn edges + scene. Section is at least the artwork's height (1920x907 desktop,
+     390x930 mobile); if content grows past that, the artwork covers and only its sides crop, so both edges stay. */
+  .tbrb-faq__bg { position: absolute; inset: 0; pointer-events: none; }
+  .tbrb-faq__bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+
+  /* desktop, positions from the 1920 frame: heading top 100, list at x 1020 / w 700, 192 below the list for the ground */
+  .tbrb-faq__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1020fr) minmax(0, 700fr) minmax(0, 200fr);
+    align-content: start;
+    row-gap: clamp(16px, 1.2vw, 23px);
+    min-height: 47.24vw;
+    padding: 5.21vw 0 10vw;
+  }
+  .tbrb-faq__head { grid-column: 1 / -1; display: grid; justify-content: center; justify-items: end; }
+  .tbrb-faq__title { margin: 0; font: 400 clamp(28px, 2.917vw, 56px)/1.2 'Gotham Book', var(--heading-font-family), sans-serif; letter-spacing: -.03em; text-align: center; color: inherit; }
+  .tbrb-faq__title p { margin: 0; }
+  .tbrb-faq__title strong { font-family: 'Gotham Bold', var(--heading-font-family), sans-serif; font-weight: 700; }
+  .tbrb-faq__underline { width: clamp(264px, 27.4vw, 526px); margin-top: clamp(6px, .365vw, 7px); }
+  .tbrb-faq__underline img { display: block; width: 100%; height: auto; }
+
+  .tbrb-faq__list { grid-column: 2; display: grid; gap: 8px; }
+  .tbrb-faq__item { border: 1px solid rgba(80, 44, 30, .2); border-radius: 8px; background: #fcf9f0; color: #000; }
+  .tbrb-faq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    cursor: pointer;
+    list-style: none;
+    font: 500 clamp(16px, .9375vw, 18px)/1.2 'Gotham Medium', var(--text-font-family), sans-serif;
+  }
+  .tbrb-faq__q::-webkit-details-marker { display: none; }
+  /* icon file is 26px (24px circle + glow); negative margin keeps a 24px footprint */
+  .tbrb-faq__q::after { content: ''; flex: none; width: 26px; height: 26px; margin: -1px; background: var(--faq-chevron) center / 100% no-repeat; transition: rotate .25s ease; }
+  .tbrb-faq__item[open] > .tbrb-faq__q::after { rotate: 180deg; }
+  .tbrb-faq__q:focus-visible { outline: 2px solid #2a431c; outline-offset: -2px; border-radius: 8px; }
+  .tbrb-faq__a { padding: 0 56px 20px 24px; margin-top: -8px; font: 400 14px/1.5 'Gotham Book', var(--text-font-family), sans-serif; }
+  .tbrb-faq__a > :first-child { margin-top: 0; }
+  .tbrb-faq__a > :last-child { margin-bottom: 0; }
+  .tbrb-faq__a a { color: inherit; text-decoration: underline; }
+  .tbrb-faq__item[open] .tbrb-faq__a { animation: tbrb-faq-in .3s ease; }
+  @keyframes tbrb-faq-in { from { opacity: 0; transform: translateY(-6px); } }
+
+  /* hidden states only exist once JS adds --anim */
+  .tbrb-faq--anim [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; transition-delay: min(calc(var(--i, 0) * 70ms), 480ms); }
+  .tbrb-faq--anim.is-visible [data-reveal] { opacity: 1; transform: none; }
+
+  /* tablet + mobile: one column on the mobile artwork, positions from the 390 frame: heading top 50, list top 153,
+     228 below the list for the scene. Tablet has no frame: list capped at 720, artwork keeps its bottom (scene). */
+  @media only screen and (max-width: 1024px) {
+    .tbrb-faq__inner { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 12.82vw max(16px, (100% - 720px) / 2) 58.46vw; }
+    .tbrb-faq__head { justify-items: center; }
+    .tbrb-faq__list { grid-column: 1; }
+  }
+
+  @media only screen and (max-width: 767px) {
+    .tbrb-faq__inner { min-height: 238.46vw; row-gap: 16px; }
+    .tbrb-faq__underline { margin-top: 6px; }
+    .tbrb-faq__title { line-height: 1.3; }
+    .tbrb-faq__title strong { display: block; }
+    .tbrb-faq__list { gap: 6px; }
+    .tbrb-faq__q { padding: 16px; line-height: 1.3; }
+    .tbrb-faq__a { padding: 0 16px 16px; margin-top: -4px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tbrb-faq--anim [data-reveal], .tbrb-faq__q::after { transition: none; }
+    .tbrb-faq__item[open] .tbrb-faq__a { animation: none; }
+  }
+{% endstyle %}
+
+
+<tbrb-faq class="tbrb-faq">
+  {%- assign bg = section.settings.bg | default: section.settings.bg_mobile -%}
+  {%- if bg != blank -%}
+    <picture class="tbrb-faq__bg" aria-hidden="true">
+      {%- assign bg_m = section.settings.bg_mobile -%}
+      {%- if bg_m != blank -%}
+        <source
+          media="(max-width: 1024px)"
+          srcset="{{ bg_m | image_url: width: 390 }} 390w, {{ bg_m | image_url: width: 780 }} 780w, {{ bg_m | image_url: width: 1200 }} 1200w"
+          sizes="100vw"
+          width="{{ bg_m.width }}"
+          height="{{ bg_m.height }}"
+        >
+      {%- endif -%}
+      {{ bg | image_url: width: 3840 | image_tag: sizes: '100vw', widths: '1200, 1920, 2880, 3840', loading: 'lazy', alt: '' }}
+    </picture>
+  {%- endif -%}
+  <div class="tbrb-faq__inner">
+    <div class="tbrb-faq__head" data-reveal>
+      {%- if faq_title != blank -%}
+        <h2 class="tbrb-faq__title">{{ faq_title }}</h2>
+      {%- endif -%}
+      {%- if section.settings.underline != blank -%}
+        <div class="tbrb-faq__underline" aria-hidden="true">
+          {{ section.settings.underline | image_url: width: 1052 | image_tag: sizes: '(max-width: 767px) 264px, 526px', loading: 'lazy', alt: '' }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if faqs.size > 0 -%}
+      <div class="tbrb-faq__list">
+        {%- for item in faqs -%}
+          {%- liquid
+            assign f_question = item.question.value
+            assign f_answer = ''
+            if item.answer.value != blank
+              assign f_answer = item.answer | metafield_tag
+            endif
+          -%}
+          {%- if f_answer == blank -%}{%- continue -%}{%- endif -%}
+          <details
+            class="tbrb-faq__item"
+            data-reveal
+            style="--i: {{ forloop.index }}"
+            {% if section.settings.single_open %}name="{{ group }}"{% endif %}
+          >
+            <summary class="tbrb-faq__q">{{ f_question }}</summary>
+            <div class="tbrb-faq__a">{{ f_answer }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+    {%- unless has_content -%}
+      <p style="grid-column: 1 / -1; margin: 0; text-align: center; font-size: 14px; opacity: .6;">Set product metafield custom.tlpc_faq to show this section.</p>
+    {%- endunless -%}
+  </div>
+</tbrb-faq>
+
+{%- if section.settings.schema_markup and faqs.size > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- assign sep = '' -%}
+        {%- for item in faqs -%}
+          {%- liquid
+            assign f_question = item.question.value
+            assign f_answer = ''
+            if item.answer.value != blank
+              assign f_answer = item.answer | metafield_tag
+            endif
+          -%}
+          {%- if f_answer == blank -%}{%- continue -%}{%- endif -%}
+          {{- sep -}}
+          {
+            "@type": "Question",
+            "name": {{ f_question | strip_html | json }},
+            "acceptedAnswer": { "@type": "Answer", "text": {{ f_answer | strip_html | json }} }
+          }
+          {%- assign sep = ',' -%}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+<script>
+  (function () {
+    if (customElements.get('tbrb-faq')) return;
+
+    class TbrbFaq extends HTMLElement {
+      connectedCallback() {
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        this.classList.add('tbrb-faq--anim');
+        this.observer = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          this.classList.add('is-visible');
+          this.observer.disconnect();
+        }, { threshold: 0, rootMargin: '0px 0px -35% 0px' });
+        this.observer.observe(this);
+      }
+
+      disconnectedCallback() {
+        this.observer?.disconnect();
+      }
+    }
+
+    customElements.define('tbrb-faq', TbrbFaq);
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "TBRB FAQ",
+  "tag": "section",
+  "class": "tbrb-faq-section",
+  "settings": [
+    { "type": "paragraph", "content": "Content comes from product metafield custom.tlpc_faq." },
+    { "type": "image_picker", "id": "underline", "label": "Heading underline image" },
+    { "type": "image_picker", "id": "bg", "label": "Background — desktop", "info": "Full artwork incl. torn top/bottom edges and scene, 3840 x 1814 (1920 x 907 frame)." },
+    { "type": "image_picker", "id": "bg_mobile", "label": "Background — mobile", "info": "780 x 1860 (390 x 930 frame). Used up to 1024px; falls back to desktop." },
+    { "type": "checkbox", "id": "single_open", "label": "Only one answer open at a time", "default": true },
+    { "type": "checkbox", "id": "schema_markup", "label": "Add FAQ structured data (SEO)", "default": true },
+    { "type": "color", "id": "color_text", "label": "Heading Color", "default": "#422411" }
+  ],
+  "presets": [
+    { "name": "TBRB FAQ" }
+  ]
+}
+{% endschema %}

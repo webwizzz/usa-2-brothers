@@ -1,0 +1,46 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "header-group.json",
+  "context": {
+    "market": "australia"
+  },
+  "sections": {
+    "announcement-bar": {
+      "settings": {},
+      "blocks": {
+        "message_QggXGF": {
+          "disabled": true,
+          "settings": {
+            "text": "They’re finally back✨! After 3 months, your favorite Khapli & Multigrain Atta are Back In Stock - Order Today",
+            "learn_more_text": ""
+          }
+        },
+        "f3e2fd70-3dac-499b-afc4-9f4864652779": {
+          "disabled": true,
+          "settings": {
+            "text": "🌿🥭 Get a FREE Plantable Rakhi Kit + Mango Pulp + Rakhi Kit (worth AUD 52) on orders above AUD 305"
+          }
+        },
+        "message_JVjUzt": {
+          "disabled": false,
+          "settings": {
+            "text": "🚚 FREE Shipping on orders above AUD 149!"
+          }
+        }
+      },
+      "block_order": [
+        "message_QggXGF",
+        "f3e2fd70-3dac-499b-afc4-9f4864652779",
+        "message_JVjUzt"
+      ]
+    }
+  }
+}

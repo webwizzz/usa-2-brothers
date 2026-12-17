@@ -1,0 +1,94 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "index.json",
+  "context": {
+    "market": "united-kingdom"
+  },
+  "sections": {
+    "new_index_hero_GHfRw4": {
+      "settings": {
+        "timg": "shopify://shop_images/Homepage_banners_Range_3.jpg",
+        "tl": "shopify://collections/all",
+        "tl2": ""
+      },
+      "blocks": {
+        "slide_YkVYK": {
+          "type": "slide",
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/website-new-UK.jpg",
+            "img_m": null,
+            "l": "shopify://products/desi-gir-cow-cultured-ghee-copy"
+          }
+        },
+        "slide_YBtwme": {
+          "disabled": true,
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "slide_YkVYK",
+        "slide_CKq4nb",
+        "slide_6qnkFt",
+        "slide_YBtwme"
+      ]
+    },
+    "new_index_hero_eDhCUF": {
+      "settings": {},
+      "blocks": {
+        "slide_CrpDk": {
+          "type": "slide",
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/1920x654-with-CTA_2.jpg",
+            "img_m": "shopify://shop_images/1360x680-with-CTA_1.jpg",
+            "l": "shopify://collections/winter-collection"
+          }
+        },
+        "slide_npjwEa": {
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/website-CTA_55.jpg",
+            "img_m": "shopify://shop_images/whatsapp-CTA_18.jpg",
+            "l": "shopify://collections/flours"
+          }
+        },
+        "slide_ieYr9q": {
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/website-CTA_57.jpg",
+            "img_m": "shopify://shop_images/whatsapp-CTA_20.jpg",
+            "l": "shopify://products/immunity-ehancing-herbal-mix-gooseberry"
+          }
+        },
+        "slide_9xQjYc": {
+          "disabled": true,
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "slide_CrpDk",
+        "slide_npjwEa",
+        "slide_ieYr9q",
+        "slide_9xQjYc"
+      ]
+    },
+    "top_picks_cAfLBm": {
+      "settings": {},
+      "blocks": {
+        "tab_pqFmJD": {
+          "disabled": true,
+          "settings": {}
+        }
+      }
+    }
+  }
+}

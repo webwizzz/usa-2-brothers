@@ -1,0 +1,262 @@
+{%- if section.settings.background != settings.background and section.settings.background != 'rgba(0,0,0,0)' -%}
+  {%- assign blends_with_background = false -%}
+{%- else -%}
+  {%- assign blends_with_background = true -%}
+{%- endif -%}
+
+{%- comment -%}
+  ------------------------------------------------------------------------------------------------------------------------
+    CSS
+  ------------------------------------------------------------------------------------------------------------------------
+{%- endcomment -%}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    {%- if section.settings.background == 'rgba(0,0,0,0)' -%}
+      {%- assign section_background = settings.background -%}
+    {%- else -%}
+      {%- assign section_background = section.settings.background -%}
+    {%- endif -%}
+
+    {%- if section.settings.text_color == 'rgba(0,0,0,0)' -%}
+      {%- assign heading_color = settings.heading_color -%}
+      {%- assign text_color = settings.text_color -%}
+    {%- else -%}
+      {%- assign heading_color = section.settings.text_color -%}
+      {%- assign text_color = section.settings.text_color -%}
+    {%- endif -%}
+
+    --heading-color: {{ heading_color.red }}, {{ heading_color.green }}, {{ heading_color.blue }};
+    --text-color: {{ text_color.red }}, {{ text_color.green }}, {{ text_color.blue }};
+    --prev-next-button-background: var(--text-color);
+    --prev-next-button-color: var(--section-background);
+
+    --section-background: {{ section_background.red }}, {{ section_background.green }}, {{ section_background.blue }};
+  }
+  .custom-gallery {
+    background: {{ section.settings.background }};
+  }
+</style>
+
+<section
+  class="section {% unless blends_with_background %}section--flush{% endunless %}"
+  style="background: {{ section.settings.main_bg }};"
+>
+  <div class="{% unless blends_with_background %}vertical-breather{% endunless %}{% if section.settings.topright_img != blank %} relative{% endif %}">
+    {%- if section.settings.subheading != blank or section.settings.title != blank -%}
+      <header class="section__header container text-container">
+        {%- if section.settings.subheading != blank -%}
+          <h2 class="heading heading--small">{{ section.settings.subheading | escape }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.title != blank -%}
+          <h3 class="{% if settings.custom_font == true %}custom_heading_24{% else %}heading h2{% endif %}">
+            {{ section.settings.title | escape }}
+          </h3>
+        {%- endif -%}
+      </header>
+    {%- endif -%}
+    <div class="splide custom-gallery" id="custom_gallery_wrapper">
+      <div class="splide__track">
+        <div class="logo-list--grid splide__list became-visible custom_gallery_wrapper section__color-wrapper">
+          {%- for block in section.blocks -%}
+            {%- capture logo_content -%}
+            {%- if block.settings.image != blank -%}
+              {%- assign logo_max_size = block.settings.image.width  -%}
+              {%- capture logo_sizes -%}{{ logo_max_size }},{{ logo_max_size | times: 2 }}{%- endcapture -%}
+              {%- if block.settings.link -%}
+                <a href="{{ block.settings.link }}" {% if section.settings.reveal_on_scroll %}reveal{% endif %} class="" {{ block.shopify_attributes }}>
+              {% endif %}       
+                <img loading="lazy" sizes="{{ logo_max_size }}px" style="width: {{ logo_max_size }}px" class="" {% render 'image-attributes', image: block.settings.image, sizes: logo_sizes %}>
+              {%- if block.settings.link -%}
+                </a>
+              {% endif %}  
+              {%- else -%}
+              {{- 'image' | placeholder_svg_tag: 'logo-list__image logo-list__image--placeholder' -}}
+            {%- endif -%}
+          {%- endcapture -%}
+
+            <div
+              class="splide__slide"
+              {% if section.settings.reveal_on_scroll %}
+                reveal
+              {% endif %}
+              {{ block.shopify_attributes }}
+            >
+              {{- logo_content -}}
+            </div>
+          {%- else -%}
+            {%- for i in (1..6) -%}
+              <div
+                class="splide__slide"
+                {% if section.settings.reveal_on_scroll %}
+                  reveal
+                {% endif %}
+              >
+                {{- 'image' | placeholder_svg_tag: 'logo-list__image logo-list__image--placeholder' -}}
+              </div>
+            {%- endfor -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+
+    {%- if section.settings.topright_img != blank -%}
+      <img
+        class="top_right_bunch"
+        loading="lazy"
+        sizes="(max-width: 740px) calc(100vw - 48px), (max-width: 999px) calc(50vw - 60px), 480px"
+        {% render 'image-attributes',
+          image: section.settings.topright_img,
+          sizes: '200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400',
+          crop: 'center'
+        %}
+      >
+    {%- endif -%}
+
+    {%- if section.settings.left_img != blank -%}
+      <img
+        class="gallery_bird_lime"
+        loading="lazy"
+        sizes="(max-width: 740px) calc(100vw - 48px), (max-width: 999px) calc(50vw - 60px), 480px"
+        {% render 'image-attributes',
+          image: section.settings.left_img,
+          sizes: '200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400',
+          crop: 'center'
+        %}
+      >
+    {%- endif -%}
+
+    {%- if section.settings.right_img != blank -%}
+      <img
+        class="gallery_bunch"
+        loading="lazy"
+        sizes="(max-width: 740px) calc(100vw - 48px), (max-width: 999px) calc(50vw - 60px), 480px"
+        {% render 'image-attributes',
+          image: section.settings.right_img,
+          sizes: '200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400',
+          crop: 'center'
+        %}
+      >
+    {%- endif -%}
+  </div>
+</section>
+<script>
+  // Initialize Splide with custom settings
+  document.addEventListener('DOMContentLoaded', function () {
+    var splide = new Splide('#custom_gallery_wrapper', {
+      // Number of slides per view based on screen size
+      perPage: 6, // 6 items for desktop
+      breakpoints: {
+        950: {
+          perPage: 4, // 4 items for screen sizes below 950px
+          autoplay: true, // Auto rotate for smaller screens
+        },
+        750: {
+          perPage: 2, // 2 items for screen sizes below 750px
+          autoplay: true, // Auto rotate for smaller screens
+        },
+      },
+      pagination: false, // No pagination dots
+      arrows: false, // No navigation arrows
+      autoplay: false, // No auto-rotate for desktop screens
+      type: 'loop', // Enable loop
+      gap: '1rem', // Optional gap between items
+    });
+
+    splide.mount(); // Mount Splide
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Custom Gallery",
+  "class": "shopify-section--gallery",
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Gallery"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "main_bg",
+      "label": "Section Background",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Logo Background",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Color",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "image_picker",
+      "id": "topright_img",
+      "label": "Center Bottom Img"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_img",
+      "label": "Left Bottom Img"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_img",
+      "label": "Center Bottom Img"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Gallery",
+      "blocks": [
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        }
+      ],
+      "settings": {}
+    }
+  ]
+}
+{% endschema %}

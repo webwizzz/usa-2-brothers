@@ -1,0 +1,388 @@
+{%- assign product_form_id = 'product-form-' | append: section.id | append: '-' | append: product.id -%}
+
+<product-form class="product-form">
+  <div class="mobile-new-collection-price">
+    {%- if settings.show_product_rating and reduced_content != true -%}
+      <div class="rf-reviews" data-slug="summary-0" , data-product="{{product.id}}"></div>
+    {%- endif -%}
+    {% if settings.show_product_price == true %}
+      <div class="new-collection-product-item-price">
+        <div class="price-list price-list--centered {% if settings.custom_font == true %}custom_bold_para{% endif %}">
+          {%- if product.price_varies and product.compare_at_price -%}
+            {%- assign cheapest_variant = product.selected_or_first_available_variant -%}
+
+            {%- capture price_min -%}
+              {%- if settings.currency_code_enabled -%}
+                {{- cheapest_variant.price | money_with_currency -}}
+              {%- else -%}
+                {{- cheapest_variant.price | money_without_trailing_zeros -}}
+              {%- endif -%}
+            {%- endcapture -%}
+
+            {%- if cheapest_variant.price < cheapest_variant.compare_at_price -%}
+              <span class="price price--highlight">
+                <span class="visually-hidden">{{ 'product.general.sale_price' | t }}</span>
+                {{- 'collection.product.from_price_html' | t: price_min: price_min -}}
+              </span>
+
+              <span class="price price--compare {% if product.compare_at_price == blank %} hidden {% endif %}">
+                <span class="visually-hidden">{{ 'product.general.regular_price' | t }}</span>
+
+                {%- if settings.currency_code_enabled -%}
+                  {{- cheapest_variant.compare_at_price | money_with_currency -}}
+                {%- else -%}
+                  {{- cheapest_variant.compare_at_price | money_without_trailing_zeros -}}
+                {%- endif -%}
+              </span>
+            {%- else -%}
+              <span class="price">
+                <span class="visually-hidden">{{ 'product.general.sale_price' | t }}</span>
+                {{- 'collection.product.from_price_html' | t: price_min: price_min -}}
+              </span>
+            {%- endif -%}
+          {%- elsif product.price < product.compare_at_price -%}
+            <span class="price price--highlight">
+              <span class="visually-hidden">{{ 'product.general.sale_price' | t }}</span>
+
+              {%- if settings.currency_code_enabled -%}
+                {{- product.price | money_with_currency -}}
+              {%- else -%}
+                {{- product.price | money_without_trailing_zeros -}}
+              {%- endif -%}
+            </span>
+
+            <span class="price price--compare {% if product.compare_at_price == blank %} hidden {% endif %}">
+              <span class="visually-hidden">{{ 'product.general.regular_price' | t }}</span>
+              {%- if settings.currency_code_enabled -%}
+                {{- product.compare_at_price | money_with_currency -}}
+              {%- else -%}
+                {{- product.compare_at_price | money_without_trailing_zeros -}}
+              {%- endif -%}
+            </span>
+          {%- elsif product.price_varies -%}
+            {%- capture price_min -%}
+        {%- if settings.currency_code_enabled -%}
+          {{ product.price_min | money_with_currency }}
+        {%- else -%}
+          {{ product.price_min | money_without_trailing_zeros }}
+        {%- endif -%}
+      {%- endcapture -%}
+
+            {%- capture price_max -%}
+        {%- if settings.currency_code_enabled -%}
+          {{- product.price_max | money_with_currency -}}
+        {%- else -%}
+          {{- product.price_max | money_without_trailing_zeros -}}
+        {%- endif -%}
+      {%- endcapture -%}
+
+            <span class="price">
+              <span class="visually-hidden">{{ 'product.general.sale_price' | t }}</span>
+              {{- 'collection.product.from_price_html' | t: price_min: price_min, price_max: price_max -}}
+            </span>
+          {%- else -%}
+            <span class="price">
+              <span class="visually-hidden">{{ 'product.general.sale_price' | t }}</span>
+
+              {%- if settings.currency_code_enabled -%}
+                {{- product.price | money_with_currency -}}
+              {%- else -%}
+                {{- product.price | money_without_trailing_zeros -}}
+              {%- endif -%}
+            </span>
+          {%- endif -%}
+
+          {%- if product.selected_or_first_available_variant.unit_price_measurement -%}
+            <div class="price price--block text--xsmall text--subdued">
+              <div class="unit-price-measurement">
+                <span class="unit-price-measurement__price">
+                  {{- product.selected_or_first_available_variant.unit_price | money -}}
+                </span>
+                <span class="unit-price-measurement__separator">/</span>
+
+                {%- if product.selected_or_first_available_variant.unit_price_measurement.reference_value != 1 -%}
+                  <span class="unit-price-measurement__reference-value">
+                    {{- product.selected_or_first_available_variant.unit_price_measurement.reference_value -}}
+                  </span>
+                {%- endif -%}
+
+                <span class="unit-price-measurement__reference-unit">
+                  {{- product.selected_or_first_available_variant.unit_price_measurement.reference_unit -}}
+                </span>
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <product-variants
+    handle="{{ product.handle }}"
+    form-id="{{ product_form_id }}"
+    {% if update_url %}
+      update-url
+    {% endif %}
+    {% if block.settings.hide_sold_out_variants %}
+      hide-sold-out-variants
+    {% endif %}
+    class="product-form__variants {% if product.options.size > 1  %}normal--display{% else %}flex--display{% endif %}"
+    {{ block.shopify_attributes }}
+  >
+    
+    {% assign productRating = product.metafields.judgeme | split: "data-average-rating='" | last | split: "'" |first | plus: 0 %}
+    {% assign productRatingCount = product.metafields.judgeme | split: "data-number-of-reviews='" | last | split: "'" |first | plus: 0 %}
+
+    {% assign ratingCount = productRatingCount | plus: 0 %} <!-- Ensure it's treated as a number -->
+    {% if ratingCount >= 1000 %}
+      {% assign formattedCount = ratingCount | divided_by: 1000 | round: 0 | append: "k+" %}
+    {% else %}
+      {% assign formattedCount = ratingCount %}
+    {% endif %}
+
+    
+    <div class="product-item-meta__ratings {% if productRatingCount <= 0  %}mobile-hidden desktop-hidden{% endif %}">
+      <span class="product-item-meta__ratings-container">
+        {% for item in (1..5) %}
+          <span class="product-item-meta__star-icon">{% render "icon" with "star" %}</span>
+        {% endfor %}
+      </span>
+      <span class="product-item-meta__ratings-count"><span class="product-rating">{{ productRating }}</span> {{ formattedCount }} Reviews</span>
+    </div>
+
+    <div
+      class="product-form__option-selector {% if product.has_only_default_variant %} no-sel desktop-hidden {% endif %}"
+      data-selector-type="{{ selector_type | replace: '_', '-' | escape }}"
+    >
+       {%- if product.has_only_default_variant -%}
+        {%- assign selectedVariant = product.variants.first -%}
+        <div class="product-form__default-variant">
+          {%- if product.selected_or_first_available_variant.compare_at_price != blank -%}
+            <div class="product-form__saving-amount compare-at-price-saving">
+              <span class="product-form__saving-title">Your Savings</span>
+              {% assign discountAmount = product.selected_or_first_available_variant.compare_at_price| minus: product.selected_or_first_available_variant.price  %}
+              <p class="product-form__amount">{{ discountAmount | money_without_trailing_zeros}}</p>
+            </div>
+          {% elsif product.selected_or_first_available_variant.metafields.custom.saving_on_product != blank %}
+          <div class="product-form__saving-amount metafield-saving {% if localization.country.iso_code != 'IN' %}hidden{% endif %}">
+            <span class="product-form__saving-title">Your Savings</span>
+            {% assign discountAmount = product.selected_or_first_available_variant.compare_at_price| minus: product.selected_or_first_available_variant.price  %}
+            <p class="product-form__amount">₹{{ product.selected_or_first_available_variant.metafields.custom.saving_on_product }}</p>
+          </div>  
+          {% else %}
+            <div class="product-form__saving-amount no-compare-at-price-saving hidden">
+              <span class="product-form__saving-title">Your Savings</span>
+              {% assign discountAmount = product.selected_or_first_available_variant.price | minus: product.selected_or_first_available_variant.price  %}
+              <p class="product-form__amount">{{ discountAmount | money_without_trailing_zeros }}</p>
+            </div>  
+          {%- endif -%}
+          <p class="product-form__variant-head"> 
+           {{ selectedVariant.title }} ({{ selectedVariant.weight_in_unit }}{{ selectedVariant.weight_unit }})
+         </p>
+        </div>
+       {%- else -%}
+        {%- assign selectedVariant = product.variants | where: 'available', true | first -%}
+        {%- if selectedVariant == null -%}
+          {%- assign selectedVariant = product.variants | first -%}
+        {%- endif -%}
+        <variant-selection class="product-variants" handle="{{ product.handle }}">
+          {%- if product.selected_or_first_available_variant.compare_at_price != blank -%}
+            {% assign discountAmount = product.selected_or_first_available_variant.compare_at_price| minus: product.selected_or_first_available_variant.price  %}
+            {% if discountAmount > 0 %}              
+            {% assign dcheck = true %}
+            <div class="product-form__saving-amount">
+              <span class="product-form__saving-title compare-at-price-saving">Your Savings</span>
+              <p class="product-form__amount">{{ discountAmount | money_without_trailing_zeros}}</p>
+            </div>
+              {% endif %}
+          {%- elsif product.selected_or_first_available_variant.metafields.custom.saving_on_product != blank -%}
+            <div class="product-form__saving-amount metafield-saving {% if localization.country.iso_code != 'IN' %}hidden{% endif %}">
+              <span class="product-form__saving-title">Your Savings</span>
+              {% assign discountAmount = product.selected_or_first_available_variant.compare_at_price| minus: product.selected_or_first_available_variant.price  %}
+              <p class="product-form__amount">₹{{ product.selected_or_first_available_variant.metafields.custom.saving_on_product }}</p>
+            </div> 
+          {% else %}
+          <div class="product-form__saving-amount no-compare-at-price-saving hidden">
+            <span class="product-form__saving-title">Your Savings</span>
+            {% assign discountAmount = product.selected_or_first_available_variant.price | minus: product.selected_or_first_available_variant.price  %}
+            <p class="product-form__amount">{{ discountAmount | money_without_trailing_zeros }}</p>
+          </div>   
+          {%- endif -%}
+          <div class="product-variant-selection select dev_open_variant_selector"{% if dcheck %} style="border-radius: 0 6px 6px 0 !important;"{% endif %}>
+            <span class="selected-variant-pack">{%if product.variants.size > 1  %}{{ selectedVariant.title }}{% else %} {% assign onlyVariant = product.variants| first %}{{ onlyVariant.title }}{% endif %}</span>
+            <span class="drop-down__icon">
+              
+              {% render 'icon' with 'dropdown-arrow-card' %}
+            </span>
+          </div>
+          <div class="product-variants__list combo-box dev_variant_combobox_open">
+            {% for variant in product.variants %}
+              {% if variant.compare_at_price %}
+                {% assign compareprice = variant.compare_at_price %}
+              {% else %}  
+                {% assign compareprice = variant.price %}
+              {% endif %}  
+              {% assign savings = compareprice | minus: variant.price %}
+              {%- assign savingsPercentage = savings | times: 100.0 | divided_by: compareprice | round -%}
+              <button
+                class="product-variants__listitem combo-box__option-item {% if variant.id == selectedVariant.id %} is-selected {% endif %} {% unless variant.available %}is-disabled{% endunless %}"
+                data-quantity="{{ variant.inventory_quantity }}"
+                data-id="{{ variant.id }}"
+                data-name="{{ variant.title }}"
+                tarrif-price="{{ variant.price | times:0.52 | plus:variant.price | money }}"
+                data-discount-percentage = "{{ savingsPercentage }}"
+                data-discount = "{% if savings > 0 %}{{ savings | money_without_trailing_zeros | strip_html }}{% else %}0{% endif %}"
+                data-handle = "{{ product.handle }}"
+                data-price="{{ variant.price | money_without_trailing_zeros | strip_html }}"
+                data-withzeros-price="{{ variant.price | money_without_trailing_zeros }}"
+                data-withzeros-compareprice="{{ compareprice  }}"
+                data-compareprice="{{ compareprice | money_without_trailing_zeros | strip_html }}"
+                data-weight="{{ variant.weight | plus: variant.weight_unit }}"
+                data-metafield-saving="{{ variant.metafields.custom.saving_on_product }}"
+              >
+                <div class="product-variant__head">
+                  <span class="variant_name">
+                    {{- variant.title -}}</span>
+                </div>
+              </button>
+            {% endfor %}
+          </div>
+        </variant-selection>
+       {%- endif -%}
+    </div>
+  </product-variants>
+  {% comment %}
+ <div class="ef-pr isusa"><span>Effective price with tariff</span><span class="newpds">{{ product.selected_or_first_available_variant.price | times:0.52 | plus:product.selected_or_first_available_variant.price | money }}</span></div>
+ {% endcomment %}
+ <div class="new-collection-content">
+    {%- if request.page_type != 'password' -%}
+      {%- assign item_count = 0 -%}
+      {%- for item in cart.items -%}
+        {%- if item.variant_id == product.selected_or_first_available_variant.id -%}
+          {%- assign item_count = item_count | plus: item.quantity -%}
+          {%- assign key = item.key -%}
+        {%- endif -%}
+      {%- endfor -%}
+      <div class="product-form__buy-buttons">
+        <div
+          class="product-add-to-cart__container"
+          data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+        >
+          <form
+            method="post"
+            action="/cart/add"
+            id="{{ product_form_id }}"
+            data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+            data-product-handle="{{ product.handle }}"
+            class="product-add-to-cart"
+            accept-charset="UTF-8"
+            enctype="multipart/form-data"
+            is="product-form"
+          >
+            <input type="hidden" disabled name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            {%- if item_count > 0 -%}
+              <div class="product-quantity-container">
+                <line-item-quantity
+                  class="v-stack justify-center gap-2"
+                  data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                  data-handle="{{ product.handle }}"
+                >
+                  {%- assign item_qty_m = item_count | minus: 1 -%}
+                  <a
+                    href="/cart/change?{{ 'quantity=' | append: item_qty_m | append:'&key=' | append:key }}"
+                    class="product-card-quantity-minus"
+                  >
+                    {%- render "icon", icon: 'new-card-minus', href: url_to_remove, replace: "=0", append: item_qty -%}
+                  </a>
+                </line-item-quantity>
+                <div class="spinner">
+                  <svg focusable="false" width="24" height="24" class="icon icon--spinner" viewBox="25 25 50 50">
+                    <circle cx="50" cy="50" r="20" fill="none" stroke="#000" stroke-width="5"></circle>
+                  </svg>
+                </div>
+                <input class="product-card-quantity" name="quantity" type="text" value="{{ item_count }}" readonly>
+                <line-item-quantity
+                  class="v-stack justify-center gap-2"
+                  data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                  data-handle="{{ product.handle }}"
+                >
+                  {%- assign item_qty_p = item_count | plus: 1 -%}
+                  <a
+                    href="/cart/change?{{ 'quantity=' | append: item_qty_p | append:'&key=' | append:key }}"
+                    class="product-card-quantity-minus"
+                  >
+                    {%- render 'icon', icon: 'new-card-plus' -%}
+                  </a>
+                </line-item-quantity>
+              </div>
+            {%- else -%}
+              <product-add-to-cart
+                form-id="{{ product_form_id }}"
+                class="product-form__payment-container{% unless product.selected_or_first_available_variant.available %} sold_out{% endunless %}"
+              >
+                <button
+                  id="AddToCart"
+                  type="submit"
+                  is="loader-button"
+                  {%- unless block.settings.show_payment_button and template.suffix == 'quick-buy-popover' -%}
+                    data-use-primary
+                  {%- endunless -%}
+                  data-product-add-to-cart-button
+                  data-button-content="{% if product.metafields.custom.direct_checkout== true %}{{ 'product.form.pre_order' | t | escape }}{% else %}{{ 'product.form.add_to_cart' | t | escape }}{% endif %}"
+                  class="product-form__add-button button {% unless product.selected_or_first_available_variant.available %}button--ternary{% else %} button--primary{% endunless %} button--full"
+                  {%- unless product.selected_or_first_available_variant.available -%}
+                    disabled
+                  {%- endunless -%}
+                >
+                  {%- if product.selected_or_first_available_variant.available -%}
+                    {% if product.metafields.custom.direct_checkout == true %}
+                      {{- 'product.form.pre_order' | t -}}
+                    {%- else -%}
+                      Add To Cart
+                    {%- endif -%}
+                  {%- else -%}
+                    {{- 'product.form.sold_out' | t -}}
+                  {%- endif -%}
+                </button>
+                {%- if block.settings.show_payment_button and template.suffix == 'quick-buy-popover' -%}
+                  <!-- {{ form | payment_button }} -->
+                  <button
+                    type="button"
+                    style="display: none;"
+                    id="flo-buy-now-button"
+                    onclick="handleFloBuyNowBtn(event)"
+                    class="shopify-payment-button__button shopify-payment-button__button--unbranded"
+                    name="flo-buy-now-button"
+                  >
+                    {{ 'BUY IT NOW' }}
+                  </button>
+                  <div id="shopify_buy_now_button_wrapper" style="display: none;">
+                    {{ form | payment_button }}
+                  </div>
+                  {%- unless product.selected_or_first_available_variant.available -%}
+                    <style>
+                      #shopify-section-{{ section.id }} .shopify-payment-button {
+                        display: none;
+                      }
+                    </style>
+                  {%- endunless -%}
+                {%- endif -%}
+              </product-add-to-cart>
+            {% endif %}
+          </form>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</product-form>{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{%- render "icon", icon: ''new-card-minus'' , href: url_to_remove | replace:
+    "=0", "=" | append: item_qty -%}'
+  to: '{%- render "icon", icon: ''new-card-minus'', href: url_to_remove, replace:
+    "=0", append: item_qty -%}'
+  position: 16054..16153
+{%- endcomment -%}

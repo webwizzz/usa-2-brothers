@@ -1,0 +1,110 @@
+{%- comment -%}
+  Infinite marquee strip. Figma 670:118 (desktop) / 663:2915 (mobile).
+  CSS only: the track holds two identical halves and slides by -50%, so the loop is seamless.
+  Each half repeats the items twice so it always outruns the widest screen.
+{%- endcomment -%}
+{%- liquid
+  assign tbrb_mq_items = nil
+  if product
+    assign tbrb_mq_items = product.metafields.custom.tlpc_marquee.value
+  endif
+  assign tbrb_mq_count = tbrb_mq_items.size
+  if tbrb_mq_count < 1
+    assign tbrb_mq_count = 1
+  endif
+  assign tbrb_mq_dur = tbrb_mq_count | times: 2 | times: section.settings.speed
+-%}
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --pad-t: {{ section.settings.padding_top }}px;
+    --pad-b: {{ section.settings.padding_bottom }}px;
+    --pad-t-m: {{ section.settings.mobile_padding_top }}px;
+    --pad-b-m: {{ section.settings.mobile_padding_bottom }}px;
+    --tbrb-mq-dur: {{ tbrb_mq_dur }}s;
+    {% if section.settings.color_text != blank %}--c-text: {{ section.settings.color_text }};{% endif %}
+    {% if section.settings.color_background != blank %}--c-bg: {{ section.settings.color_background }};{% endif %}
+  }
+
+  .tbrb-mq {
+    --gap: clamp(16px, 2.08vw, 40px);
+    --icon: clamp(32px, 2.3vw, 44px);
+    display: block;
+    overflow: hidden;
+    padding: var(--pad-t) 0 var(--pad-b);
+    color: var(--c-text, #ffffff);
+    background: var(--c-bg, #2a431c);
+  }
+  .tbrb-mq * { box-sizing: border-box; }
+  .tbrb-mq__track { display: flex; width: max-content; animation: tbrb-mq var(--tbrb-mq-dur) linear infinite; }
+  .tbrb-mq:hover .tbrb-mq__track { animation-play-state: paused; }
+  .tbrb-mq__group { display: flex; align-items: center; gap: var(--gap); margin: 0; padding: 0 var(--gap) 0 0; list-style: none; }
+  .tbrb-mq__item { display: flex; align-items: center; gap: clamp(12px, .83vw, 16px); flex: none; }
+  .tbrb-mq__icon { display: block; flex: none; width: var(--icon); height: var(--icon); border-radius: 50%; object-fit: contain; }
+  .tbrb-mq__icon--ring { border: 1px solid currentColor; }
+  .tbrb-mq__text { font: 400 clamp(16px, 1.15vw, 22px)/1.3 'Gotham Book', var(--text-font-family), sans-serif; white-space: nowrap; }
+
+  @keyframes tbrb-mq { to { transform: translateX(-50%); } }
+
+  @media only screen and (max-width: 767px) {
+    .tbrb-mq { padding-top: var(--pad-t-m); padding-bottom: var(--pad-b-m); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tbrb-mq__track { animation: none; }
+  }
+{% endstyle %}
+
+{%- if tbrb_mq_items.size > 0 -%}
+  <div class="tbrb-mq">
+    <div class="tbrb-mq__track">
+      {%- for half in (1..2) -%}
+        <ul class="tbrb-mq__group"{% if half == 2 %} aria-hidden="true"{% endif %}>
+          {%- for pass in (1..2) -%}
+            {%- for it in tbrb_mq_items -%}
+              {%- liquid
+                assign tbrb_mq_icon = it.icon.value
+                assign tbrb_mq_text = it.text.value
+                if tbrb_mq_icon == blank and tbrb_mq_text == blank
+                  continue
+                endif
+              -%}
+              <li class="tbrb-mq__item">
+                {%- if tbrb_mq_icon != blank -%}
+                  {{ tbrb_mq_icon | image_url: width: 88 | image_tag: class: 'tbrb-mq__icon', width: 44, height: 44, loading: 'lazy', alt: '' }}
+                {%- endif -%}
+                {%- if tbrb_mq_text != blank -%}<span class="tbrb-mq__text">{{ tbrb_mq_text | escape }}</span>{%- endif -%}
+              </li>
+            {%- endfor -%}
+          {%- endfor -%}
+        </ul>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="tbrb-mq">
+    <p style="margin:0;padding:0 16px;text-align:center;font-size:13px;opacity:.6">Set product metafield custom.tlpc_marquee to show this section.</p>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "TBRB Marquee",
+  "tag": "section",
+  "class": "tbrb-mq-section",
+  "settings": [
+    { "type": "paragraph", "content": "Content comes from product metafield custom.tlpc_marquee. Hidden when empty." },
+    { "type": "range", "id": "speed", "min": 2, "max": 10, "step": 1, "unit": "s", "label": "Speed (seconds per item)", "info": "Higher is slower.", "default": 4 },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 80, "step": 2, "unit": "px", "label": "Desktop Padding Top", "default": 18 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 80, "step": 2, "unit": "px", "label": "Desktop Padding Btm", "default": 18 },
+    { "type": "range", "id": "mobile_padding_top", "min": 0, "max": 60, "step": 2, "unit": "px", "label": "Mobile Padding Top", "default": 10 },
+    { "type": "range", "id": "mobile_padding_bottom", "min": 0, "max": 60, "step": 2, "unit": "px", "label": "Mobile Padding Btm", "default": 10 },
+    { "type": "color", "id": "color_text", "label": "Text Color", "default": "#ffffff" },
+    { "type": "color", "id": "color_background", "label": "Background Color", "default": "#2a431c" }
+  ],
+  "presets": [
+    {
+      "name": "TBRB Marquee"
+    }
+  ]
+}
+{% endschema %}

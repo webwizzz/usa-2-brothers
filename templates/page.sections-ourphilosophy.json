@@ -1,0 +1,398 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "79efdb91-c0e9-4377-b802-a1edc394f3b1": {
+      "type": "image-with-text-overlay",
+      "custom_css": [
+        "@media (min-width: 720px) {h3 {font-size: 45px; line-height: 1; }}"
+      ],
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "medium",
+        "image": "shopify://shop_images/Untitled_design_12_eafc55ad-9d7f-40fb-8d5b-2956409aca76.jpg",
+        "mobile_image": "shopify://shop_images/Untitled_design_12_eafc55ad-9d7f-40fb-8d5b-2956409aca76.jpg",
+        "subheading": "",
+        "title": "THE TWO BROTHERS TRIBE: OUR COMMUNITY",
+        "content": "<p>BUYING A TBOF PRODUCT MEANS JOINING IN THE CELEBRATION OF HAND LABOR AND SUPPORTING LOCAL SKILLED ARTISANS AND ORGANIC FARMERS IN A BIG WAY.</p>",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "ab619582-ede7-4984-a5c9-4207a9f22674": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Variation_7.png",
+        "mobile_image": "shopify://shop_images/Variation_7_Mobile.png",
+        "subheading": "",
+        "title": "",
+        "content": "<p>Community support makes a huge difference to our families, the women in our villages, our children. When you buy from us, you don't just buy healthful food, but you also help secure rural livelihoods.</p><p>With good food, you also buy a self sustaining local food system, where the soil is cared for and yields seasonal food naturally, in abundance. You make it possible for all of us to make a difference, and give back to the planet. You make it possible to champion the Organic movement and present farming as a lucrative, fulfilling career option to the youth of this country.</p>",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#282828",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "41d581f5-2299-4dd4-bbce-1fd71343e062": {
+      "type": "multi-column",
+      "blocks": {
+        "template--16024073240738__41d581f5-2299-4dd4-bbce-1fd71343e062-16692052582e88799e-0": {
+          "type": "item",
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "",
+            "content": "<p>Community support makes a huge difference to our families, the women in our villages, our children. When you buy from us, you don't just buy healthful food, but you also help secure rural livelihoods. With good food, you also buy a self sustaining local food system, where the soil is cared for and yields seasonal food</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16024073240738__41d581f5-2299-4dd4-bbce-1fd71343e062-16692052582e88799e-1": {
+          "type": "item",
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "",
+            "content": "<p>naturally, in abundance. You make it possible for all of us to make a difference, and give back to the planet. You make it possible to champion the Organic movement and present farming as a lucrative, fulfilling career option to the youth of this country.</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "template--16024073240738__41d581f5-2299-4dd4-bbce-1fd71343e062-16692052582e88799e-0",
+        "template--16024073240738__41d581f5-2299-4dd4-bbce-1fd71343e062-16692052582e88799e-1"
+      ],
+      "disabled": true,
+      "settings": {
+        "reveal_on_scroll": true,
+        "mobile_reverse": false,
+        "stack_items": false,
+        "content_small": false,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "medium",
+        "desktop_item_size": "large",
+        "spacing": "tight",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "d3c7d9cc-b89e-4f06-a540-72cc5330a44b": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16024073240738__d3c7d9cc-b89e-4f06-a540-72cc5330a44b-16692052504d64c879-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Mask_group-2_e4db0238-b473-44e4-846a-424adf1d7d88.png",
+            "tab_label": "",
+            "subheading": "",
+            "title": "OUR FARMERS ARE OUR SHAREHOLDERS",
+            "content": "<p>1 million worth shares allocated to each member of the farm team and early founding team members</p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16024073240738__d3c7d9cc-b89e-4f06-a540-72cc5330a44b-16692052504d64c879-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "91a31d94-eca4-4151-92ad-de37bf63ae62": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16121664667810__91a31d94-eca4-4151-92ad-de37bf63ae62-16811963332c508bba-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": true,
+            "image": "shopify://shop_images/89eca91e-847a-4ed5-8ef5-4363498e24cf.jpg",
+            "tab_label": "Item",
+            "subheading": "",
+            "title": "FARMERS MARKETS - CONSUMER, FARMER & A GOOD FOOD MOVEMENT",
+            "content": "<p>We carry our produce all the way to farmer markets in mumbai every weekend and facilitate the shorter value chain of buying directly from farmers, for consumers.</p>",
+            "button_text": "VISIT OUR FARMER'S MARKETS",
+            "button_link": "shopify://pages/farmers-markets",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16121664667810__91a31d94-eca4-4151-92ad-de37bf63ae62-16811963332c508bba-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "right",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "#2a431c",
+        "button_text_color": "#ffffff"
+      }
+    },
+    "2e53b246-9993-4559-8e55-cae83caec425": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": true,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Image_17-03-23_at_7_4.png",
+        "mobile_image": "shopify://shop_images/Image_17-03-23_at_7_5.png",
+        "subheading": "",
+        "title": "ORGANIC WE",
+        "content": "<p>Few of us, like minded folks came together to form 'OrganicWe' - A Nonprofit body to enhance awareness of organic food and create a platform for organic farmers to sell their produce.</p>",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 49
+      }
+    },
+    "fc7b236a-c0b4-46d3-8d45-457949198265": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Food_Forest_1_834730c0-b6c0-44b4-a6f2-c6ccf21ed033.jpg",
+        "mobile_image": "shopify://shop_images/Food_Forest_Mobile_1_645372a6-0c4e-4699-a90f-f80ada4b623a.png",
+        "subheading": "",
+        "title": "ORGANIC WE",
+        "content": "<p>Few of us, like minded folks came together to form 'OrganicWe' - A Nonprofit body to enhance awareness of organic food and create a platform for organic farmers to sell their produce.</p>",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#282828",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "b245c123-b632-46ef-a947-6a19dce8c640": {
+      "type": "rich-text",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "ORGANIC WE",
+        "content": "<p>Few of us, like minded folks came together to form 'OrganicWe' - A Nonprofit body to enhance awareness of organic food and create a platform for organic farmers to sell their produce.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "e48a92fc-031a-4553-a30a-66785079a138": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "small",
+        "image": "shopify://shop_images/Untitled_design_13_2.jpg",
+        "mobile_image": "shopify://shop_images/Untitled_design_13_2_1.png",
+        "subheading": "",
+        "title": "FARMER MARKETS",
+        "content": "<p>WE CARRY OUR PRODUCE ALL THE WAY TO FARMER MARKETS IN MUMBAI EVERY WEEKEND AND FACILITATE THE SHORTER VALUE CHAIN OF BUYING DIRECTLY FROM FARMERS, FOR CONSUMERS.</p>",
+        "button_text": "VISIT US",
+        "button_link": "shopify://pages/farm-visits",
+        "link_style": "button",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "a8f297ca-0fb0-4464-b70d-b8d5b1d07040": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16024073240738__a8f297ca-0fb0-4464-b70d-b8d5b1d07040-1669271715adf10b2f-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Mask_group-1_077dcaa1-e756-4bb4-8f02-91f2b37fd6d8.png",
+            "tab_label": "",
+            "subheading": "",
+            "title": "SHARING STORIES WITH THE FARMERS OF FUTURE",
+            "content": "<p>Being able to have an understanding of food, the soil, seasons and local climates was basic wisdom in our country many many years ago. Our schools today nurture environments that are rigid and mechanical. A one-size-fits-all approach is followed.</p>",
+            "button_text": "Know More",
+            "button_link": "shopify://pages/workshops-lectures",
+            "title_color": "#f9f7f4"
+          }
+        }
+      },
+      "block_order": [
+        "template--16024073240738__a8f297ca-0fb0-4464-b70d-b8d5b1d07040-1669271715adf10b2f-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "right",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "#2a431c",
+        "text_color": "#f9f7f4",
+        "button_background": "#f9f7f4",
+        "button_text_color": "#282828"
+      }
+    },
+    "ddc06bc9-3300-4bc4-8fda-76773d9449cd": {
+      "type": "multi-column",
+      "blocks": {
+        "template--16024073240738__ddc06bc9-3300-4bc4-8fda-76773d9449cd-16692052582e88799e-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group-1_9e6a6bfa-991b-4e21-a49e-bfffeb6eec75.png",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "TBOF X PAUL AND MIKE",
+            "content": "<p>Special edition chocolate through a collaboration with Artisanal Fine chocolate makers Paul and Mike - farmers and fermenters.</p>",
+            "link_text": "Buy now",
+            "link_url": "shopify://pages/collaborations",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16024073240738__ddc06bc9-3300-4bc4-8fda-76773d9449cd-16692052582e88799e-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group_1.png",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "TBOF X ZISHTA",
+            "content": "<p>We are truly humbled and proud to launch this initiative jointly as it serves many purposes – revival of an ancient craft and design and supporting a community and reviving them in times of need.</p>",
+            "link_text": "Buy now",
+            "link_url": "shopify://pages/collaborations",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "template--16024073240738__ddc06bc9-3300-4bc4-8fda-76773d9449cd-16692052582e88799e-0",
+        "template--16024073240738__ddc06bc9-3300-4bc4-8fda-76773d9449cd-16692052582e88799e-1"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "mobile_reverse": false,
+        "stack_items": true,
+        "content_small": true,
+        "subheading": "EMPOWERING HOMEGROWN BRAND STORIES",
+        "title": "COLLABORATIONS",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "large",
+        "desktop_item_size": "large",
+        "spacing": "loose",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "#1f1f1f",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "#29421b"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "79efdb91-c0e9-4377-b802-a1edc394f3b1",
+    "ab619582-ede7-4984-a5c9-4207a9f22674",
+    "41d581f5-2299-4dd4-bbce-1fd71343e062",
+    "d3c7d9cc-b89e-4f06-a540-72cc5330a44b",
+    "91a31d94-eca4-4151-92ad-de37bf63ae62",
+    "2e53b246-9993-4559-8e55-cae83caec425",
+    "fc7b236a-c0b4-46d3-8d45-457949198265",
+    "b245c123-b632-46ef-a947-6a19dce8c640",
+    "e48a92fc-031a-4553-a30a-66785079a138",
+    "a8f297ca-0fb0-4464-b70d-b8d5b1d07040",
+    "ddc06bc9-3300-4bc4-8fda-76773d9449cd"
+  ]
+}

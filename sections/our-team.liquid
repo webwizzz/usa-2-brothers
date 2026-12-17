@@ -1,0 +1,424 @@
+
+{% style %}
+  .our-team{
+    background: rgba(245, 240, 229, 0.91);
+    text-align:center;
+  }
+  .ot-i{
+    
+    margin:auto;
+    max-width:88%;
+    margin-top: -175px;
+  }
+  .ot-i>svg {
+    margin: 25px 0;
+}
+  .our-team h2{
+      font-family: "Playfair Display", serif;
+      font-optical-sizing: auto;
+      font-weight: 700;
+         line-height: 100%;
+      font-size: 82px;
+        color:#000;
+      font-style: normal;
+        text-align:center;
+      }
+   .our-team .toptress{
+        margin:30px auto 30px;
+        
+      }
+      .bwave{
+        background: rgba(246, 255, 240, 1);
+
+      }
+      .ot-i>p {
+    color: rgba(0, 48, 115, 1);
+    font-size: 20px;
+    font-family: 'Gotham Book';
+    margin-bottom:60px;
+}.founders {
+    display: flex;
+    gap: 25px;
+    
+    font-family: 'Poppins';
+    margin-bottom:60px;
+}
+.founder {
+    flex: 1;
+    background: rgba(255, 255, 255, 1);
+    border: 1px solid rgba(229, 231, 235, 1);
+    box-shadow: 0px 4.88px 7.33px 0px rgba(0, 0, 0, 0.1);
+    border-radius: 16px;
+    padding: 40px;
+}
+.founder img {
+    box-shadow: 0px 4px 12.1px 2px rgba(0, 0, 0, 0.08);
+    border-radius: 50%;
+    width:150px;
+    height:150px;
+    object-fit:cover;
+}
+.member img {
+    box-shadow: 0px 4px 12.1px 2px rgba(0, 0, 0, 0.08);
+    border-radius: 50%;
+    width:125px;
+    height:125px;
+    object-fit:cover;
+}
+
+.member {
+    flex: 1;
+    background: rgba(255, 255, 255, 1);
+    border: 1px solid rgba(229, 231, 235, 1);
+    box-shadow: 0px 4.88px 7.33px 0px rgba(0, 0, 0, 0.1);
+    border-radius: 16px;
+    padding: 30px;
+    min-width:calc(100% / 3 - 60px / 3);
+    max-width:calc(100% / 3 - 60px / 3);
+    font-family: 'Poppins';
+}
+
+.teammembers{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+.founder h3 {
+    font-size: 26px;
+    margin-top: 22px;
+    color: rgba(17, 24, 39, 1);
+}
+.founder p {
+    color: rgba(22, 163, 74, 1);
+    font-size: 18px;
+    margin-bottom: 13px;
+    font-weight:600;
+}
+.founder>span {
+    color: rgba(75, 85, 99, 1);
+    font-size: 14px;
+    display: block;
+    margin-bottom: 30px;
+}
+.founder a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: rgba(37, 99, 235, 1);
+    font-size: 16px;
+    font-weight:500;
+}
+.member h3 {
+    font-size: 22px;
+    margin-top: 10px;
+    color: rgba(17, 24, 39, 1);
+    font-family: 'Gotham Bold';
+}
+.member p {
+    color: rgba(22, 163, 74, 1);
+    font-size: 15px;
+    margin-bottom: 12px;
+    font-weight:500;
+}
+.pnf {
+    position: relative;
+    width: max-content;
+    margin: auto;
+}
+.pnf svg{
+    position:absolute;
+    right:0;
+    bottom:0;
+}
+@media(max-width:1600px){
+  .our-team h2{
+    font-size:62px;
+  }
+.founder h3{
+  font-size: 22px;
+    margin-top: 15px;
+}
+.founder p{
+      font-size: 16px;
+    line-height: 21px;
+    margin-bottom: 10px;
+}
+.founder>span{
+  margin-bottom: 18px;
+}
+.founder a{
+  font-size: 15px;
+}.founder img {
+    width: 125px;
+    height: 125px;
+}.founder{
+  padding: 31px;
+}
+}
+
+
+
+
+@media(max-width:1300px){
+  .our-team h2{
+    font-size:50px;
+  }
+.founder h3{
+  font-size: 18px;
+    margin-top: 10px;
+}
+.founder p{
+      font-size: 15px;
+    line-height: 19px;
+    margin-bottom: 8px;
+}
+.founder>span{
+  margin-bottom: 14px;
+}
+.founder a{
+  font-size: 12px;
+}.founder img {
+    width: 100px;
+    height: 100px;
+}.founder{
+  padding: 28px;
+}.member svg, .founder svg {
+        width: 20px;
+        height: auto;
+    }
+}
+@media(max-width:999px){
+    .ot-i {
+    margin-top: -15px;
+    max-width: calc(100% - 40px);
+}
+.our-team h2 {
+    font-size: 29px;
+    margin-bottom:20px;
+}
+.ot-i>svg,.ot-i>p {
+    display: none;
+}
+.founders {
+    flex-direction: column;
+}
+.teammembers {
+    gap: 12px;
+}
+.member{
+        min-width: calc(100% / 2 - 12px / 2);
+    max-width: calc(100% / 2 - 12px / 2);
+    padding: 12px;
+    border-radius:5px;
+}
+.founder {
+    padding: 22px;
+    border-radius:10px;
+}
+.founder img {
+    width: 75px;
+    height: 75px;
+}.pnf svg {
+    width: 22px;
+    height: auto;
+    bottom:6px;
+    right:6px;
+}.member img {
+    width: 40px;
+    height: 40px;
+}.founder h3 {
+    font-size: 14px;
+}.founder p {
+    font-size: 10px;
+    margin-bottom: 9px;
+}.founder>span {
+    font-size: 9px;
+    margin-bottom: 18px;
+}.founder a {
+    font-size: 10px;
+}.member h3 {
+    font-size: 10px;
+    line-height: 12px;
+}
+.member p {
+    font-size: 8px;
+    margin-bottom: 9px;
+}
+.member svg,.founder svg {
+    width: 10px;
+    height: auto;
+}
+}
+{% endstyle %}
+
+
+<div class="our-team" id="ourteam">
+<img class="toptrees" src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_112-cropped.svg?v=1756107108">
+
+<div class="ot-i">
+    <h2>{{section.settings.t1}}</h2>
+    <svg width="119" height="9" viewBox="0 0 119 9" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M118.119 8.33887H0.881592V0.454102H118.119V8.33887Z" fill="#16A34A"/> <path d="M118.119 8.33887H0.881592V0.454102H118.119V8.33887Z" stroke="#E5E7EB"/> </svg>
+    <p>{{section.settings.t2}}</p>
+    <div class="wteam">
+        <div class="founders" id="founders">
+            <div class="founder">
+                <div class="pnf">
+                <img src="{{ section.settings.img1 | image_url }}">
+<svg width="37" height="49" viewBox="0 0 37 49" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M18.3184 0C28.4352 5.56635e-05 36.6367 8.2015 36.6367 18.3184V30.5303C36.6367 40.6471 28.4352 48.8486 18.3184 48.8486C8.20146 48.8486 0 40.6472 0 30.5303V18.3184C0 8.20147 8.20146 0 18.3184 0Z" fill="#16A34A"></path> <path d="M18.3184 0C28.4352 5.56635e-05 36.6367 8.2015 36.6367 18.3184V30.5303C36.6367 40.6471 28.4352 48.8486 18.3184 48.8486C8.20146 48.8486 0 40.6472 0 30.5303V18.3184C0 8.20147 8.20146 0 18.3184 0Z" stroke="#E5E7EB"></path>  <g clip-path="url(#clip0_18_265)"> <path d="M26.8666 16.6389C26.8666 20.4323 24.0416 23.5679 20.3817 24.052C20.1446 22.2689 19.3599 20.6594 18.2012 19.4004C19.4801 17.1164 21.9245 15.5703 24.7294 15.5703H25.798C26.3891 15.5703 26.8666 16.0478 26.8666 16.6389ZM9.76953 18.776C9.76953 18.185 10.247 17.7074 10.8381 17.7074H11.9067C16.0373 17.7074 19.3866 21.0567 19.3866 25.1874V26.256V31.5988C19.3866 32.1898 18.9091 32.6674 18.3181 32.6674C17.727 32.6674 17.2495 32.1898 17.2495 31.5988V26.256C13.1188 26.256 9.76953 22.9067 9.76953 18.776Z" fill="white"></path> </g> <defs> <clipPath id="clip0_18_265"> <path d="M9.76953 15.5703H26.8666V32.6674H9.76953V15.5703Z" fill="white"></path> </clipPath> </defs> </svg>      
+          </div>
+                <h3>{{ section.settings.t3 }}</h3>
+                <p>{{ section.settings.t4 }}</p>
+                <span>{{ section.settings.t5 }}</span>
+                <a href="{{ section.settings.u1 }}">
+                    <svg width="18" height="21" viewBox="0 0 18 21" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_1_25)"> <path d="M16.031 1.7627H1.37255C0.700883 1.7627 0.155151 2.31606 0.155151 2.99536V17.6271C0.155151 18.3064 0.700883 18.8597 1.37255 18.8597H16.031C16.7026 18.8597 17.2522 18.3064 17.2522 17.6271V2.99536C17.2522 2.31606 16.7026 1.7627 16.031 1.7627ZM5.32243 16.4173H2.7884V8.25804H5.32624V16.4173H5.32243ZM4.05541 7.14368C3.24254 7.14368 2.58614 6.48346 2.58614 5.67441C2.58614 4.86535 3.24254 4.20513 4.05541 4.20513C4.86447 4.20513 5.52469 4.86535 5.52469 5.67441C5.52469 6.48728 4.86829 7.14368 4.05541 7.14368ZM14.8212 16.4173H12.2872V12.4483C12.2872 11.5019 12.2681 10.2845 10.9706 10.2845C9.65011 10.2845 9.44785 11.3149 9.44785 12.3797V16.4173H6.91382V8.25804H9.34481V9.3724H9.37916C9.71881 8.73126 10.5469 8.05578 11.7796 8.05578C14.3442 8.05578 14.8212 9.7464 14.8212 11.9446V16.4173Z" fill="#2563EB"/> </g> <defs> <clipPath id="clip0_1_25"> <path d="M0.155151 0.541016H17.2522V20.0805H0.155151V0.541016Z" fill="white"/> </clipPath> </defs> </svg>
+                    <span>Connect on LinkedIn</span>
+                </a>
+            </div>
+            
+            <div class="founder">
+                <div class="pnf">
+                <img src="{{ section.settings.img2 | image_url }}">
+<svg width="37" height="49" viewBox="0 0 37 49" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M18.3184 0C28.4352 5.56635e-05 36.6367 8.2015 36.6367 18.3184V30.5303C36.6367 40.6471 28.4352 48.8486 18.3184 48.8486C8.20146 48.8486 0 40.6472 0 30.5303V18.3184C0 8.20147 8.20146 0 18.3184 0Z" fill="#16A34A"></path> <path d="M18.3184 0C28.4352 5.56635e-05 36.6367 8.2015 36.6367 18.3184V30.5303C36.6367 40.6471 28.4352 48.8486 18.3184 48.8486C8.20146 48.8486 0 40.6472 0 30.5303V18.3184C0 8.20147 8.20146 0 18.3184 0Z" stroke="#E5E7EB"></path>  <g clip-path="url(#clip0_18_265)"> <path d="M26.8666 16.6389C26.8666 20.4323 24.0416 23.5679 20.3817 24.052C20.1446 22.2689 19.3599 20.6594 18.2012 19.4004C19.4801 17.1164 21.9245 15.5703 24.7294 15.5703H25.798C26.3891 15.5703 26.8666 16.0478 26.8666 16.6389ZM9.76953 18.776C9.76953 18.185 10.247 17.7074 10.8381 17.7074H11.9067C16.0373 17.7074 19.3866 21.0567 19.3866 25.1874V26.256V31.5988C19.3866 32.1898 18.9091 32.6674 18.3181 32.6674C17.727 32.6674 17.2495 32.1898 17.2495 31.5988V26.256C13.1188 26.256 9.76953 22.9067 9.76953 18.776Z" fill="white"></path> </g> <defs> <clipPath id="clip0_18_265"> <path d="M9.76953 15.5703H26.8666V32.6674H9.76953V15.5703Z" fill="white"></path> </clipPath> </defs> </svg>      
+          </div>
+                <h3>{{ section.settings.t6 }}</h3>
+                <p>{{ section.settings.t7 }}</p>
+                <span>{{ section.settings.t8 }}</span>
+                <a href="{{ section.settings.u2 }}">
+                    <svg width="18" height="21" viewBox="0 0 18 21" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_1_25)"> <path d="M16.031 1.7627H1.37255C0.700883 1.7627 0.155151 2.31606 0.155151 2.99536V17.6271C0.155151 18.3064 0.700883 18.8597 1.37255 18.8597H16.031C16.7026 18.8597 17.2522 18.3064 17.2522 17.6271V2.99536C17.2522 2.31606 16.7026 1.7627 16.031 1.7627ZM5.32243 16.4173H2.7884V8.25804H5.32624V16.4173H5.32243ZM4.05541 7.14368C3.24254 7.14368 2.58614 6.48346 2.58614 5.67441C2.58614 4.86535 3.24254 4.20513 4.05541 4.20513C4.86447 4.20513 5.52469 4.86535 5.52469 5.67441C5.52469 6.48728 4.86829 7.14368 4.05541 7.14368ZM14.8212 16.4173H12.2872V12.4483C12.2872 11.5019 12.2681 10.2845 10.9706 10.2845C9.65011 10.2845 9.44785 11.3149 9.44785 12.3797V16.4173H6.91382V8.25804H9.34481V9.3724H9.37916C9.71881 8.73126 10.5469 8.05578 11.7796 8.05578C14.3442 8.05578 14.8212 9.7464 14.8212 11.9446V16.4173Z" fill="#2563EB"/> </g> <defs> <clipPath id="clip0_1_25"> <path d="M0.155151 0.541016H17.2522V20.0805H0.155151V0.541016Z" fill="white"/> </clipPath> </defs> </svg>
+                    <span>Connect on LinkedIn</span>
+                </a>
+            </div>
+
+        </div>
+
+            <div class="teammembers">
+                {% for block in section.blocks %}
+                <div class="member">
+                    <img src="{{ block.settings.img | image_url }}">
+                <h3>{{ block.settings.t1 }}</h3>
+                <p>{{ block.settings.t2 }}</p>
+                <a href="{{ block.settings.u }}">
+                    <svg width="18" height="21" viewBox="0 0 18 21" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_1_25)"> <path d="M16.031 1.7627H1.37255C0.700883 1.7627 0.155151 2.31606 0.155151 2.99536V17.6271C0.155151 18.3064 0.700883 18.8597 1.37255 18.8597H16.031C16.7026 18.8597 17.2522 18.3064 17.2522 17.6271V2.99536C17.2522 2.31606 16.7026 1.7627 16.031 1.7627ZM5.32243 16.4173H2.7884V8.25804H5.32624V16.4173H5.32243ZM4.05541 7.14368C3.24254 7.14368 2.58614 6.48346 2.58614 5.67441C2.58614 4.86535 3.24254 4.20513 4.05541 4.20513C4.86447 4.20513 5.52469 4.86535 5.52469 5.67441C5.52469 6.48728 4.86829 7.14368 4.05541 7.14368ZM14.8212 16.4173H12.2872V12.4483C12.2872 11.5019 12.2681 10.2845 10.9706 10.2845C9.65011 10.2845 9.44785 11.3149 9.44785 12.3797V16.4173H6.91382V8.25804H9.34481V9.3724H9.37916C9.71881 8.73126 10.5469 8.05578 11.7796 8.05578C14.3442 8.05578 14.8212 9.7464 14.8212 11.9446V16.4173Z" fill="#2563EB"/> </g> <defs> <clipPath id="clip0_1_25"> <path d="M0.155151 0.541016H17.2522V20.0805H0.155151V0.541016Z" fill="white"/> </clipPath> </defs> </svg>
+                </a>
+                </div>
+
+                 {% endfor %}   
+            </div>
+    </div>
+</div>
+<img class="bwave" src="https://cdn.shopify.com/s/files/1/2598/1404/files/Rectangle_98-cropped.svg?v=1755948355">
+</div>
+
+{% schema %}
+{
+  "name": "out team",
+  "settings": [
+    {
+      "type": "text",
+      "id": "t1",
+      "label": "Text 1",
+      "default":"OUR  TEAM"
+    },
+    {
+      "type": "text",
+      "id": "t2",
+      "label": "Text 2",
+      "default":"Meet the visionaries"
+    },
+    {
+        "type": "image_picker",
+        "id": "img1",
+        "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "t3",
+      "label": "Text 3",
+      "default":"Satyajit Hange"
+    },
+    {
+      "type": "text",
+      "id": "t4",
+      "label": "Text 4",
+      "default":"Co-Founder Farmer"
+    },
+    {
+      "type": "text",
+      "id": "t5",
+      "label": "Text 5",
+      "default":"one line about Satyajit sir"
+    },
+    {
+      "type": "url",
+      "id": "u1",
+      "label": "Satyajit linked in link",
+    },
+    {
+        "type": "image_picker",
+        "id": "img2",
+        "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "t6",
+      "label": "Text 6",
+      "default":"Ajinkya Hange"
+    },
+    {
+      "type": "text",
+      "id": "t7",
+      "label": "Text 7",
+      "default":"Co-Founder Farmer"
+    },
+    {
+      "type": "text",
+      "id": "t8",
+      "label": "Text 8",
+      "default":"one line about Ajinkya sir"
+    },
+    {
+      "type": "url",
+      "id": "u2",
+      "label": "Ajinkya linked in link",
+    }
+  ],
+  "blocks": [
+    {
+        "type": "member",
+        "name":"Team member",
+        "settings": [
+            
+    {
+        "type": "image_picker",
+        "id": "img",
+        "label": "Image"
+    },
+            {
+      "type": "text",
+      "id": "t1",
+      "label": "Name",
+      "default":"Meetu Ray"
+    },
+    {
+      "type": "text",
+      "id": "t2",
+      "label": "Designation",
+      "default":"VP Finance"
+    },
+    {
+      "type": "url",
+      "id": "u",
+      "label": "Linked in link",
+    }
+        ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "out team"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,91 @@
+{%- assign threshold_price = '' -%}
+{% for block in section.blocks %}
+  {%- assign products = 'free_product-0' | append: i -%}
+  {%- assign free_product_thresholdid = 'freegift__threshold_0' | append: i -%}
+
+  {{ block.settings[free_product_thresholdid] }}
+  {%- if block.settings[products] != blank -%}
+    {{ block.settings[free_product_thresholdid] }}
+    {% assign free_product_thresholdprice = block.settings[free_product_thresholdid] | plus: 0 %}
+    {% assign threshold_price = threshold_price | append: free_product_thresholdprice | plus: 0 | append: ',' -%}
+    {{ threshold_price }}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign threshold_price = threshold_price | split: ',' | uniq -%}
+{{ threshold_price }}
+
+<cart-free-gift class="cart-free-gift" data-cart-total="{{ cart.total_price | divided_by: 100 }}" data-threshold-price="{{ threshold_price }}">
+  <div class="free-gift-toaster"></div>
+  {%- if section_title != blank -%} 
+    <header class="section__header">
+      <div class="text-container">
+        {%- if section_title != blank -%}
+          <h2 class="heading h4 custom-title-capitalize">{{ section_title }}</h2>
+        {%- endif -%}
+      </div>
+    </header>
+  {%- endif -%}
+  {% for block in section.blocks %}
+    {% if block.type == 'cart-free-gift' %}
+      {% assign cartTotal = cart.items_subtotal_price | divided_by: 100 %}
+      {% assign shippingThreshold = block.settings.freegift__threshold_01 | plus: 0 %}
+      {% assign priceBalance = shippingThreshold | minus: cartTotal | times: 100 | money_without_trailing_zeros %}
+
+      {% assign shippingThreshold02 = block.settings.freegift__threshold_02 | plus: 0 %}
+      {% assign priceBalance02 = shippingThreshold02 | minus: cartTotal | times: 100 | money_without_trailing_zeros %}
+
+      {% assign shippingThreshold03 = block.settings.freegift__threshold_03 | plus: 0 %}
+      {% assign priceBalance03 = shippingThreshold03 | minus: cartTotal | times: 100 | money_without_trailing_zeros %}
+
+      {% if block.settings['free_product-01'] != blank and cartTotal < shippingThreshold %}
+        <div class="cart-freegift--message">
+          <span class="cart-freegift--away-message">Shop Above Rs. {{ shippingThreshold }} To Unlock a Free Gift</span>
+        </div>
+      {% elsif block.settings['free_product-03'] != blank and cartTotal > shippingThreshold03 %}
+        <div class="cart-freegift--message">
+          <span class="cart-freegift--succss-message ">You have Unlocked third free gifts! </span>
+        </div>
+      {% elsif block.settings['free_product-02'] != blank and cartTotal > shippingThreshold02 %}
+        <div class="cart-freegift--message">
+          <span class="cart-freegift--succss-message ">You have Unlocked second free gifts! </span>
+          {% if block.settings['free_product-03'] != blank %}
+            <span class="cart-freegift--away-message hidden"
+              >Shop Above Rs. {{ shippingThreshold03 }} To Unlock Next Free Gift</span
+            >
+          {% endif %}
+        </div>
+      {% elsif block.settings['free_product-01'] != blank and cartTotal > shippingThreshold %}
+        <div class="cart-freegift--message">
+          <span class="cart-freegift--succss-message ">You have Unlocked first free gifts! </span>
+          {% if block.settings['free_product-02'] != blank %}
+            <span class="cart-freegift--away-message hidden"
+              >Shop Above Rs. {{ shippingThreshold02 }} To Unlock Next Free Gift</span
+            >
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <div class="cart-free-gift--wrapper">
+        {%- for i in (1..3) -%}
+          {%- assign products = 'free_product-0' | append: i -%}
+          {% if block.settings[products] != blank %}
+            <div
+              class="
+                freegift-product--wrapper
+                {% if forloop.index == 1 and cartTotal < shippingThreshold %}disabled-freebie{% endif %}
+                {% if forloop.index == 2 and cartTotal < shippingThreshold02 %}disabled-freebie{% endif %}
+                {% if forloop.index == 3 and cartTotal < shippingThreshold03 %}disabled-freebie{% endif %}
+              "
+            >
+              {%- render 'freegift-item-card',
+                product: block.settings[products],
+                show_cta: true,
+                data: forloop.index
+              -%}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endfor %}
+</cart-free-gift>

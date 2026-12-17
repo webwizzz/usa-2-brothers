@@ -1,0 +1,132 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "context": {
+    "market": "us"
+  },
+  "parent": "collection.all-products-2.json",
+  "sections": {
+    "top_badges_cKthK": {
+      "type": "top-badges",
+      "disabled": true,
+      "settings": {},
+      "blocks": {
+        "badge_MDpFj": {
+          "type": "badge",
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/01-diwali-cooking.png",
+            "t": "DIWALI COOKING",
+            "l": "shopify://collections/diwali-special"
+          }
+        },
+        "badge_wh4jB": {
+          "type": "badge",
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/06-festive-combo.png",
+            "t": "FESTIVE COMBO",
+            "l": "shopify://collections/combos"
+          }
+        },
+        "badge_8HQDT": {
+          "type": "badge",
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/most-loved.png",
+            "t": "MOST LOVED",
+            "l": "shopify://collections/our-best-sellers"
+          }
+        },
+        "badge_FqL9y": {
+          "type": "badge",
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/all-products.png",
+            "t": "ALL PRODUCTS",
+            "l": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "badge_MDpFj",
+        "badge_wh4jB",
+        "badge_8HQDT",
+        "badge_FqL9y"
+      ],
+      "name": "Top badges"
+    },
+    "slideshow_dMBwQ7": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {
+        "image_jYdN9": {
+          "type": "image",
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/AOV_holiday_banner_Desktop_Web.jpg",
+            "split_image": null,
+            "mobile_image": "shopify://shop_images/AOV_holiday_banner_WhatsApp.jpg",
+            "header-d68c2c996d161ac3575753cb6fe128e6": null,
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "header-3945e9aadec6b8694f21dd87ffa8c3dc": null,
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "image_cjCw7i": {
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/1920x654_16.jpg",
+            "mobile_image": "shopify://shop_images/1360x680_16.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_jYdN9",
+        "image_cjCw7i"
+      ]
+    },
+    "custom_collection_tile_7FgGm9": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {
+        "logo_hK9dx4": {
+          "disabled": true,
+          "settings": {}
+        },
+        "logo_YbiQyC": {
+          "disabled": true,
+          "settings": {}
+        }
+      }
+    }
+  },
+  "order": [
+    "slideshow_dMBwQ7",
+    "top_badges_cKthK",
+    "custom_collection_tile_7FgGm9",
+    "1683788067b12b9522",
+    "collection-banner",
+    "main",
+    "custom_liquid_J4pgdB",
+    "c4075533-e1fd-4437-a388-442c6b424b96",
+    "2e98d40c-c580-4fe3-9cc9-ce696ef616df"
+  ]
+}

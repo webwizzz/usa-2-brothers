@@ -1,0 +1,188 @@
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/swiper@9.4.1/swiper-bundle.css">
+
+{% style %}
+div#main {
+    background: rgba(250, 242, 235, 1);
+}
+  .dealsow{
+    
+    position: relative;
+    padding-top:60px;
+    padding-bottom:30px;
+  }
+  .video-wrapper iframe {
+    border-radius: 14px;
+}
+ 
+.deals{
+  position:relative;
+  max-width: 900px;
+    margin: auto;
+}
+  
+  .deals .swiper-button-prev {
+    left: -63px;
+}
+  .deals .swiper-button-next {
+    right: -60px;
+}
+  .deals .swiper-button-next:after{
+    display:none;
+  }
+  .deals .swiper-button-next svg,.deals .swiper-button-prev svg {
+    height: auto;
+    width: auto;
+}
+
+  .deals .swiper-button-prev,.deals .swiper-button-next {
+    height: 17px;
+    width: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+.swiper-pagination-bullets.swiper-pagination-horizontal.aswiper-pagination{
+    bottom: -40px;
+    z-index: 2;
+  }
+  .aswiper-pagination .swiper-pagination-bullet {
+    width: 100px;
+    border-radius: 25px;
+    background: #d0cbcb;opacity: 1;
+}
+  .aswiper-pagination .swiper-pagination-bullet-active{
+    background: #000;
+  }
+   @media(max-width:1350px){
+   .deals .swiper-button-prev {
+    left: -30px;
+}
+  .deals .swiper-button-next {
+    right: -30px;
+}
+
+   }
+
+  @media(max-width:1660px){
+    
+    .dealsow>svg {
+    max-width: 375px;
+    height: auto;
+} .deals .swiper-button-prev,.deals .swiper-button-next {
+    height: 13px;
+    width: 7px;
+   }
+  }
+  @media(max-width:1300px){
+  .dealsow{    
+    padding-top:45px;
+    padding-bottom:25px;
+  }
+}
+  @media(max-width:999px){
+    .dealsow{
+    padding-top:22px;
+    padding-bottom: 50px;
+  }
+     .deals .swiper-button-prev,.deals .swiper-button-next {
+    height: 7px;
+    width: 4px;
+   }
+   .aswiper-pagination .swiper-pagination-bullet {
+    width: 30px;
+    height: 4px;
+   }
+     .deals .swiper-button-prev {
+    left: -17px;top: 62%;
+}
+  .deals .swiper-button-next {
+    right: -17px;top: 62%;
+}.dealsow.anc-container {
+    text-align: center;
+}
+  }
+{% endstyle %}
+<div class="dealsow anc-container">
+    <div class="deals">
+          
+     <div class="swiper-button-prev custom-prev-{{ section.id | split:'_' | last }}"><svg width="10" height="17" viewBox="0 0 10 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M9.21297 16.6836C8.81465 17.1055 8.09766 17.1055 7.69933 16.6836L0.688753 9.25931C0.688753 9.25931 0.290425 8.16253 0.688753 7.74069L7.69933 0.316377C8.09766 -0.105459 8.81465 -0.105459 9.21297 0.316377C9.6113 0.738213 9.6113 1.49752 9.21297 1.91935L3.07872 8.41563L9.21297 14.9119C9.6113 15.3337 9.6113 16.0931 9.21297 16.5149V16.6836Z" fill="#6E4921"/> </svg></div>
+<div class="swiper-button-next custom-next-{{ section.id | split:'_' | last }}"><svg width="10" height="17" viewBox="0 0 10 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0.809976 16.6836C1.2083 17.1055 1.92529 17.1055 2.32362 16.6836L9.3342 9.25931C9.3342 9.25931 9.73252 8.16253 9.3342 7.74069L2.32362 0.316377C1.92529 -0.105459 1.2083 -0.105459 0.809976 0.316377C0.411648 0.738213 0.411648 1.49752 0.809976 1.91935L6.94423 8.41563L0.809976 14.9119C0.411648 15.3337 0.411648 16.0931 0.809976 16.5149V16.6836Z" fill="#6E4921"/> </svg></div>
+
+          <div class="swiper-pagination aswiper-pagination" aria-label="Slider dots"></div>
+    <div class="swiper deals-Swiper">
+  <div class="swiper-wrapper">
+    {% for block in section.blocks %}
+    <div class="swiper-slide">
+   <div class="iva">
+  <div class="video-wrapper">
+  <iframe src="https://www.youtube.com/embed/{{-block.settings.vl -}}?enablejsapi=1" 
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen></iframe>
+</div>
+</div>
+
+    </div>
+    {% endfor %}
+  </div>
+  
+</div> 
+  </div>
+  </div>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    new Swiper('.deals-Swiper', {
+      slidesPerView: 1,
+      spaceBetween: 0,
+      loop: true,
+      navigation: {
+        nextEl: '.custom-next-{{ section.id | split:'_' | last }}',
+        prevEl: '.custom-prev-{{ section.id | split:'_' | last }}',
+      },
+      pagination: {
+          el: document.querySelector('.aswiper-pagination'),
+          clickable: true
+        },
+      on: {
+        slideChangeTransitionStart: function () {
+          const iframes = document.querySelectorAll('.deals-Swiper iframe');
+          iframes.forEach(function (iframe) {
+            iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+          });
+        }
+      }
+    });
+  });
+</script>
+
+{% schema %}
+  {
+    "name": "Awards videos",
+    "settings": [
+   
+    ],
+    "blocks": [
+        {
+            "type": "video",
+            "name":"video",
+                "settings": [
+                    {
+        "type": "text",
+        "id": "vl",
+        "label": "youtube video id",
+        "default":"-Z-_mVpqQ94",
+        "info": "get from video url part after ?v=  like https://www.youtube.com/watch?v=-Z-_mVpqQ94 >  -Z-_mVpqQ94"
+      }
+                ]
+
+        }
+    ],
+    "presets": [
+      {
+        "name": "Awards videos"
+      }
+    ]
+  }
+{% endschema %}

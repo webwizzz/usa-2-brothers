@@ -1,0 +1,143 @@
+{% doc %}
+  Product card for TBRB sections. Styles: assets/tbrb-product-card.css (load once from the parent section).
+  Behaviour (option pills, include checkbox) is handled by the parent section's custom element.
+
+  @param {product} product - Product to render
+  @param {string} group - Unique radio group prefix (e.g. section.id)
+  @param {boolean} [selectable] - Show the include checkbox (checked by default)
+  @param {boolean} [dropdown] - Show variants as a dropdown instead of pills (the select carries [data-pill]; data on its options)
+  @param {string} [sizes] - Image sizes attribute
+  @param {boolean} [atc] - Render an Add to cart button (theme product-form; parent section keeps [data-card-id] in sync with the pills)
+  @param {string} [atc_label] - Button label
+  @param {string} [sold_out_label] - Label when the selected variant is sold out
+  @param {string} [source] - With atc: line property _source on the add (attribution in orders)
+
+  @example
+  {% render 'tbrb-product-card', product: product, group: section.id, selectable: true %}
+{% enddoc %}
+
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  # Judge.me badge = the full count the PDP shows; reviews.* is only a partial sync
+  assign jm_badge = product.metafields.judgeme.badge | append: ''
+  if jm_badge contains 'data-number-of-reviews='
+    assign rating_value = jm_badge | split: "data-average-rating='" | last | split: "'" | first | plus: 0
+    assign rating_count = jm_badge | split: "data-number-of-reviews='" | last | split: "'" | first | plus: 0
+  else
+    assign rating = product.metafields.reviews.rating.value
+    assign rating_value = rating.rating | default: 0 | plus: 0
+    assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+  endif
+  assign subtitle = product.metafields.custom.card_subtitle.value
+  assign opt = product.options_with_values[0]
+  assign img_sizes = sizes | default: '(max-width: 767px) 260px, (max-width: 1024px) 320px, 360px'
+-%}
+
+<article
+  class="tbrb-card"
+  data-card
+  data-variant="{{ variant.id }}"
+  data-cents="{{ variant.price }}"
+  {% unless variant.available %}data-soldout{% endunless %}
+>
+  <div class="tbrb-card__media">
+    <a href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+      {%- if product.featured_image -%}
+        {{ product.featured_image | image_url: width: 700 | image_tag: sizes: img_sizes, widths: '300, 400, 520, 700', loading: 'lazy', alt: '' }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag }}
+      {%- endif -%}
+    </a>
+    {%- if selectable -%}
+      <label class="tbrb-card__check">
+        <input class="visually-hidden" type="checkbox" checked data-include aria-label="Include {{ product.title | escape }}">
+        <span aria-hidden="true"></span>
+      </label>
+    {%- endif -%}
+  </div>
+
+  <div class="tbrb-card__body">
+    {%- if rating_value > 0 -%}
+      {%- assign pct = rating_value | divided_by: 5.0 | times: 100 -%}
+      <div class="tbrb-card__rating">
+        <span class="tbrb-card__stars" style="--pct: {{ pct }}%;" role="img" aria-label="{{ rating_value | round: 1 }} out of 5 stars"></span>
+        {%- if rating_count > 0 -%}
+          <span>
+            {%- if rating_count >= 1000 -%}
+              {{- rating_count | divided_by: 100 | divided_by: 10.0 | append: '' | remove: '.0' }}K
+            {%- else -%}
+              {{- rating_count -}}
+            {%- endif %} Reviews</span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    <h3 class="tbrb-card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    {%- if subtitle != blank -%}
+      <p class="tbrb-card__sub">{{ subtitle }}</p>
+    {%- endif -%}
+    <p class="tbrb-card__price" data-card-price>{{ variant.price | money }}</p>
+  </div>
+
+  {%- if dropdown and product.has_only_default_variant == false -%}
+    <div class="tbrb-card__opts">
+      <select class="tbrb-card__select" name="{{ group }}-{{ product.id }}" data-pill aria-label="{{ opt.name | escape }}">
+        {%- for value in opt.values -%}
+          {%- assign v = value.variant -%}
+          {%- if v -%}
+            <option
+              value="{{ v.id }}"
+              data-cents="{{ v.price }}"
+              data-money="{{ v.price | money | escape }}"
+              {% unless v.available %}data-soldout{% endunless %}
+              {% if v.id == variant.id %}selected{% endif %}
+            >
+              {{- value }}{% unless v.available %} - Sold out{% endunless -%}
+            </option>
+          {%- endif -%}
+        {%- endfor -%}
+      </select>
+    </div>
+  {%- elsif product.has_only_default_variant == false -%}
+    <div class="tbrb-card__opts">
+      {%- for value in opt.values -%}
+        {%- assign v = value.variant -%}
+        {%- if v -%}
+          <label class="tbrb-card__pill{% unless v.available %} is-soldout{% endunless %}">
+            <input
+              class="visually-hidden"
+              type="radio"
+              name="{{ group }}-{{ product.id }}"
+              value="{{ v.id }}"
+              data-pill
+              data-cents="{{ v.price }}"
+              data-money="{{ v.price | money | escape }}"
+              {% unless v.available %}data-soldout{% endunless %}
+              {% if v.id == variant.id %}checked{% endif %}
+            >
+            <span>{{ value }}</span>
+          </label>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  {%- if atc -%}
+    <div class="tbrb-card__atc">
+      {%- form 'product', product, is: 'product-form', novalidate: 'novalidate' -%}
+        <input type="hidden" name="id" value="{{ variant.id }}" data-card-id>
+        <input type="hidden" name="quantity" value="1">
+        {%- if source != blank -%}<input type="hidden" name="properties[_source]" value="{{ source | escape }}">{%- endif -%}
+        <button
+          type="submit"
+          class="tbrb-card__btn"
+          data-card-atc
+          data-label="{{ atc_label | default: 'Add To Cart' | escape }}"
+          data-sold-out="{{ sold_out_label | default: 'Sold Out' | escape }}"
+          {% unless variant.available %}disabled{% endunless %}
+        >
+          {%- if variant.available -%}{{ atc_label | default: 'Add To Cart' }}{%- else -%}{{ sold_out_label | default: 'Sold Out' }}{%- endif -%}
+        </button>
+      {%- endform -%}
+    </div>
+  {%- endif -%}
+</article>

@@ -1,0 +1,298 @@
+{% style %}
+@font-face {
+  font-family: GothamBlack;
+  src: url('https://cdn.shopify.com/s/files/1/0662/0073/1832/files/GothamPro-Black.woff2?v=1740594565') format("woff2"),url('https://cdn.shopify.com/s/files/1/0662/0073/1832/files/GothamPro-Black.woff?v=1740594565') format("woff");
+  font-weight: 800;
+  font-style: normal
+}
+h1 {
+  animation: fadeIn 1.5s ease-in-out 0.5s forwards;
+}
+    @keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+  .ka-hero-c {
+    overflow: hidden;
+}
+.mb-bag {
+    transform: translateY(100%);
+}
+.mb-bag {
+  animation: slideUp 1s ease-in-out 1s forwards;
+}
+
+  body{
+    background:#ffefdc;
+  }
+.ka-hero {
+    position: relative;
+    background-image: url(https://cdn.shopify.com/s/files/1/0662/0073/1832/t/32/assets/Khapli_Landing_Mobile_v2_Test%20B-12.png?v=1740114311);
+    background-size: 100%;
+    background-position: bottom;
+    background-repeat: no-repeat;
+    padding-bottom: 161px;
+    padding-top: 100px;
+    background-color: #fdd593;
+}
+  .ka-hero-c{
+    width: 100%;
+        display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+ .ka-hero h1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+   line-height: 1;
+}
+  .ka-hero h1 .s1 {
+    font-size: 120px;
+}
+  .ka-hero h1 .s2 {
+    font-size: 50px;
+}
+  .ka-hero h1 .s3 {
+    font-size: 90px;
+}
+  .hero-bag{
+     position:relative;
+    width: max-content;
+    margin-top: -16px;
+  }.mb-badge {
+  position: absolute;
+    opacity:0;
+  animation: badgeSlide 1s ease-in-out 1.5s forwards;
+}
+@keyframes badgeSlide {
+  from {
+    right: 50%;
+    top: 50%;
+    width: 0;
+    opacity:0;
+  }
+  to {
+    right: -70px;
+    top: 3px;
+    width: 200px;
+    opacity:1;
+  }
+}
+
+
+  .ka-logo {
+    max-width: 115px;
+}
+  .mb-bag{
+    width:400px;
+  }
+
+
+
+
+.ka-families {
+    margin-top: -50px;
+    z-index: 1;
+    position: relative;
+}
+  .ka-families p {
+    text-align: center;
+    font-family: Verveine Regular!important;
+    font-size: 45px;
+    color: #834E21;
+}
+  .ka-families-cols{
+    display:flex;
+  }
+  .ka-f{
+    flex:1;
+  }
+  .ka-f.ka-f-center {
+    min-width: max-content;
+    text-align: center;
+    padding-top: 85px;
+}
+  .ka-f h2 {
+    color: #834E21;
+    line-height: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+  .ka-f h2 .s1 {
+    font-size: 38px;
+}
+  .ka-f h2 .s2 {
+    font-size: 25px;
+}
+  .ka-f h2 .s3 {
+    font-size: 55px;
+}
+  .ka-f h2 .s4 {
+    font-size: 44px;
+}
+  .ka-f-gl{
+    margin-left:68px;
+    margin-bottom: -39px;
+  }
+  .stba{
+     background: #834E21;
+    font-size: 29px;
+    min-width: 447px;
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    border-radius: 15px;
+    font-family: 'Gotham Medium' !important;
+  }
+
+  .ka-f-center a {
+    margin: auto;
+    margin-top: 57px;
+    display: block;
+    width: max-content;
+}
+.ka-f.ka-f-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+  img.fa-right-svg {
+    padding-right: 34px;
+}
+
+
+.made-off {
+    margin-top: 20px;margin-bottom: 90px;
+}
+  .made-of-i{
+    background:rgba(255, 215, 171, 0.37);
+    border-radius:85px;
+    margin:auto;
+    max-width:1189px;
+    padding: 48px;
+  }
+  .mf-a{
+    display:block;
+    width:max-content;
+    margin:auto;
+    margin-top:70px;
+      margin-bottom:40px;
+  }
+
+
+
+  .ti-center h2{
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    color:#834E21;
+    font-size:48px;
+    lin-height:1;
+  }
+
+
+@media only screen and (max-width: 768px) {
+    .kh-c2 img {
+        width: 23px;
+        display: none;
+    }
+}
+@media only screen and (max-width: 768px) {
+    .hero-bag {
+        margin-top: -16px;
+    }
+}
+{% endstyle %}  
+
+
+<div class="k-a-top" >
+  <div class="ka-hero"  >
+ <div class="ka-hero-c">
+ <a href="/">
+   <img class="ka-logo" src="https://twobrothersfood.com/cdn/shop/files/2020_12_01_TBOF_LOGO-13_230x_703ed4a5-5d8f-4ce3-a9ad-ae90d4eba59c_230x.png">
+ </a>
+   
+   <h1 class="ka-hero__title">Khapli Atta – Emmer Wheat Flour</h1>
+   <h2 class="ka-hero__slogan">
+     <span class="s1">THE ATTA</span>
+     <span class="s2">WITH THE MONEY BACK</span>
+     <span class="s3">GUARANTEE!</span>
+   </h2>
+   <div class="hero-bag">
+     <img class="mb-bag" src="https://cdn.shopify.com/s/files/1/0662/0073/1832/t/32/assets/Khapli_Landing_Mobile_v2_Test%20B-23.png?v=1740114739">
+     <img class="mb-badge" src="https://cdn.shopify.com/s/files/1/0662/0073/1832/t/32/assets/Khapli_Landing_Mobile_v2_Test%20B-22.png?v=1740114748">
+   </div>
+ </div>
+  </div>
+
+  <div class="ka-families">
+    <p class="try-unique">Try our unique Khapli Atta,<span> if you don’t like it, we’ll refund it!*</span></p>
+    <div class="hidedesk">
+       <a href="#" class="swbt"><button class="trynow">TRY NOW</button></a>
+      <img class="lovebyf" src="https://cdn.shopify.com/s/files/1/0662/0073/1832/files/Khapli_Landing_Mobile_v2_Test_B-24.png?v=1740163868">
+       <div class="allsha">
+         <img class="i1" src="https://cdn.shopify.com/s/files/1/0662/0073/1832/files/Khapli_Landing_Mobile_v2_Test_B-11.png?v=1740164581">
+         <img class="i2" src="https://cdn.shopify.com/s/files/1/0662/0073/1832/files/Khapli_Landing_Mobile_v2_Test_B-06.png?v=1740164581">
+         <img class="i3" src="https://cdn.shopify.com/s/files/1/0662/0073/1832/files/Layer_1.png?v=1740158194">
+         <img class="i4" src="https://cdn.shopify.com/s/files/1/0662/0073/1832/files/Khapli_Landing_Mobile_v2_Test_B-10.png?v=1740164581">
+         <img class="i5" src="https://cdn.shopify.com/s/files/1/0662/0073/1832/files/Khapli_Landing_Mobile_v2_Test_B-08.png?v=1740164580">
+         <img class="i6" src="https://cdn.shopify.com/s/files/1/0662/0073/1832/files/Layer_1_1.png?v=1740158206">
+       </div>
+    </div>
+    <div  class="ka-families-cols">
+      <div class="ka-f ka-f-left hidemob">
+        <img class="ka-f-gl" src="https://cdn.shopify.com/s/files/1/0662/0073/1832/t/32/assets/Layer_1.svg">
+        <img src="https://cdn.shopify.com/s/files/1/0662/0073/1832/t/32/assets/Group%2018.png?v=1740116896">
+      </div>
+      <div class="ka-f ka-f-center">
+        <h2 class="hidemob">
+     <span class="s1">THE ROTI THAT IS</span>
+     <span class="s2">LOVED BY</span>
+     <span class="s3">MORE THAN</span>
+     <span class="s4">50122 FAMILIES</span>
+   </h2>
+        <a href="#" class="swbt"><button class="stba">SWITCH  TO BETTER ATTA</button></a>
+      </div>
+      <div class="ka-f ka-f-right hidemob">
+        
+        <img class="fa-right-svg" src="https://cdn.shopify.com/s/files/1/0662/0073/1832/t/32/assets/fa-right.svg">
+      </div>
+    </div>
+  </div>
+
+ <div class="hidedesk">
+   <img class="mobmix" src="https://cdn.shopify.com/s/files/1/0662/0073/1832/files/Khapli_Landing_Mobile_v2_Test_B-05.png?v=1740166800">
+ </div>
+
+
+
+  
+</div>
+
+{% schema %}
+  {
+    "name": "Khapli Atta top",
+    "settings": []
+  }
+{% endschema %}

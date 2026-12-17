@@ -1,0 +1,153 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "slideshow_dcxYUj": {
+      "type": "slideshow",
+      "blocks": {
+        "image_tdAygn": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Shop-by-Concern-New-_01_1.png",
+            "mobile_image": "shopify://shop_images/Shop_by_Concern_New_1_Mobile_Website_430x_9c2463d3-0969-4f2a-81ba-3f58603b2eb0.webp",
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "shopify://collections/weight-loss-1",
+            "button_2_text": "",
+            "button_2_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#ffffff",
+            "overlay_opacity": 0
+          }
+        },
+        "image_YTFVgJ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Shop-by-Concern-New-_02_1.png",
+            "mobile_image": "shopify://shop_images/Shop_by_Concern_New_2_Mobile_Website_430x_2.webp",
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "shopify://collections/diabetes-care",
+            "button_2_text": "",
+            "button_2_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#ffffff",
+            "overlay_opacity": 0
+          }
+        },
+        "image_6r3dJK": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Shop-by-Concern-New-_03_1.png",
+            "mobile_image": "shopify://shop_images/Shop_by_Concern_New_3_Mobile_Website_430x_c3d5387f-a71c-4a95-9b50-c40aec431071.webp",
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "shopify://collections/immunity",
+            "button_2_text": "",
+            "button_2_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#ffffff",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_tdAygn",
+        "image_YTFVgJ",
+        "image_6r3dJK"
+      ],
+      "settings": {
+        "section_height": "auto",
+        "transition_type": "sweep",
+        "autoplay": true,
+        "cycle_speed": 5,
+        "background": "rgba(0,0,0,0)"
+      }
+    },
+    "shop_by_concern_dat3W4": {
+      "type": "shop-by-concern",
+      "blocks": {
+        "product_collections_my7KUt": {
+          "type": "product_collections",
+          "settings": {
+            "collection": "weight-loss-1",
+            "collection_image": "shopify://shop_images/01_a08c5ffc-6c9c-4e34-acda-faf1d4d24d0d.png"
+          }
+        },
+        "product_collections_xTCnzQ": {
+          "type": "product_collections",
+          "settings": {
+            "collection": "heart-health",
+            "collection_image": "shopify://shop_images/02_6cd89ebf-2a7e-46ee-9f9d-4b95e3d1eb1f.png"
+          }
+        },
+        "product_collections_G97cXm": {
+          "type": "product_collections",
+          "settings": {
+            "collection": "diabetes-care",
+            "collection_image": "shopify://shop_images/Diabetes_Care_With_Space.png"
+          }
+        },
+        "product_collections_wkd8jm": {
+          "type": "product_collections",
+          "settings": {
+            "collection": "gluten-free-gut-health",
+            "collection_image": "shopify://shop_images/04_681daf15-957f-4870-85b0-d42231e03985.png"
+          }
+        },
+        "product_collections_fhUTci": {
+          "type": "product_collections",
+          "settings": {
+            "collection": "immunity",
+            "collection_image": "shopify://shop_images/05_3af98cbc-9076-4ff5-a60e-3e913701d427.png"
+          }
+        }
+      },
+      "block_order": [
+        "product_collections_my7KUt",
+        "product_collections_xTCnzQ",
+        "product_collections_G97cXm",
+        "product_collections_wkd8jm",
+        "product_collections_fhUTci"
+      ],
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "is_grid": true,
+        "show_cta": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "slideshow_dcxYUj",
+    "shop_by_concern_dat3W4"
+  ]
+}

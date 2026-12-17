@@ -1,0 +1,9 @@
+{% if product.metafields["custom"]["recipe_1_heading"] != blank %}
+  <div class="custom-field custom-field__recipe-1-heading custom-field__type--single-line-text-field">
+    <h3 class="custom-field--title">Recipe 1 Heading</h3>
+    <div class="custom-field--value">
+      {{ product.metafields["custom"]["recipe_1_heading"] }}
+
+    </div>
+  </div>
+{% endif %}

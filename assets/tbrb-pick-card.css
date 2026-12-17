@@ -1,0 +1,265 @@
+.tbrb-pick {
+  --tp-green: #2a431c;
+  --tp-line: rgba(80, 44, 30, .2);
+  --tp-pad: clamp(12px, .833vw, 16px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  padding: var(--tp-pad);
+  border: 1px solid var(--tp-line);
+  border-radius: clamp(12px, .833vw, 16px);
+  background: #fcf9f0;
+  color: #000;
+  font-family: 'Gotham Book', var(--text-font-family), sans-serif;
+}
+.tbrb-pick * { box-sizing: border-box; }
+
+.tbrb-pick__media { position: relative; aspect-ratio: 1 / 1; border-radius: 10px 0px 10px 10px; overflow: hidden; background: #f3ecdc; }
+.tbrb-pick__media a { display: block; height: 100%; }
+.tbrb-pick__media img, .tbrb-pick__media svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* badge: em-based so the shape and both text lines scale together */
+.tbrb-pick__badge {
+  color: #fff;
+  font: 700 clamp(10px, .625vw, 12px)/1 'Gotham Bold', var(--text-font-family), sans-serif;
+  text-align: center;
+  pointer-events: none;
+    display: flex;
+    align-items: center;
+    height: auto;
+    background: #2a431c;
+    padding: 4px 8px;
+    width: auto;
+    border-radius: 50px;
+    font-size: 12px;
+}
+.tbrb-pick__badge[hidden] { display: none; }
+/* .tbrb-pick__badge strong { display: block; color: #f7c948; font-size: 1.333em; font-weight: 700; } */
+
+.tbrb-pick__body { display: flex; flex-direction: column; padding-top: clamp(12px, .99vw, 19px); }
+.tbrb-pick__rating { display: flex; align-items: center; min-height: 1.3em; gap: 8px; color: #502c1e; font-size: clamp(12px, .833vw, 16px); line-height: 1.3; }
+.tbrb-pick__stars {
+  --s: clamp(11px, .73vw, 14px);
+  width: calc(var(--s) * 5);
+  height: var(--s);
+  background: linear-gradient(90deg, #f4870c var(--pct), #d9d9d9 var(--pct));
+  -webkit-mask: url('tbrb-pdp-star.svg') 0 0 / var(--s) var(--s) repeat-x;
+  mask: url('tbrb-pdp-star.svg') 0 0 / var(--s) var(--s) repeat-x;
+}
+.tbrb-pick__title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis;margin: clamp(6px, .52vw, 10px) 0 0; font: 500 clamp(17px, 1.146vw, 22px)/1.2 'Gotham Medium', var(--text-font-family), sans-serif; }
+.tbrb-pick__title a { color: var(--tp-green); text-decoration: none; }
+.tbrb-pick__sub { margin: 5px 0 0; overflow: hidden; color: rgba(0, 0, 0, .4); font-size: clamp(12px, .833vw, 16px); line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; }
+.tbrb-pick__price { margin: clamp(10px, .833vw, 16px) 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; color: var(--tp-green); font: 700 clamp(18px, 1.25vw, 24px)/1.2 'Gotham Bold', var(--text-font-family), sans-serif; }
+
+.tbrb-pick__compare { color: rgba(0, 0, 0, .4); font: 400 clamp(13px, .833vw, 16px)/1.2 'Gotham Book', var(--text-font-family), sans-serif; }
+.tbrb-pick__compare[hidden] { display: none; }
+
+/* divider runs edge to edge, so the foot cancels the card padding */
+.tbrb-pick__foot {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.04vw, 20px);
+  margin: clamp(8px, .52vw, 10px) calc(-1 * var(--tp-pad)) 0;
+  padding: var(--tp-pad) var(--tp-pad) 0;
+  border-top: 1px solid var(--tp-line);
+  flex-grow: 1;
+}
+.tbrb-pick__foot form { margin: auto 0 0; }
+.tbrb-pick .tbrb-pick__cta { display: block; margin: 0; }
+/* Notify me (tbrb-pick-card.js, opens STOQ's popup) takes the sold-out button's place in the same pill */
+.tbrb-pick form:has(.tbrb-pick__notify:not([hidden])) .tbrb-pick__btn { display: none; }
+.tbrb-pick .tbrb-pick__notify {
+  display: block;
+  width: 100%;
+  min-height: clamp(46px, 2.81vw, 54px);
+  margin: 0;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 50px;
+  background: hsl(0deg 0% 50% / 50%);
+  color: #FFF;
+  font: 700 clamp(16px, 1.04vw, 20px)/1.3 'Gotham Bold', var(--text-font-family), sans-serif;
+  letter-spacing: -.03em;
+  text-transform: none;
+  text-align: center;
+  cursor: pointer;
+}
+.tbrb-pick .tbrb-pick__notify[hidden] { display: none; }
+.tbrb-pick .tbrb-pick__notify[aria-busy] { cursor: progress; opacity: .7; }
+.tbrb-pick .tbrb-pick__notify:focus-visible { outline: 2px solid var(--tp-green); outline-offset: 2px; }
+.tbrb-pick__select {
+  width: 100%;
+  height: clamp(36px, 2.08vw, 40px);
+  margin: 0;
+  padding: 0 32px 0 14px;
+  border: 1px solid rgba(101, 58, 28, .2);
+  border-radius: 5px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center / 10px 6px no-repeat;
+  color: #000;
+  font: 400 12px/1 'Gotham Book', var(--text-font-family), sans-serif;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+/* beat global select:focus (custom-fields.css #eee bg wipes the chevron; theme.css dark inset border) */
+.tbrb-pick .tbrb-pick__select:focus {
+  border-color: rgba(101, 58, 28, .2);
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 14px center;
+  background-size: 10px 6px;
+  background-repeat: no-repeat;
+  box-shadow: none;
+  outline: none;
+}
+.tbrb-pick .tbrb-pick__select:focus-visible { outline: 2px solid var(--tp-green); outline-offset: 2px; }
+
+.tbrb-pick__btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  min-height: clamp(46px, 2.81vw, 54px);
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 50px;
+    background: #2a431c;
+    color: #FFF;
+  font: 700 clamp(16px, 1.04vw, 20px)/1.3 'Gotham Bold', var(--text-font-family), sans-serif;
+  letter-spacing: -.03em;
+  text-align: center;
+  cursor: pointer;
+  transition: opacity .2s;
+  box-shadow:none !important;
+
+}
+/* button.tbrb-pick__btn::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    top: 11px;
+    right: 18px;
+    width: 11px;
+    height: 11px;
+    pointer-events: none;
+    background-image:url(https://cdn.shopify.com/s/files/1/0662/0073/1832/files/download.svg?v=1793354243);
+} */
+/* glow: 2s red halo pulse always on; light band drifts across over 3s — on hover for desktop, on its own for touch */
+.tbrb-pick__btn::before {
+  content: '';
+  position: absolute;
+  inset: -50% auto -50% 0;
+  z-index: -1;
+  width: 60%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 200, 120, .06) 25%, rgba(255, 220, 160, .32) 50%, rgba(255, 200, 120, .06) 75%, transparent 100%);
+  transform: translateX(-120%) skewX(-20deg);
+  pointer-events: none;
+}
+.tbrb-pick__btn:not([disabled]) { animation: tbrb-pick-pulse 2s ease-in-out infinite; }
+@media (hover: hover) {
+  .tbrb-pick__btn:not([disabled]):hover::before { animation: tbrb-pick-shine 2s ease-out infinite; }
+}
+@media (hover: none) {
+  .tbrb-pick__btn:not([disabled])::before { animation: tbrb-pick-shine 2s ease-out infinite; }
+}
+@keyframes tbrb-pick-shine {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(260%) skewX(-20deg); }
+}
+@keyframes tbrb-pick-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(231, 28, 76, .35); }
+  50% { box-shadow: 0 0 16px 2px rgba(231, 28, 76, .45); }
+}
+.tbrb-pick__btn:focus-visible { outline: 2px solid var(--tp-green); outline-offset: 2px; }
+.tbrb-pick__btn[disabled] { opacity: .5; cursor: not-allowed; }
+.tbrb-pick__btn[aria-busy="true"] { cursor: progress; }
+.tbrb-pick__btn[hidden], .tbrb-pick__qty[hidden] { display: none; }
+
+/* quantity stepper: takes the button's place once the variant is in the cart */
+.tbrb-pick__qty {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: clamp(46px, 2.81vw, 54px);
+  border: 1.5px solid #2a431c;
+  border-radius: 50px;
+  color: #2a431c;
+  font: 700 clamp(16px, 1.04vw, 20px)/1 'Gotham Bold', var(--text-font-family), sans-serif;
+  transition: opacity .2s;
+      justify-items: center;
+}
+/* corner tag (Best Seller / custom.badges): flush in the card's top-left corner — top-left radius follows the card, opposite corner rounds off */
+.tbrb-pick__tag {
+  --tag-bg: #FCBC06;
+  position: absolute;
+  z-index: 1;
+  top: -1px;
+  right: -1px;
+  max-width: calc(100% - 24px);
+  padding: clamp(6px, .417vw, 8px) clamp(12px, .833vw, 16px);
+  border-radius: clamp(12px, .833vw, 16px) 0 clamp(12px, .833vw, 16px) 0;
+  background: var(--tag-bg);
+  color: #000;
+  font: 700 clamp(10px, .625vw, 12px)/1 'Gotham Bold', var(--text-font-family), sans-serif;
+  letter-spacing: .04em;
+  /* text-transform: uppercase; */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+  pointer-events: none;
+  border-radius: 10px 0px 0px 10px;
+}
+span.tbrb-pick__tag {
+    padding: 5px 10px;
+    font-family: Inter;
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+}
+/* .tbrb-pick__tag--best-seller { --tag-bg: #720f11; }
+.tbrb-pick__tag--trending { --tag-bg: #ff7f00; }
+.tbrb-pick__tag--limited-stock { --tag-bg: #b51a3e; }
+.tbrb-pick__tag--must-try { --tag-bg: #732793; }
+.tbrb-pick__tag--summer-special { --tag-bg: #ff8f57; }
+.tbrb-pick__tag--hot-deals { --tag-bg: #ea2370; }
+.tbrb-pick__tag--winter-special { --tag-bg: #35a9c9; } */
+.tbrb-pick__qty button {
+  align-self: stretch;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.3em;
+  cursor: pointer;
+}
+.tbrb-pick__qty span { min-width: 2ch; text-align: center; }
+/* same round spinner as the button (theme .spinner), in the count's cell while a change runs */
+.tbrb-pick__qty [data-pick-count], .tbrb-pick__spin { grid-area: 1 / 2; justify-self: center; }
+.tbrb-pick__spin { display: flex; opacity: 0; transition: opacity .15s; }
+.tbrb-pick__qty[aria-busy="true"] { pointer-events: none; cursor: progress; }
+.tbrb-pick__qty[aria-busy="true"] [data-pick-count] { visibility: hidden; }
+.tbrb-pick__qty[aria-busy="true"] .tbrb-pick__spin { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tbrb-pick__btn, .tbrb-pick__btn::before { transition: none; animation: none; }
+  .tbrb-pick__btn::before { display: none; }
+}
+
+/* theme product scrollers (featured collections, recommendations) snap on .product-item */
+@media screen and (min-width: 1000px) {
+  .product-list__inner--scroller > .tbrb-pick { scroll-snap-align: end; }
+}
+
+@media screen and (max-width: 400px) {
+  span.tbrb-pick__tag {font-size: 10px; }
+}
+
+/* Wizzy search template: hidden swatch buttons the size dropdown clicks (Wizzy CSS may set display on them) */
+.tbrb-pick .product-item-swatch-item { display: none !important; }

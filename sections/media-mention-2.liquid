@@ -1,0 +1,94 @@
+{% style %}
+.mmc2{
+    padding-top: 50px;
+}
+{% endstyle %}
+
+<section id="media-mentions-{{ section.id| split:'_' | last }}" class="media-mentions-section mmc2 anc-container">
+  <div class="fora">
+    <div class="swiper swiper-{{ section.id| split:'_' | last }}">
+      <div class="swiper-wrapper">
+        {% for block in section.blocks %}
+          <div class="swiper-slide">
+          <div class="swiper-slide-i">
+            <img class="slide-image" src="{{ block.settings.image | image_url }}" alt="">
+            <div class="content-container">
+              {% if block.settings.logo_image %}
+                <div class="logoc">
+                <img class="logo" src="{{ block.settings.logo_image | image_url }}" alt="">
+                </div>
+              {% endif %}
+              
+              <h3>{{ block.settings.heading }}</h3>
+              <p>{{ block.settings.paragraph }}</p>
+              {% if block.settings.link %}
+                <a class="read-link" href="{{ block.settings.link }}"><span>Read Full Article</span> <svg width="13" height="14" viewBox="0 0 13 14" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_4_729)"> <path d="M11.993 7.61798C12.3348 7.27618 12.3348 6.7211 11.993 6.3793L7.61797 2.0043C7.27617 1.66251 6.72109 1.66251 6.3793 2.0043C6.0375 2.3461 6.0375 2.90118 6.3793 3.24297L9.26406 6.12501H0.875C0.391016 6.12501 0 6.51602 0 7.00001C0 7.48399 0.391016 7.87501 0.875 7.87501H9.26133L6.38203 10.757C6.04023 11.0988 6.04023 11.6539 6.38203 11.9957C6.72383 12.3375 7.27891 12.3375 7.6207 11.9957L11.9957 7.62071L11.993 7.61798Z" fill="#16A34A"/> </g> <defs> <clipPath id="clip0_4_729"> <path d="M0 0H12.25V14H0V0Z" fill="white"/> </clipPath> </defs> </svg></a>
+              {% endif %}
+            </div>
+          </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="swiper-button-prev custom-prev-{{ section.id | split:'_' | last }}"><svg width="10" height="17" viewBox="0 0 10 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M9.21297 16.6836C8.81465 17.1055 8.09766 17.1055 7.69933 16.6836L0.688753 9.25931C0.688753 9.25931 0.290425 8.16253 0.688753 7.74069L7.69933 0.316377C8.09766 -0.105459 8.81465 -0.105459 9.21297 0.316377C9.6113 0.738213 9.6113 1.49752 9.21297 1.91935L3.07872 8.41563L9.21297 14.9119C9.6113 15.3337 9.6113 16.0931 9.21297 16.5149V16.6836Z" fill="#6E4921"/> </svg></div>
+<div class="swiper-button-next custom-next-{{ section.id | split:'_' | last }}"><svg width="10" height="17" viewBox="0 0 10 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0.809976 16.6836C1.2083 17.1055 1.92529 17.1055 2.32362 16.6836L9.3342 9.25931C9.3342 9.25931 9.73252 8.16253 9.3342 7.74069L2.32362 0.316377C1.92529 -0.105459 1.2083 -0.105459 0.809976 0.316377C0.411648 0.738213 0.411648 1.49752 0.809976 1.91935L6.94423 8.41563L0.809976 14.9119C0.411648 15.3337 0.411648 16.0931 0.809976 16.5149V16.6836Z" fill="#6E4921"/> </svg></div>
+</div>
+</section>
+
+<script>
+   document.addEventListener('DOMContentLoaded', function () {
+     function equalizeProductCardHeightstp2() {
+  const cards = document.querySelectorAll('.swiper-{{ section.id| split:'_' | last }} .swiper-slide .swiper-slide-i');
+  let maxHeight = 0;
+  cards.forEach(card => {
+    card.style.height = 'auto';
+  });
+  cards.forEach(card => {
+    const height = card.offsetHeight;
+    if (height > maxHeight) maxHeight = height;
+  });
+  cards.forEach(card => {
+    card.style.height = maxHeight + 'px';
+  });
+}
+    new Swiper('.swiper-{{ section.id| split:'_' | last }}', {
+      slidesPerView: 1,
+      spaceBetween: 0,
+      navigation: {
+        nextEl: '.custom-next-{{ section.id  | split:'_' | last}}',
+        prevEl: '.custom-prev-{{ section.id | split:'_' | last }}',
+      },on: {
+      init: equalizeProductCardHeightstp2,
+      resize: equalizeProductCardHeightstp2,
+    },
+      breakpoints: {
+        480: { slidesPerView: 1 },
+        768: { slidesPerView: 2 },
+        1024: { slidesPerView: 3 },
+        1280: { slidesPerView: 4 },
+      },
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Media Mentions 2",
+  "settings": [
+  ],
+  "blocks": [
+    {
+      "type": "mention",
+      "name": "Media",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Background Image" },
+        { "type": "image_picker", "id": "logo_image", "label": "Logo Image" },
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "textarea", "id": "paragraph", "label": "Paragraph" },
+        { "type": "url", "id": "link", "label": "Read Article Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Media Mentions 2", "category": "Custom", "blocks": [{ "type": "mention" }] }]
+}
+{% endschema %}

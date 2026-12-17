@@ -1,0 +1,145 @@
+{%- comment -%}
+  BRB Table: "Four pillars" heading + 3-column pillar table (pillar · what it means · real impact).
+  Figma: M19lXUqHCVKnvWfSXxKHeN, desktop 668:1066, mobile 668:1064.
+  BEM prefix: .esg-pt · mobile sizes are 321-frame px × --m. Rows are blocks; numbers are automatic.
+{%- endcomment -%}
+
+{%- assign pillars = section.blocks | where: 'type', 'pillar' -%}
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --m: min(calc(100vw / 321), 1.5px);
+    --esg-pt-pad-t: {{ section.settings.padding_top }}px;
+    --esg-pt-pad-b: {{ section.settings.padding_bottom }}px;
+    --esg-pt-pad-t-m: {{ section.settings.mobile_padding_top }};
+    --esg-pt-pad-b-m: {{ section.settings.mobile_padding_bottom }};
+    --esg-pt-bg: {{ section.settings.color_background }};
+  }
+
+  .esg-pt { box-sizing: border-box; background: var(--esg-pt-bg); padding: var(--esg-pt-pad-t) 40px var(--esg-pt-pad-b); }
+  .esg-pt__inner { max-width: 1200px; margin: 0 auto; }
+  .esg-pt__heading { margin: 0 auto 34px; max-width: 1000px; text-align: center; text-transform: uppercase; font-family: 'Gilroy-Bold', sans-serif; font-weight: 400; font-size: 54px; line-height: 59px; letter-spacing: 0; color: #6a5933; }
+
+  .esg-pt__table { border-radius: 16px 16px 0 0; overflow: hidden; }
+  .esg-pt__head, .esg-pt__row { display: grid; grid-template-columns: 21% 41% 38%; }
+  .esg-pt__head { min-height: 66px; align-items: center; background: #6a5933; border: 1px solid #6a5933; border-bottom: 0; }
+  .esg-pt__head-cell { padding: 0 28px; text-align: left; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 19px; line-height: 28px; letter-spacing: -0.4px; color: #ffffff; }
+
+  .esg-pt__cell { box-sizing: border-box; min-width: 0; min-height: 138px; background: #ffffff; padding: 28px; border-right: 1px solid #d9d9e3; border-bottom: 1px solid #d9d9e3; text-align: left; }
+  .esg-pt__cell:first-child { border-left: 1px solid #d9d9e3; }
+  .esg-pt__cell--pillar { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .esg-pt__num { position: absolute; top: 28px; left: 28px; font-family: 'Gilroy-Bold', sans-serif; font-weight: 400; font-size: 19px; line-height: 1; color: #6a5933; }
+  .esg-pt__icon { display: block; width: 92px; max-width: 100%; height: auto; margin: 0 auto 6px; }
+  .esg-pt__label { margin: 0; font-family: 'Gilroy-Bold', sans-serif; font-weight: 400; font-size: 21px; line-height: 20px; letter-spacing: -0.5px; color: #6a5933; }
+  .esg-pt__means { margin: 0; font-family: 'Gilroy-Bold', sans-serif; font-weight: 400; font-size: 18px; line-height: 28px; letter-spacing: -0.4px; color: #6a5933; }
+  .esg-pt__impact { margin: 0; font-family: 'Gilroy-Medium', sans-serif; font-weight: 400; font-size: 18px; line-height: 28px; letter-spacing: -0.4px; color: #7e6b3e; }
+
+  @media screen and (max-width: 989px) {
+    .esg-pt__heading { font-size: 41px; line-height: 47px; }
+  }
+  @media screen and (max-width: 749px) {
+    .esg-pt { padding: calc(var(--esg-pt-pad-t-m) * var(--m)) calc(14 * var(--m)) calc(var(--esg-pt-pad-b-m) * var(--m)); }
+    .esg-pt__inner { max-width: none; }
+    .esg-pt__heading { max-width: none; margin-bottom: calc(14 * var(--m)); font-size: calc(22 * var(--m)); line-height: calc(24.5 * var(--m)); color: #4a4825; }
+    .esg-pt__table { border-radius: calc(3 * var(--m)); }
+    .esg-pt__head { min-height: calc(35 * var(--m)); background: #4a4825; border-color: #4a4825; border-width: 0.9px; }
+    .esg-pt__head-cell { padding: 0 calc(8 * var(--m)); font-size: calc(7.5 * var(--m)); line-height: calc(11.5 * var(--m)); letter-spacing: calc(0.1 * var(--m)); }
+    .esg-pt__cell { min-height: calc(84 * var(--m)); padding: calc(6 * var(--m)) calc(8 * var(--m)); border-width: 0 0.9px 0.9px 0; border-style: solid; border-color: #c8c49a; }
+    .esg-pt__cell:first-child { border-left: 0.9px solid #c8c49a; }
+    .esg-pt__num { top: calc(6 * var(--m)); left: calc(8 * var(--m)); font-size: calc(8 * var(--m)); }
+    .esg-pt__icon { width: calc(34 * var(--m)); margin-bottom: calc(2 * var(--m)); }
+    .esg-pt__label { font-size: calc(6.5 * var(--m)); line-height: calc(7.5 * var(--m)); letter-spacing: calc(-0.1 * var(--m)); color: #4a4825; }
+    .esg-pt__means,
+    .esg-pt__impact { font-size: calc(8 * var(--m)); line-height: calc(11.5 * var(--m)); letter-spacing: 0; color: #5c5a2e; }
+  }
+{% endstyle %}
+
+<div class="esg-pt anchor">
+  <div class="esg-pt__inner">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="esg-pt__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- if pillars.size > 0 -%}
+      <div class="esg-pt__table" role="table" aria-label="{{ section.settings.heading | escape }}">
+        <div class="esg-pt__head" role="row">
+          <div class="esg-pt__head-cell" role="columnheader">{{ section.settings.col_1 }}</div>
+          <div class="esg-pt__head-cell" role="columnheader">{{ section.settings.col_2 }}</div>
+          <div class="esg-pt__head-cell" role="columnheader">{{ section.settings.col_3 }}</div>
+        </div>
+
+        {%- for block in pillars -%}
+          <div class="esg-pt__row" role="row" {{ block.shopify_attributes }}>
+            <div class="esg-pt__cell esg-pt__cell--pillar" role="cell">
+              <span class="esg-pt__num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+              {%- if block.settings.icon != blank -%}
+                {{ block.settings.icon
+                  | image_url: width: 200
+                  | image_tag: class: 'esg-pt__icon', sizes: '(max-width: 749px) 51px, 92px', widths: '100, 200', loading: 'lazy', alt: ''
+                }}
+              {%- endif -%}
+              {%- if block.settings.label != blank -%}
+                <p class="esg-pt__label">{{ block.settings.label }}</p>
+              {%- endif -%}
+            </div>
+            <div class="esg-pt__cell" role="cell">
+              {%- if block.settings.means != blank -%}
+                <p class="esg-pt__means">{{ block.settings.means }}</p>
+              {%- endif -%}
+            </div>
+            <div class="esg-pt__cell" role="cell">
+              {%- if block.settings.impact != blank -%}
+                <p class="esg-pt__impact">{{ block.settings.impact }}</p>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "BRB Table",
+  "tag": "section",
+  "class": "brb-table-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Four pillars to restore trust in food & farmer dignity" },
+    { "type": "header", "content": "Column headers" },
+    { "type": "text", "id": "col_1", "label": "Column 1", "default": "Pillar" },
+    { "type": "text", "id": "col_2", "label": "Column 2", "default": "What it means for Two Brothers" },
+    { "type": "text", "id": "col_3", "label": "Column 3", "default": "Real Impact" },
+    { "type": "header", "content": "Spacing & colour" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Desktop Padding Top", "default": 60 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Desktop Padding Btm", "default": 60 },
+    { "type": "range", "id": "mobile_padding_top", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Mobile Padding Top", "info": "Measured on the 321px mobile frame; scales with screen width.", "default": 30 },
+    { "type": "range", "id": "mobile_padding_bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Mobile Padding Btm", "info": "Measured on the 321px mobile frame; scales with screen width.", "default": 20 },
+    { "type": "color", "id": "color_background", "label": "Background Color", "default": "#FFFFFF" }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Pillar",
+      "settings": [
+        { "type": "image_picker", "id": "icon", "label": "Icon", "info": "Transparent PNG or SVG, about 200px wide." },
+        { "type": "text", "id": "label", "label": "Pillar name", "default": "Regenerating the Land" },
+        { "type": "textarea", "id": "means", "label": "What it means", "default": "Rebuilding soil, biodiversity, and on-farm nutrient cycles so food is grown in systems that improve the earth instead of depleting it." },
+        { "type": "textarea", "id": "impact", "label": "Real impact", "default": "5,000+ tons of organic inputs and compost annually · 100+ pollinator bee boxes · region-specific native crops" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "BRB Table",
+      "blocks": [
+        { "type": "pillar", "settings": { "label": "Regenerating the Land", "means": "Rebuilding soil, biodiversity, and on-farm nutrient cycles so food is grown in systems that improve the earth instead of depleting it.", "impact": "5,000+ tons of organic inputs and compost annually · 100+ pollinator bee boxes · region-specific native crops" } },
+        { "type": "pillar", "settings": { "label": "Water Resilience", "means": "Harvesting, recycling, and reusing every drop so farms become net contributors to local water security rather than net extractors.", "impact": "3 crore+ litres of rainwater harvested annually on own farms · ~20,000 litres treated and recycled daily" } },
+        { "type": "pillar", "settings": { "label": "Farmer Livelihoods & Inclusion", "means": "Putting real money behind farmers & directing the majority of procurement spend to smallholders, FPCs, and local aggregators.", "impact": "7,000+ farmers associated · 70%+ of procurement spend to smallholders, FPCs, and local aggregators" } },
+        { "type": "pillar", "settings": { "label": "Rural Dignity & Community", "means": "Ecological repair linked to social repair income, employment, nutrition, water, housing, education, and healthcare for rural communities.", "impact": "70%+ women employed from local villages · community programs across nutrition, water, housing, education, and healthcare" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,459 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "9072bc33-e067-4a6f-9daf-6ca3bdb1520d": {
+      "type": "slideshow",
+      "blocks": {
+        "template--16119801151650__9072bc33-e067-4a6f-9daf-6ca3bdb1520d-1679034678be10edba-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BLACK_FRIDAY_SALE_BANNERS-02-01_36ba9618-a227-4aa4-8fc7-e7824fa43ebb.png",
+            "mobile_image": "shopify://shop_images/Winter_Opening_banner_21.Nov.2024_mobile_banner_1.png",
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 56
+          }
+        },
+        "template--16119801151650__9072bc33-e067-4a6f-9daf-6ca3bdb1520d-1679034678be10edba-1": {
+          "type": "image",
+          "settings": {
+            "text_position": "middle_center",
+            "subheading": "Tell your story",
+            "title": "Our Ghee Vs Others Banner with pointers",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "template--16119801151650__9072bc33-e067-4a6f-9daf-6ca3bdb1520d-1679034678be10edba-0",
+        "template--16119801151650__9072bc33-e067-4a6f-9daf-6ca3bdb1520d-1679034678be10edba-1"
+      ],
+      "settings": {
+        "section_height": "auto",
+        "transition_type": "sweep",
+        "autoplay": true,
+        "cycle_speed": 5,
+        "background": "rgba(0,0,0,0)"
+      }
+    },
+    "image_with_text_overlay_AF9G3x": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/FMC_Design_WEB_1920_Thin.jpg",
+        "subheading": "",
+        "title": "Featured",
+        "content": "",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "349d6c05-8f34-409e-a4a1-21080168706d": {
+      "type": "custom-html",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "html": "<p class=\"section__header\">17,262 5-Star Reviews</p>\n<h4 class=\"section__header\">AT TBOF, WE FOLLOW THE TRADITIONAL AND ANCIENT PRACTICES THAT OUR ANCESTORS FOLLOWED</h4>",
+        "add_vertical_spacing": true,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "custom_video_hero_CdbVxG": {
+      "type": "custom_video_hero",
+      "settings": {
+        "title": "Bring your\nbrand to life.",
+        "subheading": "Seamless hero videos",
+        "video_url": "https://cdn.shopify.com/s/files/1/2598/1404/files/Website_Home_Page.mp4?v=1626441163",
+        "background_type": "full_width",
+        "autoplay": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "image_with_text_overlay_BLbnPf": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/FMC_Design_WEB_1920_Thin.jpg",
+        "subheading": "",
+        "title": "Amazon Rating",
+        "content": "",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "featured_product_RmygfQ": {
+      "type": "featured-product",
+      "blocks": {
+        "variant_picker_MhNkQa": {
+          "type": "variant_picker",
+          "settings": {
+            "hide_sold_out_variants": false,
+            "selector_mode": "dropdown",
+            "color_mode": "color",
+            "size_chart_page": ""
+          }
+        },
+        "quantity_selector_nYNJHN": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons_9xrxKn": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": true,
+            "atc_button_background": "rgba(0,0,0,0)",
+            "atc_button_text_color": "rgba(0,0,0,0)",
+            "buy_now_button_background": "rgba(0,0,0,0)",
+            "buy_now_button_text_color": "rgba(0,0,0,0)"
+          }
+        }
+      },
+      "block_order": [
+        "variant_picker_MhNkQa",
+        "quantity_selector_nYNJHN",
+        "buy_buttons_9xrxKn"
+      ],
+      "settings": {
+        "product": "amorearth-desi-cow-a2-ghee",
+        "subheading": "*Free Gift added worth $10",
+        "title": "A2 Cow Cultured Ghee, Desi Gir Cow",
+        "show_vendor": false,
+        "show_sku": false,
+        "show_taxes_included": false,
+        "show_product_rating": true,
+        "show_share_buttons": false,
+        "help_page": "",
+        "enable_video_autoplay": true,
+        "enable_video_looping": false,
+        "enable_image_zoom": true,
+        "show_thumbnails_on_mobile": false,
+        "desktop_thumbnails_position": "bottom",
+        "transition_effect": "slide",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "image_with_text_overlay_UrHrhM": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Screenshot_2024-12-18_163643.png",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "image_with_text_overlay_zx48Xn": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Screenshot_2024-12-18_164144.png",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "image_with_text_overlay_HHrric": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Screenshot_2024-12-18_165055.png",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "image_with_text_overlay_gNnnPE": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Screenshot_2024-12-18_165353.png",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "ebf267e8-c734-437d-b916-13925ed0ff27": {
+      "type": "testimonials",
+      "blocks": {
+        "template--16023973462178__ebf267e8-c734-437d-b916-13925ed0ff27-1669195517b384ca78-0": {
+          "type": "testimonial",
+          "settings": {
+            "icon": "5-stars",
+            "content": "<p>I am thrilled to be a part of TBOF's journey towards a better and healthier future for all. I believe in TBOF's vision and commitment to empowering rural communities through organic farming.</p>",
+            "image": "shopify://shop_images/Akshay-Kumar.png",
+            "author": "Akshay Kumar",
+            "author_info": "Bollywood Superstar, India"
+          }
+        },
+        "template--16023973462178__ebf267e8-c734-437d-b916-13925ed0ff27-1669195517b384ca78-1": {
+          "type": "testimonial",
+          "settings": {
+            "icon": "5-stars",
+            "content": "<p>I have been personally consuming their products and also visited their farms and spent an entire day - was amazed to see their holistic practices and the food and farming revolution the brothers are creating from a small village in India.</p>",
+            "image": "shopify://shop_images/Two_brothers_circle.png",
+            "author": "VIRENDER SEHWAG",
+            "author_info": "Indian Cricketer"
+          }
+        }
+      },
+      "block_order": [
+        "template--16023973462178__ebf267e8-c734-437d-b916-13925ed0ff27-1669195517b384ca78-0",
+        "template--16023973462178__ebf267e8-c734-437d-b916-13925ed0ff27-1669195517b384ca78-1"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "subheading": "",
+        "title": "",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "blackquote": false
+      }
+    },
+    "logo_list_HAp7bx": {
+      "type": "logo-list",
+      "blocks": {
+        "logo_tqhAkc": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/The_economic_times_new_1.png",
+            "link": ""
+          }
+        },
+        "logo_xUm6wA": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/GQ_new_1.png",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_tqhAkc",
+        "logo_xUm6wA"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 740px) {.custom_verveine_regularh1, .custom_verveine_regularh2 {font-size: 32px; }}"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "title_gif": true,
+        "margin_top": 0,
+        "subheading": "",
+        "title": "SPOTLIGHT",
+        "button_text": "",
+        "button_link": "",
+        "stack_logos": true,
+        "background": "#d4f4ff",
+        "text_color": "#244316",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)",
+        "logo_background": "rgba(0,0,0,0)"
+      }
+    },
+    "image_with_text_VbjeMN": {
+      "type": "image-with-text",
+      "blocks": {
+        "item_LLwjMb": {
+          "type": "item",
+          "settings": {
+            "blob_image": true,
+            "image": "shopify://shop_images/farming-414189_1280.jpg",
+            "tab_label": "",
+            "subheading": "",
+            "title": "Food from Farm",
+            "content": "<p>Organic Farming isn't a type of farming but a way of life. Besides being workers of the soil, farmers believe in community strength and rely on the natural interconnection of species!</p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": "#282828"
+          }
+        }
+      },
+      "block_order": [
+        "item_LLwjMb"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "center",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "faq_TzAUiK": {
+      "type": "faq",
+      "blocks": {
+        "category_zGVwgn": {
+          "type": "category",
+          "disabled": true,
+          "settings": {
+            "title": ""
+          }
+        },
+        "question_LycGCK": {
+          "type": "question",
+          "settings": {
+            "title": "What does \"Cultured\" mean?",
+            "answer": "<p>It is common practice to make Ghee using cream or malai. \"Culturing\" is the process of inoculating either cream or milk with a natural curd starter for it to undergo fermentation to make Curd (Yoghurt) or Dahi. This Curd is then churned to separate the white butter (makkhan) which is then slowly heated and clarified to make Ghee.</p>"
+          }
+        },
+        "question_NPA4Y3": {
+          "type": "question",
+          "settings": {
+            "title": "What makes the TBOF Cultured Ghee special?",
+            "answer": "<p>It starts with the health of the Cows - both physical and mental. Our Cows are treated with love, they graze freely, feed on all that grows naturally around the farm. Our's is a certified Organic farm by ECOCERT. Our cows are of the indigenous pure breed Gir variety. They are not artificially inseminated. We collect the milk only after the calf is fed its share.<br/><br/>The Ghee is made the traditional way - we use fire wood and sun-baked cow dung cake as fuel. It is prepared in Iron Kadhais and is made by hand by farmer folk in our village.<br/><br/>We do not make Ghee from direct cream or Malai. Fresh milk is boiled, cooled down naturally, inoculated with Curd starter and left to ferment overnight. During Predawn hours (Brahmamahurat) the Dahi is churned to separate fresh white butter (Makkhan) which is then clarified over firewood to make Ghee.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "category_zGVwgn",
+        "question_LycGCK",
+        "question_NPA4Y3"
+      ],
+      "settings": {
+        "show_navigation": false,
+        "title": "FAQ",
+        "content": "",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "9072bc33-e067-4a6f-9daf-6ca3bdb1520d",
+    "image_with_text_overlay_AF9G3x",
+    "349d6c05-8f34-409e-a4a1-21080168706d",
+    "custom_video_hero_CdbVxG",
+    "image_with_text_overlay_BLbnPf",
+    "featured_product_RmygfQ",
+    "image_with_text_overlay_UrHrhM",
+    "image_with_text_overlay_zx48Xn",
+    "image_with_text_overlay_HHrric",
+    "image_with_text_overlay_gNnnPE",
+    "ebf267e8-c734-437d-b916-13925ed0ff27",
+    "logo_list_HAp7bx",
+    "image_with_text_VbjeMN",
+    "faq_TzAUiK"
+  ]
+}

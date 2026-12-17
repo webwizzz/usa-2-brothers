@@ -1,0 +1,82 @@
+.seo-text__section {
+    margin: 0;
+  }
+  .seo-text__container {
+    padding: 20px 0 40px;
+  }
+  .custom__seo-button {
+    display: inline;
+    padding: 0;
+  }
+  .seo-text__button {
+    display: inline-block;
+    background: inherit;
+    margin-left: 5px;
+  }
+  .seo-text__button .custom__seo-button {
+    padding: 0;
+    text-decoration: underline;
+  }
+  .faq__wrapper.seo-container {
+    padding: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+  .seo-text__item {
+    margin-top: 30px;
+    padding-bottom: 20px;
+  }
+  .seo-text__heading {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .seo-text__excerpt {
+    font-size: 16px;
+    font-family: Gotham book;
+    font-weight: 400;
+    line-height: 1.6;
+    padding-bottom: 10px;
+  }
+  .seo-text__excerpt .seo-text__button .custom__seo-button {
+    font-family: Gotham book !important;
+    font-weight: 700;
+  }
+  .seo-text__wrapper .faq__item + .faq__item {
+    border: none;
+  }
+  .seo-text__wrapper .seo-text__item.seo-text__item {
+    border-bottom: 2px dashed #2a431c;
+    width: inherit;
+  }
+  @media screen and (max-width: 749px) {
+    .seo-text__section .container {
+      padding: 0;
+    }
+    .seo-text__container {
+      display: flex;
+      justify-content: center;
+    }
+    .seo-text {
+      width: 90%;
+    }
+    .seo-text__item {
+      padding: 0;
+    }
+    .seo-text__heading {
+      font-size: 20px;
+      line-height: 1;
+    }
+    .seo-text__excerpt {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  }
+  
+  .seo-text__button.collapsible-toggle {
+    display: contents;
+    text-decoration: underline;
+    background: #f2ffee;
+    padding: 0 0.5em;
+  }
+  

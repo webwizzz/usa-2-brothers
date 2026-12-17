@@ -1,0 +1,9 @@
+{% if product.metafields["custom"]["origin"] != blank %}
+  <div class="custom-field custom-field__origin custom-field__type--single-line-text-field">
+    <h3 class="custom-field--title">Origin</h3>
+    <div class="custom-field--value">
+      {{ product.metafields["custom"]["origin"] }}
+
+    </div>
+  </div>
+{% endif %}

@@ -1,0 +1,231 @@
+{% comment %}
+  SECTION: Read More Content + Dynamic FAQ Schema (via FAQ blocks)
+  - Keeps your existing richtext "content" with Read More/Read Less
+  - Adds FAQ blocks (Question + Answer)
+  - Outputs valid FAQPage JSON-LD dynamically from blocks (robust + filters blanks)
+{% endcomment %}
+
+{% if section.settings.content != blank %}
+  <div class="anc-container page-width collection-footer-wrapper">
+
+    <div class="collection-footer-content rte" id="footerContent-{{ section.id }}">
+      {{ section.settings.content }}
+    </div>
+
+    <button id="toggleFooterBtn-{{ section.id }}" class="read-more-btn" type="button">
+      Read More
+    </button>
+
+  </div>
+{% endif %}
+
+{%- assign faq_blocks = section.blocks | where: "type", "faq" -%}
+
+{%- if faq_blocks.size > 0 -%}
+  <div class="anc-container page-width faq-wrapper" id="faq-{{ section.id }}">
+    <h2 class="faq-title">FAQs</h2>
+
+    {%- for block in faq_blocks -%}
+      {%- assign q_visible = block.settings.question | strip_html | strip -%}
+      {%- assign a_visible = block.settings.answer | strip_html | strip -%}
+
+      {%- if q_visible != blank and a_visible != blank -%}
+        <details class="faq-item" {{ block.shopify_attributes }}>
+          <summary class="faq-q">{{ block.settings.question }}</summary>
+          <div class="faq-a rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+{%- endif -%}
+
+{%- comment -%}
+  Build FAQ schema safely:
+  - Only include blocks where BOTH question + answer exist
+  - Use json filter to escape quotes/newlines
+  - Avoid trailing comma issues by capturing and cleaning
+{%- endcomment -%}
+
+{%- capture faq_schema_items -%}
+  {%- for block in faq_blocks -%}
+    {%- assign q = block.settings.question | strip_html | strip -%}
+    {%- assign a = block.settings.answer | strip_html | strip -%}
+
+    {%- if q != blank and a != blank -%}
+      {
+        "@type": "Question",
+        "name": {{ q | json }},
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": {{ a | json }}
+        }
+      }{% unless forloop.last %},{% endunless %}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{% comment %} <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Two Brothers ghee suitable for people with lactose intolerance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Two Brothers Organic Farm’s A2 cultured ghee is lactose-free because the milk solids (which contain lactose) are removed during clarification, leaving pure butterfat. Many people who don’t tolerate other dairy products find they can enjoy ghee without digestive issues."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is Khapli wheat different from regular whole wheat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khapli wheat (Emmer wheat) is an ancient, unhybridized grain. Compared with modern wheat, it’s often described as having less gluten, more dietary fiber, and a lower glycemic index, which can support steadier blood sugar management. Its nutritional profile differs from many modern wheat varieties."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do Two Brothers source their products?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two Brothers organic food is sourced from a network of certified organic farms in India. Each product is traceable back to its source, and the brand maintains direct relationships with farmers to ensure quality and fair practices. Products are packaged and shipped to the United States."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can children consume Two Brothers products?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Many families include Two Brothers products in children’s diets. Khapli flour can support digestion and provide steady energy, and A2 ghee contains fat-soluble vitamins that support normal growth and development. Introduce new foods gradually and consult a pediatrician if you have specific concerns."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I store Two Brothers ghee and flour?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ghee is shelf-stable—store it in a cool, dry place away from sunlight and always use a clean, dry spoon to avoid moisture. Store flour in an airtight container in a cool, dry place; for longer freshness, refrigerate it, especially in hot or humid climates."
+      }
+    }
+  ]
+}
+</script> {% endcomment %}
+
+
+<style>
+.collection-footer-wrapper {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.collection-footer-content {
+  max-height: 150px;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.collection-footer-content.expanded {
+  max-height: 5000px;
+}
+
+.read-more-btn {
+  margin-top: 32px;
+  background-color: #23542b;
+  border-radius: 4px;
+  border: none;
+  color: #fff;
+  padding: 10px 40px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* FAQ styles */
+.faq-wrapper {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.faq-title {
+  margin: 0 0 14px;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.faq-item {
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+
+.faq-q {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.faq-a {
+  margin-top: 10px;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const content = document.getElementById("footerContent-{{ section.id }}");
+  const btn = document.getElementById("toggleFooterBtn-{{ section.id }}");
+
+  if (!content || !btn) return;
+
+  btn.addEventListener("click", function () {
+    content.classList.toggle("expanded");
+
+    btn.textContent = content.classList.contains("expanded")
+      ? "Read Less"
+      : "Read More";
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Read More + FAQs",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Add your question here"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Add your answer here.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Read More + FAQs",
+      "blocks": [
+        { "type": "faq" },
+        { "type": "faq" }
+      ]
+    }
+  ]
+}
+{% endschema %}

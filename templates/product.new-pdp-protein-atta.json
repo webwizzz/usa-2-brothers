@@ -1,0 +1,1312 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_HAM98V": {
+      "type": "slideshow",
+      "blocks": {
+        "image_RhwpQg": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Website_Strip_1920x150_7a348a77-34f4-4e57-844f-99013c7d040c.jpg",
+            "mobile_image": "shopify://shop_images/Website_Strip_1080x200_d359b0b6-bcab-4282-a254-80d771297099.jpg",
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_RhwpQg"
+      ],
+      "disabled": true,
+      "name": "Slideshow",
+      "settings": {
+        "section_height": "auto",
+        "transition_type": "sweep",
+        "autoplay": true,
+        "cycle_speed": 5,
+        "background": "rgba(0,0,0,0)"
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "nector_loyalty_rewards_earn_coins_ftANMk": {
+          "type": "shopify://apps/nector-loyalty-rewards/blocks/earn_coins/1c1144ea-67f0-4232-93c6-0d8fbb8c8d3a",
+          "settings": {
+            "type": "product",
+            "redirect_url": "",
+            "view_type": "default",
+            "background_color": "",
+            "text_color": "",
+            "earn_coins_classes": "",
+            "custom_text": ""
+          }
+        },
+        "judge_me_reviews_preview_badge_pfM3xP": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "disabled": true,
+          "settings": {}
+        },
+        "seal_subscriptions_subscription_widget_VcTiew": {
+          "type": "shopify://apps/seal-subscriptions/blocks/subscription-widget/13b25004-a140-4ab7-b5fe-29918f759699",
+          "disabled": true,
+          "settings": {
+            "product": ""
+          }
+        },
+        "special_offer_ptnVNd": {
+          "type": "special_offer",
+          "disabled": true,
+          "settings": {
+            "offer_heading": "Special Offer",
+            "offer": "APP7$Get 7% off for App Users Download now"
+          }
+        },
+        "product_usp_8nWb6k": {
+          "type": "product_usp",
+          "settings": {
+            "desk_image_width": 120,
+            "tab_image_width": 75,
+            "mob_image_width": 80,
+            "s_mob_image_width": 65
+          }
+        },
+        "viewers_xHjVDF": {
+          "type": "viewers",
+          "disabled": true,
+          "settings": {
+            "text": "[count] people viewed this product in the last 12 hours",
+            "min": 50,
+            "max": 200,
+            "show_icon": true,
+            "color": "",
+            "accent": ""
+          }
+        },
+        "variant_picker_new_FYxdjt": {
+          "type": "variant_picker_new",
+          "settings": {
+            "hide_sold_out_variants": false,
+            "selector_mode": "block",
+            "color_mode": "color",
+            "variant_image_options": "",
+            "size_chart_page": ""
+          }
+        },
+        "text_kfgHa6": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<h3>Ships in 2 -3 days</h3>"
+          }
+        },
+        "dis_code_t9BQUw": {
+          "type": "dis_code",
+          "disabled": true,
+          "settings": {
+            "c1t1": "APP7",
+            "c1t2": "Get 7% off for App Users",
+            "c1t3": "APP7",
+            "c1t4": "https://onelink.to/xdpk7w",
+            "c2t1": "Value Combos",
+            "c2t2": "Save Extra 5% OFF",
+            "c2t3": "NOCODE",
+            "c2t4": "",
+            "c3t1": "",
+            "c3t2": "",
+            "c3t3": "",
+            "c3t4": "",
+            "c4t1": "",
+            "c4t2": "",
+            "c4t3": "",
+            "c4t4": ""
+          }
+        },
+        "liquid_VLmExx": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "liquid": "<div class=\"pdp-info-box\">\n  <div class=\"pdp-info-icon\">ℹ️</div>\n  <div class=\"pdp-info-text\">\n    We pack every batch fresh before it leaves our farm. Quality checks and shipping can take a few weeks. \n    So if you see an older date on the pack, rest assured—your food was in transit.\n  </div>\n</div>\n\n<style>\n.pdp-info-box {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  background: #f8f8f8;\n  padding: 12px 14px;\n  border-radius: 8px;\n  margin-top: 12px;\n  font-size: 14px;\n  line-height: 1.5;\n}\n\n.pdp-info-icon {\n  font-size: 16px;\n}\n\n.pdp-info-text {\n  color: #333;\n}\n</style>"
+          }
+        },
+        "tbrb_addons": {
+          "type": "tbrb_addons",
+          "settings": {
+            "title": "Customers Also Purchased",
+            "products": [
+              "women-wellness-shatavari-ghee",
+              "nachni-satva-calcium-rich-flour",
+              "rajgira-atta",
+              "truemato-ketchup",
+              "amorearth-desi-cow-a2-ghee",
+              "protein-laddoos",
+              "colostrum-powder",
+              "antioxdant-moringa-powder",
+              "two-brothers-organic-farms-amorearth-jaggery",
+              "cold-pressed-peanut-oil"
+            ],
+            "limit": 2,
+            "total_label": "Total Price:"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": false,
+            "show_gift_card_recipient": true,
+            "atc_button_background": "rgba(0,0,0,0)",
+            "atc_button_text_color": "rgba(0,0,0,0)",
+            "buy_now_button_background": "rgba(0,0,0,0)",
+            "buy_now_button_text_color": "rgba(0,0,0,0)",
+            "custom-offers": ""
+          }
+        },
+        "trust_icons_HeEM4h": {
+          "type": "trust_icons",
+          "settings": {
+            "c1img": "shopify://shop_images/icons_-03.webp",
+            "c1t": "Free shipping<br>above USD 99",
+            "c2img": "shopify://shop_images/icons_-04.webp",
+            "c2t": "Secure<br>Payments",
+            "c3img": "shopify://shop_images/icons_-05_1.webp",
+            "c3t": "Farmers<br>Empowerment",
+            "c4img": "shopify://shop_images/icons_-06_1.webp",
+            "c4t": "Easy Help<br>& Support"
+          }
+        }
+      },
+      "block_order": [
+        "nector_loyalty_rewards_earn_coins_ftANMk",
+        "judge_me_reviews_preview_badge_pfM3xP",
+        "seal_subscriptions_subscription_widget_VcTiew",
+        "special_offer_ptnVNd",
+        "product_usp_8nWb6k",
+        "viewers_xHjVDF",
+        "variant_picker_new_FYxdjt",
+        "text_kfgHa6",
+        "dis_code_t9BQUw",
+        "liquid_VLmExx",
+        "tbrb_addons",
+        "buy_buttons",
+        "trust_icons_HeEM4h"
+      ],
+      "settings": {
+        "show_vendor": false,
+        "show_sku": false,
+        "show_taxes_included": false,
+        "show_product_rating": true,
+        "show_sticky_add_to_cart": false,
+        "show_share_buttons": false,
+        "show_quantity_selector": true,
+        "help_page": "",
+        "enable_video_autoplay": true,
+        "enable_video_looping": false,
+        "enable_image_zoom": true,
+        "show_thumbnails_on_mobile": false,
+        "desktop_thumbnails_position": "bottom",
+        "transition_effect": "slide"
+      }
+    },
+    "feature_strip_wtj9nG": {
+      "type": "feature-strip",
+      "blocks": {
+        "item_6AWQYB": {
+          "type": "item",
+          "settings": {
+            "icon": "shipping",
+            "title": "Free Shipping",
+            "subtitle": "Above ₹499"
+          }
+        },
+        "item_c9dirp": {
+          "type": "item",
+          "settings": {
+            "icon": "secure",
+            "title": "Secure Payments",
+            "subtitle": "100% Protected"
+          }
+        },
+        "item_jBEMen": {
+          "type": "item",
+          "settings": {
+            "icon": "farmer",
+            "title": "Farmer Empowerment",
+            "subtitle": "Direct Support"
+          }
+        },
+        "item_ypCHHB": {
+          "type": "item",
+          "settings": {
+            "icon": "cod",
+            "title": "COD Available",
+            "subtitle": "Easy Returns"
+          }
+        }
+      },
+      "block_order": [
+        "item_6AWQYB",
+        "item_c9dirp",
+        "item_jBEMen",
+        "item_ypCHHB"
+      ],
+      "disabled": true,
+      "name": "Feature strip",
+      "settings": {
+        "bg": "#efffec",
+        "circle_color": "#185e37",
+        "icon_color": "#ffffff",
+        "title_color": "#2a431c",
+        "sub_color": "#6b6b6b",
+        "breakpoint": 768,
+        "speed": 20,
+        "maxw_d": 1360,
+        "px_d": 50,
+        "pt_d": 12,
+        "pb_d": 12,
+        "gap_d": 40,
+        "circle_d": 56,
+        "title_size_d": 16,
+        "sub_size_d": 14,
+        "mt_d": 0,
+        "mb_d": 40,
+        "ml_d": 0,
+        "mr_d": 0,
+        "pt_m": 16,
+        "pb_m": 16,
+        "gap_m": 24,
+        "circle_m": 40,
+        "title_size_m": 13,
+        "sub_size_m": 11,
+        "mt_m": 0,
+        "mb_m": 20,
+        "ml_m": 0,
+        "mr_m": 0
+      }
+    },
+    "reviews_alt_8f7qr9": {
+      "type": "reviews-alt",
+      "blocks": {
+        "review_xJQhXB": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "<p>Add the reI’m thrilled to support Two Brothers India Farms in their journey towards a healthier, cleaner India. What they stand for is exactly what our future needs.view text here.</p>",
+            "name": "Akshay Kumar",
+            "position": "Bollywood Superstar, India",
+            "img": "shopify://shop_images/WhatsApp_Image_2026-09-09_at_12.37.14_PM_2.webp"
+          }
+        },
+        "review_UAUQRR": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "<p>I’ve been personally consuming their products and even spent an entire day at their farms. It’s rare to see this level of honesty and commitment in farming today.</p>",
+            "name": "VIRENDER SEHWAG",
+            "position": "Indian Cricketer",
+            "img": "shopify://shop_images/WhatsApp_Image_2026-09-09_at_12.37.15_PM_1.webp"
+          }
+        },
+        "review_LjfK3b": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "<p>At Rainmatter Health, we care deeply about what we eat. Two Brothers India Farms stood out—clean food, deep purpose, and a clear mission to support farmer livelihoods. We’re investors, but also proud customers.</p>",
+            "name": "Nithin Kamath",
+            "position": "Founder, Rainmatter",
+            "img": "shopify://shop_images/WhatsApp_Image_2026-09-09_at_12.37.15_PM.webp"
+          }
+        },
+        "review_TBPWzR": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "<p>Pure love, pure taste, pure intention. Every product from Two Brothers feels authentic and full of heart—from how it’s grown to how it tastes. It inspires mindful consumption.</p>",
+            "name": "ANAND S AHUJA",
+            "position": "Founder Bhaane",
+            "img": "shopify://shop_images/WhatsApp_Image_2026-09-09_at_12.37.14_PM.webp"
+          }
+        },
+        "review_rHe4d8": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "<p>One of the few brands that makes ghee the traditional way - from dahi, not malai. That alone won me over. Delicious, wholesome, and always a repeat buy.</p>",
+            "name": "Mira Kapoor",
+            "position": "India",
+            "img": "shopify://shop_images/WhatsApp_Image_2026-09-09_at_12.37.14_PM_1.webp"
+          }
+        }
+      },
+      "block_order": [
+        "review_xJQhXB",
+        "review_UAUQRR",
+        "review_LjfK3b",
+        "review_TBPWzR",
+        "review_rHe4d8"
+      ],
+      "disabled": true,
+      "name": "Reviews (alt)",
+      "settings": {
+        "visibility": "both",
+        "spv_d": "2.5",
+        "spv_m": "1.05",
+        "gap_d": 24,
+        "gap_m": 12,
+        "dim_inactive": true,
+        "dim_amount": 45,
+        "autoplay": false,
+        "autoplay_delay": 6,
+        "card_bg": "#1e1e1e",
+        "card_border": "",
+        "card_border_w": 0,
+        "card_radius": 28,
+        "card_radius_m": 18,
+        "card_px": 40,
+        "card_py": 40,
+        "card_px_m": 20,
+        "card_py_m": 20,
+        "card_gap": 32,
+        "card_gap_m": 18,
+        "img_side": "right",
+        "img_pos_m": "top",
+        "img_w": 38,
+        "img_ratio": "auto",
+        "img_ratio_m": "1 / 1",
+        "img_radius": 20,
+        "quote_color": "#ffffff",
+        "name_color": "#ffffff",
+        "pos_color": "#a1a1a1",
+        "star_color": "#f9bd5e",
+        "quote_size_d": 22,
+        "quote_size_m": 15,
+        "name_size_d": 20,
+        "name_size_m": 15,
+        "pos_size_d": 15,
+        "pos_size_m": 12,
+        "star_size": 18,
+        "star_gap": 3,
+        "star_space": 20,
+        "meta_space": 24,
+        "meta_gap": 12,
+        "arrow_pos": "sides",
+        "arrow_align": "center",
+        "arrows_mobile": true,
+        "arrow_size": 48,
+        "arrow_offset": 8,
+        "arrow_offset_m": 4,
+        "arrow_gap": 16,
+        "arrow_space": 28,
+        "arrow_bg": "#ffffff",
+        "arrow_color": "#1e1e1e",
+        "arrow_border": "",
+        "arrow_border_w": 0,
+        "bg": "",
+        "full_d": false,
+        "maxw_d": 1700,
+        "pt_d": 0,
+        "pb_d": 0,
+        "pl_d": 20,
+        "pr_d": 20,
+        "mt_d": 40,
+        "mb_d": 40,
+        "ml_d": 0,
+        "mr_d": 0,
+        "full_m": true,
+        "maxw_m": 500,
+        "pt_m": 0,
+        "pb_m": 0,
+        "pl_m": 12,
+        "pr_m": 12,
+        "mt_m": 20,
+        "mb_m": 20,
+        "ml_m": 0,
+        "mr_m": 0
+      }
+    },
+    "1740492368e06f1477": {
+      "type": "apps",
+      "blocks": {
+        "reelv_reels_block_MtzMhF": {
+          "type": "shopify://apps/reelv/blocks/reels-block/3e1966d7-6699-4585-8e17-b6489cc8c055",
+          "settings": {
+            "playlistId": "",
+            "sectionName": "none",
+            "boxSize": 250,
+            "mobileBoxSize": 198,
+            "header": "",
+            "headerColor": "",
+            "headerFontFamily": "",
+            "headerFontWeight": 600,
+            "headerTopMargin": 10,
+            "headerBottomMargin": 16,
+            "reelsTopMargin": 0,
+            "reelsBottomMargin": 0,
+            "reelsPaddingBottom": 35,
+            "buttonColor": "#000000",
+            "buttonSecondaryColor": "#ffffff",
+            "fontFamily": "inherit",
+            "fontColor": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "reelv_reels_block_MtzMhF"
+      ],
+      "custom_css": [
+        "@media (max-width: 700px) {._myStoriesContainer_ea51d_1 {padding-bottom: 0 !important; }}"
+      ],
+      "settings": {
+        "include_horizontal_margins": false,
+        "include_vertical_margins": false
+      }
+    },
+    "custom_banner_NQ8mTx": {
+      "type": "custom-banner",
+      "disabled": true,
+      "name": "Custom banner",
+      "settings": {
+        "visibility": "both",
+        "img_d": "shopify://shop_images/Frame_4.webp",
+        "img_m": "shopify://shop_images/Frame_7.webp",
+        "link": "",
+        "alt": "",
+        "eager": true,
+        "full_d": false,
+        "maxw_d": 1320,
+        "pt_d": 0,
+        "pb_d": 0,
+        "pl_d": 50,
+        "pr_d": 50,
+        "mt_d": 0,
+        "mb_d": 0,
+        "ml_d": 0,
+        "mr_d": 0,
+        "full_m": true,
+        "maxw_m": 500,
+        "pt_m": 0,
+        "pb_m": 0,
+        "pl_m": 16,
+        "pr_m": 16,
+        "mt_m": 0,
+        "mb_m": 0,
+        "ml_m": 0,
+        "mr_m": 0
+      }
+    },
+    "custom_banner_DbFbU6": {
+      "type": "custom-banner",
+      "name": "Custom banner",
+      "settings": {
+        "visibility": "both",
+        "img_d": "shopify://shop_images/Frame_3_03e29773-f36b-40f8-974f-21346aafa997.webp",
+        "img_m": "shopify://shop_images/Frame_4_437399e4-8204-40c2-b701-b3b6364f27c7.webp",
+        "link": "",
+        "alt": "",
+        "eager": true,
+        "full_d": false,
+        "maxw_d": 1320,
+        "pt_d": 0,
+        "pb_d": 0,
+        "pl_d": 50,
+        "pr_d": 50,
+        "mt_d": 0,
+        "mb_d": 0,
+        "ml_d": 0,
+        "mr_d": 0,
+        "full_m": true,
+        "maxw_m": 500,
+        "pt_m": 0,
+        "pb_m": 0,
+        "pl_m": 16,
+        "pr_m": 16,
+        "mt_m": 0,
+        "mb_m": 0,
+        "ml_m": 0,
+        "mr_m": 0
+      }
+    },
+    "custom_banner_9E6yDX": {
+      "type": "custom-banner",
+      "disabled": true,
+      "name": "Custom banner",
+      "settings": {
+        "visibility": "both",
+        "img_d": "shopify://shop_images/Frame_3.webp",
+        "img_m": "shopify://shop_images/Frame_8.webp",
+        "link": "",
+        "alt": "",
+        "eager": true,
+        "full_d": false,
+        "maxw_d": 1320,
+        "pt_d": 0,
+        "pb_d": 0,
+        "pl_d": 50,
+        "pr_d": 50,
+        "mt_d": 80,
+        "mb_d": 0,
+        "ml_d": 0,
+        "mr_d": 0,
+        "full_m": true,
+        "maxw_m": 500,
+        "pt_m": 0,
+        "pb_m": 0,
+        "pl_m": 16,
+        "pr_m": 16,
+        "mt_m": 24,
+        "mb_m": 0,
+        "ml_m": 0,
+        "mr_m": 0
+      }
+    },
+    "custom_image_slider_PfR8GE": {
+      "type": "custom-image-slider",
+      "blocks": {
+        "slide_hnj8E6": {
+          "type": "slide",
+          "settings": {
+            "img_d": "shopify://shop_images/Frame_16_1.webp",
+            "link": "",
+            "alt": ""
+          }
+        },
+        "slide_JwcVyM": {
+          "type": "slide",
+          "settings": {
+            "img_d": "shopify://shop_images/Container_1.webp",
+            "link": "",
+            "alt": ""
+          }
+        },
+        "slide_eDF9CY": {
+          "type": "slide",
+          "settings": {
+            "img_d": "shopify://shop_images/Container-1_1.webp",
+            "link": "",
+            "alt": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_hnj8E6",
+        "slide_JwcVyM",
+        "slide_eDF9CY"
+      ],
+      "disabled": true,
+      "name": "Image slider",
+      "settings": {
+        "visibility": "both",
+        "eager": false,
+        "spv_d": "3",
+        "spv_m": "1.15",
+        "gap_d": 24,
+        "gap_m": 12,
+        "radius": 20,
+        "loop": true,
+        "centered": false,
+        "autoplay": false,
+        "autoplay_delay": 5,
+        "dots": true,
+        "dots_gap": 20,
+        "dot_color": "#ffd6a8",
+        "dot_active_color": "#e0641e",
+        "arrows": true,
+        "arrows_mobile": false,
+        "arrow_size": 44,
+        "arrow_offset": -22,
+        "arrow_bg": "#ffffff",
+        "arrow_color": "#e0641e",
+        "full_d": false,
+        "maxw_d": 1320,
+        "pt_d": 0,
+        "pb_d": 0,
+        "pl_d": 50,
+        "pr_d": 50,
+        "mt_d": 50,
+        "mb_d": 0,
+        "ml_d": 0,
+        "mr_d": 0,
+        "full_m": true,
+        "maxw_m": 500,
+        "pt_m": 0,
+        "pb_m": 0,
+        "pl_m": 16,
+        "pr_m": 16,
+        "mt_m": 24,
+        "mb_m": 0,
+        "ml_m": 0,
+        "mr_m": 0
+      }
+    },
+    "custom_image_slider_zgp9jb": {
+      "type": "custom-image-slider",
+      "blocks": {
+        "slide_RDWQ36": {
+          "type": "slide",
+          "settings": {
+            "img_d": "shopify://shop_images/Frame_17.webp",
+            "img_m": "shopify://shop_images/Frame_14_2a677e8d-0ccd-40d2-9c5d-65d6587b4361.webp",
+            "link": "",
+            "alt": ""
+          }
+        },
+        "slide_7TfGm7": {
+          "type": "slide",
+          "settings": {
+            "img_d": "shopify://shop_images/Frame_18.webp",
+            "img_m": "shopify://shop_images/Frame_15_cc938d81-44bc-4bb9-aa1c-eea26729ab3c.webp",
+            "link": "",
+            "alt": ""
+          }
+        },
+        "slide_nJE3jU": {
+          "type": "slide",
+          "settings": {
+            "img_d": "shopify://shop_images/Frame_19.webp",
+            "img_m": "shopify://shop_images/Frame_16_1_0807f03e-da26-459b-a122-5ca95a2b82e1.webp",
+            "link": "",
+            "alt": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_RDWQ36",
+        "slide_7TfGm7",
+        "slide_nJE3jU"
+      ],
+      "name": "Image slider",
+      "settings": {
+        "visibility": "both",
+        "eager": false,
+        "spv_d": "3",
+        "spv_m": "1.15",
+        "gap_d": 24,
+        "gap_m": 12,
+        "radius": 20,
+        "loop": true,
+        "centered": false,
+        "autoplay": false,
+        "autoplay_delay": 5,
+        "dots": true,
+        "dots_gap": 20,
+        "dot_color": "#ffd6a8",
+        "dot_active_color": "#e0641e",
+        "arrows": true,
+        "arrows_mobile": false,
+        "arrow_size": 44,
+        "arrow_offset": -22,
+        "arrow_bg": "#ffffff",
+        "arrow_color": "#e0641e",
+        "full_d": false,
+        "maxw_d": 1320,
+        "pt_d": 0,
+        "pb_d": 0,
+        "pl_d": 50,
+        "pr_d": 50,
+        "mt_d": 50,
+        "mb_d": 0,
+        "ml_d": 0,
+        "mr_d": 0,
+        "full_m": true,
+        "maxw_m": 500,
+        "pt_m": 0,
+        "pb_m": 0,
+        "pl_m": 16,
+        "pr_m": 16,
+        "mt_m": 24,
+        "mb_m": 0,
+        "ml_m": 0,
+        "mr_m": 0
+      }
+    },
+    "custom_banner_caUzew": {
+      "type": "custom-banner",
+      "disabled": true,
+      "name": "Custom banner",
+      "settings": {
+        "visibility": "both",
+        "img_d": "shopify://shop_images/Frame_10.webp",
+        "img_m": "shopify://shop_images/Frame_12.webp",
+        "link": "",
+        "alt": "",
+        "eager": true,
+        "full_d": false,
+        "maxw_d": 1320,
+        "pt_d": 0,
+        "pb_d": 0,
+        "pl_d": 50,
+        "pr_d": 50,
+        "mt_d": 80,
+        "mb_d": 0,
+        "ml_d": 0,
+        "mr_d": 0,
+        "full_m": true,
+        "maxw_m": 500,
+        "pt_m": 0,
+        "pb_m": 0,
+        "pl_m": 16,
+        "pr_m": 16,
+        "mt_m": 40,
+        "mb_m": 0,
+        "ml_m": 0,
+        "mr_m": 0
+      }
+    },
+    "custom_banner_xMqmdx": {
+      "type": "custom-banner",
+      "name": "Custom banner",
+      "settings": {
+        "visibility": "both",
+        "img_d": "shopify://shop_images/Frame_5.webp",
+        "img_m": "shopify://shop_images/Frame_22.webp",
+        "link": "",
+        "alt": "",
+        "eager": true,
+        "full_d": false,
+        "maxw_d": 1320,
+        "pt_d": 0,
+        "pb_d": 0,
+        "pl_d": 50,
+        "pr_d": 50,
+        "mt_d": 80,
+        "mb_d": 0,
+        "ml_d": 0,
+        "mr_d": 0,
+        "full_m": true,
+        "maxw_m": 500,
+        "pt_m": 0,
+        "pb_m": 0,
+        "pl_m": 16,
+        "pr_m": 16,
+        "mt_m": 40,
+        "mb_m": 0,
+        "ml_m": 0,
+        "mr_m": 0
+      }
+    },
+    "custom_banner_4VydLE": {
+      "type": "custom-banner",
+      "disabled": true,
+      "name": "Custom banner",
+      "settings": {
+        "visibility": "both",
+        "img_d": "shopify://shop_images/Frame_13.webp",
+        "img_m": "shopify://shop_images/Group_107.webp",
+        "link": "",
+        "alt": "",
+        "eager": true,
+        "full_d": false,
+        "maxw_d": 1320,
+        "pt_d": 0,
+        "pb_d": 0,
+        "pl_d": 50,
+        "pr_d": 50,
+        "mt_d": 80,
+        "mb_d": 0,
+        "ml_d": 0,
+        "mr_d": 0,
+        "full_m": true,
+        "maxw_m": 500,
+        "pt_m": 0,
+        "pb_m": 0,
+        "pl_m": 16,
+        "pr_m": 16,
+        "mt_m": 40,
+        "mb_m": 0,
+        "ml_m": 0,
+        "mr_m": 0
+      }
+    },
+    "custom_banner_HEMDza": {
+      "type": "custom-banner",
+      "name": "Custom banner",
+      "settings": {
+        "visibility": "both",
+        "img_d": "shopify://shop_images/Frame_13_df7d7de0-01bd-423a-91e6-1bdd23141309.webp",
+        "img_m": "shopify://shop_images/Frame_12_c74f5004-8e76-42f9-ad7b-a126a8641438.webp",
+        "link": "",
+        "alt": "",
+        "eager": true,
+        "full_d": false,
+        "maxw_d": 1320,
+        "pt_d": 0,
+        "pb_d": 0,
+        "pl_d": 50,
+        "pr_d": 50,
+        "mt_d": 80,
+        "mb_d": 0,
+        "ml_d": 0,
+        "mr_d": 0,
+        "full_m": true,
+        "maxw_m": 500,
+        "pt_m": 0,
+        "pb_m": 0,
+        "pl_m": 16,
+        "pr_m": 16,
+        "mt_m": 40,
+        "mb_m": 0,
+        "ml_m": 0,
+        "mr_m": 0
+      }
+    },
+    "custom_image_tabs_UFqWNh": {
+      "type": "custom-image-tabs",
+      "blocks": {
+        "tab_cx6jiX": {
+          "type": "tab",
+          "settings": {
+            "label": "Above 40s",
+            "side_img_d": "shopify://shop_images/bf0f514b-ac06-4383-ac6a-bf64b9057d06-2026-04-10_1.png",
+            "side_alt": "",
+            "img_d": "shopify://shop_images/Frame_22_52354dfd-68fa-40b2-bbe7-5d1ddbfcc096.png",
+            "img_m": "shopify://shop_images/Frame_23.png",
+            "link": "",
+            "alt": ""
+          }
+        },
+        "tab_be7Bck": {
+          "type": "tab",
+          "settings": {
+            "label": "30s - 40s",
+            "side_img_d": "shopify://shop_images/Mask_group.webp",
+            "side_alt": "",
+            "img_d": "shopify://shop_images/Frame_24_1.webp",
+            "img_m": "shopify://shop_images/Frame_26.webp",
+            "link": "",
+            "alt": ""
+          }
+        },
+        "tab_bRhGpc": {
+          "type": "tab",
+          "settings": {
+            "label": "Below 30",
+            "side_img_d": "shopify://shop_images/Mask_group_1.webp",
+            "side_alt": "",
+            "img_d": "shopify://shop_images/Frame_25_1.webp",
+            "img_m": "shopify://shop_images/Frame_27.webp",
+            "link": "",
+            "alt": ""
+          }
+        }
+      },
+      "block_order": [
+        "tab_cx6jiX",
+        "tab_be7Bck",
+        "tab_bRhGpc"
+      ],
+      "disabled": true,
+      "name": "Image tabs",
+      "settings": {
+        "visibility": "both",
+        "eager": false,
+        "title": "Who is This Roti For?",
+        "title_color": "#e26926",
+        "bg": "",
+        "title_size_d": 56,
+        "title_size_m": 28,
+        "title_space": 24,
+        "side_img_d": "shopify://shop_images/bf0f514b-ac06-4383-ac6a-bf64b9057d06-2026-04-10_1.png",
+        "side_alt": "",
+        "side_w": 500,
+        "head_align": "center",
+        "head_gap": 60,
+        "head_gap_m": 20,
+        "head_space": 40,
+        "head_space_m": 20,
+        "pill_bg": "#ffe2ac",
+        "pill_color": "#bc7500",
+        "pill_bg_active": "#f88d3d",
+        "pill_color_active": "#ffffff",
+        "pill_gap": 12,
+        "pill_size_d": 22,
+        "pill_px": 32,
+        "pill_py": 16,
+        "pill_size_m": 14,
+        "pill_px_m": 14,
+        "pill_py_m": 10,
+        "radius": 20,
+        "full_d": false,
+        "maxw_d": 1320,
+        "pt_d": 0,
+        "pb_d": 0,
+        "pl_d": 50,
+        "pr_d": 50,
+        "mt_d": 60,
+        "mb_d": 0,
+        "ml_d": 0,
+        "mr_d": 0,
+        "full_m": true,
+        "maxw_m": 500,
+        "pt_m": 0,
+        "pb_m": 0,
+        "pl_m": 16,
+        "pr_m": 16,
+        "mt_m": 40,
+        "mb_m": 0,
+        "ml_m": 0,
+        "mr_m": 0
+      }
+    },
+    "custom_image_tabs_76gCYJ": {
+      "type": "custom-image-tabs",
+      "blocks": {
+        "tab_yLMdxW": {
+          "type": "tab",
+          "settings": {
+            "label": "Above 40s",
+            "side_img_d": "shopify://shop_images/bf0f514b-ac06-4383-ac6a-bf64b9057d06-2026-04-10_1.png",
+            "side_alt": "",
+            "img_d": "shopify://shop_images/Frame_6.webp",
+            "img_m": "shopify://shop_images/Frame_9_0aeab31e-4f70-4795-b23f-1b23e4752904.webp",
+            "link": "",
+            "alt": ""
+          }
+        },
+        "tab_B36aWn": {
+          "type": "tab",
+          "settings": {
+            "label": "30s - 40s",
+            "side_img_d": "shopify://shop_images/Mask_group.webp",
+            "side_alt": "",
+            "img_d": "shopify://shop_images/Frame_7_e23b5fd9-674e-419c-8e93-06cb6e1dd1bf.webp",
+            "img_m": "shopify://shop_images/Frame_26.webp",
+            "link": "",
+            "alt": ""
+          }
+        },
+        "tab_hwD8tD": {
+          "type": "tab",
+          "settings": {
+            "label": "Below 30",
+            "side_img_d": "shopify://shop_images/Mask_group_1.webp",
+            "side_alt": "",
+            "img_d": "shopify://shop_images/Frame_8_eac452b8-57ca-45c7-b029-22f740c9e7c9.webp",
+            "img_m": "shopify://shop_images/Frame_11_0575b079-30fb-45c7-983e-a92b6808d787.webp",
+            "link": "",
+            "alt": ""
+          }
+        }
+      },
+      "block_order": [
+        "tab_yLMdxW",
+        "tab_B36aWn",
+        "tab_hwD8tD"
+      ],
+      "name": "Image tabs",
+      "settings": {
+        "visibility": "both",
+        "eager": false,
+        "title": "Who is This Roti For?",
+        "title_color": "#e26926",
+        "bg": "",
+        "title_size_d": 56,
+        "title_size_m": 28,
+        "title_space": 24,
+        "side_img_d": "shopify://shop_images/bf0f514b-ac06-4383-ac6a-bf64b9057d06-2026-04-10_1.png",
+        "side_alt": "",
+        "side_w": 500,
+        "head_align": "center",
+        "head_gap": 60,
+        "head_gap_m": 20,
+        "head_space": 40,
+        "head_space_m": 20,
+        "pill_bg": "#ffe2ac",
+        "pill_color": "#bc7500",
+        "pill_bg_active": "#f88d3d",
+        "pill_color_active": "#ffffff",
+        "pill_gap": 12,
+        "pill_size_d": 22,
+        "pill_px": 32,
+        "pill_py": 16,
+        "pill_size_m": 14,
+        "pill_px_m": 14,
+        "pill_py_m": 10,
+        "radius": 20,
+        "full_d": false,
+        "maxw_d": 1320,
+        "pt_d": 0,
+        "pb_d": 0,
+        "pl_d": 50,
+        "pr_d": 50,
+        "mt_d": 60,
+        "mb_d": 60,
+        "ml_d": 0,
+        "mr_d": 0,
+        "full_m": true,
+        "maxw_m": 500,
+        "pt_m": 0,
+        "pb_m": 0,
+        "pl_m": 16,
+        "pr_m": 16,
+        "mt_m": 40,
+        "mb_m": 0,
+        "ml_m": 0,
+        "mr_m": 0
+      }
+    },
+    "custom_banner_HiQyHi": {
+      "type": "custom-banner",
+      "name": "Custom banner",
+      "settings": {
+        "visibility": "mobile",
+        "img_d": "shopify://shop_images/Frame_24_5b178c7a-73b9-46b1-8012-1a64e2c20486.webp",
+        "img_m": "shopify://shop_images/Frame_24_5b178c7a-73b9-46b1-8012-1a64e2c20486.webp",
+        "link": "",
+        "alt": "",
+        "eager": true,
+        "full_d": false,
+        "maxw_d": 1320,
+        "pt_d": 0,
+        "pb_d": 0,
+        "pl_d": 50,
+        "pr_d": 50,
+        "mt_d": 80,
+        "mb_d": 80,
+        "ml_d": 0,
+        "mr_d": 0,
+        "full_m": true,
+        "maxw_m": 500,
+        "pt_m": 0,
+        "pb_m": 0,
+        "pl_m": 16,
+        "pr_m": 16,
+        "mt_m": 40,
+        "mb_m": 40,
+        "ml_m": 0,
+        "mr_m": 0
+      }
+    },
+    "custom_banner_cmRWKb": {
+      "type": "custom-banner",
+      "disabled": true,
+      "name": "Custom banner",
+      "settings": {
+        "visibility": "both",
+        "img_d": "shopify://shop_images/Frame_14.webp",
+        "img_m": "shopify://shop_images/Frame_15.webp",
+        "link": "",
+        "alt": "",
+        "eager": true,
+        "full_d": false,
+        "maxw_d": 1320,
+        "pt_d": 0,
+        "pb_d": 0,
+        "pl_d": 50,
+        "pr_d": 50,
+        "mt_d": 80,
+        "mb_d": 80,
+        "ml_d": 0,
+        "mr_d": 0,
+        "full_m": true,
+        "maxw_m": 500,
+        "pt_m": 0,
+        "pb_m": 0,
+        "pl_m": 16,
+        "pr_m": 16,
+        "mt_m": 40,
+        "mb_m": 40,
+        "ml_m": 0,
+        "mr_m": 0
+      }
+    },
+    "custom_faqs_mFWmUe": {
+      "type": "custom-faqs",
+      "blocks": {
+        "faq_DwEjKQ": {
+          "type": "faq",
+          "repeater": "{{ product.metafields.custom.product_faq.value }}",
+          "settings": {
+            "question": "{{ block.repeater.summary.value }}",
+            "answer": "{{ block.repeater.details | metafield_tag }}"
+          }
+        }
+      },
+      "block_order": [
+        "faq_DwEjKQ"
+      ],
+      "name": "FAQ accordion",
+      "settings": {
+        "visibility": "both",
+        "first_open": false,
+        "heading": "FAQ",
+        "sub": "<p>Have questions?<br/>We've got answers</p>",
+        "heading_color": "#5d3e3c",
+        "sub_color": "#6b6b6b",
+        "heading_size_d": 78,
+        "heading_size_m": 36,
+        "sub_size_d": 28,
+        "sub_size_m": 16,
+        "sub_space": 16,
+        "intro_w": 380,
+        "col_gap": 80,
+        "col_gap_m": 24,
+        "card_bg": "#ffffff",
+        "border_color": "#e0e0e0",
+        "q_color": "#185e37",
+        "a_color": "#6b6b6b",
+        "icon_color": "#717182",
+        "border_w": 2,
+        "card_radius": 17,
+        "row_gap": 5,
+        "icon_size": 17,
+        "q_size_d": 15,
+        "q_size_m": 14,
+        "a_size_d": 15,
+        "a_size_m": 14,
+        "card_px": 27,
+        "card_py": 27,
+        "card_px_m": 16,
+        "card_py_m": 16,
+        "bg": "#fff5e1",
+        "section_radius": 0,
+        "section_radius_m": 0,
+        "full_d": false,
+        "maxw_d": 1320,
+        "pt_d": 80,
+        "pb_d": 80,
+        "pl_d": 50,
+        "pr_d": 50,
+        "mt_d": 40,
+        "mb_d": 40,
+        "ml_d": 0,
+        "mr_d": 0,
+        "full_m": true,
+        "maxw_m": 500,
+        "pt_m": 32,
+        "pb_m": 32,
+        "pl_m": 16,
+        "pr_m": 16,
+        "mt_m": 20,
+        "mb_m": 20,
+        "ml_m": 0,
+        "mr_m": 0
+      }
+    },
+    "product-content": {
+      "type": "product-content",
+      "blocks": {
+        "description": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "description"
+      ],
+      "disabled": true,
+      "settings": {
+        "show_tag_tabs": false
+      }
+    },
+    "1736406506dd3356ba": {
+      "type": "apps",
+      "disabled": true,
+      "settings": {
+        "include_horizontal_margins": false,
+        "include_vertical_margins": false
+      }
+    },
+    "custom_liquid_f6YezG": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "{{ product.metafields.custom.recipe_story_videoit.value }}",
+        "liquid": "",
+        "add_vertical_spacing": false,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "custom_liquid_fd7a6p": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "{{ product.metafields.custom.know_more_videoit.value }}",
+        "liquid": "",
+        "add_vertical_spacing": false,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "subheading": "",
+        "title": "RECOMMENDED",
+        "recommendations_count": 10,
+        "show_cta": true,
+        "background": "#fdf3eb",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "1722425335423b8a35": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_UtfMMz": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_UtfMMz"
+      ],
+      "settings": {
+        "include_horizontal_margins": true,
+        "include_vertical_margins": true
+      }
+    }
+  },
+  "order": [
+    "slideshow_HAM98V",
+    "main",
+    "feature_strip_wtj9nG",
+    "reviews_alt_8f7qr9",
+    "1740492368e06f1477",
+    "custom_banner_NQ8mTx",
+    "custom_banner_DbFbU6",
+    "custom_banner_9E6yDX",
+    "custom_image_slider_PfR8GE",
+    "custom_image_slider_zgp9jb",
+    "custom_banner_caUzew",
+    "custom_banner_xMqmdx",
+    "custom_banner_4VydLE",
+    "custom_banner_HEMDza",
+    "custom_image_tabs_UFqWNh",
+    "custom_image_tabs_76gCYJ",
+    "custom_banner_HiQyHi",
+    "custom_banner_cmRWKb",
+    "custom_faqs_mFWmUe",
+    "product-content",
+    "1736406506dd3356ba",
+    "custom_liquid_f6YezG",
+    "custom_liquid_fd7a6p",
+    "product-recommendations",
+    "1722425335423b8a35"
+  ]
+}

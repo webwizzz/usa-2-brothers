@@ -1,0 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "header-group.json",
+  "context": {
+    "market": "united-kingdom"
+  },
+  "sections": {
+    "announcement-bar": {
+      "settings": {},
+      "blocks": {
+        "message_QggXGF": {
+          "disabled": false,
+          "settings": {
+            "text": "They’re finally back✨! After 3 months, your favorite Khapli & Multigrain Atta are Back In Stock - Order Today"
+          }
+        },
+        "f3e2fd70-3dac-499b-afc4-9f4864652779": {
+          "disabled": true,
+          "settings": {
+            "text": "🌿🥭 Get a FREE Plantable Rakhi Kit + Mango Pulp + Rakhi Kit (worth GBP 25) on orders above GBP 150"
+          }
+        },
+        "message_JVjUzt": {
+          "disabled": false,
+          "settings": {
+            "text": "🚚 Get FREE Shipping on orders over £75!"
+          }
+        }
+      },
+      "block_order": [
+        "message_QggXGF",
+        "f3e2fd70-3dac-499b-afc4-9f4864652779",
+        "message_JVjUzt"
+      ]
+    }
+  }
+}

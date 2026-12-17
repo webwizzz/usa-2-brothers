@@ -1,0 +1,32 @@
+{%- comment -%} Card for sections/tbrb-pdp-fbt. Params: p (product), current (bool) {%- endcomment -%}
+{%- assign v = p.selected_or_first_available_variant -%}
+<li class="tbrb-fbt__item">
+  <input
+    class="tbrb-fbt__check"
+    type="checkbox"
+    value="{{ v.id }}"
+    data-price="{{ v.price }}"
+    {% if current %}data-current="1"{% endif %}
+    aria-label="Include {{ p.title | escape }}"
+    checked
+  >
+  <a class="tbrb-fbt__img" href="{{ p.url }}" tabindex="-1">
+    {%- if p.featured_image -%}
+      {{- p.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '200, 300, 400, 600', sizes: '(max-width: 767px) 70vw, 25vw', alt: p.title -}}
+    {%- endif -%}
+  </a>
+  {%- if current -%}<span class="tbrb-fbt__tag">This item</span>{%- endif -%}
+  <a class="tbrb-fbt__name" href="{{ p.url }}">{{ p.title }}</a>
+  {%- assign available_variants = p.variants | where: 'available' -%}
+  {%- if available_variants.size > 1 -%}
+    <select class="tbrb-fbt__variant" aria-label="{{ p.title | escape }}">
+      {%- for pv in available_variants -%}
+        <option value="{{ pv.id }}" data-price="{{ pv.price }}" data-compare="{{ pv.compare_at_price }}"{% if pv.id == v.id %} selected{% endif %}>{{ pv.title }}</option>
+      {%- endfor -%}
+    </select>
+  {%- endif -%}
+  <span class="tbrb-fbt__price">
+    <span data-price-now>{{ v.price | money }}</span>
+    <s data-price-was{% unless v.compare_at_price > v.price %} hidden{% endunless %}>{{ v.compare_at_price | money }}</s>
+  </span>
+</li>

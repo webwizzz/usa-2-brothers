@@ -1,0 +1,1461 @@
+{% style %}
+
+      body{
+        max-width:100vw;
+        overflow-x:hidden !important;
+        background: #fff;
+      }
+      @font-face {
+        font-family: 'GothamBlack';
+        src: url('https://cdn.shopify.com/s/files/1/0662/0073/1832/files/GothamPro-Black.woff2?v=1740594565') format("woff2"),url('https://cdn.shopify.com/s/files/1/0662/0073/1832/files/GothamPro-Black.woff?v=1740594565') format("woff");
+        font-weight: 800;
+        font-style: normal
+      }
+         @font-face {
+            font-family: 'Gotham Book';
+            src: url('https://cdn.shopify.com/s/files/1/0662/0073/1832/files/Gotham-Book.woff2?v=1740718398') format('woff2');
+            font-weight: normal;
+            font-style: normal;
+          }
+      @font-face {
+        font-family: "Gotham Light";
+        src:url("https://cdn.shopify.com/s/files/1/2598/1404/files/84693c6ac1f359fe8a4ac49b69f492dd.woff2?v=1740679418")format("woff2"),
+        url("https://cdn.shopify.com/s/files/1/2598/1404/files/84693c6ac1f359fe8a4ac49b69f492dd.woff?v=1740679420")format("woff");
+    }
+      @font-face {
+        font-family: "Gotham m";
+        src:url("https://cdn.shopify.com/s/files/1/0615/8988/0982/files/0ff8990774ec4865c7f45befbafd4910.woff2?v=1740679956")format("woff2"),
+        url("https://cdn.shopify.com/s/files/1/0615/8988/0982/files/0ff8990774ec4865c7f45befbafd4910.woff?v=1740679957")format("woff");
+    }
+       @media only screen and (min-width: 999px){
+    .hidedesk{
+      display:none !important;
+    }
+    }
+    .fcc{
+     display:flex;
+     align-items:center;
+     justify-content:center;
+}
+ .fccd{
+     display:flex;
+     align-items:center;
+     justify-content:center;
+     flex-direction: column;
+}
+ .n-title{
+     height:97px;
+     background:#193501;
+}
+ .n-title h1{
+     color:#fff;
+     font-size:38px;
+}
+ .csr-head {
+     padding: 90px 118px;
+     padding-bottom: 61px;
+     max-width: 1575px;
+     margin: auto;
+}
+ .csr-head img{
+     width:100%;
+     margin-bottom:50px;
+}
+ .csr-head p{
+     font-weight: 400;
+     font-size: 22px;
+     line-height: 100%;
+     text-align: center;
+    font-family: 'Gotham Book';
+     color:rgba(51, 99, 61, 1);
+     margin-bottom: 8px;
+}
+ .csr-head h3{
+     font-weight: 700;
+     font-size: 28px;
+     line-height: 100%;
+     text-align: center;
+     margin-bottom:30px;
+     font-family: 'Gotham Bold';
+     color:rgba(51, 99, 61, 1);
+}
+ .csr-head span{
+     font-weight: 400;
+     font-size: 19px;
+     line-height: 100%;
+     display: block;
+     font-family: 'Gotham Book';
+     color: rgba(42, 61, 46, 1);
+     text-align:center;
+     margin-bottom:40px;
+}
+ .csr-head df{
+     font-weight: 400;
+     font-size: 30px;
+     line-height: 100%;
+     display: block;
+     font-family: Verveine Regular !important;
+     color: rgba(42, 61, 46, 1);
+     text-align:center;
+}
+ .midday {
+     color: #fff;
+     position: relative;
+}
+ .midday .lt{
+     position: absolute;
+     bottom: 0;
+     left: 0;
+    z-index: 3;
+    max-width: 62px;
+}
+ .midday .lr{
+     position: absolute;
+     bottom: -60px;
+     left: 0;
+    z-index: 3;
+    max-width: 47%;
+}
+ .midday .rt{
+     position: absolute;
+     bottom: 0;
+     right: 0;
+    z-index: 3;
+    max-width: 90px;
+}
+ .midday .bt{
+     margin-bottom: -1px;
+    min-width: 100vw;
+}
+ .midday .bb{
+     margin-top: -1px;
+    min-width: 100vw;
+     transform: rotate(180deg);
+}
+ .midday-i{
+     z-index: 2;
+    position: relative;
+     padding: 60px 115px;
+     background: rgba(228, 114, 114, 1);
+}
+ .md-head{
+     margin-bottom: 80px;
+     width: 1418px;
+     max-width: 100%;
+     margin: auto;
+}
+ .md-h-left h2{
+     font-size: 30px;
+     line-height: 31px;
+     text-transform: uppercase;
+     color: #FFFFFF;
+     margin-bottom: 20px;
+     font-family: 'GothamBlack';
+}
+ .md-h-left p{
+     font-weight: 700;
+     font-size: 19px;
+     line-height: 24px;
+     color: #FFD0BC;
+     margin-bottom: 27px;
+}
+ .md-h-r img{
+     min-width:280px;
+}
+ .md-h-left span{
+     font-weight: 400;
+     font-size: 18px;
+     line-height: 23px;
+     color: #FFFFFF;
+     font-family: 'Gotham m';
+}
+ .md-h-left span df{
+     font-family: Verveine Regular!important;
+     font-size: 30px;
+}
+ .md-footer-c {
+     width:calc(50% - 23px);
+}
+ .md-footer span.s2 {
+     margin-top: 10px;
+     display: block;
+     margin-bottom: 25px;
+}
+ .md-footer{
+     gap:46px;
+     position:relative;
+     z-index:4;
+     width: 1418px;
+     max-width: 100%;
+     margin: auto;
+     margin-top: 35px;
+}
+ .md-footer img{
+     width:calc(50% - 23px);
+}
+ .md-footer span{
+     font-size: 18px;
+     line-height: 23px;
+     color: #FFFFFF;
+     font-family: 'Gotham Book';
+}
+ .md-footer p{
+     font-weight: 700;
+     font-size: 19px;
+     line-height: 24px;
+     color: #FFD0BC;
+}
+ .md-footer span df{
+     font-family: Verveine Regular!important;
+     font-size: 30px;
+}
+ .pension-s{
+     position: relative;
+     padding:80px 118px;
+     overflow: hidden;
+     margin-bottom: -10px;
+}
+ .ps-i{
+     width: 1418px;
+     max-width: 100%;
+     margin: auto;
+     z-index: 2;
+     position: relative;
+}
+ .ps-head h2{
+     font-size: 31px;
+     line-height: 1;
+     text-transform: uppercase;
+     color: #33633D;
+     font-family: 'GothamBlack';
+}
+ .ps-i>p{
+     margin-bottom: 18px;
+     font-weight: 500;
+     font-size: 19px;
+     line-height: 24px;
+     color: #33633D;
+}
+ .ps-i>span {
+     font-size: 16px;
+     line-height: 19px;
+     color: #33633D;
+     font-family: 'Gotham m';
+}
+ .pscurve{
+     position: absolute;
+     bottom: 0;
+     left: 0;
+    z-index: 1;
+    right:0;
+    min-width: 100vw;
+}
+ .ps-head {
+     margin-bottom: 28px;
+     align-items: end;
+     gap: 6px;
+     justify-content: start;
+}
+ .ps-head img {
+     max-width: 50px;
+}
+ .ps-footer-c {
+     width: calc(50% - 23px);
+     position:relative;
+}
+ .ps-footer-c svg{
+     position: absolute;
+     bottom: -88px;
+     right: -124px;
+     max-width: 151px;
+     height: auto;
+}
+ .ps-footer-c span {
+     font-size: 16px;
+     line-height: 19px;
+     color: #33633D;
+     font-family: 'Gotham m';
+}
+ .ps-footer{
+     margin-top:70px;
+     gap:46px;
+     width: 1418px;
+     max-width: 100%;
+}
+ .ps-footer img{
+     max-width: calc(50% - 23px);
+}
+ .ps-i span df{
+     font-family: Verveine Regular!important;
+     font-size: 30px;
+}
+ .clean-water {
+     background: rgba(255, 242, 174, 1);
+     position: relative;
+}
+ .clean-water>img{
+     background:#fff;
+     min-width: 100vw;
+}
+ .cw-i{
+     width: 1418px;
+     max-width: 100%;
+     margin: auto;
+     z-index: 2;
+     position: relative;
+     display: flex;
+     gap:46px;
+}
+ .cw-l {
+     flex: 1;
+     position: relative;
+     width:calc(50% - 23px);
+}
+ .cw-r {
+     flex: 1;
+     position: relative;
+     width:calc(50% - 23px);
+}
+ .cw-l svg {
+     position: absolute;
+     right: -92px;
+     top: -27px;
+     max-width: 40px;
+     height: auto;
+}
+ .cw-r-head {
+     display: flex;
+     align-items: end;
+     gap: 24px;
+     margin-bottom:35px;
+     margin-left: -46px;
+     margin-top: 24px;
+}
+ .cw-r-head h2{
+     font-family: 'GothamBlack';
+     font-size: 26px;
+     line-height: 33px;
+     text-transform: uppercase;
+     color: #E47272;
+    max-width: 327px;
+}
+ .cw-r p{
+     font-family: 'Gotham Book';
+     font-size: 19px;
+     line-height: 22px;
+     color: #E47272;
+     margin-left:35px;
+}
+ .cw-o-i {
+     margin: auto;
+     max-width: 100%;
+     padding:90px 118px;
+     padding-top:150px;
+     position: relative;
+}
+ .cw-r-head>img {
+     max-width: 190px;
+}
+ .tops {
+     position: absolute;
+     width: 1554px;
+    max-width: calc(100% - 100px);
+     margin: auto;
+     left: 0;
+     right: 0;
+     top: -24px;
+     z-index: 1;
+}
+ .tops svg {
+     max-width: 66px;
+     height: auto;
+}
+ .times-s{
+     position: relative;
+     padding:90px 118px;
+     padding-bottom:175px;
+     margin-bottom: -20px;
+     z-index: 2;
+}
+ .times-i{
+     width: 1418px;
+     max-width: 100%;
+     margin: auto;
+     z-index: 2;
+     position: relative;
+}
+ .times-head h2{
+     font-size: 31px;
+     line-height: 1;
+     text-transform: uppercase;
+     color: #33633D;
+     font-family: 'GothamBlack';
+}
+ .times-i>span {
+     font-size: 17px;
+     line-height: 21px;
+     color: rgba(51, 99, 61, 1);
+     font-family: 'Gotham Book';
+}
+ .timescurve{
+     position: absolute;
+     bottom: 0;
+     left: 0;
+    z-index: 1;
+    right:0;
+    min-width: 100vw;
+}
+ .times-head {
+     margin-bottom: 20px;
+     align-items: center;
+     gap: 6px;
+     justify-content: start;
+}
+ .times-footer-c {
+     width:calc(50% - 23px);
+     position:relative;
+}
+ .times-footer img{
+     width:calc(50% - 23px);
+     z-index: 2;
+}
+ .times-footer>svg {
+     position: absolute;
+     left: calc(50% - 38px);
+     top: -64px;
+     max-width: 82px;
+}
+ .times-footer-c span {
+     font-size: 17px;
+     line-height: 20px;
+     color: #33633D;
+     font-family: 'Gotham Book';
+}
+ .times-footer{
+     margin-top:70px;
+     gap:46px;
+     width: 1418px;
+     max-width: 100%;
+     position:relative;
+}
+ .times-head img {
+     max-width: 60px;
+}
+ .times-i span df {
+     font-family: Verveine Regular !important;
+     font-size: 30px;
+}
+ .times-i span.s1 df {
+     font-family: 'Gotham Medium' !important;
+     font-size: 18px;
+}
+ img.timescbot {
+     position: absolute;
+     bottom: 0;
+     width: 100%;
+     left: 0;
+     right: 0;
+}
+ .s-school{
+     position:relative;
+}
+ .s-school>img {
+     min-width: 100vw;
+}
+ .ssc-i{
+     width:1418px;
+     margin:auto;
+     max-width:calc(100% - 236px);
+     padding-top:200px;
+     padding-bottom:150px;
+     position: absolute;
+     gap:46px;
+}
+ .ssc-r-head {
+     display: flex;
+     align-items: end;
+     gap: 15px;
+     margin-bottom:25px;
+}
+ .ssc-r-head h2{
+     font-size: 31px;
+     line-height: 33px;
+     text-transform: uppercase;
+     color: #fff;
+     font-family: 'GothamBlack';
+}
+ .ssc-r p {
+     font-family: 'Gotham Book';
+     font-size: 17px;
+     line-height: 19px;
+     color: #fff;
+     margin-bottom: 18px;
+}
+  .ssc-l.hidemob {
+    width: calc(50% - 23px);
+}
+ .ssc-r-head img {
+     max-width: 68px;
+}
+ .ssc-r span{
+     font-size: 17px;
+     line-height: 19px;
+     color: #FFD0BC;
+}
+ .ssc-r {
+     width:calc(50% - 23px);
+     position:relative;
+}
+ .ssc-l img{
+     max-width: 100%;
+}
+ .vs-s{
+     position: relative;
+     padding:150px 118px;
+     padding-bottom: 179px;
+     margin-bottom: -13px;
+}
+ .vs-i{
+     width: 1418px;
+     max-width: 100%;
+     margin: auto;
+     z-index: 2;
+     position: relative;
+}
+ .vs-footer-c h2{
+     font-size: 30px;
+     line-height: 1;
+     text-transform: uppercase;
+     color: #33633D;
+     font-family: 'GothamBlack';
+     margin-bottom: 20px;
+}
+ .vscurve{
+     position: absolute;
+     bottom: 0;
+     left: 0;
+    z-index: 1;
+    right:0;
+    min-width: 100vw;
+}
+ .vs-head {
+     margin-bottom: 40px;
+     align-items: end;
+     gap: 6px;
+     justify-content: start;
+}
+ .vs-footer-c {
+     max-width: calc(50% - 23px);
+     width: calc(50% - 23px);
+     position:relative;
+}
+ .vs-footer-c .vssvg1 {
+     position: absolute;
+     bottom: -173px;
+     left: -87px;
+     max-width: 133px;
+}
+ .vs-footer-c .vssvg2 {
+     position: absolute;
+     right: -44px;
+     top: -65px;
+     max-width: 49px;
+}
+ .vs-footer-c span {
+     font-size: 18px;
+     line-height: 22px;
+     color: #33633D;
+     font-family: 'Gotham medium';
+}
+ .vs-footer{
+     margin-top:10px;
+     gap:46px;
+     width: 1418px;
+     max-width: 100%;
+}
+ .vs-footer img{
+     max-width: calc(50% - 23px);
+     z-index: 2;
+}
+ .vs-i span df{
+     font-family: Verveine Regular!important;
+     font-size: 30px;
+}
+ .nana-saheb{
+     position:relative;
+     background: rgba(255, 242, 174, 1);
+}
+ .nana-saheb img.c{
+     min-width: 100vw;
+     margin-top: -8px;
+}
+ .nana-saheb h2{
+     font-size: 30px;
+     line-height: 37px;
+     text-transform: uppercase;
+     color: #E47272;
+     font-family:'GothamBlack';
+}
+ .clean-water>img{
+     display:block;
+}
+ .ns-top>p{
+     font-size: 17px;
+     line-height: 19px;
+     text-transform: uppercase;
+     color: #E47272;
+}
+ .ns-top{
+     width:1418px;
+     max-width: calc(100% - 232px);
+     margin:auto;
+     padding-top: 90px;
+     z-index: 2;
+     position: relative;
+     padding-left: 25px;
+}
+ .ns-l {
+     gap: 20px;
+     max-width: calc(50% - 23px);
+     min-width: calc(50% - 23px);
+     align-items: stretch;
+     height: 458px;
+}
+ .ns-r p {
+     font-size: 17px;
+     line-height: 20px;
+     color: rgba(228, 114, 114, 1);
+     font-family: 'Gotham Book';
+     margin-bottom: 30px;
+}
+ .ns-r span {
+     font-size: 18px;
+     line-height: 21px;
+     color:rgba(228, 114, 114, 1);
+     font-family: 'Gotham Book';
+}
+ .ns-r span df {
+     font-family: 'Gotham Medium';
+}
+ .ns-r p df {
+     font-family: Verveine Regular!important;
+     font-size: 27px;
+}
+ .ns-b.fcc {
+     width: 1418px;
+     margin: auto;
+     max-width:calc(100% - 236px);
+     gap:46px;
+    z-index: 2;
+     position: relative;
+    margin-top: 60px;
+    margin-bottom: -60px;
+}
+ .ns-r {
+     max-width: calc(50% - 23px);
+}
+ video.roivid {
+     pointer-events: all !important;
+     max-height: 100%;
+     border-radius: 15px;
+     width: 100%;
+     max-width: calc(50% - 10px);
+     object-fit: cover;
+}
+ .ns-l>img {
+     max-width: calc(50% - 10px);
+     height: inherit;
+     object-fit: cover;
+     border-radius: 15px;
+}
+ img.ns-b-svg {
+     min-width: 100%;
+     z-index: 1;
+     position: relative;
+     margin-bottom: -39px;
+}
+ .footer_top_wrapper {
+     z-index: 2;
+     position: relative;
+}
+
+     
+     @media only screen and (max-width: 999px) {
+      .hidemob,.section-sections--17497043992738__custom_announcement_bar_an9KVg,.st-search-autocomplete{
+     display:none !important;
+}
+ .n-title {
+     height: 73px;
+}
+ .n-title h1 {
+     font-size: 20px;
+}
+ .csr-head {
+     padding: 30px 20px;
+}
+.csr-head p {
+     font-size: 12px;
+     text-align: left;
+     margin-bottom: 2px;
+}
+.csr-head h3 {
+     font-size: 12px;
+     text-align: left;
+     margin-bottom: 12px;
+}
+.csr-head span {
+     font-size: 12px;
+     line-height:100%;
+     display: block;
+    text-align: left;
+    margin-bottom: 11px;
+}
+ .csr-head df {
+     text-align: left;
+     font-size: 16px;
+     margin-bottom: -11px;
+}
+ .midday .lr {
+     bottom: 214px;
+     max-width: 87%;
+     height: 260px;
+     object-fit: cover;
+     object-position: top right;
+}
+ .midday-i {
+     padding: 30px 20px 40px;
+}
+ .md-h-r {
+     min-width: 148px;
+     margin-right: -50px;
+}
+.md-h-r img {
+     min-width: 100%;
+}
+ .md-h-left h2 {
+     font-size: 20px;
+     line-height: 25px;
+     line-height: 25px;
+}
+.md-h-left p {
+     font-size: 12px;
+     line-height: 100%;
+     margin-bottom: 15px;
+}
+.md-h-left span {
+     font-size: 12px;
+     line-height: 100%;
+    display: block;
+}
+.md-h-left span df {
+     font-size: 17px;
+}
+.md-footer.fcc {
+     flex-direction: column;
+}
+.md-footer img {
+     width: 100%;
+}
+.md-footer-c {
+     width: unset;
+}
+.md-footer span {
+     font-size: 12px;
+     line-height: 100%;
+}
+.md-footer span df {
+     font-size: 20px;
+}
+.md-footer span.s2 {
+     margin: 0;
+     margin-bottom: 10px;
+}
+.md-footer p {
+     font-size: 13px;
+     line-height: 100%;
+}
+.midday .lt {
+     width: 25px;
+}
+.midday .rt {
+     width: 34px;
+}
+ .pension-s {
+     padding: 30px 20px;
+     background-image: url(https://cdn.shopify.com/s/files/1/2598/1404/files/Rectangle_113.svg?v=1744712839);
+     background-repeat: no-repeat;
+     background-position: center;
+}
+ .ps-head h2 {
+     font-size: 20px;
+}
+ .ps-head img {
+     height: 28px;
+}
+.ps-head {
+     margin-bottom: 20px;
+}
+.ps-i>p {
+     font-size: 12px;
+     line-height: 100%;
+     margin-bottom: 20px;
+}
+.ps-i>span {
+     font-size: 12px;
+     line-height: 100%;
+     max-width: calc(100% - 50px);
+     display: block;
+     position: relative;
+}
+ .ps-i>span svg{
+     position:absolute;
+     right: -71px;
+     width: 85px;
+     bottom:-40px;
+}
+ .ps-i span df {
+     font-size: 17px;
+     line-height: 21px;
+}
+.ps-footer {
+     flex-direction: column;
+     gap: 16px;
+     margin-top: 20px;
+}
+.ps-footer img {
+     max-width: 100%;
+     z-index:1;
+}
+.ps-footer-c {
+     min-width: 100%;
+}
+ .ps-footer-c span {
+     font-size: 12px;
+     line-height: 100%;
+    display: block;
+}
+ .csr-head img {
+     margin-bottom: 25px;
+}
+ .cw-o-i {
+     padding: 30px 20px;
+}
+ .cw-r-head h2 {
+     font-size: 18px;
+     line-height: 100%;
+}
+.cw-r-head {
+     margin-bottom: 0;
+     margin-left: 0;
+     align-items: center;
+     padding-right: 30px;
+     padding-left: 6px;
+    margin-top: 0;
+     gap:10px;
+}
+.cw-r p {
+     margin: 0;
+     margin-top: 15px;
+     font-size: 12px;
+     line-height: 100%;
+     color: rgba(134, 56, 23, 1);
+}
+ .tops svg {
+     width: 27px;
+}
+ .tops {
+     width: unset;
+     left: auto;
+     right: 37px;
+     top: -29px;
+     transform: rotateY(180deg);
+}
+ .ps-footer-c svg {
+     bottom: 464px;
+     right: -18px;
+     width: 107px;
+}
+ .times-s {
+     padding: 30px 20px;
+     margin-bottom: 8px;
+     background-image: url(https://cdn.shopify.com/s/files/1/2598/1404/files/Rectangle_113.svg?v=1744712839);
+     background-repeat: no-repeat;
+     background-position: center;
+}
+ .times-head h2 {
+     font-size: 18px;
+     line-height: 100%;
+     max-width: 327px;
+}
+ .times-head img {
+     width: 35px;
+     margin-left: -31px;
+}
+ .times-i>span {
+     font-size: 12px;
+     line-height: 100%;
+     display: block;
+     margin: auto;
+     max-width: calc(100% - 40px);
+     margin-left: 0;
+}
+.times-i span df {
+     font-size: 18px;
+}
+.times-footer {
+     flex-direction: column;
+     margin-top: 20px;
+     gap: 20px;
+}
+.times-footer img {
+     width: 100%;
+     max-width: 325px;
+}
+.times-footer img {
+     width: 100%;
+     max-width: 100%;
+}
+.times-footer-c {
+     min-width: 100%;
+     max-width: 100%;
+     position: relative;
+}
+.times-footer-c span {
+     font-size: 12px;
+     line-height: 100%;
+     display: block;
+}
+.times-i span.s1 df {
+     font-size: 12px;
+}
+ .times-footer>svg path {
+     fill: rgba(51, 99, 61, 1);
+     opacity: 1;
+     fill-opacity: 1;
+}
+ .times-footer>svg {
+     left: calc(100% - 50px);
+     top: -53px;
+     max-width: 57px;
+     height: auto;
+}
+ .s-school {
+     margin: 0;
+}
+ .midday .bt {
+     margin-bottom: -1px;
+     display: block;
+}
+ .ssc-i.fcc {
+     flex-direction: column;
+    gap: 30px;
+     max-width: 100%;
+     padding: 0 20px;
+    margin-bottom: -1px;    
+    margin-top: -1px;
+     position:relative;
+     background-color: rgba(228, 114, 114, 1);
+       
+}
+.ssc-l img {
+     min-width: 100%;
+}
+.ssc-r-head h2 {
+     font-size: 20px;
+     line-height: 25px;
+}
+ .ssc-r {
+     width: unset;
+     max-width: 100%;
+     min-width: unset;
+}
+.ssc-r-head.fcc {
+     align-items: center;
+     margin-left: -21px;
+    margin-bottom: 38px;
+    position:relative;
+    margin-top: 30px;justify-content: start;
+}
+ .ssc-r-head.fcc svg{
+     position:absolute;
+     right: -20px;
+     top: 17px;
+}
+ .ssc-r>img {
+     z-index: 2;
+     position: relative;
+     max-width: 90%;
+}
+ .s-school>svg {
+     position: absolute;
+     right: 0;
+     top: -74px;
+     z-index: 2;
+}
+ .ssc-r p {
+     font-size: 12px;
+     line-height: 100%;
+    margin-top: 40px;
+    margin-bottom: 10px;
+}
+ .ssc-r span {
+     font-size: 13px;
+     line-height: 100%;
+    display:block;
+    margin-bottom: 20px;
+}
+.ssc-r-head img {
+     width: 37px;
+}
+ .vs-s {
+     padding: 30px 20px 60px;
+     background-image: url(https://cdn.shopify.com/s/files/1/2598/1404/files/Rectangle_113.svg?v=1744712839);
+     background-repeat: no-repeat;
+     background-position: center;
+}
+ .vs-footer-c {
+     min-width: 100%;
+     max-width: 100%;
+     position: relative;
+}
+.vs-i {
+     width: 100%;
+     max-width: unset;
+}
+.vs-footer {
+     flex-direction: column;
+     margin-top: 20px;
+}
+.vs-footer img {
+     max-width: 100%;
+     z-index: 2;
+    position: relative;
+    margin-bottom: 20px;
+}
+.vs-footer-c h2 {
+     font-size: 18px;
+     line-height: 100%;
+     margin-bottom: 23px;
+}
+.vs-footer-c span {
+     font-size: 12px;
+     line-height: 100%;
+}
+.nana-saheb h2 {
+     font-size: 18px;
+     line-height: 100%;
+     color: rgba(172, 76, 76, 1);
+}
+.ns-top {
+     padding: 30px 20px 10px 39px;
+     max-width: 100%;
+}
+.nana-saheb p {
+     font-size: 12px;
+     line-height: 100%;
+     margin-top: 10px;
+     display: block;
+     color: rgba(172, 76, 76, 1);
+}
+ .ns-b.fcc {
+     margin: 0;
+     max-width: 100%;
+     flex-direction: column;
+     padding:20px;
+     gap:30px;
+}
+.ns-l {
+     gap: 10px;
+     max-width: 100%;
+     height: 250px;
+    width: 100%;
+}
+ .ns-r {
+     max-width: 100%;
+}
+ .ns-l img, .ns-l video {
+     flex: 1;
+     width: calc(50% - 10px);
+     height: inherit;
+     object-fit: cover;
+     border-radius: 12px;
+}
+.nana-saheb .man {
+     width: 100px;
+}
+.ns-r span {
+     font-size: 13px;
+     line-height: 100%;
+    display: block;
+}
+.ns-r p df {
+     font-size: 18px;
+}
+.vs-footer-c .vssvg1 {
+     position: absolute;
+     bottom: 247px;
+     left: -31px;
+     width: 37px;
+     height: auto;
+}
+ .vs-footer-c .vssvg2 {
+     position: absolute;
+     right: -27px;
+     top: 18px;
+     max-width: 100%;
+}
+.vs-footer-c .vssvg2 path {
+     fill-opacity: 0.36;
+}
+.nana-saheb img.c {
+     min-width: 100vw;
+     margin-top: -19px;
+}
+.ssc-i.fcc>img {
+    position: absolute;
+    left: -20px;
+    top: 94px;
+    height: 288px;
+}
+    }
+{% endstyle %}
+
+<div class="csr-head">
+  <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/DSCF6798_1_2_1.webp?v=1744182140">
+  <p>At the heart of our work lies a simple belief -</p>
+  <h3>When a community comes together, real change happens.</h3>
+  <span
+    >A warm meal for an elder with no family, a pension for someone struggling alone, a water tank for an entire
+    village, or a helping hand for a young athlete chasing his dreams—every effort is a step toward a stronger, more
+    connected world. Here’s how we’re making that happen :</span
+  >
+  <df>Here’s how we’re making that happen :</df>
+</div>
+
+<div class="midday">
+  <img class="bt hidemob" src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_48_1_-cropped.svg?v=1744269408">
+  <img class="bt hidedesk" src="https://cdn.shopify.com/s/files/1/2598/1404/files/Vector_8_-cropped_1.svg?v=1744872685">
+  <img
+    class="lt"
+    src="https://cdn.shopify.com/s/files/1/2598/1404/files/Layer_1_2_1b985988-6965-4751-8349-d3b8cac5c953.svg?v=1744269774"
+  >
+  <img
+    class="rt"
+    src="https://cdn.shopify.com/s/files/1/2598/1404/files/Layer_1_3_9d6f58be-cfb0-41a2-890e-9bacffc43728.svg?v=1744269775"
+  >
+  <div class="midday-i">
+    <div class="md-head fcc">
+      <div class="md-h-left">
+        <h2>Mid-day meal</h2>
+        <p>
+          We extend our support to underprivileged senior citizens in our village who lack family care or financial
+          assistance. Through our food support initiative, we provide daily meals to individuals
+        </p>
+        <span
+          >like <df>Umesh Kantilal Khatke</df>, who is unable to hear or speak and has no family, and Hanumanth
+          Kalsayth, a 68-year-old without parents or a spouse.</span
+        >
+      </div>
+      <div class="md-h-r">
+        <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_48_2.svg?v=1744266266">
+      </div>
+    </div>
+    <div class="md-footer fcc">
+      <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/mid_day_meal_-_763_X_489_1_1.webp?v=1744183074">
+
+      <div class="md-footer-c">
+        <span class="s1">We care for elders like <df>Sadanand Gaikwad, 57,</df> </span>
+        <span class="s2"
+          >a retired artist who resides alone in the village as his children have moved to cities without providing
+          financial assistance or essential food. In an effort to support him, we provide a mid-day meal, recognizing
+          the lack of assistance in his circumstances.
+        </span>
+        <p>
+          With many more people like them, we provide nutritious meals, strive to bring dignity, care, and nourishment
+          to those in need, ensuring no one in our community goes hungry.
+        </p>
+      </div>
+    </div>
+    <img class="lr" src="https://cdn.shopify.com/s/files/1/2598/1404/files/Rectangle_102.svg?v=1744269867">
+  </div>
+  <img class="bb hidemob" src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_48_1_-cropped.svg?v=1744269408">
+  <img class="bb hidedesk" src="https://cdn.shopify.com/s/files/1/2598/1404/files/Vector_8_-cropped_1.svg?v=1744872685">
+</div>
+
+<div class="pension-s">
+  <div class="ps-i">
+    <div class="ps-head fcc">
+      <h2>Pension schemes</h2>
+      <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_48_3.svg?v=1744274863">
+    </div>
+    <p>
+      Through our pension support initiative, we provide financial assistance to elderly individuals and those facing
+      severe challenges - be it health issues, disabilities, or complete lack of family support.
+    </p>
+    <span
+      >For <df>Mrs. Kusum Shivaji Gosavi,</df> struggling with blood pressure and diabetes, this support eases the
+      burden of medical expenses. Sukhi Madhu Gaikwad, 85, frequently in need of healthcare, receives a pension to help
+      her through her later years. Bhaira Bai Vithal Mohite, with no family to turn to, finds security in this small but
+      meaningful support
+      <svg
+        class="hidedesk"
+        width="116"
+        height="124"
+        viewBox="0 0 116 124"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path d="M71.0161 44.0746L64.2219 44.6304L66.3192 46.9035L74.2811 55.5363L77.3617 55.2843L69.3999 46.6515L71.2212 46.5025C73.9013 46.2833 75.8997 43.9288 75.6805 41.2486L75.5067 39.1238L80.7315 38.6964L80.5329 36.268L75.3081 36.6954L75.1845 35.1842C75.1142 34.3252 74.8221 33.5365 74.3706 32.8647L80.2154 32.3866L80.0168 29.9582L63.1414 31.3386L63.34 33.767L70.6508 33.169C71.7618 33.3186 72.6612 34.2203 72.7562 35.3828L72.8799 36.894L63.6575 37.6484L63.8561 40.0768L73.0785 39.3224L73.2523 41.4473C73.3616 42.7841 72.3595 43.9649 71.0225 44.0743L71.0161 44.0746Z" fill="#33633D"/>
+        <path d="M28.3305 21.1921L24.3839 21.5149L25.6004 22.8134L30.2185 27.7451L32.008 27.5987L27.3899 22.6671L28.4479 22.5805C30.0048 22.4532 31.1672 21.1051 31.0418 19.5723L30.9424 18.3572L33.9774 18.1089L33.8638 16.7202L30.8288 16.9684L30.7581 16.1042C30.718 15.613 30.5489 15.162 30.2871 14.7782L33.6823 14.5004L33.5687 13.1117L23.766 13.9135L23.8796 15.3023L28.1264 14.9549C28.7715 15.0397 29.2932 15.5547 29.3476 16.2195L29.4183 17.0838L24.0612 17.522L24.1748 18.9107L29.5319 18.4725L29.6313 19.6877C29.6938 20.4522 29.1109 21.1283 28.3343 21.1919L28.3305 21.1921Z" fill="#33633D" fill-opacity="0.77"/>
+        <path d="M74.5129 66.6138C88.1398 65.4992 98.2803 53.5522 97.1657 39.9251C96.051 26.2981 84.104 16.1576 70.4769 17.2723C56.85 18.3869 46.7095 30.3339 47.8241 43.9611C48.9388 57.588 60.8858 67.7285 74.5129 66.6138ZM70.6756 19.701C82.9399 18.6978 93.7338 27.8598 94.737 40.1237C95.7401 52.3877 86.5782 63.182 74.3142 64.1851C62.0499 65.1883 51.256 56.0264 50.2529 43.7624C49.2497 31.4984 58.4116 20.7042 70.6756 19.701Z" fill="#33633D"/>
+        <path d="M30.3424 34.0171C37.9749 33.3928 43.6546 26.7012 43.0303 19.0686C42.406 11.4361 35.7145 5.75639 28.0819 6.38071C20.4494 7.00502 14.7696 13.6966 15.394 21.3292C16.0183 28.9617 22.7098 34.6414 30.3424 34.0171ZM28.1931 7.74104C35.0624 7.17916 41.1081 12.3108 41.67 19.1799C42.2319 26.049 37.1002 32.0949 30.2312 32.6567C23.3619 33.2186 17.3162 28.087 16.7543 21.2179C16.1924 14.3488 21.324 8.30291 28.1931 7.74104Z" fill="#33633D" fill-opacity="0.77"/>
+        <path d="M112.249 75.5805C111.85 73.4873 109.787 72.6741 109.379 72.5319L109.279 72.4947L109.179 72.4703C107.978 72.172 106.734 72.0657 105.488 72.1676C103.899 72.2976 102.53 72.7346 101.426 73.2215C100.226 72.3899 98.4658 71.6887 96.0245 71.8884C95.1268 71.9618 94.1805 72.1563 93.2118 72.4761C92.4048 72.7046 89.4527 73.8108 82.3763 78.7846C78.7483 76.3181 73.962 76.4626 73.3469 76.4935L65.9845 77.0957C65.9522 77.0983 60.3019 77.489 56.8978 76.7272C53.0833 75.8755 50.355 75.507 46.0409 75.8598C39.7312 76.376 34.902 79.9697 34.6995 80.1163L20.6228 90.994L20.175 90.3675L19.9183 90.0114C18.3487 87.8318 15.2978 87.3337 13.1121 88.9102L9.15854 91.7626C6.97894 93.3322 6.48085 96.3831 8.05739 98.5688L23.7299 120.315C25.2995 122.495 28.3504 122.993 30.5361 121.416L34.4896 118.564C36.6692 116.994 37.1673 113.943 35.5913 111.764L35.4888 111.623L34.8868 110.782L44.5411 104.18C47.3177 104.583 55.5373 105.718 61.7559 106.074C64.7805 106.25 67.1013 106.248 69.2778 106.07C74.8513 105.614 79.6625 103.947 84.8738 100.653C91.7424 96.3205 103.479 85.8552 108.492 81.3884C109.443 80.5434 110.139 79.9143 110.51 79.598C112.29 78.074 112.44 76.5725 112.249 75.5805ZM93.9108 74.8115C94.2968 74.6824 94.6597 74.5877 95.0112 74.5134C95.1199 74.4915 95.2157 74.4707 95.3185 74.4558C95.5683 74.4093 95.8121 74.3699 96.0446 74.3509C96.1028 74.3461 96.1663 74.3279 96.2179 74.3237C96.2502 74.321 96.2766 74.3254 96.3089 74.3227C96.684 74.2986 97.0284 74.2964 97.3555 74.3216C97.4212 74.3293 97.4804 74.3374 97.539 74.3392C97.8602 74.3714 98.1636 74.4246 98.4428 74.4993C98.4493 74.4987 98.4557 74.4982 98.4563 74.5047C98.616 74.5501 98.7445 74.6111 98.8919 74.6641C98.7632 74.7591 98.6651 74.8322 98.629 74.8676L88.3342 83.0173C87.4242 83.7354 86.4978 84.2533 85.6573 84.6276C85.8651 82.7968 84.7317 81.1014 84.2441 80.4653C91.5084 75.4045 93.9119 74.8243 93.9119 74.8243L93.9108 74.8115ZM34.0432 114.998C33.9437 115.611 33.6076 116.191 33.0614 116.587L29.1078 119.439C28.0147 120.224 26.4927 119.978 25.7077 118.885L10.0352 97.1388C9.25015 96.0458 9.49625 94.5237 10.5893 93.7388L14.5429 90.8864C15.0892 90.4906 15.7415 90.3592 16.3608 90.4581C16.9736 90.5575 17.5537 90.8937 17.9495 91.4399L18.1181 91.6732L18.705 92.4899L19.5416 93.6567L22.0353 97.1196L32.8748 112.162L33.168 112.567L33.6158 113.193C34.0116 113.739 34.143 114.392 34.0441 115.011L34.0432 114.998ZM109.85 76.452C109.831 76.5445 109.8 76.6381 109.756 76.7392C109.668 76.9349 109.517 77.1553 109.302 77.3875C109.195 77.5068 109.068 77.6212 108.922 77.7501C108.704 77.9371 108.377 78.2304 107.952 78.6032C107.667 78.8541 107.34 79.1474 106.983 79.4692C105.347 80.9293 102.953 83.0625 100.233 85.424C99.6261 85.9482 99.007 86.4865 98.3814 87.0253C97.7494 87.5646 97.105 88.1114 96.461 88.6647C95.8101 89.212 95.1592 89.7594 94.5019 90.3073C93.5154 91.1226 92.5283 91.9315 91.5585 92.713C90.5822 93.495 89.6232 94.2496 88.6934 94.9628C88.069 95.4365 87.4629 95.8956 86.874 96.3274C86.2852 96.7591 85.7142 97.1699 85.1599 97.5468C84.6121 97.9232 84.082 98.2787 83.5811 98.5927C82.9816 98.9733 82.3983 99.3136 81.8139 99.6409C81.6399 99.7397 81.4654 99.832 81.2974 99.9237C80.8741 100.153 80.4562 100.37 80.0377 100.579C79.8692 100.665 79.7006 100.75 79.5315 100.829C78.993 101.081 78.4604 101.326 77.9317 101.538C77.9128 101.546 77.8875 101.555 77.8687 101.563C77.3211 101.783 76.7783 101.984 76.2405 102.164C76.0822 102.216 75.9239 102.268 75.7656 102.32C75.3731 102.45 74.9796 102.567 74.585 102.67C74.4262 102.716 74.2674 102.761 74.108 102.8C73.6176 102.925 73.1267 103.043 72.6406 103.141C72.6088 103.15 72.5706 103.16 72.5383 103.163C72.0135 103.264 71.4941 103.352 70.9731 103.421C70.8186 103.44 70.6706 103.459 70.5161 103.478C70.1302 103.529 69.7432 103.567 69.3563 103.605C69.2659 103.612 69.176 103.626 69.0856 103.634C69.021 103.639 68.9559 103.638 68.8913 103.643C68.394 103.684 67.8957 103.712 67.3963 103.726L67.3123 103.733C66.7806 103.751 66.2414 103.756 65.7017 103.754C65.5456 103.754 65.3896 103.754 65.233 103.747C64.8294 103.741 64.4258 103.735 64.0153 103.723C63.8587 103.717 63.7026 103.716 63.5396 103.71C62.9982 103.69 62.45 103.663 61.9011 103.63C60.0458 103.521 58.0029 103.344 55.9701 103.133C53.9375 102.922 51.9285 102.684 50.1482 102.459C46.5876 102.009 43.9546 101.613 43.9546 101.613L33.4628 108.784L22.0519 92.9572L36.1716 82.05C36.1716 82.05 36.7901 81.5833 37.8586 80.9758C38.2125 80.7713 38.6239 80.5556 39.0741 80.3367C39.5243 80.1179 40.0257 79.8883 40.5545 79.676C42.159 79.0247 44.1079 78.4492 46.2392 78.2748C48.2025 78.1142 49.7883 78.1081 51.36 78.2461C52.9316 78.3841 54.4831 78.6733 56.3637 79.0916C56.8403 79.1956 57.3481 79.2841 57.8738 79.3516C59.1946 79.5232 60.6307 79.5942 61.9325 79.6113C62.4533 79.6207 62.9538 79.6188 63.415 79.6135C65.0256 79.5923 66.1827 79.5107 66.1827 79.5107L73.4676 78.9148L73.5321 78.9095C73.6166 78.9091 73.7915 78.9013 74.0262 78.9081C74.3775 78.9119 74.8796 78.9293 75.4763 78.991C76.0665 79.0533 76.7508 79.1534 77.4663 79.3159C78.3743 79.5277 79.3302 79.8461 80.2205 80.3194C80.2679 80.3415 80.3152 80.3636 80.3561 80.3863C80.819 80.641 81.2662 80.9425 81.6784 81.2924C81.8811 81.4643 82.0718 81.6503 82.2507 81.8502C82.2512 81.8567 82.2577 81.8561 82.2577 81.8561C82.2577 81.8561 84.984 85.2999 81.3415 85.5979L64.3437 86.9882C64.0079 87.0157 63.7155 87.1761 63.5138 87.4137C63.3122 87.6512 63.2014 87.9659 63.2289 88.3017C63.2838 88.9733 63.8707 89.4715 64.5424 89.4165L82.7553 87.9268C82.7553 87.9268 86.3977 87.6288 89.8415 84.9025L100.173 76.7238C100.173 76.7238 100.204 76.7018 100.246 76.6658C100.265 76.6513 100.271 76.6508 100.295 76.6293C100.363 76.5783 100.449 76.5192 100.566 76.4382C100.578 76.4306 100.596 76.4161 100.609 76.4086C100.72 76.3345 100.85 76.2524 100.992 76.1628C101.011 76.1547 101.017 76.1477 101.035 76.1332L101.041 76.1327C101.06 76.1182 101.079 76.1101 101.103 76.0951C101.271 75.9969 101.464 75.8901 101.669 75.7758C101.706 75.7533 101.757 75.7361 101.794 75.7136C101.987 75.6132 102.194 75.5183 102.42 75.4218C102.464 75.4052 102.508 75.3821 102.552 75.3655C102.785 75.2684 103.037 75.1763 103.29 75.0906C103.315 75.082 103.341 75.0734 103.366 75.0648C103.429 75.0402 103.499 75.0215 103.563 75.0033C103.841 74.9154 104.134 74.8395 104.447 74.7684C104.472 74.7598 104.498 74.7577 104.53 74.7486C104.856 74.6829 105.197 74.6355 105.545 74.6005C105.59 74.5968 105.629 74.5872 105.674 74.5835C105.745 74.5777 105.823 74.5778 105.894 74.572C105.991 74.5641 106.095 74.5621 106.192 74.5606C106.347 74.5544 106.504 74.5611 106.66 74.5614C106.758 74.5663 106.855 74.5649 106.96 74.5693C107.136 74.5809 107.313 74.5989 107.491 74.6234C107.576 74.6359 107.661 74.642 107.753 74.654C108.024 74.6969 108.294 74.7463 108.566 74.815C108.566 74.815 108.827 74.9042 109.115 75.0887C109.342 75.2392 109.593 75.4462 109.739 75.7139C109.777 75.7823 109.802 75.8517 109.828 75.9276C109.847 76.0041 109.86 76.081 109.867 76.165C109.867 76.2495 109.861 76.3345 109.842 76.427L109.85 76.452Z" fill="#33633D"/>
+      </svg>
+    </span>
+    <div class="ps-footer fcc">
+      <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/DSCF6821_1_1.png?v=1744275911">
+
+      <div class="ps-footer-c">
+        <span class="s1"
+          >It's not just about financial aid—it’s about dignity. <df>Sudham Shankar Tainjai,</df> 86 and mentally
+          challenged, cannot work or provide for himself, yet he isn’t left behind. Sunabai Dharma Shinde, battling poor
+          mental health and isolation, is not forgotten. Omeek Chandrakant Khatke, 35, unable to hear or speak and
+          without a family, knows that there is still a community that cares for him. Each pension we provide is a step
+          toward ensuring that no one in our village has to face their struggles alone. It’s a simple promise - from our
+          farm to their hearts ,that they are seen, valued, and supported</span
+        >
+        <svg
+          class="hidemob"
+          width="279"
+          height="282"
+          viewBox="0 0 279 282"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M178.466 110.859L163.029 108.515L166.559 114.329L179.961 136.409L186.961 137.472L173.559 115.392L177.697 116.02C183.787 116.945 189.435 113.072 190.299 107.378L190.985 102.864L202.857 104.666L203.64 99.507L191.768 97.7043L192.256 94.4936C192.533 92.6688 192.28 90.8757 191.612 89.2442L204.892 91.2608L205.676 86.1016L167.332 80.2791L166.548 85.4383L183.16 87.9607C185.563 88.845 187.113 91.1861 186.738 93.6559L186.251 96.8665L165.296 93.6846L164.513 98.8438L185.467 102.026L184.782 106.54C184.351 109.38 181.519 111.323 178.481 110.861L178.466 110.859Z" fill="#33633D" fill-opacity="0.66"/>
+          <path d="M94.7981 41.2106L85.8307 39.849L87.8887 43.1799L95.7002 55.8295L99.7662 56.4469L91.9547 43.7974L94.3586 44.1624C97.8961 44.6995 101.17 42.4914 101.665 39.235L102.057 36.6533L108.953 37.7005L109.401 34.75L102.505 33.7029L102.784 31.8667C102.942 30.8231 102.793 29.797 102.403 28.8627L110.117 30.0341L110.565 27.0837L88.2916 23.7015L87.8435 26.652L97.4929 28.1172C98.8894 28.6263 99.7931 29.9677 99.5786 31.3801L99.2998 33.2162L87.1274 31.3679L86.6794 34.3183L98.8518 36.1667L98.4598 38.7483C98.2131 40.3726 96.5712 41.4801 94.8066 41.2121L94.7981 41.2106Z" fill="#33633D" fill-opacity="0.77"/>
+          <path d="M174.883 159.596C205.846 164.298 234.502 144.646 238.898 115.694C243.294 86.7434 221.764 59.47 190.8 54.7684C159.837 50.0667 131.181 69.719 126.785 98.6704C122.389 127.621 143.919 154.895 174.883 159.596ZM190.017 59.9283C217.884 64.1597 237.336 88.8012 233.38 114.856C229.423 140.912 203.532 158.668 175.666 154.436C147.799 150.205 128.347 125.564 132.303 99.5083C136.26 73.4531 162.151 55.6969 190.017 59.9283Z" fill="#33633D" fill-opacity="0.66"/>
+          <path d="M92.8094 68.9536C110.152 71.587 126.202 60.5797 128.665 44.3639C131.127 28.1484 119.068 12.8725 101.725 10.239C84.3825 7.60565 68.332 18.613 65.8697 34.8287C63.4074 51.0443 75.4667 66.3202 92.8094 68.9536ZM101.286 13.1291C116.894 15.4992 127.79 29.3009 125.574 43.8946C123.358 58.4882 108.856 68.4335 93.2483 66.0635C77.64 63.6935 66.7447 49.8917 68.9606 35.2981C71.1766 20.7044 85.6783 10.7591 101.286 13.1291Z" fill="#33633D" fill-opacity="0.77"/>
+          <path d="M254.538 197.716C254.705 193.151 250.515 190.395 249.676 189.889L249.47 189.759L249.261 189.657C246.732 188.417 244.01 187.554 241.178 187.124C237.568 186.576 234.295 186.781 231.585 187.226C229.329 184.876 225.756 182.508 220.209 181.666C218.169 181.356 215.959 181.274 213.637 181.44C211.721 181.5 204.577 182.282 186.278 188.993C179.43 181.987 168.68 179.821 167.292 179.569L150.563 177.028C150.49 177.017 137.687 174.919 130.478 171.578C122.398 167.839 116.498 165.665 106.696 164.177C92.3587 162 79.7703 166.995 79.2444 167.195L42.3471 182.593L41.6645 181.057L41.2717 180.183C38.871 174.836 32.3165 172.226 26.6442 174.383L16.3835 178.285C10.7283 180.43 8.07621 186.527 10.4893 191.891L34.469 245.252C36.8697 250.599 43.4242 253.209 49.0965 251.052L59.3571 247.15C65.0123 245.005 67.6645 238.908 65.2492 233.559L65.0917 233.212L64.1738 231.149L89.0459 222.377C95.0362 224.648 112.8 231.248 126.493 235.194C133.152 237.118 138.33 238.311 143.275 239.062C155.939 240.985 167.515 239.991 180.804 235.819C198.316 230.336 229.785 214.592 243.223 207.874C245.773 206.605 247.644 205.653 248.63 205.186C253.372 202.93 254.464 199.88 254.538 197.716ZM214.017 186.664C214.943 186.594 215.8 186.584 216.622 186.61C216.876 186.621 217.1 186.627 217.337 186.648C217.918 186.681 218.481 186.724 219.01 186.804C219.142 186.824 219.293 186.819 219.41 186.837C219.483 186.848 219.54 186.871 219.613 186.882C220.462 187.025 221.232 187.198 221.949 187.419C222.092 187.469 222.219 187.516 222.349 187.55C223.05 187.783 223.7 188.05 224.285 188.349C224.3 188.351 224.314 188.354 224.312 188.367C224.646 188.544 224.901 188.738 225.203 188.924C224.868 189.055 224.613 189.157 224.514 189.212L197.431 200.878C195.039 201.904 192.71 202.505 190.646 202.851C192.035 199.146 190.362 195.031 189.596 193.455C208.358 186.661 214.013 186.691 214.013 186.691L214.017 186.664ZM60.1621 239.495C59.6308 240.72 58.5879 241.754 57.1694 242.297L46.9087 246.199C44.0738 247.271 40.8026 245.974 39.6035 243.293L15.6239 189.932C14.4246 187.251 15.7423 184.209 18.5772 183.137L28.8379 179.235C30.2564 178.693 31.7782 178.755 33.1098 179.28C34.4265 179.803 35.5509 180.802 36.1579 182.143L36.4163 182.716L37.3131 184.719L38.5901 187.58L42.4043 196.076L58.9884 232.986L59.4379 233.98L60.1205 235.516C60.7275 236.857 60.691 238.283 60.1577 239.522L60.1621 239.495ZM248.746 198.294C248.658 198.477 248.541 198.656 248.393 198.844C248.097 199.206 247.649 199.587 247.052 199.96C246.753 200.153 246.411 200.326 246.021 200.519C245.439 200.796 244.561 201.238 243.426 201.796C242.663 202.171 241.785 202.613 240.826 203.099C236.438 205.297 230.021 208.505 222.761 212.021C221.142 212.8 219.489 213.602 217.821 214.401C216.139 215.199 214.425 216.005 212.709 216.826C210.98 217.63 209.252 218.434 207.509 219.237C204.896 220.426 202.286 221.602 199.727 222.729C197.154 223.855 194.634 224.932 192.199 225.938C190.567 226.602 188.983 227.246 187.451 227.842C185.92 228.437 184.438 228.998 183.011 229.498C181.599 229.999 180.237 230.466 178.961 230.862C177.431 231.346 175.958 231.753 174.489 232.134C174.051 232.25 173.615 232.352 173.194 232.457C172.134 232.717 171.092 232.952 170.053 233.173C169.634 233.264 169.215 233.354 168.797 233.431C167.469 233.679 166.157 233.915 164.87 234.084C164.824 234.091 164.763 234.096 164.717 234.103C163.384 234.28 162.072 234.418 160.781 234.516C160.402 234.543 160.022 234.57 159.643 234.596C158.702 234.664 157.765 234.704 156.832 234.717C156.455 234.73 156.078 234.743 155.703 234.742C154.546 234.749 153.391 234.742 152.257 234.696C152.181 234.698 152.091 234.699 152.018 234.688C150.796 234.628 149.592 234.544 148.396 234.418C148.041 234.379 147.702 234.341 147.347 234.301C146.461 234.209 145.578 234.089 144.696 233.969C144.49 233.938 144.283 233.92 144.077 233.889C143.93 233.867 143.786 233.831 143.639 233.808C142.509 233.637 141.383 233.438 140.262 233.211L140.071 233.182C138.876 232.945 137.671 232.677 136.467 232.396C136.119 232.316 135.771 232.235 135.425 232.14C134.528 231.92 133.631 231.699 132.721 231.463C132.375 231.368 132.027 231.287 131.666 231.19C130.469 230.868 129.259 230.53 128.052 230.178C123.967 228.996 119.5 227.574 115.071 226.087C110.643 224.601 106.282 223.068 102.424 221.682C94.7078 218.911 89.0339 216.729 89.0339 216.729L62.0059 226.256L44.5437 187.417L81.5519 171.981C81.5519 171.981 83.1673 171.328 85.858 170.613C86.7507 170.37 87.7775 170.133 88.8924 169.909C90.0073 169.685 91.2417 169.466 92.5285 169.296C96.4372 168.767 101.075 168.573 105.918 169.308C110.379 169.985 113.92 170.79 117.357 171.887C120.793 172.984 124.108 174.386 128.092 176.226C129.103 176.689 130.191 177.135 131.33 177.546C134.19 178.584 137.357 179.472 140.253 180.179C141.41 180.467 142.528 180.72 143.559 180.947C147.163 181.733 149.786 182.159 149.786 182.159L166.338 184.673L166.485 184.695C166.673 184.738 167.068 184.812 167.588 184.947C168.37 185.136 169.481 185.431 170.781 185.867C172.066 186.301 173.542 186.862 175.056 187.569C176.975 188.478 178.946 189.634 180.694 191.078C180.788 191.148 180.882 191.219 180.962 191.287C181.866 192.056 182.712 192.914 183.455 193.855C183.82 194.318 184.151 194.803 184.449 195.312C184.447 195.326 184.462 195.328 184.462 195.328C184.462 195.328 188.805 203.904 180.528 202.647L141.906 196.783C141.143 196.667 140.41 196.85 139.84 197.241C139.27 197.632 138.864 198.23 138.756 198.943C138.539 200.37 139.597 201.71 141.123 201.942L182.506 208.226C182.506 208.226 190.782 209.482 199.842 205.58L227.021 193.873C227.021 193.873 227.101 193.843 227.214 193.79C227.262 193.77 227.277 193.772 227.342 193.739C227.518 193.668 227.74 193.589 228.042 193.481C228.073 193.472 228.121 193.451 228.153 193.442C228.438 193.344 228.769 193.24 229.131 193.127C229.177 193.12 229.194 193.108 229.242 193.088L229.257 193.09C229.305 193.069 229.351 193.062 229.414 193.043C229.837 192.925 230.321 192.802 230.837 192.67C230.931 192.642 231.053 192.633 231.147 192.605C231.629 192.495 232.138 192.404 232.692 192.32C232.798 192.308 232.907 192.283 233.014 192.271C233.582 192.188 234.192 192.127 234.8 192.079C234.861 192.074 234.922 192.069 234.982 192.064C235.135 192.045 235.301 192.042 235.452 192.037C236.118 191.998 236.81 191.991 237.544 192.004C237.604 191.999 237.663 192.008 237.739 192.005C238.499 192.037 239.283 192.114 240.078 192.22C240.181 192.236 240.271 192.236 240.373 192.251C240.535 192.276 240.709 192.316 240.87 192.341C241.09 192.374 241.323 192.423 241.541 192.471C241.891 192.538 242.237 192.632 242.585 192.713C242.801 192.774 243.019 192.821 243.25 192.884C243.638 192.999 244.024 193.128 244.407 193.271C244.592 193.341 244.778 193.397 244.978 193.47C245.558 193.698 246.137 193.94 246.71 194.224C246.71 194.224 247.246 194.544 247.796 195.077C248.226 195.507 248.682 196.067 248.871 196.7C248.921 196.862 248.942 197.019 248.961 197.191C248.966 197.36 248.955 197.527 248.928 197.705C248.887 197.881 248.83 198.055 248.742 198.238L248.746 198.294Z" fill="#33633D" fill-opacity="0.66"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <img class="pscurve hidemob" src="https://cdn.shopify.com/s/files/1/2598/1404/files/Rectangle_120.svg?v=1744274309">
+</div>
+
+<div class="clean-water">
+  <div class="tops">
+    <svg width="141" height="120" viewBox="0 0 141 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g clip-path="url(#clip0_151_359)"> <path d="M116.896 28.9838C117.275 30.3191 115.666 31.7657 114.597 33.2049C112.852 35.5565 110.978 37.8117 108.982 39.9779C105.075 44.2138 100.712 48.0713 96.0005 51.4838C86.4786 58.3681 75.5075 63.4348 63.9371 66.1055C42.2833 71.0906 18.7782 67.6188 0 56.6544C7.97412 44.0432 15.9482 31.4319 23.9224 18.8206C24.2334 18.3236 24.5748 17.8043 25.1135 17.5224C25.8116 17.1589 26.5248 17.2256 26.722 17.2405C28.6264 17.3888 67.0554 19.0357 84.7791 18.2791C90.6667 18.0268 95.7653 17.4482 102.192 19.5105C107.95 21.3577 108.125 23.0936 115.674 27.6411C116.395 28.0788 116.767 28.5239 116.896 28.9912V28.9838Z" fill="#E1BB41"/> <path d="M118.383 1.18694C122.282 0.793769 126.175 0.393175 130.067 0C129.361 3.95401 128.641 7.90801 127.92 11.862C127.92 11.862 137.7 14.5178 140.742 16.6469C140.742 16.6469 142.555 17.819 136.524 20.1929C136.524 20.1929 127.275 23.4125 127.161 23.4496C125.553 24.0059 126.197 26.8175 126.296 27.8858C126.858 34.0801 124.733 41.0386 123.367 47.1068C121.987 53.2122 120.53 59.4881 117.897 65.2522C111.456 79.362 95.2797 90.6232 79.3239 92.0549C75.1054 92.4332 70.849 92.6335 66.6154 92.7745C66.6154 92.7745 46.1604 92.1959 34.2485 102.374L17.2456 118.457L2.16994 119.993C2.16994 119.993 20.6523 104.651 35.0603 89.2878C49.7263 73.6276 65.1207 58.6053 80.3861 43.4718C91.3647 32.5816 101.16 20.816 111.296 9.21365C113.648 6.52819 115.993 3.83531 118.383 1.18694Z" fill="#7A1315"/> <path d="M118.383 1.18694C122.275 0.78635 126.175 0.393175 130.067 0C129.361 3.95401 128.641 7.90801 127.92 11.862C127.92 11.862 137.7 14.5178 140.742 16.6469C140.742 16.6469 142.555 17.819 136.524 20.1929C136.524 20.1929 127.275 23.4125 127.161 23.4496C124.855 24.2507 127.161 27.3442 126.296 27.8858C123.936 29.362 108.519 19.451 111.296 9.22107C112.487 4.81454 116.562 2.20326 118.383 1.19436V1.18694Z" fill="#1F0D0E"/> <path d="M120.173 32.6556C120.848 33.8722 119.604 35.6156 118.891 37.2328C117.723 39.8811 116.402 42.4702 114.946 44.985C112.085 49.9182 108.701 54.577 104.862 58.8722C97.1158 67.5518 87.5256 74.7624 76.8049 79.7699C56.7369 89.1319 32.9131 90.6527 12.0029 83.9093C16.927 69.985 21.851 56.0681 26.7675 42.1438C26.9648 41.5948 27.1772 41.0162 27.6325 40.6304C28.2167 40.1408 28.8995 40.0518 29.1423 40.0221C87.4725 32.5369 92.3662 31.3871 92.3662 31.3871C95.2418 30.712 98.307 30.4004 104.43 29.7847C104.43 29.7847 111 29.1245 118.663 31.5948C119.028 31.7135 119.794 31.9731 120.173 32.6556Z" fill="#FFE065"/> </g> <defs> <clipPath id="clip0_151_359"> <rect width="141" height="120" fill="white"/> </clipPath> </defs>
+    </svg>
+  </div>
+  <img
+    class="hidemob"
+    src="https://cdn.shopify.com/s/files/1/2598/1404/files/Vector_1_eea1975b-4c4c-4e0c-a6f8-d2876a0ee44c.png?v=1744278815"
+  >
+  <img class="hidedesk" src="https://cdn.shopify.com/s/files/1/2598/1404/files/Vector_7_-cropped.svg?v=1744871718">
+  <div class="cw-o-i">
+    <div class="cw-i">
+      <div class="cw-l hidemob">
+        <svg width="68" height="86" viewBox="0 0 68 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M30.5561 1.40653C27.4434 4.6976 0 34.0781 0 50.6441C0 69.4712 15.895 86 34 86C52.105 86 68 69.4712 68 50.6441C68 34.0235 40.5568 4.69797 37.4439 1.40653C35.602 -0.468842 32.3059 -0.468842 30.5561 1.40653ZM33.9451 76.5879C19.8918 76.5879 9.37524 62.8902 9.37524 50.6455C9.37524 41.9305 23.281 23.4898 33.9451 11.5755C44.6092 23.4893 58.5149 41.8937 58.5149 50.6455C58.5149 62.8907 48.0531 76.5879 33.9451 76.5879Z" fill="#E47272" fill-opacity="0.35"/>
+        </svg>
+
+        <img
+          class="hidemob"
+          src="https://cdn.shopify.com/s/files/1/2598/1404/files/water_tank_-_763_x_489_1_1.png?v=1744277425"
+        >
+      </div>
+      <div class="cw-r">
+        <div class="cw-r-head">
+          <img class="hidemob" src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_43.svg?v=1744277423">
+          <h2>Clean Drinking Water Tank</h2>
+          <img class="hidedesk" src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_48_8.svg?v=1744356919">
+        </div>
+        <img
+          class="hidedesk"
+          src="https://cdn.shopify.com/s/files/1/2598/1404/files/water_tank_-_763_x_489_1_1.png?v=1744277425"
+        >
+        <p>
+          We installed five 1000L water tanks to address villagers' water challenges during festivals and the summer
+          season. We ensure regular refilling happens based on specific requirements. The water tank was painted by
+          Sadanand Gaikwad, our mid-day meal beneficiary.
+        </p>
+      </div>
+    </div>
+  </div>
+  <img
+    class="hidemob"
+    src="https://cdn.shopify.com/s/files/1/2598/1404/files/Vector_3_20949fa9-78df-424f-b1b4-3bf085961ac7.png?v=1744278836"
+  >
+  <img class="hidedesk" src="https://cdn.shopify.com/s/files/1/2598/1404/files/Vector_7_-cropped_1.svg?v=1744871720">
+</div>
+
+<div class="times-s">
+  <div class="times-i">
+    <div class="times-head fcc">
+      <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Vector_1_96c1a3f8-c90e-475d-8bf2-efdd6e0938a9.svg?v=1744279537">
+      <h2>Times when the community got together!</h2>
+    </div>
+    <span
+      ><df>Nilesh Tarange,</df> a boy from our Bodhani has spent years honing his skill in archery, training with
+      nothing but a wooden bow. He’s already won 1 Gold, 2 Silver, and 1 Bronze medal, proving his talent against all
+      odds. But more often than not, talent alone isn’t enough to make it to the international stage—he needed the right
+      equipment to truly compete.</span
+    >
+    <div class="times-footer fcc">
+      <svg width="152" height="139" viewBox="0 0 152 139" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M43.1842 18.3783C43.0247 16.9028 42.3313 15.6461 41.1508 14.696L24.1475 1.01203C23.0348 0.116504 21.5418 -0.0565669 20.2476 0.578853C18.9527 1.20814 18.1695 2.50063 18.1993 3.9221L18.4066 13.748C16.7804 13.546 15.1054 14.1544 14.0125 15.5051C12.9203 16.862 12.6857 18.6464 13.2348 20.1727L3.59035 22.07C2.17688 22.3467 1.09979 23.3861 0.761648 24.7852C0.423507 26.1844 0.893321 27.6079 2.01831 28.502L19.0216 42.186C20.3447 43.2508 21.9222 43.6315 23.5847 43.3093L24.6708 43.0989C19.1675 54.3661 16.9626 66.8623 18.3213 79.4307C20.234 97.1243 28.9261 113.007 42.7882 124.163C56.6384 135.327 74.0141 140.423 91.7099 138.51C109.406 136.597 125.29 127.905 136.449 114.045C147.594 100.186 152.691 82.8117 150.78 65.1307C148.868 47.4496 140.187 31.5533 126.313 20.398C112.451 9.24228 95.0749 4.1462 77.379 6.05916C64.8082 7.4181 53.0697 12.2362 43.239 20.0256L43.2123 18.9197C43.2218 18.7205 43.2028 18.5497 43.1842 18.3783ZM39.2945 17.0087C39.9187 17.5111 40.2426 18.1574 40.2694 18.9783L40.5088 30.5908L36.1461 27.0797L35.8878 14.2614L39.2945 17.0087ZM28.7646 21.1449L28.5063 8.32652L32.869 11.8376L33.1273 24.6559L28.7646 21.1449ZM21.5516 3.2441C21.8111 3.12315 22.0606 3.13953 22.2913 3.32518L25.487 5.89699L25.7452 18.7154L21.3825 15.2043L21.1552 3.87534C21.1615 3.58973 21.2921 3.36506 21.5516 3.2441ZM16.3078 17.3695C16.9632 16.5554 18.1694 16.425 19.0021 17.0783L83.0925 68.6572C83.4928 68.9793 83.7458 69.4289 83.8014 69.9432C83.857 70.4575 83.7059 70.9508 83.3837 71.351C83.0615 71.7513 82.6119 72.0043 82.0975 72.0599C81.5831 72.1155 81.0898 71.9645 80.6895 71.6423L16.5991 20.0634C16.1987 19.7412 15.9457 19.2916 15.8901 18.7773C15.8481 18.274 15.9978 17.7685 16.3078 17.3695ZM85.6977 73.2134C86.506 72.2093 86.8941 70.9285 86.7531 69.6245C86.6128 68.3265 85.9796 67.1685 84.9551 66.3441L72.2942 56.1548C75.2058 53.92 78.6628 52.549 82.3613 52.1492C93.4564 50.9498 103.446 59.006 104.643 70.0812C105.841 81.1627 97.7849 91.1633 86.7082 92.3607C75.6131 93.5601 65.6237 85.5039 64.4265 74.4287C64.0267 70.7308 64.6464 67.0651 66.1886 63.7395L78.8495 73.9288C79.8536 74.7369 81.1346 75.1249 82.4388 74.9839C83.7212 74.8701 84.8833 74.2181 85.6977 73.2134ZM63.837 61.8756C61.8275 65.8649 61.0062 70.3019 61.4907 74.7835C62.8647 87.4936 74.3314 96.7218 87.0432 95.3477C99.7549 93.9735 108.985 82.508 107.611 69.7978C106.237 57.0877 94.7699 47.8595 82.0581 49.2337C77.5759 49.7182 73.4164 51.4686 69.9482 54.2839L55.184 42.402C61.8929 35.8111 70.6501 31.6126 80.0427 30.5972C103.042 28.111 123.763 44.7877 126.249 67.7836C128.735 90.7795 112.056 111.499 89.0572 113.986C66.0584 116.472 45.3364 99.7951 42.8505 76.7992C41.8339 67.3952 44.0657 57.9556 49.0716 49.9952L63.837 61.8756ZM27.0151 32.242L14.4361 34.7291L10.0734 31.2181L22.6524 28.7309L27.0151 32.242ZM3.86366 26.2157C3.63975 26.0355 3.56363 25.7898 3.62636 25.5104C3.6891 25.2311 3.88074 25.0556 4.15908 24.9945L15.2947 22.7935L19.6574 26.3045L7.07838 28.7917L3.86366 26.2157ZM20.867 39.8996L17.4472 37.1475L30.0263 34.6604L34.389 38.1714L22.9922 40.4192C22.1919 40.5801 21.4932 40.4204 20.867 39.8996ZM77.7085 9.00458C112.605 5.2322 144.06 30.5464 147.831 65.4383C151.603 100.324 126.286 131.794 91.3901 135.567C56.4938 139.339 25.0391 114.025 21.2672 79.1329C19.8866 66.3616 22.3548 53.664 28.3648 42.3857L37.4016 40.5974L46.731 48.1055C41.235 56.6899 38.8064 66.9434 39.9057 77.1123C42.5656 101.718 64.7657 119.584 89.3743 116.924C113.983 114.264 131.852 92.0657 129.192 67.4602C126.532 42.8546 104.332 24.9884 79.7235 27.6486C69.5529 28.7481 60.0543 33.3117 52.8418 40.5144L43.5124 33.0062L43.3284 23.7972C53.0559 15.5049 64.9159 10.3875 77.7085 9.00458Z" fill="#33633D" fill-opacity="0.32"/>
+      </svg>
+      <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/community_-_763_x_489_1_1.png?v=1744279636">
+
+      <div class="times-footer-c">
+        <span class="s1"
+          >Coming from a humble background, with his father working as a driver affording a professional carbon bow was
+          out of reach. But when we shared a simple post on our social media handle, our community got together to help
+          Nilesh achieve his dreams. Together,
+          <df
+            >we raised ₹2,97,485 - not just for a bow, but for a dream, for a future, and for a young athlete who
+            refuses to give up.</df
+          >
+          This isn’t just about financial support; it’s about standing behind one of our own and showing that when a
+          community believes in someone, incredible things indeed happen!</span
+        >
+      </div>
+    </div>
+  </div>
+  <img class="timescbot hidemob" src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_49.svg?v=1744280016">
+  <img
+    class="timescurve hidemob"
+    src="https://cdn.shopify.com/s/files/1/2598/1404/files/Rectangle_120.svg?v=1744274309"
+  >
+</div>
+
+<img
+  class="hidedesk"
+  src="https://cdn.shopify.com/s/files/1/2598/1404/files/Vector_6_-cropped.svg?v=1744712300"
+  style=" min-width: 100vw; "
+>
+<div class="s-school fcc">
+  <svg class="hidedesk" width="37" height="70" viewBox="0 0 37 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_77_1907)"> <path d="M21.0541 56.6197C21.0692 57.8525 21.5113 59.0103 21.6778 60.2148C22.0243 62.7214 22.5381 65.2055 22.7818 67.7309C22.8403 68.3541 22.9636 68.9682 22.9035 69.599L34.7988 69.9205C34.9196 67.0427 35.0459 64.1597 35.1667 61.282C35.0984 60.8261 35.1753 60.3687 35.1662 59.909C35.1639 59.5955 35.2047 59.2777 35.1648 58.9631C34.6244 54.0783 33.4782 49.3177 32.3104 44.562C31.5835 41.6019 30.694 38.686 29.7881 35.7806C29.6496 35.3336 29.6436 34.7605 29.0289 34.6141C28.8261 34.7546 28.7609 34.9798 28.6904 35.1996C27.8919 37.6752 26.9604 40.0986 26.1993 42.5861C26.0759 43.5665 26.4114 44.4891 26.5958 45.4292C27.5774 50.5096 28.3807 55.6177 28.8599 60.7764C28.9597 61.8602 29 62.9585 29.1938 63.9475C29.2203 64.1591 29.0077 64.0668 29.1365 64.0757C29.1795 64.0769 29.1964 64.0503 29.1869 64.0014C28.6778 59.3553 27.2805 54.9285 25.8884 50.5072C25.6704 49.8149 25.4635 49.112 25.2022 48.4293C25.0613 48.0687 25.0029 47.6455 24.5829 47.4612C24.2952 47.5561 24.2127 47.8242 24.1255 48.065C23.213 50.5809 22.2367 53.0679 21.271 55.5607C21.1381 55.903 21.0853 56.2638 21.054 56.6251L21.0541 56.6197Z" fill="#545D2A"/> <path d="M17.2504 66.2138C17.228 65.451 16.8474 64.8029 16.4708 64.209C15.1443 62.1408 14.1289 59.9026 12.9442 57.7625C11.0824 54.3988 9.14965 51.0764 7.1512 47.7954C6.36324 46.4985 5.57004 45.196 4.62953 43.9706C5.00278 44.8888 5.3599 45.8065 5.74956 46.7143C7.97004 51.9309 10.0274 57.2134 11.8621 62.571C12.5452 64.5623 13.1631 66.579 13.8354 68.5755C13.92 68.8264 14.021 69.0724 13.9867 69.3471L15.7712 69.3953C16.6291 68.505 17.0302 67.397 17.2505 66.2084L17.2504 66.2138Z" fill="#A5BE39"/> <path d="M17.2501 66.2141C16.679 67.2419 16.2515 68.333 15.7708 69.4011L18.9422 69.4868C18.4017 68.3857 17.9159 67.2537 17.2501 66.2141Z" fill="#555D2B"/> <path d="M35.2302 59.9431L35.1331 59.9513C35.0889 60.3933 34.9638 60.844 35.1726 61.2766C35.2706 60.836 35.2397 60.3866 35.2303 59.9377L35.2302 59.9431Z" fill="#823974"/> <path d="M10.2918 23.9351C10.9394 25.0498 11.4072 26.2516 11.8643 27.4531C12.452 28.9933 13.2029 30.4676 13.6275 32.0736C14.4283 33.8898 15.0663 35.7611 15.7096 37.6325C17.5805 43.045 19.1208 48.5514 20.4332 54.1272C20.6313 54.9596 20.6995 55.8209 21.0492 56.6141C21.4857 55.9881 21.6511 55.2412 21.9175 54.5403C22.8034 52.213 23.7905 49.9208 24.5381 47.5356C24.7987 47.0508 24.5087 46.6322 24.3587 46.2119C22.4026 40.57 19.9731 35.1261 17.4128 29.7436C15.9512 27.0987 14.506 24.4435 13.0173 21.8088C11.1394 19.0446 9.44768 16.1557 7.52602 13.4174C6.66368 12.086 5.72463 10.8066 4.79081 9.53275C4.0455 8.64777 3.37183 7.69986 2.51073 6.91986C2.31129 6.73609 2.08964 6.37876 1.77552 6.65675C1.53855 6.86656 1.76195 7.15907 1.88511 7.37861C2.63022 8.66898 3.39174 9.94899 4.0767 11.2756C4.62356 12.139 4.89117 13.184 5.69504 13.8922C7.1855 16.8621 8.55072 19.8881 9.93758 22.9093C10.0901 23.2377 10.2697 23.5561 10.2812 23.9294L10.2918 23.9351Z" fill="#A5BE39"/> <path d="M29.1032 34.6539C28.0596 31.469 26.9455 28.3092 25.6953 25.2053C25.6096 24.9922 25.5513 24.7636 25.4818 24.5455C24.2399 21.7336 23.0253 18.9063 21.7507 16.1097C21.0751 14.6375 20.285 13.2216 19.6802 11.7134C19.7181 11.309 19.4354 11.0203 19.3265 10.6714C17.9478 7.94232 16.4109 5.30086 14.9887 2.59223C14.6597 2.0266 14.358 1.44549 14.018 0.890371C13.8531 0.621059 13.6924 0.200509 13.3335 0.34216C12.942 0.499143 13.1462 0.90465 13.2403 1.20448C13.3493 1.54796 13.4693 1.88633 13.5675 2.23492C14.5915 4.949 15.6426 7.65301 16.6175 10.3928C17.1335 11.8013 17.7365 13.1743 18.1059 14.6329C19.6136 18.56 20.9095 22.5571 22.0805 26.5994C23.594 31.5051 24.7282 36.5086 25.8464 41.5116C25.9329 41.8923 25.8438 42.4034 26.4105 42.5322C27.1585 40.7309 27.7095 38.8539 28.3615 37.0175C28.6407 36.2413 28.8667 35.442 29.1193 34.6543L29.1032 34.6539Z" fill="#A5BE39"/> </g> <defs> <clipPath id="clip0_77_1907"> <rect width="35" height="69" fill="white" transform="matrix(-0.999635 -0.0270118 -0.0270118 0.999635 36.8511 0.945312)"/> </clipPath> </defs>
+  </svg>
+  <img class="hidemob" src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_48_4.svg?v=1744280480">
+  <div class="ssc-i fcc">
+    <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Rectangle_110.svg?v=1744913149" class="hidedesk">
+    <div class="ssc-l hidemob">
+      <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/WhatsApp_Image_2025-03-24_at_13.37.01_ed9e2b42_1_1.png?v=1744281197">
+    </div>
+    <div class="ssc-r">
+      <div class="ssc-r-head fcc">
+        <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_1_b096f165-45d2-4525-8844-8430081e3a61.svg?v=1744281474">
+        <h2>Specially Abled<br>Children School</h2>
+        <svg class="hidedesk" width="77" height="86" viewBox="0 0 77 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M63.057 49.2196V49.186C63.1416 46.8772 64.2714 44.7698 66.1544 43.3846L66.8146 42.8599L66.2729 41.3235H62.6889C64.1614 39.9256 65.0712 37.9694 65.0712 35.7992V20.3759L77 15.3889L40.1985 0L3.3894 15.3889L5.30623 16.1949V27.2519L0 36.2269H12.8258L7.51954 27.2519V17.1183L15.3181 20.3843V35.8151C15.3181 38.0945 16.3252 40.1346 17.929 41.5325C16.4142 41.8557 15.0051 42.6071 13.8668 43.7364C12.3815 45.2308 11.5267 47.1954 11.4718 49.2943C11.4083 51.4101 12.2419 53.4544 13.7906 55.0327C13.9514 55.1922 14.1164 55.3559 14.2984 55.5071H13.1179C10.9302 55.5071 8.86099 56.355 7.29114 57.9041C5.80588 59.3985 4.95108 61.3631 4.89616 63.462C4.83269 65.5778 5.66629 67.6221 7.21498 69.2004C8.76371 70.7788 10.8668 71.7148 13.0417 71.8324C12.9571 71.8954 12.8682 71.9709 12.7836 72.0591C11.2983 73.5535 10.4435 75.5182 10.3886 77.617C10.3252 79.7328 11.1588 81.7771 12.7074 83.3554C14.3661 85.0429 16.6512 86 18.9912 86H64.4035L65.2371 85.979L65.7237 84.4216L65.0848 83.9473C63.1256 82.4948 61.9747 80.27 61.9747 77.8311V77.6715C61.9873 77.638 61.9873 77.6086 61.9873 77.5624V77.5288C62.072 75.22 63.2018 73.1127 65.0975 71.7148L65.7491 71.19L65.1948 69.662L59.4061 69.6578C57.5442 68.2053 56.4609 66.0477 56.4609 63.6717V63.5122C56.4736 63.4786 56.4736 63.4492 56.4736 63.4031V63.3695C56.5583 61.1237 57.6204 59.0835 59.4188 57.6856H65.474L66.3076 57.6646L66.7942 56.1072L66.1553 55.6329C64.1961 54.1804 63.0451 51.9555 63.0451 49.5166V49.3235C63.0578 49.2942 63.0578 49.2606 63.0578 49.2186L63.057 49.2196ZM8.9916 34.0445H3.84613L6.41464 29.7039L8.9916 34.0445ZM9.04238 15.3898L40.199 2.36403L71.3427 15.3898L40.199 28.4155L9.04238 15.3898ZM17.5053 35.808V21.2874L40.1898 30.7745L62.8624 21.2874V35.808C62.8624 38.8263 60.3913 41.2652 57.3615 41.2652H23.006C19.972 41.2568 17.5053 38.8179 17.5053 35.808ZM8.77156 67.6615C7.63328 66.5029 7.02817 65.0169 7.07052 63.4931C7.11284 61.965 7.74332 60.5043 8.82659 59.4212C9.97333 58.3045 11.4924 57.6707 13.0961 57.6707H56.3289C55.2795 59.0265 54.594 60.6134 54.3698 62.3009L26.8182 62.2967C26.2131 62.2967 25.7223 62.792 25.7223 63.3839C25.7223 63.9968 26.2216 64.4711 26.8182 64.4711H54.2885C54.4493 66.3643 55.1644 68.1484 56.3239 69.6386H13.4713C11.7194 69.6386 10.0057 68.9166 8.77015 67.6615L8.77156 67.6615ZM61.8295 71.8174C60.7801 73.1733 60.0946 74.7601 59.8703 76.4476L32.3112 76.4518C31.7061 76.4518 31.2153 76.9471 31.2153 77.539C31.2153 78.1519 31.7146 78.6262 32.3112 78.6262H59.7815C59.9423 80.5194 60.6574 82.3035 61.8168 83.7937L18.9643 83.7896C17.2082 83.7896 15.4987 83.0675 14.2631 81.8124C13.1248 80.6538 12.5197 79.1678 12.5621 77.644C12.6044 76.116 13.2349 74.6552 14.3182 73.5721C15.4649 72.4554 16.984 71.8216 18.5877 71.8216L61.8295 71.8174ZM33.407 50.303H60.8773C61.0381 52.1962 61.7532 53.9803 62.9127 55.4705L20.0601 55.4747C18.304 55.4747 16.5945 54.7527 15.359 53.4976C14.2207 52.339 13.6156 50.853 13.6579 49.3292C13.7002 47.8011 14.3307 46.3404 15.414 45.2573C16.5607 44.1406 18.0798 43.5068 19.6835 43.5068H62.9163C61.8669 44.8626 61.1814 46.4495 60.9572 48.137L33.4056 48.1328C32.8005 48.1328 32.3097 48.6281 32.3097 49.22C32.3097 49.8329 32.809 50.303 33.4056 50.303H33.407Z" fill="#FFDFD2" fill-opacity="0.88"/>
+        </svg>
+      </div>
+      <img
+        class="hidedesk"
+        src="https://cdn.shopify.com/s/files/1/2598/1404/files/WhatsApp_Image_2025-03-24_at_13.37.01_ed9e2b42_1_1.png?v=1744281197"
+      >
+      <p>
+        During our meeting with the principal at the specially-abled school, we noticed that students were sitting on
+        the floor and feeling uncomfortable. The principal suggested that we could provide benches for them.
+      </p>
+      <span
+        >Our team took the initiative to support the students, and as a result, we successfully delivered 11 benches to
+        benefit our beloved students.</span
+      >
+    </div>
+  </div>
+</div>
+
+<img
+  class="hidedesk"
+  style=" min-width: 100vw; "
+  src="https://cdn.shopify.com/s/files/1/2598/1404/files/Vector_6_-cropped_1.svg?v=1744712301"
+>
+
+<div class="vs-s">
+  <div class="vs-i">
+    <div class="vs-footer fcc">
+      <img class="hidemob" src="https://cdn.shopify.com/s/files/1/2598/1404/files/WhatsApp_Image_2025-07-07_at_11.22.58_AM.jpg?v=1751867670">
+
+      <div class="vs-footer-c">
+        <h2>Technical advancement in village schools</h2>
+        <img class="hidedesk" src="https://cdn.shopify.com/s/files/1/2598/1404/files/WhatsApp_Image_2025-07-07_at_11.22.58_AM.jpg?v=1751867670">
+        <span class="s1"
+          >We installed a digital screen at a local school in Bodhani. But this is just a start- we plan to expand the
+          same in other classrooms and schools!</span
+        >
+        <svg
+          class="vssvg1"
+          width="169"
+          height="169"
+          viewBox="0 0 169 169"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M166.318 70.437L149.015 67.991C147.409 61.4378 144.815 55.1675 141.32 49.3959L151.819 35.437C152.11 35.0498 152.252 34.5706 152.217 34.0876C152.183 33.6045 151.975 33.1501 151.633 32.808L135.233 16.4105C134.892 16.0679 134.437 15.8604 133.955 15.8261C133.472 15.7917 132.993 15.933 132.606 16.2238L118.649 26.7229C112.878 23.2261 106.607 20.6308 100.052 19.0264L97.6062 1.72526C97.5383 1.24667 97.2999 0.808652 96.935 0.491701C96.57 0.174749 96.1029 0.000155482 95.6195 1.67091e-06H72.4274C71.9433 -0.000622947 71.4753 0.173892 71.1099 0.491334C70.7444 0.808776 70.506 1.24772 70.4389 1.72713L67.991 19.0264C61.4373 20.6331 55.1665 23.2284 49.394 26.7229L35.437 16.2257C35.0503 15.9345 34.5713 15.793 34.0885 15.8273C33.6056 15.8616 33.1515 16.0694 32.8099 16.4124L16.4105 32.8117C16.0679 33.1535 15.8604 33.6076 15.826 34.0904C15.7917 34.5731 15.933 35.052 16.2238 35.4388L26.7229 49.3959C23.2266 55.1672 20.6318 61.4385 19.0283 67.9929L1.72526 70.4389C1.24683 70.5072 0.809036 70.7456 0.492155 71.1105C0.175274 71.4754 0.000543669 71.9423 2.31945e-07 72.4256V95.6176C-0.000232326 96.1016 0.174421 96.5694 0.491792 96.9348C0.809163 97.3002 1.24788 97.5386 1.72713 97.6062L19.032 100.054C20.6364 106.608 23.2311 112.878 26.7266 118.649L16.2257 132.608C15.9349 132.995 15.7936 133.474 15.8279 133.957C15.8622 134.439 16.0698 134.893 16.4124 135.235L32.8117 151.635C33.1535 151.977 33.6076 152.185 34.0904 152.219C34.5731 152.253 35.052 152.112 35.4388 151.821L49.3959 141.322C55.1675 144.818 61.4386 147.414 67.9929 149.019L70.4408 166.32C70.5087 166.798 70.747 167.236 71.112 167.553C71.4769 167.87 71.944 168.045 72.4274 168.045H95.6195C96.1034 168.045 96.571 167.87 96.9363 167.553C97.3016 167.236 97.5401 166.797 97.608 166.318L100.054 149.017C106.609 147.412 112.88 144.817 118.651 141.32L132.608 151.819C132.995 152.11 133.474 152.251 133.957 152.217C134.439 152.183 134.893 151.975 135.235 151.633L151.635 135.233C151.977 134.892 152.185 134.438 152.22 133.955C152.254 133.472 152.112 132.993 151.821 132.606L141.322 118.649C144.818 112.878 147.414 106.606 149.019 100.052L166.32 97.6043C166.799 97.5368 167.237 97.2986 167.554 96.9335C167.871 96.5684 168.045 96.1011 168.045 95.6176V72.4256C168.045 71.9416 167.871 71.4738 167.553 71.1084C167.236 70.743 166.797 70.5046 166.318 70.437ZM164.029 93.8737L147.094 96.2693C146.689 96.3257 146.311 96.5043 146.011 96.7813C145.711 97.0582 145.502 97.4203 145.413 97.819C143.843 104.866 141.064 111.588 137.198 117.686C136.979 118.03 136.871 118.433 136.887 118.841C136.903 119.249 137.044 119.642 137.289 119.967L147.559 133.628L133.628 147.56L119.967 137.291C119.641 137.045 119.248 136.904 118.84 136.888C118.432 136.872 118.028 136.98 117.684 137.199C111.586 141.066 104.865 143.846 97.8172 145.415C97.4185 145.504 97.0566 145.713 96.7797 146.013C96.5028 146.313 96.3241 146.691 96.2674 147.095L93.8718 164.027H74.1714L71.7758 147.095C71.7191 146.691 71.5404 146.313 71.2635 146.013C70.9866 145.713 70.6247 145.504 70.226 145.415C63.1783 143.847 56.4563 141.067 50.3594 137.199C50.0149 136.981 49.6119 136.872 49.2042 136.889C48.7965 136.905 48.4035 137.045 48.0777 137.291L34.4175 147.56L20.4847 133.629L30.7541 119.966C30.9996 119.639 31.1398 119.246 31.1562 118.838C31.1725 118.43 31.0642 118.027 30.8456 117.682C26.9781 111.586 24.1983 104.866 22.6301 97.819C22.5407 97.4205 22.332 97.0587 22.0317 96.7819C21.7315 96.505 21.354 96.3262 20.9496 96.2693L4.01441 93.8737V74.1714L20.9478 71.7758C21.3522 71.7189 21.7296 71.5401 22.0299 71.2632C22.3301 70.9863 22.5388 70.6245 22.6282 70.226C24.1973 63.1786 26.977 56.4567 30.8437 50.3594C31.0628 50.0147 31.1715 49.6114 31.1551 49.2033C31.1388 48.7952 30.9982 48.4019 30.7522 48.0758L20.4828 34.4156L34.4156 20.4847L48.0758 30.7541C48.4019 30.9992 48.7948 31.1392 49.2024 31.1555C49.61 31.1719 50.0129 31.0638 50.3575 30.8456C56.4549 26.979 63.1767 24.1993 70.2242 22.6301C70.623 22.5414 70.9852 22.3329 71.2622 22.0326C71.5392 21.7322 71.7178 21.3543 71.7739 20.9496L74.1695 4.01628H93.8737L96.2693 20.9496C96.3254 21.3543 96.504 21.7322 96.781 22.0326C97.058 22.3329 97.4202 22.5414 97.819 22.6301C104.866 24.1994 111.588 26.9791 117.686 30.8456C118.03 31.0638 118.433 31.1719 118.841 31.1555C119.248 31.1392 119.641 30.9992 119.967 30.7541L133.629 20.4847L147.56 34.4156L137.291 48.0796C137.046 48.4056 136.906 48.7986 136.89 49.2061C136.873 49.6137 136.981 50.0166 137.199 50.3612C141.067 56.4575 143.847 63.1789 145.415 70.226C145.504 70.6247 145.713 70.9866 146.013 71.2635C146.313 71.5404 146.691 71.7191 147.095 71.7758L164.033 74.1714L164.029 93.8737ZM52.4413 52.4413C46.1944 58.6876 41.9402 66.646 40.2165 75.3102C38.4928 83.9743 39.3771 92.9551 42.7575 101.117C46.138 109.278 51.8628 116.254 59.2079 121.162C66.553 126.07 75.1886 128.69 84.0225 128.69C92.8565 128.69 101.492 126.07 108.837 121.162C116.182 116.254 121.907 109.278 125.288 101.117C128.668 92.9551 129.552 83.9743 127.829 75.3102C126.105 66.646 121.851 58.6876 115.604 52.4413C111.476 48.2594 106.559 44.939 101.137 42.6727C95.716 40.4064 89.8985 39.2394 84.0225 39.2394C78.1466 39.2394 72.3291 40.4064 66.9077 42.6727C61.4864 44.939 56.5691 48.2594 52.4413 52.4413ZM112.764 112.764C106.114 119.412 97.3656 123.549 88.0081 124.469C78.6506 125.39 69.2633 123.038 61.4456 117.813C53.6279 112.589 47.8636 104.816 45.1348 95.8175C42.4059 86.8194 42.8814 77.1536 46.4801 68.4668C50.0789 59.78 56.5783 52.6098 64.8709 48.1777C73.1636 43.7457 82.7364 42.3261 91.9584 44.1607C101.18 45.9954 109.481 50.9709 115.446 58.2394C121.411 65.5079 124.671 74.6198 124.671 84.0225C124.685 89.3625 123.64 94.6524 121.596 99.5858C119.552 104.519 116.55 108.998 112.764 112.764ZM100.411 65.1361L78.1914 87.3554L67.6251 76.7891C66.2491 75.4135 64.3831 74.6407 62.4374 74.6409C60.4917 74.6411 58.6258 75.4141 57.2502 76.7901C55.8745 78.166 55.1017 80.032 55.1019 81.9777C55.1021 83.9234 55.8752 85.7893 57.2511 87.165L73.0062 102.909C74.383 104.283 76.2484 105.054 78.1932 105.054C80.1381 105.054 82.0035 104.283 83.3802 102.909L110.785 75.512C112.161 74.1363 112.934 72.2704 112.934 70.3247C112.934 68.3791 112.161 66.513 110.786 65.1371C109.41 63.7612 107.544 62.9881 105.598 62.9879C103.653 62.9877 101.787 63.7605 100.411 65.1361ZM107.945 72.6702L80.5477 100.069C79.923 100.687 79.0796 101.034 78.2007 101.034C77.3218 101.034 76.4784 100.687 75.8537 100.069L60.1004 84.3157C59.5059 83.688 59.1798 82.8532 59.1913 81.9888C59.2028 81.1243 59.551 80.2985 60.162 79.6869C60.7729 79.0752 61.5983 78.726 62.4627 78.7134C63.3271 78.7009 64.1623 79.0261 64.7907 79.6198L76.7761 91.607C77.1531 91.9835 77.6641 92.1949 78.197 92.1949C78.7298 92.1949 79.2408 91.9835 79.6179 91.607L103.254 67.9761C103.881 67.3734 104.719 67.0405 105.588 67.0489C106.457 67.0574 107.289 67.4064 107.903 68.0211C108.518 68.6358 108.867 69.4671 108.876 70.3364C108.884 71.2057 108.551 72.0436 107.948 72.6702H107.945Z" fill="#33633D" fill-opacity="0.65"/>
+        </svg>
+        <svg class="vssvg2" width="63" height="63" viewBox="0 0 63 63" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M62.1592 26.3249L55.6924 25.4108C55.0924 22.9616 54.1227 20.6181 52.8167 18.4611L56.7406 13.2441C56.8493 13.0994 56.9021 12.9203 56.8893 12.7398C56.8765 12.5593 56.7989 12.3894 56.6708 12.2616L50.5418 6.13323C50.414 6.00519 50.2443 5.92761 50.0639 5.91479C49.8835 5.90196 49.7045 5.95476 49.5599 6.06345L44.3436 9.98735C42.1867 8.68048 39.8429 7.71049 37.3932 7.11089L36.4791 0.644796C36.4537 0.465926 36.3646 0.302223 36.2282 0.183767C36.0918 0.0653104 35.9172 5.81094e-05 35.7366 6.24483e-07H27.0688C26.8879 -0.000232819 26.713 0.0649898 26.5764 0.18363C26.4398 0.30227 26.3507 0.466318 26.3256 0.645494L25.4108 7.11089C22.9614 7.71137 20.6178 8.6813 18.4604 9.98735L13.2441 6.06415C13.0996 5.95531 12.9206 5.90243 12.7401 5.91526C12.5597 5.92808 12.3899 6.00575 12.2623 6.13393L6.13323 12.263C6.00519 12.3907 5.92761 12.5604 5.91479 12.7408C5.90196 12.9213 5.95476 13.1002 6.06345 13.2448L9.98735 18.4611C8.68064 20.618 7.71088 22.9618 7.11159 25.4115L0.644795 26.3256C0.465986 26.3512 0.302367 26.4403 0.183937 26.5767C0.0655066 26.713 0.000203189 26.8875 8.66866e-08 27.0681V35.7359C-8.68288e-05 35.9168 0.0651876 36.0916 0.183801 36.2282C0.302414 36.3647 0.466378 36.4538 0.645493 36.4791L7.11298 37.3939C7.71258 39.8433 8.68232 42.1868 9.98874 44.3436L6.06414 49.5606C5.95546 49.7052 5.90266 49.8842 5.91548 50.0646C5.92831 50.245 6.00588 50.4147 6.13393 50.5425L12.263 56.6715C12.3907 56.7995 12.5604 56.8771 12.7408 56.8899C12.9213 56.9028 13.1002 56.85 13.2448 56.7413L18.4611 52.8174C20.6182 54.124 22.9619 55.094 25.4115 55.6938L26.3263 62.1599C26.3517 62.3388 26.4408 62.5025 26.5772 62.621C26.7136 62.7394 26.8882 62.8047 27.0688 62.8047H35.7366C35.9174 62.8047 36.0922 62.7393 36.2287 62.6208C36.3652 62.5022 36.4544 62.3383 36.4798 62.1592L37.3939 55.6931C39.8436 55.0935 42.1874 54.1235 44.3443 52.8167L49.5606 56.7406C49.7052 56.8493 49.8842 56.9021 50.0646 56.8892C50.245 56.8764 50.4147 56.7988 50.5425 56.6708L56.6715 50.5418C56.7997 50.4141 56.8773 50.2444 56.8902 50.0639C56.903 49.8834 56.8501 49.7044 56.7413 49.5599L52.8174 44.3436C54.124 42.1866 55.094 39.8428 55.6938 37.3932L62.1599 36.4784C62.3389 36.4531 62.5026 36.3641 62.6211 36.2277C62.7396 36.0912 62.8048 35.9166 62.8047 35.7359V27.0681C62.8048 26.8873 62.7395 26.7124 62.6209 26.5759C62.5023 26.4393 62.3383 26.3502 62.1592 26.3249ZM61.3037 35.0841L54.9744 35.9794C54.8231 36.0005 54.682 36.0673 54.5697 36.1708C54.4575 36.2743 54.3795 36.4096 54.3463 36.5586C53.7597 39.1925 52.7208 41.7046 51.2759 43.9835C51.1941 44.1123 51.1536 44.2629 51.1597 44.4153C51.1658 44.5676 51.2183 44.7145 51.3101 44.8363L55.1481 49.9416L49.9416 55.1488L44.8363 51.3108C44.7144 51.2188 44.5674 51.1663 44.4149 51.1602C44.2624 51.1541 44.1117 51.1947 43.9828 51.2766C41.704 52.7216 39.1918 53.7605 36.5579 54.347C36.409 54.3803 36.2737 54.4583 36.1702 54.5705C36.0667 54.6828 35.9999 54.8239 35.9787 54.9751L35.0834 61.303H27.7206L26.8253 54.9751C26.8041 54.8239 26.7373 54.6828 26.6338 54.5705C26.5303 54.4583 26.3951 54.3803 26.2461 54.347C23.6121 53.7609 21.0998 52.722 18.8212 51.2766C18.6924 51.1948 18.5418 51.1543 18.3895 51.1604C18.2371 51.1665 18.0902 51.219 17.9684 51.3108L12.8631 55.1488L7.6559 49.9423L11.494 44.8356C11.5857 44.7137 11.6381 44.5667 11.6442 44.4142C11.6503 44.2617 11.6098 44.111 11.5282 43.9822C10.0827 41.704 9.04381 39.1922 8.4577 36.5586C8.4243 36.4097 8.34629 36.2745 8.23409 36.171C8.12188 36.0675 7.9808 36.0007 7.82965 35.9794L1.50034 35.0841V27.7206L7.82896 26.8253C7.98011 26.804 8.12118 26.7372 8.23339 26.6337C8.34559 26.5302 8.4236 26.395 8.457 26.2461C9.04342 23.6122 10.0823 21.1 11.5275 18.8212C11.6093 18.6924 11.6499 18.5416 11.6438 18.3891C11.6377 18.2366 11.5852 18.0896 11.4933 17.9677L7.6552 12.8624L12.8624 7.6559L17.9677 11.494C18.0896 11.5856 18.2365 11.6379 18.3888 11.644C18.5411 11.6501 18.6917 11.6097 18.8205 11.5282C21.0993 10.0831 23.6115 9.04417 26.2454 8.4577C26.3945 8.42457 26.5298 8.34665 26.6334 8.23439C26.7369 8.12214 26.8036 7.98091 26.8246 7.82966L27.7199 1.50103H35.0841L35.9794 7.82966C36.0004 7.98091 36.0671 8.12214 36.1707 8.23439C36.2742 8.34665 36.4096 8.42457 36.5586 8.4577C39.1925 9.04423 41.7047 10.0831 43.9835 11.5282C44.1124 11.6097 44.2629 11.6501 44.4152 11.644C44.5676 11.6379 44.7144 11.5856 44.8363 11.494L49.9423 7.6559L55.1488 12.8624L51.3108 17.9691C51.2192 18.091 51.1668 18.2378 51.1607 18.3902C51.1546 18.5425 51.195 18.6931 51.2766 18.8219C52.722 21.1003 53.7609 23.6123 54.347 26.2461C54.3803 26.3951 54.4583 26.5303 54.5705 26.6338C54.6828 26.7373 54.8239 26.8041 54.9751 26.8253L61.3051 27.7206L61.3037 35.0841ZM19.5993 19.5993C17.2646 21.9337 15.6746 24.9081 15.0304 28.1462C14.3862 31.3844 14.7167 34.7408 15.9801 37.7911C17.2435 40.8414 19.3831 43.4485 22.1282 45.2828C24.8733 47.1171 28.1008 48.0961 31.4024 48.0961C34.7039 48.0961 37.9314 47.1171 40.6765 45.2828C43.4217 43.4485 45.5612 40.8414 46.8246 37.7911C48.088 34.7408 48.4185 31.3844 47.7743 28.1462C47.1301 24.9081 45.5401 21.9337 43.2055 19.5993C41.6627 18.0363 39.825 16.7954 37.7988 15.9484C35.7726 15.1014 33.5984 14.6652 31.4024 14.6652C29.2063 14.6652 27.0321 15.1014 25.0059 15.9484C22.9798 16.7954 21.142 18.0363 19.5993 19.5993ZM42.1441 42.1441C39.6589 44.6287 36.3892 46.1748 32.8919 46.5189C29.3947 46.863 25.8863 45.9839 22.9645 44.0313C20.0428 42.0787 17.8884 39.1735 16.8685 35.8106C15.8487 32.4477 16.0264 28.8352 17.3714 25.5886C18.7163 22.342 21.1454 19.6622 24.2447 18.0058C27.344 16.3494 30.9217 15.8188 34.3683 16.5045C37.8149 17.1902 40.9171 19.0497 43.1464 21.7662C45.3757 24.4828 46.5942 27.8882 46.5941 31.4024C46.5994 33.3981 46.2088 35.3751 45.445 37.2189C44.6811 39.0627 43.5592 40.7367 42.1441 42.1441ZM37.5272 24.3438L29.223 32.648L25.274 28.699C24.7598 28.1848 24.0624 27.896 23.3352 27.8961C22.608 27.8962 21.9107 28.1851 21.3965 28.6993C20.8824 29.2136 20.5936 29.911 20.5936 30.6381C20.5937 31.3653 20.8826 32.0627 21.3969 32.5768L27.2852 38.4609C27.7997 38.9743 28.4969 39.2627 29.2237 39.2627C29.9506 39.2627 30.6478 38.9743 31.1623 38.4609L41.4044 28.2217C41.9186 27.7075 42.2075 27.0101 42.2076 26.283C42.2077 25.5558 41.9188 24.8584 41.4047 24.3442C40.8906 23.8299 40.1932 23.541 39.466 23.5409C38.7389 23.5409 38.0415 23.8297 37.5272 24.3438ZM40.343 27.1596L30.1037 37.3995C29.8702 37.6306 29.555 37.7602 29.2265 37.7602C28.898 37.7602 28.5828 37.6306 28.3494 37.3995L22.4618 31.5119C22.2396 31.2773 22.1177 30.9653 22.122 30.6423C22.1263 30.3192 22.2564 30.0106 22.4848 29.782C22.7131 29.5534 23.0216 29.4228 23.3446 29.4182C23.6677 29.4135 23.9799 29.535 24.2147 29.7569L28.6941 34.2369C28.835 34.3777 29.026 34.4567 29.2251 34.4567C29.4243 34.4567 29.6153 34.3777 29.7562 34.2369L38.59 25.4052C38.8242 25.18 39.1373 25.0555 39.4622 25.0587C39.7871 25.0618 40.0978 25.1923 40.3275 25.422C40.5573 25.6518 40.6877 25.9625 40.6909 26.2874C40.694 26.6122 40.5696 26.9254 40.3444 27.1596H40.343Z" fill="#33633D"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <img class="vscurve hidemob" src="https://cdn.shopify.com/s/files/1/2598/1404/files/Rectangle_120.svg?v=1744274309">
+</div>
+
+<div class="nana-saheb">
+  <img
+    class="c hidemob"
+    src="https://cdn.shopify.com/s/files/1/2598/1404/files/Vector_1_eea1975b-4c4c-4e0c-a6f8-d2876a0ee44c.png?v=1744278815"
+  >
+  <img class="c hidedesk" src="https://cdn.shopify.com/s/files/1/2598/1404/files/Vector_9_-cropped.svg?v=1744881798">
+
+  <div class="ns-top">
+    <h2>The man who is making this happen - Nana Saheb</h2>
+    <p>Social impact head at Two Brothers Organic Farms</p>
+  </div>
+  <div class="ns-b fcc">
+    <div class="ns-l fcc">
+      <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/nana_-_405_x_572_1_1.png?v=1744286115">
+      <video width="100%" height="auto" class="roivid" controls="" muted autoplay loop>
+        <source
+          src="https://cdn.shopify.com/videos/c/o/v/3a2ac742386d4bc9bda64f8db251bd0b.mp4"
+          type="video/mp4"
+        >
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    <div class="ns-r">
+      <p>
+        <df>28-year-old Nana Saheb</df> from childhood dreamt of making things better for his village- be it by becoming
+        a cop and setting law and order in the town or by doing small acts of kindness by looking after the lesser
+        privileged people around him.
+      </p>
+      <span
+        ><df>Since the last 2 years, he has been looking after the CSR wing of Two Brothers Organic Farms.</df> Last
+        year, when we interviewed him, he spoke about his dream to become a police officer- and just a few months in, we
+        were so proud to see him wear the uniform he dreamt about!</span
+      >
+    </div>
+  </div>
+  <img class="ns-b-svg hidemob" src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_48_9.svg?v=1744701965">
+  <img class="ns-b-svg hidedesk" src="https://cdn.shopify.com/s/files/1/2598/1404/files/Group_49_1.svg?v=1744701967">
+</div>
+
+
+{% schema %}
+{
+  "name": "CSR Activities",
+  "settings": [],
+  "presets":[
+    {
+      "name": "CSR Activities"
+    }
+  ]
+}
+{% endschema %}

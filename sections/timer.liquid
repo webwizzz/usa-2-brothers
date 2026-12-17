@@ -1,0 +1,79 @@
+<script src="{{ 'timer-integration.js' | asset_url }}" defer></script>
+{% style %}
+  .clock-container {
+    background-image: {{ section.settings.background }};
+    color: {{ section.settings.text_color }};
+  }
+{% endstyle %}
+
+<div class="timer-container">
+  {% assign timer = section.settings.end_time %}
+  {% assign endDate = section.settings.end_msg %}
+</div>
+<div
+  id="clockdiv"
+  class="clock-container"
+  data-timer="{{timer}}">
+  <p id="output_element" data-endDate="{{endDate}}">
+    {{ endDate }}</p>
+  <div class="clock-main-item">
+    <div class="clockdiv-item">
+      <span class="hours h6" id="hour"></span>
+      <span>:</span>
+      <div class="smalltext">
+        <strong>
+          hrs
+        </strong>
+      </div>
+    </div>
+    <div class="clockdiv-item">
+      <span class="minutes h6" id="minute"></span>
+      <span>:</span>
+      <div class="smalltext">
+        <strong>
+          min
+        </strong>
+      </div>
+    </div>
+    <div class="clockdiv-item">
+      <span class="seconds h6" id="second"></span>
+      <div class="smalltext">
+        <strong>sec
+        </strong>
+      </div>
+    </div>
+  </div>
+</div></div>{% schema %}
+
+{
+  "name": "timer",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color_background",
+      "id": "background",
+      "label": "Background",
+      "default": "linear-gradient(#ffffff, #000000)"
+    }, {
+      "type": "color",
+      "id": "text_color",
+      "label": "Body text",
+      "default": "#000000"
+    }, {
+      "type": "text",
+      "id": "end_time",
+      "label": "Sale end time",
+      "info": "Please add Time in this format(Jan 28, 2022 20:37:25)"
+    }, {
+      "type": "text",
+      "id": "end_msg",
+      "label": "Sale end message"
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "timer"
+    }
+  ]
+}{% endschema %}

@@ -1,0 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "plan_4WnCqH": {
+      "type": "plan",
+      "settings": {}
+    },
+    "custom_liquid_U7HgFj": {
+      "type": "custom-liquid",
+      "custom_css": [
+        "section {margin: 0 !important;}"
+      ],
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "liquid": "<link href=\"//cdn.shopify.com/extensions/9b0a9808-835f-42cf-8f6d-46458b03d33d/cowlendar-booking-169/assets/app.css\" rel=\"stylesheet\" type=\"text/css\" media=\"all\"><script src=\"https://cdn.shopify.com/extensions/9b0a9808-835f-42cf-8f6d-46458b03d33d/cowlendar-booking-169/assets/app.js\" defer=\"defer\"></script><script type=\"text/javascript\">\n  window._cowlendarConfig = {\n  \"shop_id\": \"66200731832\",\n  \"shop_url\": \"c7ecea-69.myshopify.com\",\n  \"shop_locale\": \"en\"\n  };\n  var COW_SHOP_URL = \"c7ecea-69.myshopify.com\";\n</script>",
+        "add_vertical_spacing": true,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "plan_4WnCqH",
+    "custom_liquid_U7HgFj"
+  ]
+}

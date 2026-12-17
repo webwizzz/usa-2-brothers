@@ -1,0 +1,37 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "b59cf90b-0937-4764-a984-f7a6dff3bf46": {
+      "type": "custom-liquid",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "liquid": "<header class=\"section-header\">\n    <h1 class=\"section-header__title\">{{ page.title | upcase }}</h1>\n</header>\n<br>\n<div class=\"rte\">\n    <h5>Collections</h5>\n    <ul>\n        {% for c in collections %}\n        <li>\n            <a href=\"{{ c.url }}\">{{ c.title }}</a>\n        </li>\n        {% endfor %}\n    </ul>\n\n    <br> \n    <h5>Products</h5>\n    <ul>\n        {% for product in collections.all.products %}\n        <li>\n            <a href=\"{{ product.url }}\">{{ product.title }}</a>\n        </li>\n        {% endfor %}\n    </ul>\n</div>",
+        "add_vertical_spacing": true,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "b59cf90b-0937-4764-a984-f7a6dff3bf46"
+  ]
+}

@@ -1,0 +1,34 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "context": {
+    "market": "us"
+  },
+  "parent": "collection.atta-festival.json",
+  "sections": {
+    "slideshow_dMBwQ7": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {
+        "image_cjCw7i": {
+          "settings": {
+            "image": "shopify://shop_images/1920x654_99a756fa-7814-4e54-beb6-a0c5d600f92d.jpg",
+            "mobile_image": "shopify://shop_images/1360x680_c80eb064-b098-4dd2-a426-61e811415cdb.jpg"
+          }
+        }
+      }
+    },
+    "custom_collection_tile_7FgGm9": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    }
+  }
+}

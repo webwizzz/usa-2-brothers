@@ -1,0 +1,311 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "awards_video_QDYY8n": {
+      "type": "awards-video",
+      "blocks": {
+        "video_k4iJyX": {
+          "type": "video",
+          "settings": {
+            "vl": "FcnNpRAvLbg"
+          }
+        },
+        "video_dRtxni": {
+          "type": "video",
+          "settings": {
+            "vl": "toXryxNn-rE"
+          }
+        },
+        "video_C78UMw": {
+          "type": "video",
+          "settings": {
+            "vl": "SYuyIbC6sjI"
+          }
+        }
+      },
+      "block_order": [
+        "video_k4iJyX",
+        "video_dRtxni",
+        "video_C78UMw"
+      ],
+      "name": "Awards videos",
+      "settings": {}
+    },
+    "media_mentions_FVjMdF": {
+      "type": "media-mentions",
+      "blocks": {
+        "mention_Ut6LNp": {
+          "type": "mention",
+          "settings": {
+            "image": "shopify://shop_images/image_11.png",
+            "logo_image": "shopify://shop_images/1_bac64995-b07c-4f82-b0bf-60d250b6a12b.png",
+            "heading": "TBOF campaign focuses on farm-to-fork traceability",
+            "paragraph": "Two Brothers Organic Farms (TBOF) has launched a new initiative to ensure full transparency in food sourcing with its Farm-to-Fork Traceability Technology.",
+            "link": "https://www.campaignindia.in/gallery/campaign-roundup-week-of-03-march/501086"
+          }
+        },
+        "mention_tCMqPF": {
+          "type": "mention",
+          "settings": {
+            "image": "shopify://shop_images/image_13.png",
+            "logo_image": "shopify://shop_images/2_97801da5-c910-462c-945e-edbe4091bcdd.png",
+            "heading": "Know Your Food: TBOF campaign challenges vague labeling",
+            "paragraph": "In a world filled with labels organic, natural, farm   fresh consumers often assume they are making healthy choices.",
+            "link": "https://www.adgully.com/know-your-food-tbof-campaign-challenges-vague-labeling-156934.html"
+          }
+        },
+        "mention_Ah7ytV": {
+          "type": "mention",
+          "settings": {
+            "image": "shopify://shop_images/image_15_2b2b16ff-9c82-4baf-b739-41c4ee508eec.png",
+            "logo_image": "shopify://shop_images/3_0ad5a210-e343-4a34-b930-48f7cd422e1c.png",
+            "heading": "The Ghee Revolution:Rethinking Farm To Fork The Vertical Way With Satyajit Hange",
+            "paragraph": "Satyajit Hange of Two Brothers Organic Farms leads a ghee revolution, reimagining farm-to-fork through vertical integration.",
+            "link": "https://www.youtube.com/watch?v=toXryxNn-rE"
+          }
+        },
+        "mention_h38QRj": {
+          "type": "mention",
+          "settings": {
+            "image": "shopify://shop_images/image_10.png",
+            "logo_image": "shopify://shop_images/4_8bbbda00-87fe-4e81-9802-18df0560c38e.png",
+            "heading": "Top 10 Ghee Brands in 2025: The Secret to Authentic Cuisine, Unveiled",
+            "paragraph": "Experience the essence of authentic, wholesome A2 ghee with Two Brothers Organic Farms.",
+            "link": "https://www.thedailyjagran.com/smart-guide/others/top-ghee-brands-the-secret-to-authentic-cuisine-unveiled-4749"
+          }
+        },
+        "mention_X7NThx": {
+          "type": "mention",
+          "settings": {
+            "image": "shopify://shop_images/image_22.png",
+            "logo_image": "shopify://shop_images/10_66539c20-8bfc-4d23-b082-73079f8fe6c9.png",
+            "heading": "Rakhi Ready: Your Go-To Gifting Guide For Rakshabandhan 2025",
+            "paragraph": "Experience the essence of authentic, wholesome A2 ghee with Two Brothers Organic Farms.",
+            "link": "https://timesofindia.indiatimes.com/business/india-business/regional-snacks-travel-far-with-10-min-delivery/articleshow/122477767.cms"
+          }
+        }
+      },
+      "block_order": [
+        "mention_Ut6LNp",
+        "mention_tCMqPF",
+        "mention_Ah7ytV",
+        "mention_h38QRj",
+        "mention_X7NThx"
+      ],
+      "name": "Media Mentions",
+      "settings": {
+        "heading": "Media Mentions"
+      }
+    },
+    "media_mention_2_AaHnWe": {
+      "type": "media-mention-2",
+      "blocks": {
+        "mention_Ghm6aF": {
+          "type": "mention",
+          "settings": {
+            "heading": "Regional snacks travel far with 10 min delivery",
+            "paragraph": "Indian regional food and beverage brands are increasingly turning to quick commerce platforms to grow their footprint beyond food market.",
+            "link": "https://timesofindia.indiatimes.com/business/india-business/regional-snacks-travel-far-with-10-min-delivery/articleshow/122477767.cms"
+          }
+        },
+        "mention_PPEj8w": {
+          "type": "mention",
+          "settings": {
+            "heading": "Murukku, Misal, Sev, Soda — 10-minute carts fuel regional snack boom",
+            "paragraph": "Indian regional food and beverage brands are turning to quick commerce platforms to grow their reach beyond traditional markets.",
+            "link": "https://economictimes.indiatimes.com/industry/services/retail/murukku-misal-sev-soda-10-minute-carts-fuel-regional-snack-boom/articleshow/122501158.cms?from=mdr"
+          }
+        },
+        "mention_6XdQFt": {
+          "type": "mention",
+          "settings": {
+            "heading": "Two Brothers Organic Farms, From A Passion Project To A Thriving Business!",
+            "paragraph": "Featured as cover story highlighting innovative organic farming practices...",
+            "link": "https://youtu.be/FcnNpRAvLbg?si=0u2bNCpgHdsQWMbF"
+          }
+        },
+        "mention_Xbe6if": {
+          "type": "mention",
+          "settings": {
+            "heading": "The Snack Edit: Six Healthy Brands That Actually Taste Good",
+            "paragraph": "Born from the soil of Maharashtra and run by brothers turned farmers, this brand is a celebration of India’s agrarian roots.",
+            "link": "https://ellegourmet.in/healthy-lifestyle/the-snack-edit-six-healthy-brands-that-actually-taste-good-9602343"
+          }
+        },
+        "mention_kmaNFA": {
+          "type": "mention",
+          "settings": {
+            "heading": "मैं कौन हूँ, क्या हूँ और 800 करोड़ का मालिक कैसे बना! | Satyajit | Farming Business",
+            "paragraph": "This is the inspiring story of two brothers from Bhodani village, Maharashtra.",
+            "link": "https://www.youtube.com/watch?v=SYuyIbC6sjI"
+          }
+        }
+      },
+      "block_order": [
+        "mention_Ghm6aF",
+        "mention_PPEj8w",
+        "mention_6XdQFt",
+        "mention_Xbe6if",
+        "mention_kmaNFA"
+      ],
+      "name": "Media Mentions 2",
+      "settings": {}
+    },
+    "featured_inn_t7RqmV": {
+      "type": "feat-in-awards",
+      "blocks": {
+        "block_ibfnAL": {
+          "type": "block",
+          "settings": {
+            "link": "",
+            "img": "shopify://shop_images/Artboard_1_e95b8efe-72ab-4e73-8006-fc2eaba4bdc2.png",
+            "link2": "",
+            "img2": "shopify://shop_images/Artboard_2.png"
+          }
+        },
+        "block_EQUXNk": {
+          "type": "block",
+          "settings": {
+            "link": "",
+            "img": "shopify://shop_images/Artboard_4.png",
+            "link2": "",
+            "img2": "shopify://shop_images/Artboard_3.png"
+          }
+        },
+        "block_EQXPcp": {
+          "type": "block",
+          "settings": {
+            "link": "",
+            "link2": ""
+          }
+        },
+        "block_Trt8wQ": {
+          "type": "block",
+          "settings": {
+            "link": "",
+            "link2": ""
+          }
+        },
+        "block_XyDw9r": {
+          "type": "block",
+          "settings": {
+            "link": "",
+            "link2": ""
+          }
+        },
+        "block_h74K3U": {
+          "type": "block",
+          "settings": {
+            "link": "",
+            "link2": ""
+          }
+        },
+        "block_f6qAmA": {
+          "type": "block",
+          "settings": {
+            "link": "",
+            "link2": ""
+          }
+        },
+        "block_fCg63Y": {
+          "type": "block",
+          "settings": {
+            "link": "",
+            "link2": ""
+          }
+        },
+        "block_YzFT9y": {
+          "type": "block",
+          "settings": {
+            "link": "",
+            "link2": ""
+          }
+        },
+        "block_fP94kr": {
+          "type": "block",
+          "settings": {
+            "link": "",
+            "link2": ""
+          }
+        },
+        "block_fcqN7f": {
+          "type": "block",
+          "settings": {
+            "link": "",
+            "link2": ""
+          }
+        },
+        "block_r9B6qj": {
+          "type": "block",
+          "settings": {
+            "link": "",
+            "link2": ""
+          }
+        },
+        "block_Pd7JEx": {
+          "type": "block",
+          "settings": {
+            "link": "",
+            "link2": ""
+          }
+        },
+        "block_aNmXK7": {
+          "type": "block",
+          "settings": {
+            "link": "",
+            "link2": ""
+          }
+        },
+        "block_NVCfcJ": {
+          "type": "block",
+          "settings": {
+            "link": "",
+            "link2": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_ibfnAL",
+        "block_EQUXNk",
+        "block_EQXPcp",
+        "block_Trt8wQ",
+        "block_XyDw9r",
+        "block_h74K3U",
+        "block_f6qAmA",
+        "block_fCg63Y",
+        "block_YzFT9y",
+        "block_fP94kr",
+        "block_fcqN7f",
+        "block_r9B6qj",
+        "block_Pd7JEx",
+        "block_aNmXK7",
+        "block_NVCfcJ"
+      ],
+      "name": "Featured in",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "awards_video_QDYY8n",
+    "media_mentions_FVjMdF",
+    "media_mention_2_AaHnWe",
+    "featured_inn_t7RqmV"
+  ]
+}

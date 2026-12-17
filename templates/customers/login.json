@@ -1,0 +1,55 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-customers-login",
+      "blocks": {
+        "lucent_otp_login_notify_app_section_block_gDKwDN": {
+          "type": "shopify://apps/otp-login-notify/blocks/app-section-block/c26b7b17-273d-4800-af62-8ec88ba18251",
+          "disabled": true,
+          "settings": {}
+        },
+        "login_UgKBUV": {
+          "type": "login",
+          "disabled": true,
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "lucent_otp_login_notify_app_section_block_gDKwDN",
+        "login_UgKBUV"
+      ],
+      "custom_css": [],
+      "settings": {}
+    },
+    "1748373188262450de": {
+      "type": "apps",
+      "blocks": {
+        "lucent_otp_login_notify_app_section_block_WNxcan": {
+          "type": "shopify://apps/otp-login-notify/blocks/app-section-block/c26b7b17-273d-4800-af62-8ec88ba18251",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "lucent_otp_login_notify_app_section_block_WNxcan"
+      ],
+      "custom_css": [],
+      "settings": {
+        "include_horizontal_margins": false,
+        "include_vertical_margins": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1748373188262450de"
+  ]
+}

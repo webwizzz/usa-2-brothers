@@ -1,0 +1,68 @@
+.product-faq:first-child {
+    border-top: 1px solid #D1D1D1;
+}
+
+.product-faq:last-child {
+    border-bottom: none;
+}
+
+.product-faq {
+    border-bottom: 1px solid #D1D1D1;
+}
+
+.product-faq[open] .icon-plus,
+.product-faq .icon-minus {
+    display: none;
+}
+
+.product-faq[open] .icon-minus,
+.product-faq .icon-plus {
+    display: block;
+}
+
+.product-faq summary {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #2A431C;
+    font-weight: bold;
+    padding: 18px 16px;
+    font-family: 'Gotham Bold';
+}
+
+.product-faq--content {
+    padding: 16px;
+    font-size: 12px;
+    font-family: 'Gotham Book';
+}
+
+.product-faq--content * {
+    width: 100%;
+}
+
+.section-heading {
+    font-size: 20px;
+    text-align: center;
+    font-weight: bold;
+    color: #2A431C;
+    margin-bottom: 20px;
+    font-family: 'Gotham Bold';
+}
+
+@media screen and (min-width: 768px) {
+    .product-faq summary {
+        font-size: 16px;
+    }
+
+    .product-faq--content {
+        font-size: 14px;
+    }
+
+    .section-heading {
+        font-size: 32px;
+        margin-bottom: 36px;
+    }
+}

@@ -1,0 +1,498 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "cdce8c41-56a9-4b92-b12f-31f268efc0b3": {
+      "type": "custom_video_hero",
+      "custom_css": [
+        "@media (min-width: 720px) {* {font-size: 45px; line-height: 1; }}",
+        "@media (max-width: 720px) {* {font-size: 20px; line-height: 1; }}"
+      ],
+      "settings": {
+        "title": "EMPOWERING FARMER STORIES",
+        "subheading": "",
+        "video_url": "https://cdn.shopify.com/videos/c/o/v/9b9c1372d1594aee809b39a67ea689e1.mp4",
+        "background_type": "full_width",
+        "autoplay": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "8907d824-31ea-4168-ad5b-8f4a4797513c": {
+      "type": "rich-text",
+      "disabled": true,
+      "custom_css": [
+        "* {font-size: 15px; line-height: 1.5;}"
+      ],
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>Our work with marginalized smallholding farmers of Maharashtra involves careful evaluation of farmland, farming practices and handholding to make the transition to Organic farming. We work with smallholding organic farmers and help them with access to markets through tight value chains and a fair 5-10x price for their produce.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "#f9edd5",
+        "text_color": "#2a431c",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "a77df94b-32b6-49da-acd6-613bbd2f9c29": {
+      "type": "custom-html",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "html": "<style>\n.body-text-width{\n text-align:center;\nfont-size: 15px;\n}\n\n@media only screen and (min-width: 749px) {\n.body-text-width{\nmax-width:80%;\nmargin:auto;\nfont-size: 15px; text-align: center; line-height: 1.4; padding-bottom: 20px;\n}\n</style>\n\n<div class=\"cow-icon\" style=\"padding-top:20px; padding-bottom:15px; text-align: center;\">\n<img src=\"https://cdn.shopify.com/s/files/1/2598/1404/files/Group_1033.png?v=1681227165\" width=\"70px\">\n</div>\n\n<p class=\"body-text-width\"> \nWe carefully assess farmland and farming practices as part of our work with marginalized smallholding farmers in Maharashtra, helping them make the switch to organic farming. In order to guarantee that smallholding organic farmers obtain a fair price for their produce—five to ten times greater than conventional rates—we support them by giving them access to markets through strong value chains.</p>",
+        "add_vertical_spacing": true,
+        "background_type": "full_width",
+        "background": "#f9edd5",
+        "text_color": "#2a431c"
+      }
+    },
+    "a99d79d7-4e73-4273-879b-4bdab11b7306": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Food_Forest_1_834730c0-b6c0-44b4-a6f2-c6ccf21ed033.jpg",
+        "mobile_image": "shopify://shop_images/Food_Forest_Mobile_1_01279a8f-3818-43b8-b72f-1864ed5b229a.png",
+        "subheading": "",
+        "title": "",
+        "content": "<p>Our work with marginalized smallholding farmers of Maharashtra involves careful evaluation of farmland, farming practices and handholding to make the transition to Organic farming. We work with smallholding organic farmers and help them with access to markets through tight value chains and a fair 5-10x price for their produce.</p>",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#1f1f1f",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "bbddb7d5-3d13-4d88-b12c-0b63519e7152": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16121664766114__bbddb7d5-3d13-4d88-b12c-0b63519e7152-16811963332c508bba-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": true,
+            "image": "shopify://shop_images/VIV0860_1_bec6bcb9-1163-4269-a67c-8a623a82edfe.jpg",
+            "tab_label": "Item",
+            "subheading": "",
+            "title": "PROJECT: 100 ORGANIC FARMERS ON 1000 ACRES",
+            "content": "<p>This project, which falls under the OrganicWe banner, nurtures farmers in rural Maharashtra and offers them a market for their organic produce. Our chats, meals together, and farm visits have been priceless. Our goal is to assist these farmers in implementing sustainable farming methods and obtaining sustainable revenue streams. </p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16121664766114__bbddb7d5-3d13-4d88-b12c-0b63519e7152-16811963332c508bba-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "center",
+        "cycle_speed": 8,
+        "background": "#2a431c",
+        "text_color": "#ffffff",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "3021185c-371d-46e3-a7d9-f6c1da80f09a": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Untitled_design_16_1.jpg",
+        "mobile_image": "shopify://shop_images/Untitled_design_16_2_Mobile.png",
+        "subheading": "",
+        "title": "PROJECT 100 ORGANIC FARMERS 1000 ACRES ORGANIC FARMS",
+        "content": "<p>AN INITIATIVE STARTED UNDER THE ORGANICWE UMBRELLA, TO HAND HOLD THESE FARMERS BASED IN RURAL MAHARASHTRA, NURTURE THEM AND GIVE THEM A MARKET PLATFORM TO SELL THEIR ORGANIC PRODUCE.   IT WAS A LOVELY TIME VISITING THEIR FARMS, TALKING TO THEM, DINING WITH THEM AND HAVING A DIALOGUE. WE WORK TO HELP THESE FARMERS PRACTICE SUSTAINABLE FARMING AND ALSO ENSURE THEY HAVE SUSTAINABLE INCOMES.</p>",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "7a10a61a-561a-4705-b28d-65c75540b48a": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16024068751522__7a10a61a-561a-4705-b28d-65c75540b48a-1669204575577360eb-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Mask_group-2_979c40aa-3feb-4c4c-81b4-7ba1b8b0c133.png",
+            "tab_label": "",
+            "subheading": "",
+            "title": "ARE WE FARMERS, CAPITALISTS, OR SOCIALISTS? 👳🌱",
+            "content": "<p>At TBIF, we actively compete in the market, which is fueled by growth, profitability, and consumption. Nonetheless, the goal of bringing wholesome, natural food from our farm to your home is the foundation of our ideals, together with a strong work ethic and moral principles.</p><p>With our dedication to sharing knowledge, experiences, and prosperity, we stand out in the corporate labyrinth of secrecy and competitive protection. We embrace new technologies and innovations with pride as farmers, respecting our traditional ways and farming community. 🙏🌱🤗 </p><p>Recently, Mr. Yunus Sheikh, the Development Officer of Panchayat Samiti, Indapur, accompanied more than eighty farmers from the Indapur District to our farm. They got to know our Farmer Founder, Satyajit Hange, and were moved by Two Brothers India Farms' story. Our goods, which have empowered over 9,000 farmers, are now available in over 50 nations and 1,000 cities globally, having originated in the little town of Bhodani. This is an actual success story of a farm-to-home. 🙏</p><p>As interested and inquisitive as urban businesspeople, the visiting farmers worked in traditional farming, animal husbandry, cow fodder, grape, and sugarcane cultivation. They posed thoughtful queries like: </p><p>⭐What are the best crops to grow from a marketing standpoint?</p><p>⭐ How can agricultural produce be processed to provide goods with added value?</p><p>⭐ How can products and produce be directly marketed to consumers?</p><p>⭐ What other revenue streams are available for a farmer to consider?</p><p>We took great pleasure in exchanging, learning, and sharing with our fellow farmers. 🤗</p><p>For us, capitalism is about expanding and sharing our wealth and knowledge with our farming community; it goes beyond increasing revenue and profit margins. We don't just practice charity when it comes to socialism; we also empower and uplift as many farmers as we can while imparting our success philosophy to aspiring agribusiness owners. </p>",
+            "button_text": "Read More",
+            "button_link": "shopify://blogs/farmers-kitaab/are-wefarmers-capitalist-or-socialist",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16024068751522__7a10a61a-561a-4705-b28d-65c75540b48a-1669204575577360eb-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "#224416",
+        "button_text_color": "#ffffff"
+      }
+    },
+    "2ff6579e-1085-4b17-97a6-0706041a5892": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16024068751522__2ff6579e-1085-4b17-97a6-0706041a5892-1669204575577360eb-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Mask_group-4_7808887a-1675-4a8a-a1f6-d6987871abba.png",
+            "tab_label": "",
+            "subheading": "FROM SHELGAON, PUNE",
+            "title": "NAMDEO",
+            "content": "<p>Namdeo is a committed farmer in Shelgaon, Pune, who tends to a little plot of land. Namdeo runs an all-organic farm with the steadfast help of his family. Team-TBOF has mentored him over the last five years, continuously monitoring his practices. Namdeo grows and sells organic pomegranates at the OrganicWe Farmers Market. Selling all 10 crates of organic pomegranates straight to clients for $180 on his first market day, Namdeo made three times the standard market rate. </p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16024068751522__2ff6579e-1085-4b17-97a6-0706041a5892-1669204575577360eb-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "right",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "db31b5ab-3fef-47f4-a1bb-f50eabcb9570": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16024126324898__db31b5ab-3fef-47f4-a1bb-f50eabcb9570-1669275414d111bcb2-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Mask_group-7.png",
+            "tab_label": "",
+            "subheading": "SHELGAON VILLAGE, PUNE",
+            "title": "By the Government of Maharashtra Department of Agriculture",
+            "content": "<p>In Shelgaon village, Indapur Taluka, District Pune, farmer Satyajit gave a talk to the local farmers (Krushi Unnati Shendriya Sheti Gat) about the value of organic farming. The Department of Agriculture of the Government of Maharashtra hosted this event to highlight the possible effects of switching to organic farming. With 5,000 acres of pomegranate orchards, Shelgaon might reap major rewards. 500,000 tonnes of chemical-free pomegranates would be produced, 5,000 acres of soil would be saved, and 500,000 customers would gain from the village's complete switch to organic farming. </p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16024126324898__db31b5ab-3fef-47f4-a1bb-f50eabcb9570-1669275414d111bcb2-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "34f14304-f112-47c4-905f-63decd6c7bed": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16024126324898__34f14304-f112-47c4-905f-63decd6c7bed-1669275414d111bcb2-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Mask_group-1_a005e60c-5f64-4aac-b702-def56c33acbe.png",
+            "tab_label": "",
+            "subheading": "INITIATIVES BY THE GOVERNMENT OF MAHARASHTRA",
+            "title": "Farmer Training with ATMA",
+            "content": "<p>TBOF was invited to help farmers interested in organic farming by ATMA, a program managed by the Maharashtra government in partnership with the Panjrapole Trust, Pune. Speaking to almost 200 farmers throughout Maharashtra, we described our profitable experience selling organic fruit under our brand without the need for significant capital investment or equipment. </p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16024126324898__34f14304-f112-47c4-905f-63decd6c7bed-1669275414d111bcb2-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "right",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "98f4c4b1-f88b-47eb-9902-683db85ca3e1": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16024126324898__98f4c4b1-f88b-47eb-9902-683db85ca3e1-1669275414d111bcb2-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Mask_group_84515a2e-223b-4ebe-bf6b-cdd282d1558a.png",
+            "tab_label": "",
+            "subheading": "Jaihind Lokchalwal Sangamner Youth Farmer Meet",
+            "title": "YOUTH FARMER MEET",
+            "content": "<p>Speaking to and motivating more than 1,500 farmers, TBOF took part in the Youth Farmer Meet, which was arranged by Jaihind Lokchalwal Sangamner, on June 30, 2019. Sharing the podium with MLA Dr. Sudhir Tambe and retired IAS Chandrakant Dalvi, whose non-governmental organization's efforts towards rural development are praiseworthy, was an honor. TBOF received recognition for its efforts to promote agricultural products internationally. </p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16024126324898__98f4c4b1-f88b-47eb-9902-683db85ca3e1-1669275414d111bcb2-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "bfd9f08a-8b55-49b7-a96d-442e88f3fcb8": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16024126324898__bfd9f08a-8b55-49b7-a96d-442e88f3fcb8-1669275414d111bcb2-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Mask_group-6.png",
+            "tab_label": "",
+            "subheading": "NIMGAON",
+            "title": "KETKI FARMERS MEET",
+            "content": "<p>In Nimgaon Ketki, Taluka Indapur, District Pune, we addressed a forward-thinking group of over 200 farmers embarking on group farming. We shared our experiences in organic farming and marketing, inspiring them to adopt sustainable practices.</p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16024126324898__bfd9f08a-8b55-49b7-a96d-442e88f3fcb8-1669275414d111bcb2-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "right",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "3581f7ef-f833-4577-8b54-d15df9fbd08d": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16024126324898__3581f7ef-f833-4577-8b54-d15df9fbd08d-1669275414d111bcb2-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Mask_group-3_21e78c00-64e6-44a7-b570-2376fc2189bc.png",
+            "tab_label": "",
+            "subheading": "KOLHAPUR",
+            "title": "FARMER TRAININGS",
+            "content": "<p>We spoke to a progressive group of more than 200 farmers who were starting collective farming in Nimgaon Ketki, Taluka Indapur, District Pune. We encouraged them to embrace sustainable methods by sharing our organic agricultural and marketing expertise. </p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16024126324898__3581f7ef-f833-4577-8b54-d15df9fbd08d-1669275414d111bcb2-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "682b3a36-f42b-4389-b1c1-6f81f9714aff": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16024126324898__682b3a36-f42b-4389-b1c1-6f81f9714aff-1669275414d111bcb2-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Mask_group-5.png",
+            "tab_label": "",
+            "subheading": "MALINAGAR DIST SOLAPUR",
+            "title": "FARMER TRAININGS",
+            "content": "<p>At the KrishiSamrat first anniversary celebration in Malinagar, near Akluj, District Solapur, on September 20, 2020, we conducted a thought-provoking session with more than 400 farmers. This event was organized by progressive farmers and highlighted the growing interest in converting soil to organic ecosystems; however, a comprehensive understanding of crop cultivation and marketing is essential to establishing confidence in farmers moving toward organic farming. </p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16024126324898__682b3a36-f42b-4389-b1c1-6f81f9714aff-1669275414d111bcb2-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "right",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "75b9a592-6445-4f7b-af61-126bdfc068ee": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16121664766114__75b9a592-6445-4f7b-af61-126bdfc068ee-16811963332c508bba-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": true,
+            "image": "shopify://shop_images/KUL1362-Edit_1.jpg",
+            "tab_label": "Item",
+            "subheading": "",
+            "title": "IMPACT",
+            "content": "<p>With each purchase you make from us, you help to secure rural livelihoods, empower women in our villages, and restore carbon from the atmosphere back into the soil. All TBIF goods are made daily in our farm kitchen using seeds that are native to the area and are cared for by our farmers. </p>",
+            "button_text": "SHOP NOW",
+            "button_link": "shopify://collections/all",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16121664766114__75b9a592-6445-4f7b-af61-126bdfc068ee-16811963332c508bba-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "#2a431c",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#2a431c"
+      }
+    },
+    "c1e546cb-cf55-43db-bfc9-8733f7164a47": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Untitled_design_17_1.jpg",
+        "mobile_image": "shopify://shop_images/Untitled_design_17_2.png",
+        "subheading": "",
+        "title": "IMPACT",
+        "content": "<p>EVERY TIME YOU BUY FROM US, YOU HELP PULL BACK CARBON FROM THE ATMOSPHERE INTO THE SOIL, SECURE RURAL LIVELIHOODS AND EMPOWER WOMEN IN OUR VILLAGES. BORN FROM INDIGENOUS SEEDS AND RAISED BY THE TIRELESS HANDS OF OUR FARMER FOLK, ALL TBOF PRODUCTS ARE MADE IN DAILY BATCHES AT OUR FARM-KITCHEN.</p>",
+        "button_text": "Shop now",
+        "button_link": "shopify://collections/all",
+        "link_style": "button",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    }
+  },
+  "order": [
+    "main",
+    "cdce8c41-56a9-4b92-b12f-31f268efc0b3",
+    "8907d824-31ea-4168-ad5b-8f4a4797513c",
+    "a77df94b-32b6-49da-acd6-613bbd2f9c29",
+    "a99d79d7-4e73-4273-879b-4bdab11b7306",
+    "bbddb7d5-3d13-4d88-b12c-0b63519e7152",
+    "3021185c-371d-46e3-a7d9-f6c1da80f09a",
+    "7a10a61a-561a-4705-b28d-65c75540b48a",
+    "2ff6579e-1085-4b17-97a6-0706041a5892",
+    "db31b5ab-3fef-47f4-a1bb-f50eabcb9570",
+    "34f14304-f112-47c4-905f-63decd6c7bed",
+    "98f4c4b1-f88b-47eb-9902-683db85ca3e1",
+    "bfd9f08a-8b55-49b7-a96d-442e88f3fcb8",
+    "3581f7ef-f833-4577-8b54-d15df9fbd08d",
+    "682b3a36-f42b-4389-b1c1-6f81f9714aff",
+    "75b9a592-6445-4f7b-af61-126bdfc068ee",
+    "c1e546cb-cf55-43db-bfc9-8733f7164a47"
+  ]
+}

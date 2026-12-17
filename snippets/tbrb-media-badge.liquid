@@ -1,0 +1,34 @@
+{%- comment -%}
+  % OFF badge on the PDP media, top-left — same art and % logic as the product card (tbrb-pick-card):
+  Theme settings → Product card badge %, else the selected variant's compare-at discount. Hidden when 0.
+  Rendered in product-media, product-media-new and tbrb-main-product; the parent must be positioned. Product pages only (featured-product shares product-media).
+{%- endcomment -%}
+{%- liquid
+  assign mb_variant = product.selected_or_first_available_variant
+  assign mb_pct = 0
+  if settings.card_badge_enable
+    assign mb_pct = settings.card_badge_pct
+  elsif mb_variant.compare_at_price > mb_variant.price
+    assign mb_pct = mb_variant.compare_at_price | minus: mb_variant.price | times: 100.0 | divided_by: mb_variant.compare_at_price | round
+  endif
+-%}
+{%- if mb_pct > 0 and request.page_type == 'product' -%}
+  <style>
+    .tbrb-media-badge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      width: 4.667em;
+      height: 4.12em;
+      padding-top: .5em;
+      background: url('{{ 'tbrb-pick-badge.svg' | asset_url }}') 0 0 / 100% 100% no-repeat;
+      color: #fff;
+      font: 700 clamp(12px, .833vw, 16px)/1 'Gotham Bold', var(--text-font-family), sans-serif;
+      text-align: center;
+      pointer-events: none;
+    }
+    .tbrb-media-badge strong { display: block; color: #f7c948; font-size: 1.333em; font-weight: 700; }
+  </style>
+  <span class="tbrb-media-badge"><strong>{{ mb_pct }}%</strong>OFF</span>
+{%- endif -%}

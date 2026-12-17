@@ -1,0 +1,43 @@
+{% if shop.metafields["custom_fields"]["authors"] != blank %}
+  <div class="custom-field custom-field__authors custom-field__type--field-collection-json">
+    <h3 class="custom-field--title">Authors</h3>
+    <div class="custom-field--value">
+      {% for item in shop.metafields["custom_fields"]["authors"] %}
+        <div class="fc-item fc-index--{{ forloop.index0 }}">
+           {% if item["name"] != blank %}
+             <div class="fc-field field__name field-type--text">
+               <h4 class="custom-field--title">Name</h4>
+               <div class="custom-field--value">
+                 {{ item["name"] }}
+               </div>
+             </div>
+           {% endif %}
+           {% if item["identifier"] != blank %}
+             <div class="fc-field field__identifier field-type--text">
+               <h4 class="custom-field--title">Identifier</h4>
+               <div class="custom-field--value">
+                 {{ item["identifier"] }}
+               </div>
+             </div>
+           {% endif %}
+           {% if item["bio"] != blank %}
+             <div class="fc-field field__bio field-type--html">
+               <h4 class="custom-field--title">Bio</h4>
+               <div class="custom-field--value">
+                 {{ item["bio"] }}
+               </div>
+             </div>
+           {% endif %}
+           {% if item["photo"] != blank %}
+             <div class="fc-field field__photo field-type--image">
+               <h4 class="custom-field--title">Photo</h4>
+               <div class="custom-field--value">
+                 {{ item["photo"] }}
+               </div>
+             </div>
+           {% endif %}
+         </div>
+       {% endfor %}
+    </div>
+  </div>
+{% endif %}

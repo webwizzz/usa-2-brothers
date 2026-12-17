@@ -1,0 +1,19 @@
+{% if collection.metafields["custom"]["mobile_banner"] != blank %}
+  <div class="custom-field custom-field__mobile-banner custom-field__type--file-reference">
+    <h3 class="custom-field--title">Mobile Banner</h3>
+    <div class="custom-field--value">
+      {% assign type = collection.metafields["custom"]["mobile_banner"].value.media_type %}
+      {% case type %}
+        {% when "image" %}
+          {{ collection.metafields["custom"]["mobile_banner"].value | image_url: width: 500 | image_tag }}
+        {% when "video" %}
+          {{ collection.metafields["custom"]["mobile_banner"].value | video_tag: image_size: "500x", width: 500, autoplay: false, controls: true }}
+        {% else %}
+          {% assign file_url = collection.metafields["custom"]["mobile_banner"].value.url %}
+          <a target="_blank" href="{{ file_url }}">{{ collection.metafields["custom"]["mobile_banner"] | media_tag: image_size: "200x" }}</a>
+          <div>{{ file_url | split: '/' | last | split: '?v=' | first }}</div>
+      {% endcase %}
+
+    </div>
+  </div>
+{% endif %}

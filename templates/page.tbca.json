@@ -1,0 +1,275 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "280767b9-3a6c-4ffa-907e-01ad66cac8a2": {
+      "type": "slideshow",
+      "blocks": {
+        "template--16250311442594__280767b9-3a6c-4ffa-907e-01ad66cac8a2-image-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/TBCA__Web_Banner.jpg",
+            "mobile_image": "shopify://shop_images/TBCA___mobile_banner.jpg",
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "template--16250311442594__280767b9-3a6c-4ffa-907e-01ad66cac8a2-image-1"
+      ],
+      "settings": {
+        "section_height": "auto",
+        "transition_type": "sweep",
+        "autoplay": true,
+        "cycle_speed": 5,
+        "background": "rgba(0,0,0,0)"
+      }
+    },
+    "ff9c61fa-eb76-4c30-839d-cd877f7d90af": {
+      "type": "video",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "video_url": "https://www.youtube.com/watch?v=V_TdE8S5eSs",
+        "image": "shopify://shop_images/maxresdefault_1.jpg",
+        "background_type": "full_width",
+        "video_size": "auto",
+        "autoplay": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "d329e0af-bddb-4ecc-a790-e87672105e23": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/USA_Itineary_Map__page-0001.jpg",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "ba2b9730-a5e7-43ec-ad77-e065f8ef2dfd": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Itinary_SF_SJ-1_page-0001_3eb550b2-a1fb-455b-a9d2-b8ddc81411de.jpg",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "button_text": "",
+        "button_link": "https://forms.gle/hdzHw6R6hnTYTLTr8",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "bottom_center",
+        "text_color": "#2a431c",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "64e54c5f-efb8-467d-874c-8cada22c1580": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Food_Forest_1_834730c0-b6c0-44b4-a6f2-c6ccf21ed033.jpg",
+        "mobile_image": "shopify://shop_images/Variation_1.png",
+        "subheading": "",
+        "title": "",
+        "content": "<p>We are proud to collaborate with <strong>Native Araku Coffee (NAC)</strong>, they work closely with the Adivasis around the forests of the Araku Valley in Andhra Pradesh. It was when we visited the valley and discovered the cherry-to-cup journey of coffee that we decided to partner with NAC to co-create avenues for exceptional Organic Coffee grown by the tribal farmers of the Valley. The Coffee beans have been custom roasted and bagged by NAC for TBOF.</p><p>Through this collaboration, we bring to you first organic coffee of India - known to have been produced at Araku by the adivasis.</p>",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#282828",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "3429ef5f-33c6-489b-b39a-526183dcc92e": {
+      "type": "featured-collections",
+      "blocks": {
+        "template--16121664471202__3429ef5f-33c6-489b-b39a-526183dcc92e-168121255195393380-0": {
+          "type": "collection",
+          "settings": {
+            "collection": "native-araku-valley-coffee",
+            "label": "",
+            "button_text": "",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16121664471202__3429ef5f-33c6-489b-b39a-526183dcc92e-168121255195393380-0"
+      ],
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "background_title": false,
+        "title": "Araku Valley Coffee",
+        "content": "",
+        "products_count": 8,
+        "products_per_row": 4,
+        "stack_products": true,
+        "show_cta": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "9ab90a8c-754d-4d32-861a-14e5378cabbc": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16121664471202__9ab90a8c-754d-4d32-861a-14e5378cabbc-16812136169b56c7db-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/IMG_1730_1_9f04f612-cd4b-44f8-9083-1bac7aca3fce.jpg",
+            "tab_label": "Item",
+            "subheading": "",
+            "title": "",
+            "content": "<p>Our Collaboration with Native Araku Coffee (NAC) was born out of our shared passion for quality. When we got to know of the great work that ‘NAC’ was driving around Araku, we packed our bags and set off to witness work happening on the ground. </p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16121664471202__9ab90a8c-754d-4d32-861a-14e5378cabbc-16812136169b56c7db-0"
+      ],
+      "disabled": true,
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "right",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "a085db8c-2182-4df1-bcca-a535c71a0317": {
+      "type": "rich-text",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>Here’s a deep dive into knowing the Coffee you’ll get to buy under the <strong>TBOF x NAC collaboration.</strong></p><p><strong>Variety</strong> - The main variety of coffee growing around the Araku Valley is Arabica. Pepper is the main inter crop, majorly contributing to the livelihoods of the tribals growing Coffee.</p><p><strong>Elevation - 800-1400 MSL</strong></p><p><strong>Soil & Climate - </strong>100% Naturally grown Organic Coffee. The manure for the plant is the dry leaves which fall down from the tall trees & forms natural manure over time. For over 9 months in a year, the weather here is either rainy or with fog, which helps in the formation of manure naturally. The temperature here ranges from 15 to 25 degree Celsius. Arabica coffee grows well in soils that are deep, porous and crumbly, rich in organic matter, well drained and slightly acidic.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "55d1508d-784c-4931-9190-da69f431f5f5": {
+      "type": "slideshow",
+      "blocks": {
+        "template--16250311442594__55d1508d-784c-4931-9190-da69f431f5f5-image-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/RSVP_NOW_1.png",
+            "mobile_image": "shopify://shop_images/RSVP_NOW.png",
+            "text_position": "middle_center",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "https://forms.gle/hdzHw6R6hnTYTLTr8",
+            "button_2_text": "",
+            "button_2_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "template--16250311442594__55d1508d-784c-4931-9190-da69f431f5f5-image-1"
+      ],
+      "settings": {
+        "section_height": "auto",
+        "transition_type": "sweep",
+        "autoplay": false,
+        "cycle_speed": 4,
+        "background": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "280767b9-3a6c-4ffa-907e-01ad66cac8a2",
+    "ff9c61fa-eb76-4c30-839d-cd877f7d90af",
+    "d329e0af-bddb-4ecc-a790-e87672105e23",
+    "ba2b9730-a5e7-43ec-ad77-e065f8ef2dfd",
+    "main",
+    "64e54c5f-efb8-467d-874c-8cada22c1580",
+    "3429ef5f-33c6-489b-b39a-526183dcc92e",
+    "9ab90a8c-754d-4d32-861a-14e5378cabbc",
+    "a085db8c-2182-4df1-bcca-a535c71a0317",
+    "55d1508d-784c-4931-9190-da69f431f5f5"
+  ]
+}

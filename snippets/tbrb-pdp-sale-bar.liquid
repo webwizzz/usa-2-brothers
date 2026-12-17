@@ -1,0 +1,117 @@
+{%- comment -%}
+  PDP sale bar below the price: diya icon, text (*words* = gold highlight), tap-to-copy coupon.
+  Content lives in Theme settings → PDP sale bar, so every product template changes at once.
+  Rendered below the price in product-info + product-info-new (old spots after the variant picker in product-form/-new are commented out); tbrb-main-product keeps it after its variant picker (prices live in the size cards). Product pages only; skipped in quick-buy views.
+{%- endcomment -%}
+{%- if settings.psb_enable and settings.psb_text != blank -%}
+  {%- assign psb_quick = false -%}
+  {%- if template.suffix contains 'quick-buy' -%}{%- assign psb_quick = true -%}{%- endif -%}
+  {%- if request.page_type == 'product' and psb_quick == false -%}
+    {%- assign psb_parts = settings.psb_text | escape | split: '*' -%}
+    <tbrb-sale-bar class="psb__bar">
+      <svg class="psb__icon" viewBox="0 0 32 22" aria-hidden="true"><path d="M2 11h28c0 6-6 10-14 10S2 17 2 11z" fill="#f7c948"/><path d="M2 11h28" stroke="#7a0b0b" stroke-width="1.4" opacity=".55"/><path d="M16 .5c2.6 2.5 3.8 4.4 3.8 6.2a3.8 3.8 0 01-7.6 0c0-1.8 1.2-3.7 3.8-6.2z" fill="#ffb020"/><path d="M16 4c1 1 1.5 1.9 1.5 2.6a1.5 1.5 0 01-3 0c0-.7.5-1.6 1.5-2.6z" fill="#fff3b0"/></svg>
+      <span class="psb__text">
+        {%- for part in psb_parts -%}
+          {%- assign odd = forloop.index0 | modulo: 2 -%}
+          {%- if odd == 1 -%}<span class="psb__hl">{{ part }}</span>{%- else -%}{{ part }}{%- endif -%}
+        {%- endfor -%}
+      </span>
+      {%- if settings.psb_code != blank -%}
+        {%- assign psb_code = settings.psb_code | strip | escape -%}
+        <button type="button" class="psb__code" data-code="{{ psb_code }}" data-copied="{{ settings.psb_copied | default: 'Copied!' | escape }}" aria-label="Copy coupon code {{ psb_code }}">
+          <span class="psb__code-label">{{ psb_code }}</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0012.5 4h-7A2.5 2.5 0 003 6.5v7A2.5 2.5 0 005.5 16H9"/></svg>
+        </button>
+        <span class="visually-hidden" aria-live="polite" data-psb-status></span>
+      {%- endif -%}
+    </tbrb-sale-bar>
+
+    <style>
+      .psb__bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 12px 0;
+        padding: 10px 16px;
+        border-radius: 10px;
+        background: #7a0b0b;
+        color: #fff;
+        font-size: clamp(14px, .833vw, 16px);
+        font-weight: 700;
+        line-height: 1.25;
+      }
+      .psb__icon { flex: 0 0 auto; width: 28px; height: auto; }
+      .psb__hl { color: #f7c948; }
+      .psb__code {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: -2px 0 -2px auto;
+        padding: 7px 12px;
+        cursor: pointer;
+        border: 0;
+        border-radius: 10px;
+        background: #f7c948;
+        color: #7a0b0b;
+        outline: 2px dashed #7a0b0b !important;
+        outline-offset: -4px;
+        font: 800 clamp(14px, .833vw, 16px) / 1 'Montserrat', var(--text-font-family), sans-serif;
+        letter-spacing: .02em;
+        text-transform: uppercase;
+        -webkit-tap-highlight-color: transparent;
+        transition: background-color .2s, color .2s;
+      }
+      .psb__code svg { width: 1.1em; height: 1.1em; }
+      .psb__code.is-copied { background: #f7c948; color: #7a0b0b; }
+      .psb__code:focus-visible { outline-style: solid; }
+      @media screen and (max-width: 749px) {
+        .psb__bar { margin:0px;gap: 10px; padding: 9px 12px;font-size: 12px;}
+        .psb__icon { width: 24px; }
+        .psb__code { padding: 7px 10px;font-size: 13px; }
+      }
+    </style>
+
+    <script>
+      if (!customElements.get('tbrb-sale-bar')) {
+        customElements.define('tbrb-sale-bar', class extends HTMLElement {
+          connectedCallback() {
+            this.onClick = (e) => { if (e.target.closest('.psb__code')) this.copy(); };
+            this.addEventListener('click', this.onClick);
+          }
+          disconnectedCallback() {
+            this.removeEventListener('click', this.onClick);
+            clearTimeout(this.timer);
+          }
+          async copy() {
+            const btn = this.querySelector('.psb__code');
+            const label = btn.querySelector('.psb__code-label');
+            const code = btn.dataset.code;
+            try {
+              await navigator.clipboard.writeText(code);
+            } catch (err) {
+              // older Safari / non-secure preview: textarea + execCommand fallback
+              const ta = Object.assign(document.createElement('textarea'), { value: code });
+              ta.setAttribute('readonly', '');
+              ta.style.cssText = 'position:fixed;opacity:0;';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+            }
+            label.textContent = btn.dataset.copied;
+            btn.classList.add('is-copied');
+            this.querySelector('[data-psb-status]').textContent = `${code} ${btn.dataset.copied}`;
+            clearTimeout(this.timer);
+            this.timer = setTimeout(() => {
+              label.textContent = code;
+              btn.classList.remove('is-copied');
+            }, 2000);
+          }
+        });
+      }
+    </script>
+  {%- endif -%}
+{%- endif -%}

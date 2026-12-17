@@ -1,0 +1,567 @@
+.no-scroll {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+}
+
+.account-page__container {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+}
+
+.account-page__user-section {
+    width: 28%;
+}
+
+.account-page__display-section {
+    width: 70%;
+    padding: 20px;
+
+}
+
+.account-page__order-heading,
+.account-page__address-heading {
+    margin-bottom: 20px;
+}
+
+.account-page__heading-text {
+  font-size: 14px;
+  line-height: 1;
+  color: #2a431c;
+  margin: 0;
+}
+
+.account-page__para-text {
+    font-size: 12px;
+    line-height: 1;
+}
+
+.account-page__description-text {
+    font-size: 10px;
+    line-height: 1;
+    color: #2a431c;
+
+}
+
+.account-page__anchor-text {
+    font-size: 14px;
+    color: #8B9696;
+    transition: color 0.5s ease, background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.svg-container {
+    height: 30px;
+    width: 30px;
+    border-radius: 50%;
+    background-color: rgba(42, 67, 28, 0.1);
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    -ms-border-radius: 50%;
+    -o-border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.account-page__user {
+    box-shadow: 0 0 6px 5px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+    border-radius: 8px;
+    -webkit-border-radius: 8px;
+    -moz-border-radius: 8px;
+    -ms-border-radius: 8px;
+    -o-border-radius: 8px;
+    overflow: hidden;
+}
+
+.account-page__user-info-section {
+    background-image: url('https://cdn.shopify.com/s/files/1/2598/1404/files/account-left-shape.webp?v=1732615547');
+    background-color: #2a431c;
+    background-repeat: no-repeat;
+    background-position: bottom center;
+    padding: 25px 20px 40px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.account-page__user-info {
+    display: flex;
+    align-items: center;
+    color: #fff;
+    gap: 10px;
+}
+
+.account-page__user-logo {
+    width: 60px;
+    height: 60px;
+    border-radius: 100px;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    -webkit-border-radius: 100px;
+    -moz-border-radius: 100px;
+    -ms-border-radius: 100px;
+    -o-border-radius: 100px;
+}
+
+.account-page__user-name {
+    flex-grow: 1;
+}
+
+.account-page__popcoin-container {
+    background-color: #fff;
+    border-radius: 16px;
+    -webkit-border-radius: 16px;
+    -moz-border-radius: 16px;
+    -ms-border-radius: 16px;
+    -o-border-radius: 16px;
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    position: relative;
+    top: 30px;
+    box-shadow: 0 0 6px 5px rgba(0, 0, 0, 0.1);
+}
+
+.account-page__popcoin-reward {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.account-page__customer-segment {
+    background-color: #fff;
+    padding: 40px 15px;
+    border-radius: 30px 30px 0 0;
+    -webkit-border-radius: 30px 30px 0 0;
+    -moz-border-radius: 30px 30px 0 0;
+    -ms-border-radius: 30px 30px 0 0;
+    -o-border-radius: 30px 30px 0 0;
+    margin-top: -30px;
+}
+
+.account-page__popcoin-text-section p {
+    margin-bottom: 5px;
+}
+
+.account-page__popcoin-text.popcoin-amount{
+  margin: 0;
+}
+
+.account-page__sign-out .customer__sign-out {
+    width: 100%;
+    border: 1px solid #2a431c;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    color: #2a431c;
+    border-radius: 4px;
+    transition: color 0.5s ease, background-color 0.3s ease;
+    -webkit-transition: color 0.5s ease, background-color 0.3s ease;
+    -moz-transition: color 0.5s ease, background-color 0.3s ease;
+    -ms-transition: color 0.5s ease, background-color 0.3s ease;
+    -o-transition: color 0.5s ease, background-color 0.3s ease;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    -ms-border-radius: 4px;
+    -o-border-radius: 4px;
+}
+
+.customer__sign-out svg {
+    height: 30px;
+    width: 30px;
+    transition: color 0.5s ease, background-color 0.3s ease;
+    -webkit-transition: color 0.5s ease, background-color 0.3s ease;
+    -moz-transition: color 0.5s ease, background-color 0.3s ease;
+    -ms-transition: color 0.5s ease, background-color 0.3s ease;
+    -o-transition: color 0.5s ease, background-color 0.3s ease;
+}
+
+.account-page__sign-out .customer__sign-out:hover {
+    color: #fff;
+    background-color: #2a431c;
+}
+
+.account-page__sign-out .customer__sign-out:hover svg circle,
+.account-page__sign-out .customer__sign-out:hover svg path {
+    fill: #fff;
+}
+
+.account-page__help-section {
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    border-radius: 10px;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    -ms-border-radius: 10px;
+    -o-border-radius: 10px;
+    background-color: #f6f6f6;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.account-page__help-section a:hover {
+    color: #2a431c;
+    text-decoration: underline;
+}
+
+.account-page__menu-section {
+    margin: 0 -15px;
+    margin-bottom: 10px;
+}
+
+.account-page__menu-options {
+    list-style: none;
+    padding: 0;
+}
+
+.account-page__menu {
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.account-page__menu-details {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+.account-page__menu.is-open {
+    background-color: rgba(12, 91, 46, 0.1);
+}
+
+.account-page__menu .account-page__menu-content::after {
+    content: '';
+    opacity: .5;
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    font-size: 24px;
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid #000;
+    border-left: 2px solid #000;
+    transform: translate(-50%, -50%) rotate(135deg);
+    -webkit-transform: translate(-50%, -50%) rotate(135deg);
+    -moz-transform: translate(-50%, -50%) rotate(135deg);
+    -ms-transform: translate(-50%, -50%) rotate(135deg);
+    -o-transform: translate(-50%, -50%) rotate(135deg);
+}
+
+.account-page__menu.is-open .account-page__menu-content::after {
+    opacity: 1;
+    color: #2a431c;
+    border-color: #2a431c;
+}
+
+.account-page__content-details {
+    display: none;
+}
+
+.account-page__content-details.is-open {
+    display: flex !important;
+}
+
+.account-page__orders-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.account-page__order,
+.account-page__address {
+    border: 1px solid rgba(42, 67, 28, 0.2);
+    border-radius: 8px;
+    -webkit-border-radius: 8px;
+    -moz-border-radius: 8px;
+    -ms-border-radius: 8px;
+    -o-border-radius: 8px;
+    padding: 15px;
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+    box-shadow: 0 0 6px 4px rgba(42, 67, 28, 0.1);
+    width: max-content;
+}
+
+.account-page__orders-list,
+.account-page__address-list {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    overflow: hidden;
+}
+
+.account-page__order-details {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.order-detail__link {
+    color: #2a431c;
+    text-decoration: underline;
+    font-size: 12px;
+}
+
+.account-page__order-id {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-right: 30px;
+    gap: 5px;
+}
+
+.account-page__order-details svg {
+    height: 40px;
+    width: 40px;
+}
+
+.account-page__order-amount {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.account-page__order-name {
+    display: flex;
+    gap: 15px;
+}
+
+.account-page__para-text .money {
+    font-size: 14px !important;
+    color: rgba(42, 67, 28, 0.5) !important;
+}
+
+.account-page__address-para {
+    font-size: 14px;
+}
+
+.account-page__addresses-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.account-page__new-address-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 20px;
+    font-size: 14px;
+    background-color: #2a431c;
+    color: #fff;
+    border-radius: 8px;
+    min-width: 40%;
+    margin: 20px 0 0 20px;
+    position: relative;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.account-page__new-address-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: #3b5b28;
+    z-index: -1;
+    transition: left 0.4s ease-in-out;
+}
+
+.account-page__new-address-button:hover::before {
+    left: 0;
+}
+
+.account-page__new-address-button:hover {
+    color: #fff;
+}
+
+.account-page__back-button-mobile {
+    display: none;
+}
+
+.account-page__popcoin-container-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 40px 0;
+    gap: 20px;
+    background-color: #2a431c;
+    color: white;
+    border-radius: 8px;
+    -webkit-border-radius: 8px;
+    -moz-border-radius: 8px;
+    -ms-border-radius: 8px;
+    -o-border-radius: 8px;
+}
+
+.account-page__popcoin-details {
+    display: flex;
+    padding: 30px;
+    justify-content: space-between;
+    align-items: center;
+    width: 80%;
+    color: #2a431c;
+    background-color: #fff;
+    border-radius: 8px;
+    -webkit-border-radius: 8px;
+    -moz-border-radius: 8px;
+    -ms-border-radius: 8px;
+    -o-border-radius: 8px;
+}
+
+.account-page__popcoin-coins {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: end;
+}
+
+.popcoin__container {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.account-page__popcoin-text {
+    font-size: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.account-page__popcoin-text.name-text  {
+    font-size: 20px;
+}
+
+.account-page__popcoin-image {
+    border-radius: 50%;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    -ms-border-radius: 50%;
+    -o-border-radius: 50%;
+    border: 2px solid #fff;
+    overflow: hidden;
+}
+.account-page .account__address-actions button {
+    border: 2px solid #3b5b28;
+    text-decoration: none;
+    border-radius: 4px;
+    padding: 5px 10px;
+    line-height: 1;
+    color: #3b5b28;
+}
+.account-page .account__address-actions form button {
+    background-color: #3b5b28;
+    color: #fff;
+}
+
+@media screen and (max-width: 749px) {
+    .account-page__user-section {
+        width: 100%;
+    }
+
+    .account-page__display-section {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 6;
+        border-radius: 0;
+        box-shadow: none;
+        border: none;
+        padding-top: 60px;
+        padding-bottom: 60px;
+        transform: translate(100%);
+        visibility: hidden;
+        transition: all .5s ease-in-out;
+        -webkit-border-radius: 0;
+        -moz-border-radius: 0;
+        -ms-border-radius: 0;
+        -o-border-radius: 0;
+        -webkit-transform: translate(100%);
+        -moz-transform: translate(100%);
+        -ms-transform: translate(100%);
+        -o-transform: translate(100%);
+        -webkit-transition: all .5s ease-in-out;
+        -moz-transition: all .5s ease-in-out;
+        -ms-transition: all .5s ease-in-out;
+        -o-transition: all .5s ease-in-out;
+    }
+
+    .account-page__display-section.is-open {
+        transform: translate(0);
+        overflow: hidden;
+        overflow-y: scroll;
+        visibility: visible;
+        -webkit-transform: translate(0);
+        -moz-transform: translate(0);
+        -ms-transform: translate(0);
+        -o-transform: translate(0);
+    }
+
+    .account-page__order,
+    .account-page__address {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .account-page__new-address-button {
+        width: 100%;
+        margin: 20px 0 0 0;
+    }
+
+    .account-page__back-button-mobile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        position: absolute;
+        top: 0;
+        width: 100%;
+        padding: 15px 0;
+    }
+
+    .account-page__popcoin-details {
+        padding: 5px 12px;
+    }
+
+    .popcoin-image {
+        width: 60px;
+    }
+    .account-page__popcoin-text {
+        font-size: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .account-page__popcoin-text.name-text  {
+        font-size: 16px;
+    }
+    .popcoin__container svg {
+        height: 25px;
+        width: 25px;
+    }
+    .popcoin__container {
+        gap: 10px;
+        justify-content: end;
+    }
+    .account-page__popcoin-text.popcoin-amount {
+        font-size: 18px;
+    }
+}

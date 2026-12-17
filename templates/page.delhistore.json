@@ -1,0 +1,715 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "67cc5507-ffc4-442f-83b3-95c56d2acad8": {
+      "type": "video",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "video_url": "https://youtu.be/rsQo2LqzlBc",
+        "background_type": "full_width",
+        "video_size": "small",
+        "autoplay": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "ac16cded-c049-4f74-8354-80b0c3d712bd": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "",
+        "title": "FARM STORE IN DHAN MILLS, NEW DELHI",
+        "content": "<p>Your farmers now have a physical store in Delhi!</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "b31a07c0-d5df-46df-9849-fbe5ccb4f34a": {
+      "type": "blog-posts",
+      "settings": {
+        "blog": "delhi-studio-events",
+        "subheading": "",
+        "title": "DELHI STUDIO EVENTS",
+        "articles_count": 3,
+        "stack_mobile": false,
+        "show_category": false,
+        "show_excerpt": true,
+        "show_readmore": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "6af3788a-e390-4ec5-8f21-a07d114a50e2": {
+      "type": "multi-column",
+      "blocks": {
+        "template--16025322684578__6af3788a-e390-4ec5-8f21-a07d114a50e2-166929359259000cfc-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/IMG_1851_3ab04ba0-fdea-4344-b2cb-5cd88d9afdb3.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "शायरों की महफ़िल",
+            "content": "<p>A writer who is a bit of a poet, a traveller, performer and the one donning many hats and other A Singer, Songwriter and Producer, weaved together an evening of लब्ज़, धुन और संगीत! 💖</p>",
+            "link_text": "READ MORE",
+            "link_url": "shopify://blogs/delhi-studio-events/shaayron-kii-mhph-il",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16025322684578__6af3788a-e390-4ec5-8f21-a07d114a50e2-166929359259000cfc-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/IMG_0790_daa5d4bc-ed82-4a51-9e48-925e10110a1b_1.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "EXPERIENCING GENDER",
+            "content": "<p>TARA for its Foundation Day is inviting like-minded people and organisations, working in the field of Gender and Sexuality for a Soirée with music, reflective sessions and cool knowledge sharing + learning circle</p>",
+            "link_text": "READ MORE",
+            "link_url": "shopify://blogs/delhi-studio-events/tara-foundation-experiencing-gender",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16025322684578__6af3788a-e390-4ec5-8f21-a07d114a50e2-166929359259000cfc-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/IMG_0429_051f880d-e6d2-4542-bb92-af3c626dc469.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "ORIGAMI IS AN ART MEANT FOR EVERYONE",
+            "content": "<p>The creative energy in the space cannot be expressed in words, where THE STUDIO turned into a canvas for Aman's creative expression through paper craft.</p>",
+            "link_text": "READ MORE",
+            "link_url": "shopify://blogs/delhi-studio-events/origami-is-an-art-meant-for-everyone",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16025322684578__6af3788a-e390-4ec5-8f21-a07d114a50e2-166929359259000cfc-3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/IMG_20220514_154102_Bokeh_5565aefa-987b-4d41-a1b6-f6f6324116f5.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "WHAT IS BOMBAY BOY IN DELHI?",
+            "content": "<p>An opportunity to serve the unsatiated taste buds of Mumbai Street Food fans in Delhi and armed with a positive personal motive to stay close to his city's food, Nishit created Bombay Boy in Delhi</p>",
+            "link_text": "READ MORE",
+            "link_url": "shopify://blogs/delhi-studio-events/what-is-bombay-boy-in-delhi",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "3efd4689-0847-480f-beeb-25e7031595e9": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/IMG_0578_0545c4d5-880a-4324-9f46-49395f8115ee.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "REALLY !! YOGA INSIDE A STUDIO, IT’S LIKE WORK OUT & WORK IN",
+            "content": "<p>The space is really well-designed. It invites you into coming together. A safe space where people can come and talk about their feelings, and have community work going on.</p>",
+            "link_text": "READ MORE",
+            "link_url": "shopify://blogs/delhi-studio-events/really-yoga-inside-a-studio-it-s-like-work-out-work-in",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "6e63ce8e-8337-4b40-943a-7a89f52c7d80": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2022-06-19_at_3.20.00_PM_bdec5402-58b8-41ad-b991-474e5f1ca59e.png",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "TRANSITION TO A ZERO WASTE & SUSTAINABLE LIFESTYLE",
+            "content": "<p>Zero waste meet-ups provide a space with like-minded folks to discuss such relatable life experiences and feel less alone in this journey. Grow stronger as an eco-community together for the city.</p>",
+            "link_text": "READ MORE",
+            "link_url": "shopify://blogs/delhi-studio-events/transition-to-a-zero-waste-sustainable-lifestyle",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "template--16025322684578__6af3788a-e390-4ec5-8f21-a07d114a50e2-166929359259000cfc-0",
+        "template--16025322684578__6af3788a-e390-4ec5-8f21-a07d114a50e2-166929359259000cfc-1",
+        "template--16025322684578__6af3788a-e390-4ec5-8f21-a07d114a50e2-166929359259000cfc-2",
+        "template--16025322684578__6af3788a-e390-4ec5-8f21-a07d114a50e2-166929359259000cfc-3",
+        "3efd4689-0847-480f-beeb-25e7031595e9",
+        "6e63ce8e-8337-4b40-943a-7a89f52c7d80"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "mobile_reverse": false,
+        "stack_items": true,
+        "content_small": false,
+        "subheading": "",
+        "title": "PAST EVENTS",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "medium",
+        "desktop_item_size": "xlarge",
+        "spacing": "normal",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "#2a431c",
+        "button_text_color": "#fcfaf8"
+      }
+    },
+    "843f4401-feeb-421d-9911-11b2efd3b3d0": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>The Two Brothers Organic Farms Store in Dhan Mills, Chattarpur, New Delhi is a mindfully curated space to create Immersive Experiences for consumers. </p><p>Although the pandemic has driven shoppers the world over towards digital touch points, we realised how this drastic shift has led to the evolution of physical retail into bigger, more critical experience nodes in the entire omni channel fulfilment ecosystem for customers.</p><p>The TBOF experience store will help foster a communal experience while shopping. It will help us grow deeper in our connection over shared values, causes, collaborations and initiatives.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "#2a431c",
+        "text_color": "#fcfaf8",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "b43f9e6d-c779-4b6d-a1d8-6c1c4fe909bb": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16025322684578__b43f9e6d-c779-4b6d-a1d8-6c1c4fe909bb-1669290827fd4f549b-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/DSC00029_1_9b6ca51b-2a22-4422-9799-6f8ab3e80b10.jpg",
+            "tab_label": "",
+            "subheading": "#LIFEONTHEFARMSIDE.",
+            "title": "WALK INTO THE STORE TO 'FEEL THE BRAND'",
+            "content": "<p>We celebrate minimalism using design elements that were inspired by earth-positive living. Natural materials such as cane, bamboo and wood, jute fabric have been featured to underline the fact that 'Sustainability / Zero Waste / Carbon+ve practices are not mere buzzwords that only appear on the website and labels!</p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16025322684578__b43f9e6d-c779-4b6d-a1d8-6c1c4fe909bb-1669290827fd4f549b-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "cdc49877-f234-4b35-ac98-5a0e40b3806d": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16025322684578__cdc49877-f234-4b35-ac98-5a0e40b3806d-1669290827fd4f549b-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/DSC00040_1_b9259574-e8eb-41ee-abec-2323588772bc.jpg",
+            "tab_label": "",
+            "subheading": "",
+            "title": "NO PAPER, NO HASSLE",
+            "content": "<p>The checkout process will remain a paper free, no-hassle experience at the store!</p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16025322684578__cdc49877-f234-4b35-ac98-5a0e40b3806d-1669290827fd4f549b-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "right",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "dc13322c-def9-47fb-8900-03baceb33cdb": {
+      "type": "video",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "video_url": "https://youtu.be/TwgSVpEwLg8",
+        "background_type": "full_width",
+        "video_size": "auto",
+        "autoplay": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "380882c0-a864-43e0-9fff-490d19c232d7": {
+      "type": "image-with-text-block",
+      "disabled": true,
+      "settings": {
+        "reveal_on_scroll": true,
+        "subheading": "",
+        "title": "TBOF EXPERIENCE STORE",
+        "content": "<p>Warehouse 7-A, The Dhan Mill, 60 Feet Rd, Chhatarpur, New Delhi, Delhi 110074</p>",
+        "button_text": "GET DIRECTIONS",
+        "button_link": "https://maps.google.com?daddr=Warehouse 7-A, The Dhan Mill, 60 Feet Rd, Chhatarpur, New Delhi, Delhi 110074",
+        "background_type": "full_width",
+        "text_position": "left",
+        "text_alignment": "left",
+        "text_background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "b38a5cb1-ca5b-4c13-8814-4506fd7667e4": {
+      "type": "multi-column",
+      "blocks": {
+        "template--16025322684578__b38a5cb1-ca5b-4c13-8814-4506fd7667e4-16692941048c10e2bd-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/DSC00073_1.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16025322684578__b38a5cb1-ca5b-4c13-8814-4506fd7667e4-16692941048c10e2bd-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/DSC00076_21eefa67-7ee4-472a-93b8-970dc68e9c96.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16025322684578__b38a5cb1-ca5b-4c13-8814-4506fd7667e4-16692941048c10e2bd-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/DSC00150_122b6ed5-3cc4-4cc0-8264-0dbc943165ce.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16025322684578__b38a5cb1-ca5b-4c13-8814-4506fd7667e4-16692941048c10e2bd-3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/DSC00097_8e656208-5d8d-4e01-8acc-a512969a816e.jpg",
+            "image_width": 100,
+            "image_border": "#282828",
+            "title_color": "",
+            "title": "",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "template--16025322684578__b38a5cb1-ca5b-4c13-8814-4506fd7667e4-16692941048c10e2bd-0",
+        "template--16025322684578__b38a5cb1-ca5b-4c13-8814-4506fd7667e4-16692941048c10e2bd-1",
+        "template--16025322684578__b38a5cb1-ca5b-4c13-8814-4506fd7667e4-16692941048c10e2bd-2",
+        "template--16025322684578__b38a5cb1-ca5b-4c13-8814-4506fd7667e4-16692941048c10e2bd-3"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "mobile_reverse": false,
+        "stack_items": false,
+        "content_small": false,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "medium",
+        "desktop_item_size": "medium",
+        "spacing": "normal",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "060f3df3-9ccf-4816-9a16-b9df66e0cceb": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16025322684578__060f3df3-9ccf-4816-9a16-b9df66e0cceb-1669290827fd4f549b-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/DSC00008_1_5828882f-4bd5-4211-a48a-fae6788e7b6a.jpg",
+            "tab_label": "",
+            "subheading": "COMMUNITY EVENTS",
+            "title": "COLLABORATION STUDIO FREE OF COST!",
+            "content": "<p>Collaboration Studio Free of Cost!<br/>We created a space to enable physical events, workshops and more bonding time with small homegrown conscious brands and their communities to reinforce our commitment towards our <strong>#FullOnVocalForLocal </strong>Project. Brand for brand <strong>#LocalऔरAwesome </strong>Look out for Physical events - Rent the space for a nominal fee and Curated experiences - Food pop ups, workshops and more</p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16025322684578__060f3df3-9ccf-4816-9a16-b9df66e0cceb-1669290827fd4f549b-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "1504d73f-af2d-46b9-b464-619b488c454b": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "",
+        "title": "WHO SHOULD REGISTER?",
+        "content": "<p>If you are a small business looking to do personalized workshops, events or classes in Delhi, reach out to us! If you are looking for a space that can house anywhere between 10-25 people, our doors are open for you, ABSOLUTELY FREE OF COST ! Kombucha brewers, home gardeners, food pop up organizers, chefs, composting experts, yoga practitioners, sourdough bakers, poets and singers and artists out there, are you listening? We are located at Dhan Mill Compound, Chattarpur, Delhi.</p>",
+        "button_text": "Enquire Now",
+        "button_link": "https://docs.google.com/forms/d/e/1FAIpQLSdtC5_MEpIn-clErOGemAIIIid7BRml1FHQ_7uPIe5A81GrFg/viewform?usp=sf_link",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "#2a431c",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#2a431c"
+      }
+    },
+    "55126be5-1f2b-48f1-b328-ade6a962fd3a": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16025322684578__55126be5-1f2b-48f1-b328-ade6a962fd3a-1669290827fd4f549b-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/DSC00022_1_daaaa005-fb7c-45c1-9ff9-3a7cef66b674.jpg",
+            "tab_label": "",
+            "subheading": "",
+            "title": "LIVE BROADCAST FROM THE FARM!",
+            "content": "<p>Feel, Immerse in our culture, check out what's happening at our farm - watch the cows graze freely on lazy afternoons or take a peek into a typical day at the farm.</p>",
+            "button_text": "WATCH LIVE",
+            "button_link": "#",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16025322684578__55126be5-1f2b-48f1-b328-ade6a962fd3a-1669290827fd4f549b-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "right",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "#2a431c",
+        "button_text_color": "#ffffff"
+      }
+    },
+    "77fd0526-3d7e-4c92-a402-aadbe94bfcda": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16025322684578__77fd0526-3d7e-4c92-a402-aadbe94bfcda-1669290827fd4f549b-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/DSC00038_1_e71ebc68-c547-4e0b-91ce-c4b14517e9db.jpg",
+            "tab_label": "",
+            "subheading": "TRY BEFORE YOU BUY!",
+            "title": "SAMPLING COUNTER",
+            "content": "<p>You have been reading about our stone ground nut butters and hand rolled laddoos, but not decided yet? Walk into the store to sample our products! Going forward, you'll also get to buy farmer style snacks and drinks that will be available only at the Store! </p><p>How about a Namkeen Sattu Ghol, spicy Maharashtrian style Thecha, Chaas, Nimbu Gur Sharbat or freshly brewed coffee? </p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16025322684578__77fd0526-3d7e-4c92-a402-aadbe94bfcda-1669290827fd4f549b-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "e690e7ee-8719-4af5-ac4f-2be1db0ffb65": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16025322684578__e690e7ee-8719-4af5-ac4f-2be1db0ffb65-1669290827fd4f549b-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/DSC00037_1_2e2d22e2-4453-4203-8f67-a579c4f08883.jpg",
+            "tab_label": "",
+            "subheading": "",
+            "title": "UNPACKAGED",
+            "content": "<p>We are not yet a Zero waste store! But we will get there soon! Walk into our store to buy some of our products without packaging - Khapli Wholewheat, Native Heritage Rice, Harbhara Chana Dal, Native variety Millets, Our delicious Handmade Jaggery Nuggets! </p><p>All you require to do is to <strong>Bring Your Own Container!</strong></p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16025322684578__e690e7ee-8719-4af5-ac4f-2be1db0ffb65-1669290827fd4f549b-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "right",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "54f68a1e-bc20-4d50-b686-7d8dd04e7c96": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16025322684578__54f68a1e-bc20-4d50-b686-7d8dd04e7c96-1669290827fd4f549b-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/DSC00093_1_864dec2d-3d67-4fbe-b75c-c7308b3bed22.jpg",
+            "tab_label": "",
+            "subheading": "",
+            "title": "A READING CORNER - FREE FOR ALL!",
+            "content": "<p>We have created a small library with books on Soil health, regenerative natural farming, sustainable living, recipe books etc. Pick up a book and sit down for some quiet time. We welcome you to donate books to our library.</p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16025322684578__54f68a1e-bc20-4d50-b686-7d8dd04e7c96-1669290827fd4f549b-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "14ceaef8-0647-472d-ba47-c84066df2a35": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "",
+        "title": "MEET THE TEAM!",
+        "content": "",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "e00955f8-ec6d-42a2-ab3b-8513af43696e": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16025322684578__e00955f8-ec6d-42a2-ab3b-8513af43696e-1669290827fd4f549b-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/DSC00191_8d47572e-cbb9-47ac-9420-f5c6db318e33.jpg",
+            "tab_label": "",
+            "subheading": "",
+            "title": "RAJWARDHAN",
+            "content": "<p>A TBOF Experience Centre in Delhi was Raj's idea. Raj comes from a farming background and loves all things about farming, trees and the environment. Raj hails from Aurangabad in Maharashtra where he completed his schooling. He holds a B.E. Degree (Mechanical Engg.) from the Pune University and MSc. in Finance from the University of Illinois.  Raj  enjoys traveling, reading and exploring art and decor elements around NCR. He follows Indian history and culture and is an avid fan of Vedic philosophy. He is now settled in Delhi with his family.</p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16025322684578__e00955f8-ec6d-42a2-ab3b-8513af43696e-1669290827fd4f549b-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "right",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "9cb337fc-c281-45e7-a4f3-24ca32dd86dc": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16025322684578__9cb337fc-c281-45e7-a4f3-24ca32dd86dc-1669295187c9aaf026-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/IMG-4959_08c30403-a409-4fd8-9061-f6f1b8e3a23e.jpg",
+            "tab_label": "",
+            "subheading": "",
+            "title": "RASHI",
+            "content": "<p>Rashi loves exploring nuances of life and discovering little secrets of life with a firm belief that secrets of life are not known until you discover them yourself. Rashi is a quintessential Delhiite, born and brought up in delhi; and holds a BBA and MBA in Human Resources from Banasthali Vidyapeeth. Apart from her corporate career, Rashi is charmed by flowers and the colors of life. Rashi likes to travel and loves varied experiences that come with exposures to newer languages, cultures, and art. Rashi is an avid follower of Bollywood and Punjabi music and being a foodie that she is, Rashi thoroughly enjoys a wide variety of food, multiple cuisines and loves to keep exploring trying new food and recipes.</p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16025322684578__9cb337fc-c281-45e7-a4f3-24ca32dd86dc-1669295187c9aaf026-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "5ded01b5-89e6-4880-8959-565ee30d28ae": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/DSC00230_1_04cb30ef-7487-4e6b-a058-f094a62e7b6e.jpg",
+        "subheading": "",
+        "title": "THE TEAM",
+        "content": "<p>WE BRING YOU THE EXPERIENCE OF FARM TO THE STORE</p>",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    }
+  },
+  "order": [
+    "main",
+    "67cc5507-ffc4-442f-83b3-95c56d2acad8",
+    "ac16cded-c049-4f74-8354-80b0c3d712bd",
+    "b31a07c0-d5df-46df-9849-fbe5ccb4f34a",
+    "6af3788a-e390-4ec5-8f21-a07d114a50e2",
+    "843f4401-feeb-421d-9911-11b2efd3b3d0",
+    "b43f9e6d-c779-4b6d-a1d8-6c1c4fe909bb",
+    "cdc49877-f234-4b35-ac98-5a0e40b3806d",
+    "dc13322c-def9-47fb-8900-03baceb33cdb",
+    "380882c0-a864-43e0-9fff-490d19c232d7",
+    "b38a5cb1-ca5b-4c13-8814-4506fd7667e4",
+    "060f3df3-9ccf-4816-9a16-b9df66e0cceb",
+    "1504d73f-af2d-46b9-b464-619b488c454b",
+    "55126be5-1f2b-48f1-b328-ade6a962fd3a",
+    "77fd0526-3d7e-4c92-a402-aadbe94bfcda",
+    "e690e7ee-8719-4af5-ac4f-2be1db0ffb65",
+    "54f68a1e-bc20-4d50-b686-7d8dd04e7c96",
+    "14ceaef8-0647-472d-ba47-c84066df2a35",
+    "e00955f8-ec6d-42a2-ab3b-8513af43696e",
+    "9cb337fc-c281-45e7-a4f3-24ca32dd86dc",
+    "5ded01b5-89e6-4880-8959-565ee30d28ae"
+  ]
+}

@@ -1,0 +1,157 @@
+<div class="custom-fields-section v2">
+  
+    {% if resource_type == "products" %}
+    <div class="custom-fields-section__products">
+      {% for block in blocks %}
+      {% if block.type contains "cf_" %}
+      <div {{ block.shopify_attributes }} class="custom-fields-section__item
+                  custom-fields-section__item--{{ block.type }}
+                  custom-fields-section__item--{{ block.type }}--{{ block.settings.key }}
+                  {% if block.settings.cols != blank %}{{ "cf-width-" | append: block.settings.cols | append: "-of-12" }}{% else %}cf-width-12-of-12{% endif %}">
+        {% case block.settings.key %}
+                  {% when "custom.faq_rich_text" %}
+            {% render "custom.products.faq_rich_text", block:block %}
+                  {% when "custom.usage_info" %}
+            {% render "custom.products.usage_info", block:block %}
+                  {% when "custom.farmers" %}
+            {% render "custom.products.farmers", block:block %}
+                  {% when "custom.origin" %}
+            {% render "custom.products.origin", block:block %}
+                  {% when "custom.soil_input" %}
+            {% render "custom.products.soil_input", block:block %}
+                  {% when "custom.faq" %}
+            {% render "custom.products.faq", block:block %}
+                  {% when "custom.video_author" %}
+            {% render "custom.products.video_author", block:block %}
+                  {% when "custom.video_link" %}
+            {% render "custom.products.video_link", block:block %}
+                  {% when "custom.video_content" %}
+            {% render "custom.products.video_content", block:block %}
+                  {% when "custom.video_subheading" %}
+            {% render "custom.products.video_subheading", block:block %}
+                  {% when "reviews.rating_count" %}
+            {% render "reviews.products.rating_count", block:block %}
+                  {% when "reviews.rating" %}
+            {% render "reviews.products.rating", block:block %}
+                  {% when "custom.storage_info" %}
+            {% render "custom.products.storage_info", block:block %}
+                  {% when "custom.ingredients" %}
+            {% render "custom.products.ingredients", block:block %}
+                  {% when "custom.benefits" %}
+            {% render "custom.products.benefits", block:block %}
+                  {% when "custom.recipe_1_heading" %}
+            {% render "custom.products.recipe_1_heading", block:block %}
+                  {% when "custom.recipe_4_content" %}
+            {% render "custom.products.recipe_4_content", block:block %}
+                  {% when "shopify--discovery--product_search_boost.queries" %}
+            {% render "shopify--discovery--product_search_boost.products.queries", block:block %}
+                  {% when "shopify--discovery--product_recommendation.related_products" %}
+            {% render "shopify--discovery--product_recommendation.products.related_products", block:block %}
+                  {% when "shopify--discovery--product_recommendation.related_products_display" %}
+            {% render "shopify--discovery--product_recommendation.products.related_products_display", block:block %}
+                  {% when "shopify--discovery--product_recommendation.complementary_products" %}
+            {% render "shopify--discovery--product_recommendation.products.complementary_products", block:block %}
+                  {% when "custom.recipe_1_image" %}
+            {% render "custom.products.recipe_1_image", block:block %}
+                  {% when "custom.recipe_4_link" %}
+            {% render "custom.products.recipe_4_link", block:block %}
+                  {% when "custom.recipe_3_link" %}
+            {% render "custom.products.recipe_3_link", block:block %}
+                  {% when "custom.recipe_2_link" %}
+            {% render "custom.products.recipe_2_link", block:block %}
+                  {% when "custom.recipe_1_link" %}
+            {% render "custom.products.recipe_1_link", block:block %}
+                  {% when "custom.recipe_3_content" %}
+            {% render "custom.products.recipe_3_content", block:block %}
+                  {% when "custom.recipe_1_content" %}
+            {% render "custom.products.recipe_1_content", block:block %}
+                  {% when "custom.recipe_2_content" %}
+            {% render "custom.products.recipe_2_content", block:block %}
+                  {% when "custom.recipe_3_heading" %}
+            {% render "custom.products.recipe_3_heading", block:block %}
+                  {% when "custom.recipe_4_heading" %}
+            {% render "custom.products.recipe_4_heading", block:block %}
+                  {% when "custom.recipe_2_heading" %}
+            {% render "custom.products.recipe_2_heading", block:block %}
+                  {% when "custom.recipe_4_label" %}
+            {% render "custom.products.recipe_4_label", block:block %}
+                  {% when "custom.recipe_3_label" %}
+            {% render "custom.products.recipe_3_label", block:block %}
+                  {% when "custom.recipe_2_label" %}
+            {% render "custom.products.recipe_2_label", block:block %}
+                  {% when "custom.recipe_1_label" %}
+            {% render "custom.products.recipe_1_label", block:block %}
+                  {% when "custom.recipe_3_image" %}
+            {% render "custom.products.recipe_3_image", block:block %}
+                  {% when "custom.recipe_2_image" %}
+            {% render "custom.products.recipe_2_image", block:block %}
+                  {% when "custom.recipe_4_image" %}
+            {% render "custom.products.recipe_4_image", block:block %}
+        
+        {% endcase %}
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  
+    {% if resource_type == "collections" %}
+    <div class="custom-fields-section__collections">
+      {% for block in blocks %}
+      {% if block.type contains "cf_" %}
+      <div {{ block.shopify_attributes }} class="custom-fields-section__item
+                  custom-fields-section__item--{{ block.type }}
+                  custom-fields-section__item--{{ block.type }}--{{ block.settings.key }}
+                  {% if block.settings.cols != blank %}{{ "cf-width-" | append: block.settings.cols | append: "-of-12" }}{% else %}cf-width-12-of-12{% endif %}">
+        {% case block.settings.key %}
+                  {% when "custom.mobile_banner" %}
+            {% render "custom.collections.mobile_banner", block:block %}
+                  {% when "custom.desktop_banner" %}
+            {% render "custom.collections.desktop_banner", block:block %}
+        
+        {% endcase %}
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  
+    {% if resource_type == "shop" %}
+    <div class="custom-fields-section__shop">
+      {% for block in blocks %}
+      {% if block.type contains "cf_" %}
+      <div {{ block.shopify_attributes }} class="custom-fields-section__item
+                  custom-fields-section__item--{{ block.type }}
+                  custom-fields-section__item--{{ block.type }}--{{ block.settings.key }}
+                  {% if block.settings.cols != blank %}{{ "cf-width-" | append: block.settings.cols | append: "-of-12" }}{% else %}cf-width-12-of-12{% endif %}">
+        {% case block.settings.key %}
+                  {% when "custom_fields.authors" %}
+            {% render "custom_fields.shop.authors", block:block %}
+        
+        {% endcase %}
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  
+    {% if resource_type == "articles" %}
+    <div class="custom-fields-section__articles">
+      {% for block in blocks %}
+      {% if block.type contains "cf_" %}
+      <div {{ block.shopify_attributes }} class="custom-fields-section__item
+                  custom-fields-section__item--{{ block.type }}
+                  custom-fields-section__item--{{ block.type }}--{{ block.settings.key }}
+                  {% if block.settings.cols != blank %}{{ "cf-width-" | append: block.settings.cols | append: "-of-12" }}{% else %}cf-width-12-of-12{% endif %}">
+        {% case block.settings.key %}
+                  {% when "custom_fields.author" %}
+            {% render "custom_fields.articles.author", block:block %}
+        
+        {% endcase %}
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  
+</div>

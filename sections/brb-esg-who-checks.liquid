@@ -1,0 +1,269 @@
+{%- comment -%}
+  BRB ESG Who Checks: "Who checks us" cards + "Read the receipts" report form.
+  BEM prefix: .esg-wc · mobile sizes are 321-frame px × --m. Cards are blocks.
+  Form: fetch POST (JSON as text/plain, same as the instax quiz) to a Google Apps Script web app
+  (code: snippets/esg-report-apps-script.liquid, never rendered). The script writes the email to the
+  sheet's first tab and emails the PDF link. "New tab" opens the PDF straight from the click (never
+  popup-blocked); "same tab" waits for the script (max 6s) so the request is never cut off.
+{%- endcomment -%}
+
+{%- liquid
+  assign cards = section.blocks | where: 'type', 'card'
+  assign grass_l = section.settings.grass_left
+  assign grass_r = section.settings.grass_right
+-%}
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --m: min(calc(100vw / 321), 1.5px);
+    --esg-wc-pad-t: {{ section.settings.padding_top }}px;
+    --esg-wc-pad-b: {{ section.settings.padding_bottom }}px;
+    --esg-wc-pad-t-m: {{ section.settings.mobile_padding_top }};
+    --esg-wc-pad-b-m: {{ section.settings.mobile_padding_bottom }};
+    --esg-wc-bg: {{ section.settings.color_background }};
+  }
+
+  .esg-wc { display: block; box-sizing: border-box; background: var(--esg-wc-bg); padding: var(--esg-wc-pad-t) 40px var(--esg-wc-pad-b); }
+  .esg-wc__inner { max-width: 1200px; margin: 0 auto; }
+  .esg-wc__heading { margin: 0 0 26px; text-align: center; font-family: 'Gilroy-Medium', sans-serif; font-weight: 400; font-size: 48px; line-height: 55px; letter-spacing: 0.6px; color: #6a5933; }
+
+  .esg-wc__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0 0 30px; padding: 0; list-style: none; }
+  .esg-wc__card { box-sizing: border-box; min-width: 0; min-height: 232px; background: #fff6d3; border-radius: 22px; padding: 33px 33px 24px; text-align: left; }
+  .esg-wc__card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+  .esg-wc__icon { flex: 0 0 auto; display: block; width: calc(var(--esg-wc-icon-w) * 1px); height: auto; }
+  .esg-wc__card-title { margin: 0; font-family: 'Gilroy-Medium', sans-serif; font-weight: 400; font-size: 27px; line-height: 28px; letter-spacing: -0.5px; color: #6a5933; }
+  .esg-wc__card-text { margin: 0; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 19px; line-height: 150%; letter-spacing: -0.4px; color: #7e6b3e; }
+
+  .esg-wc__box { position: relative; overflow: hidden; box-sizing: border-box; background: #fbf2de; border-radius: 20px; padding: 40px 32px 110px; text-align: center; }
+  .esg-wc__box > *:not(.esg-wc__grass) { position: relative; z-index: 2; }
+  .esg-wc__grass { position: absolute; bottom: 0; z-index: 1; height: auto; margin-bottom: -6px; pointer-events: none; }
+  .esg-wc__grass--left { left: 0; width: 445px; max-width: 45%; }
+  .esg-wc__grass--right { right: 0; width: 305px; max-width: 35%; }
+  .esg-wc__box-heading { margin: 0 0 12px; font-family: 'Gilroy-Medium', sans-serif; font-weight: 400; font-size: 48px; line-height: 55px; letter-spacing: 0.6px; color: #6a5933; }
+  .esg-wc__box-text { margin: 0 auto 22px; max-width: 850px; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 19px; line-height: 28px; letter-spacing: -0.5px; color: #6a5933; }
+  .esg-wc__form { display: flex; justify-content: center; align-items: stretch; gap: 10px; margin: 0 auto 26px; }
+  .esg-wc__input {text-align: left; box-sizing: border-box; flex: 0 1 415px; min-width: 0; height: 60px; border: 0; border-radius: 10px; background: #ffffff; padding: 0 20px; font-family: 'Inter', sans-serif; font-size: 14px; color: #6a5933; outline: none; }
+  .esg-wc__input:focus-visible { box-shadow: 0 0 0 2px #6a5933; }
+  .esg-wc__input::placeholder { color: #8c8c8c; opacity: 1; }
+  .esg-wc__button { box-sizing: border-box; flex: 0 0 auto; width: 154px; height: 60px; border: 0; border-radius: 10px; background: #ffffff; color: #6a5933; font-family: 'Gilroy-Medium', sans-serif; font-weight: 400; font-size: 15px; cursor: pointer; }
+  .esg-wc__button:disabled { opacity: 0.6; cursor: progress; }
+  .esg-wc__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .esg-wc__note { margin: 0; opacity: 0.9; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 12px; line-height: 20px; color: #7e6b3e; }
+  .esg-wc__msg { margin: 0 0 12px; font-family: 'Inter', sans-serif; font-size: 14px; color: #6a5933; }
+  .esg-wc__msg a { color: inherit; text-decoration: underline; }
+
+  @media screen and (max-width: 989px) {
+    .esg-wc__cards { grid-template-columns: 1fr; }
+  }
+  @media screen and (max-width: 749px) {
+    .esg-wc { padding: calc(var(--esg-wc-pad-t-m) * var(--m)) calc(7 * var(--m)) calc(var(--esg-wc-pad-b-m) * var(--m)); }
+    .esg-wc__inner { max-width: none; }
+    .esg-wc__heading { margin-bottom: calc(2 * var(--m)); font-size: calc(20 * var(--m)); line-height: calc(55 * var(--m)); letter-spacing: calc(0.6 * var(--m)); }
+    .esg-wc__cards { gap: calc(16 * var(--m)); margin-bottom: calc(27 * var(--m)); }
+    .esg-wc__card { min-height: 0; text-align: center; border-radius: calc(8 * var(--m)); padding: calc(14 * var(--m)) calc(16 * var(--m)); }
+    .esg-wc__card-head { justify-content: center; gap: calc(10 * var(--m)); margin-bottom: calc(5 * var(--m)); }
+    .esg-wc__icon { width: calc(var(--esg-wc-icon-w) * 0.4 * var(--m)); max-width: none; }
+    .esg-wc__card-title { font-family: 'Gilroy-Bold', sans-serif; font-size: calc(14 * var(--m)); line-height: calc(15 * var(--m)); letter-spacing: calc(-0.2 * var(--m)); color: #906300; }
+    .esg-wc__card-text { font-family: 'Gilroy-Medium', sans-serif; font-size: calc(12 * var(--m)); line-height: calc(17 * var(--m)); letter-spacing: calc(-0.2 * var(--m)); color: #906300; }
+    .esg-wc__box { border-radius: calc(8 * var(--m)); padding: calc(33 * var(--m)) calc(8 * var(--m)) calc(34 * var(--m)); }
+    .esg-wc__box-heading { margin-bottom: calc(-9 * var(--m)); font-size: calc(20 * var(--m)); line-height: calc(55 * var(--m)); letter-spacing: calc(0.6 * var(--m)); }
+    .esg-wc__box-text { max-width: calc(292 * var(--m)); margin-bottom: calc(19 * var(--m)); font-family: 'Gilroy-Medium', sans-serif; font-size: calc(12 * var(--m)); line-height: calc(18 * var(--m)); letter-spacing: calc(-0.5 * var(--m)); }
+    .esg-wc__form { flex-direction: column; align-items: center; gap: calc(21 * var(--m)); margin-bottom: calc(22 * var(--m)); }
+    .esg-wc__input { flex: none; width: calc(270 * var(--m)); max-width: 100%; height: calc(39 * var(--m)); border-radius: calc(6 * var(--m)); font-size: calc(9 * var(--m)); }
+    .esg-wc__button { width: calc(136 * var(--m)); height: calc(39 * var(--m)); border-radius: calc(6 * var(--m)); background: #6a5933; color: #ffffff; font-size: calc(10 * var(--m)); }
+    .esg-wc__note { font-family: 'Gilroy-Light', sans-serif; font-style: italic; font-size: calc(10 * var(--m)); line-height: calc(19 * var(--m)); letter-spacing: calc(-0.5 * var(--m)); color: #6a5933; }
+    .esg-wc__grass { margin-bottom: 0; }
+    .esg-wc__grass--left { width: calc(85 * var(--m)); }
+    .esg-wc__grass--right { width: calc(105 * var(--m)); }
+  }
+{% endstyle %}
+
+<brb-esg-who-checks
+  class="esg-wc anchor"
+  data-pdf="{{ section.settings.pdf_url | escape }}"
+  data-new-tab="{{ section.settings.open_new_tab }}"
+>
+  <div class="esg-wc__inner">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="esg-wc__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- if cards.size > 0 -%}
+      <ul class="esg-wc__cards" role="list">
+        {%- for block in cards -%}
+          <li class="esg-wc__card" style="--esg-wc-icon-w: {{ block.settings.icon_width }}" {{ block.shopify_attributes }}>
+            <div class="esg-wc__card-head">
+              {%- if block.settings.icon != blank -%}
+                {{ block.settings.icon
+                  | image_url: width: 200
+                  | image_tag: class: 'esg-wc__icon', widths: '100, 200', sizes: '80px', loading: 'lazy', alt: ''
+                }}
+              {%- endif -%}
+              {%- if block.settings.title != blank -%}
+                <h3 class="esg-wc__card-title">{{ block.settings.title }}</h3>
+              {%- endif -%}
+            </div>
+            {%- if block.settings.text != blank -%}
+              <p class="esg-wc__card-text">{{ block.settings.text }}</p>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    <div class="esg-wc__box">
+      {%- if grass_l != blank -%}
+        {{ grass_l
+          | image_url: width: 900
+          | image_tag: class: 'esg-wc__grass esg-wc__grass--left', widths: '300, 600, 900', sizes: '(max-width: 749px) 27vw, min(445px, 45vw)', loading: 'lazy', alt: ''
+        }}
+      {%- endif -%}
+      {%- if grass_r != blank -%}
+        {{ grass_r
+          | image_url: width: 700
+          | image_tag: class: 'esg-wc__grass esg-wc__grass--right', widths: '300, 500, 700', sizes: '(max-width: 749px) 33vw, min(305px, 35vw)', loading: 'lazy', alt: ''
+        }}
+      {%- endif -%}
+
+      {%- if section.settings.box_heading != blank -%}
+        <h2 class="esg-wc__box-heading">{{ section.settings.box_heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.box_text != blank -%}
+        <p class="esg-wc__box-text">{{ section.settings.box_text }}</p>
+      {%- endif -%}
+
+      <form
+        class="esg-wc__custom-form"
+        action="{{ section.settings.script_url | escape }}"
+        method="POST"
+      >
+        <p class="esg-wc__msg" data-esg-success role="status" hidden>
+          {{ section.settings.success_text }}
+          {%- if section.settings.pdf_url != blank %}
+            <a href="{{ section.settings.pdf_url | escape }}" target="_blank" rel="noopener">{{ section.settings.success_link_text }}</a>
+          {%- endif -%}
+        </p>
+        <input type="hidden" name="tags" value="{{ section.settings.tag | escape }}">
+        <input type="hidden" name="source" value="{{ request.host }}{{ request.path }}">
+        <div class="esg-wc__hp" aria-hidden="true">
+          <label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <div class="esg-wc__form">
+          <input class="esg-wc__input" type="email" name="email" required autocomplete="email" placeholder="{{ section.settings.placeholder | escape }}" aria-label="{{ section.settings.placeholder | escape }}">
+          <button class="esg-wc__button" type="submit">{{ section.settings.button_text }}</button>
+        </div>
+      </form>
+
+      {%- if section.settings.note != blank -%}
+        <p class="esg-wc__note">{{ section.settings.note }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</brb-esg-who-checks>
+
+<script>
+  (function () {
+    if (customElements.get('brb-esg-who-checks')) return;
+
+    class BrbEsgWhoChecks extends HTMLElement {
+      connectedCallback() {
+        this.form = this.querySelector('.esg-wc__custom-form');
+        if (!this.form) return;
+        this.onSubmit = this.onSubmit.bind(this);
+        this.form.addEventListener('submit', this.onSubmit);
+      }
+
+      onSubmit(e) {
+        e.preventDefault();
+        const f = this.form.elements;
+        const endpoint = this.form.getAttribute('action');
+        if (!endpoint || f.company.value || this.pending) return;
+
+        const pdf = this.dataset.pdf;
+        const newTab = this.dataset.newTab === 'true';
+        const button = this.form.querySelector('.esg-wc__button');
+        this.pending = true;
+        button.disabled = true;
+        if (pdf && newTab) window.open(pdf, '_blank', 'noopener');
+
+        const send = fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ email: f.email.value.trim(), tags: f.tags.value, source: f.source.value }),
+          keepalive: true
+        }).catch((err) => console.error('[esg-who-checks] report request failed', err));
+        const timeout = new Promise((resolve) => { this.timeoutId = setTimeout(resolve, 6000); });
+
+        Promise.race([send, timeout]).then(() => {
+          clearTimeout(this.timeoutId);
+          this.pending = false;
+          button.disabled = false;
+          f.email.value = '';
+          this.form.querySelector('[data-esg-success]').hidden = false;
+          if (pdf && !newTab) window.location.href = pdf;
+        });
+      }
+
+      disconnectedCallback() {
+        clearTimeout(this.timeoutId);
+        if (this.form) this.form.removeEventListener('submit', this.onSubmit);
+      }
+    }
+
+    customElements.define('brb-esg-who-checks', BrbEsgWhoChecks);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "BRB ESG Who Checks",
+  "tag": "section",
+  "class": "brb-esg-who-checks-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Who checks us" },
+    { "type": "header", "content": "Report box" },
+    { "type": "text", "id": "box_heading", "label": "Heading", "default": "Read the receipts" },
+    { "type": "textarea", "id": "box_text", "label": "Text", "default": "Every claim on this site sits on top of an underlying report or data disclosure. Download the full set here." },
+    { "type": "image_picker", "id": "grass_left", "label": "Grass image (left)" },
+    { "type": "image_picker", "id": "grass_right", "label": "Grass image (right)" },
+    { "type": "text", "id": "placeholder", "label": "Email placeholder", "default": "Email ID" },
+    { "type": "text", "id": "button_text", "label": "Button text", "default": "Get Report" },
+    { "type": "text", "id": "note", "label": "Note below form", "default": "Two Brothers Sustainability Report 2026 - We'll send you a copy of the full PDF" },
+    { "type": "text", "id": "success_text", "label": "Success message", "default": "Thank you! We've sent the report to your inbox." },
+    { "type": "text", "id": "success_link_text", "label": "Success link text", "info": "Fallback link to the PDF shown in the success message.", "default": "Open the PDF" },
+    { "type": "header", "content": "Report delivery" },
+    { "type": "url", "id": "pdf_url", "label": "PDF link", "info": "Upload the PDF in Content > Files and paste its link." },
+    { "type": "checkbox", "id": "open_new_tab", "label": "Open PDF in a new tab", "default": true },
+    { "type": "text", "id": "script_url", "label": "Google Apps Script web app URL", "info": "Ends in /exec. Saves the email to the sheet and emails the PDF.", "default": "https://script.google.com/macros/s/AKfycbzxYDSQl8K189ksovEIUrqeyGNfAWvmsJGmHXtJp_avQDWoq0MWMYjMVVO96LXr3_oJ2Q/exec" },
+    { "type": "text", "id": "tag", "label": "Lead tag", "info": "Written to the sheet so you can tell sources apart.", "default": "esg-report" },
+    { "type": "header", "content": "Spacing & colour" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Desktop Padding Top", "default": 60 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Desktop Padding Btm", "default": 60 },
+    { "type": "range", "id": "mobile_padding_top", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Mobile Padding Top", "info": "Measured on the 321px mobile frame; scales with screen width.", "default": 22 },
+    { "type": "range", "id": "mobile_padding_bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Mobile Padding Btm", "info": "Measured on the 321px mobile frame; scales with screen width.", "default": 24 },
+    { "type": "color", "id": "color_background", "label": "Background Color", "default": "#FFFFFF" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "image_picker", "id": "icon", "label": "Icon" },
+        { "type": "range", "id": "icon_width", "min": 20, "max": 120, "step": 1, "unit": "px", "label": "Icon width (desktop)", "info": "Mobile scales from this.", "default": 58 },
+        { "type": "text", "id": "title", "label": "Title", "default": "Annual sustainability disclosure" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Aligned over time with GRI and SASB-style food & agriculture standards for transparent reporting" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "BRB ESG Who Checks",
+      "blocks": [
+        { "type": "card", "settings": { "icon_width": 58, "title": "Annual sustainability disclosure", "text": "Aligned over time with GRI and SASB-style food & agriculture standards for transparent reporting" } },
+        { "type": "card", "settings": { "icon_width": 79, "title": "Internal ESG committee", "text": "Continuous internal monitoring and governance oversight to ensure we meet our regenerative agriculture commitments" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

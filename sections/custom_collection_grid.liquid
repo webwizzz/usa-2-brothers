@@ -1,0 +1,148 @@
+<style>
+  {%- for block in section.blocks -%}
+    #block-{{ section.id }}-{{ block.id }} {
+      {% if block.settings.text_color == 'rgba(0,0,0,0)' %}
+        {%- assign text_color_rgb = '255, 255, 255' -%}
+      {%- else -%}
+        {%- capture text_color_rgb -%}{{ block.settings.text_color.red }}, {{ block.settings.text_color.green }}, {{ block.settings.text_color.blue }}{%- endcapture -%}
+      {%- endif -%}
+
+      --heading-color: {{ text_color_rgb }};
+      --text-color: {{ text_color_rgb }};
+    }
+  {%- endfor -%}
+</style>
+
+<section>
+  <div class="collection_grid_wrapper"> 
+    <div class="">
+      {% if section.settings.bg_img != '' %}
+        <img class="coll_grid_bg hidden-pocket" loading="lazy" sizes="(max-width: 740px) calc(100vw - 48px), (max-width: 999px) calc(50vw - 60px), 480px" {% render 'image-attributes', image: section.settings.bg_img, sizes: 'master', crop: 'center' %}>
+      {% endif %}
+      
+      {% if section.settings.bg_img_mobile != '' %}
+        <img class="coll_grid_bg hidden-lap-and-up" loading="lazy" sizes="(max-width: 740px) calc(100vw - 48px), (max-width: 999px) calc(50vw - 60px), 480px" {% render 'image-attributes', image: section.settings.bg_img_mobile, sizes: 'master', crop: 'center' %}>
+      {% endif %}
+
+      <div class="coll_grid_content">
+      {%- if section.settings.heading != blank -%}
+        <h3 class="{% if settings.custom_font == true %}custom_gotham_boldh3{% else %}heading h3{% endif %} background_creation">{{ section.settings.heading }}</h3>
+      {%- endif -%}
+    {%- if collections.size == 0 -%}
+      <div class="empty-state text-container">
+        <h1 class="{% if settings.custom_font == true %}custom_gotham_boldh1{% else %}heading h1{% endif %}">{{ 'list_collections.general.title' | t }}</h1>
+
+        <p class="text--large">{{ 'list_collections.general.empty' | t }}</p>
+
+        <div class="button-wrapper">
+          <a href="{{ routes.root_url }}" class="button button--primary">{{ 'list_collections.general.back_to_home' | t }}</a>
+        </div>
+      </div>
+    {%- else -%}
+        <div class="container list-collections list-collections--grid page-content page-content--fluid">
+          <div class="custom_list_collections">
+        
+            {%- assign object_to_iterate = section.blocks -%}
+            {%- for item in object_to_iterate -%}
+                {%- assign collection = item.settings.collection -%}
+                {%- assign collection_image = item.settings.image | default: collection.featured_image -%}
+
+              <a href="{{ collection.url }}" class="list-collections__item">
+                <div class="list-collections__item-image-wrapper">
+                  {%- comment -%}
+                  IMPLEMENTATION NOTE: we set a minimum height for the collection image so that it does not look absurdly small if you have text on it. As a consequence,
+                    if the image is very wide but very short, the quality may be too bad. If that's the case, we therefore automatically crop the image to ensure sufficient
+                    quality
+                  {%- endcomment -%}
+
+                  {%- if collection_image.aspect_ratio > 2.5 -%}
+                    {%- assign height_constraint = 800 | at_most: collection_image.height -%}
+                    <img class="list-collections__item-image" loading="lazy" sizes="(max-width: 740px) calc(100vw - 48px), (max-width: 999px) calc(50vw - 60px), 480px" {% render 'image-attributes', image: collection_image, sizes: '200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400', height_constraint: height_constraint, crop: 'center' %}>
+                  {%- else -%}
+                    <img class="list-collections__item-image" loading="lazy" sizes="(max-width: 740px) calc(100vw - 48px), (max-width: 999px) calc(50vw - 60px), 480px" {% render 'image-attributes', image: collection_image, sizes: '200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400' %}>
+                  {%- endif -%}
+                </div>
+
+                {%- if section.settings.show_collection_title -%}
+                  <div class="list-collections__item-info">
+                    <h2 class="{% if settings.custom_font == true %}custom_gotham_mediumh5{% else %}heading heading--small{% endif %}">{{ collection.title }}</h2>
+                  </div>
+                {%- endif -%}
+              </a>
+            {%- endfor -%}
+          </div>
+        </div>
+    {%- endif -%}
+    </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Custom Collection Grid",
+  "class": "custom shopify-section--main-list-collections",
+  "settings": [
+     {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_title",
+      "label": "Show collection title",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_img",
+      "label": "Background Image",
+      "info": "Recommended size 1440 X 542"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_img_mobile",
+      "label": "Background Image Mobile",
+      "info": "Recommended size 450 X 840"
+    }
+  ],
+  "max_blocks": 5,
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "1100 x 1400px .jpg recommended. If none is set, collection image is used."
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text",
+          "default": "rgba(0,0,0,0)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Collection Grid"
+    }
+  ] 
+}
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

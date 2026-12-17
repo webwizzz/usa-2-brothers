@@ -1,0 +1,204 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "db44fc38-1235-4a90-ad1b-4e456b4ebe42": {
+      "type": "video",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "video_url": "https://youtu.be/O6GJSu_pOww",
+        "image": "shopify://shop_images/IMG_8977_76b43455-6bfb-47ba-86e0-ea98ff3fad14.jpg",
+        "background_type": "full_width",
+        "video_size": "auto",
+        "autoplay": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "#ffffff"
+      }
+    },
+    "170ee94d-3039-4c0f-9908-643cbe3c8168": {
+      "type": "multi-column",
+      "blocks": {
+        "template--16024099225762__170ee94d-3039-4c0f-9908-643cbe3c8168-16692077221ed47d64-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/wCKIGvbu_2x_ad86f93e-b583-4410-a834-76f132e7ca83.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "#ffffff",
+            "title": "'MANN KI BAAT' FOR TWO BROTHERS",
+            "content": "<p>Satyajit hange and Ajinkya Hange, two brothers from bhodani, pune, gave up their banking careers for the organic farming and empowered 9,000 farmers</p>",
+            "link_text": "read more",
+            "link_url": "https://www.instagram.com/p/CKfh6QUJtYU/?utm_medium=copy_link",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16024099225762__170ee94d-3039-4c0f-9908-643cbe3c8168-16692077221ed47d64-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2023-04-13_at_12.42.10_AM.png",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "#ffffff",
+            "title": "SMALL BUSINESSES THAT ARE CHANGING THE WORLD - SHOPIFY FEATURE",
+            "content": "<p>Shopify was our launchpad. We are so proud, so humbled to be featured by Shopify on their list of small businesses that are changing the world! What an honour!</p>",
+            "link_text": "read more",
+            "link_url": "https://www.instagram.com/p/CONrb3xpJgt/?utm_medium=copy_link",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16024099225762__170ee94d-3039-4c0f-9908-643cbe3c8168-16692077221ed47d64-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design_7_099523b5-b85a-4913-a636-4c69aec6626e.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "#ffffff",
+            "title": "BETTER INDIAS TOP FARMERS",
+            "content": "<p>We were featured among the top 10 ideas by farmers that will change the face of indian agriculture in 2019</p>",
+            "link_text": "read more",
+            "link_url": "https://www.thebetterindia.com/168026/india-farmers-farming-innovation-agriculture/",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "template--16024099225762__170ee94d-3039-4c0f-9908-643cbe3c8168-16692077221ed47d64-3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/E5cxH08UcAUwQEz.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "#ffffff",
+            "title": "AATMANIRBHAR CHAMPIONS",
+            "content": "<p>So thrilled to be featured on the Government of India's portal - https://transformingindia.mygov.in/ as well as on all their social media channels under the Govt.'s #AatmaNirbharBharat Abhiyan; how two sons of a farmer built a Organic Food Business that ships to 650+ cities globally!</p>",
+            "link_text": "read more",
+            "link_url": "https://twitter.com/mygovindia/status/1411673649237553157?s=20",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "c3e5cfbc-7a61-4d5d-a88e-0e20921ba877": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/PdUZXKIi_2x_6b299920-745d-4799-a0b0-2e534d841ac7.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "#ffffff",
+            "title": "FARMERS AS BUSINESS MANAGEMENT SPEAKERS AT IIM-AHMEDABAD",
+            "content": "<p>We were invited to conduct a half day session for students of the Agriculture Management batch at IIM Ahmedabad on 1st Feb 2020.</p><p>The session was about how we managed to create a successful brand in the organic farming space that spreads across farming to Marketing and Branding, with emphasis on the story of our journey, the challenges faced and the unique solutions devised for each one of them.</p>",
+            "link_text": "read more",
+            "link_url": "shopify://pages/workshops-lectures",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "f660c22f-6bca-4066-9dff-c6aeb667d43d": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2022-05-16_at_11.53.59_AM_8a5d9379-3de7-4e59-91b2-ec8165332764.png",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "#ffffff",
+            "title": "RETURN TO ROOTS: TWO BROTHERS WHO PICKED ORGANIC FARMING OVER BANKING",
+            "content": "<p>“When we’d visit home during vacations and holidays, we would come to <br/>the farm to see how farming was done, and how crops were grown,”</p>",
+            "link_text": "read more",
+            "link_url": "https://www.mansworldindia.com/currentedition/return-to-roots-two-brothers-who-picked-organic-farming-over-banking/amp/",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "207c4473-a0cf-4fa1-b97f-dd51a904a1fb": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design__41.png",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "#ffffff",
+            "title": "Two Brothers Organic Farms Taps Indian Diaspora In The USA",
+            "content": "<p>Two Brothers Organic Farms, a direct-to-consumer organic grocery brand founded by 4th-generation farmers Satyajit and Ajinkya Hange, is expanding to the US. They aim to expand brand presence by connecting with a significant percentage of the 2.7 million Indian Diaspora in the US through a community outreach initiative.</p>",
+            "link_text": "READ MORE",
+            "link_url": "",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "c5f1134a-916d-440a-9581-f0e3aaaa62a4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/download_b4e99929-ecf5-4b4f-add3-f8de398b91d4.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title_color": "",
+            "title": "Dubai: Meet banker who gave up 7-figure salary to take up farming",
+            "content": "<p>He is currently working with 2,000 farmers in India to help them earn up to 180% more revenue than they did before through organic produce</p>",
+            "link_text": "READ MORE",
+            "link_url": "https://www.khaleejtimes.com/uae/environment/dubai-meet-banker-who-gave-up-successful-career-to-take-up-sustainable-farming-help-farmers-sell-p",
+            "link_style": "button",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "template--16024099225762__170ee94d-3039-4c0f-9908-643cbe3c8168-16692077221ed47d64-0",
+        "template--16024099225762__170ee94d-3039-4c0f-9908-643cbe3c8168-16692077221ed47d64-1",
+        "template--16024099225762__170ee94d-3039-4c0f-9908-643cbe3c8168-16692077221ed47d64-2",
+        "template--16024099225762__170ee94d-3039-4c0f-9908-643cbe3c8168-16692077221ed47d64-3",
+        "c3e5cfbc-7a61-4d5d-a88e-0e20921ba877",
+        "f660c22f-6bca-4066-9dff-c6aeb667d43d",
+        "207c4473-a0cf-4fa1-b97f-dd51a904a1fb",
+        "c5f1134a-916d-440a-9581-f0e3aaaa62a4"
+      ],
+      "custom_css": [
+        ".custom_gotham_mediumh5 {font-size: 15px;}",
+        ".custom_gotham_boldh5 {line-height: 1.2;}"
+      ],
+      "settings": {
+        "reveal_on_scroll": false,
+        "mobile_reverse": false,
+        "stack_items": true,
+        "content_small": false,
+        "subheading": "★ THE APPLAUSE ★",
+        "title": "AWARDS & RECOGNITION",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "medium",
+        "desktop_item_size": "large",
+        "spacing": "normal",
+        "background": "#691a17",
+        "text_color": "#f9edd5",
+        "button_background": "#ffffff",
+        "button_text_color": "#2a431c"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "db44fc38-1235-4a90-ad1b-4e456b4ebe42",
+    "170ee94d-3039-4c0f-9908-643cbe3c8168"
+  ]
+}

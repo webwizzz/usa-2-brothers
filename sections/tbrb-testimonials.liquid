@@ -1,0 +1,253 @@
+{%- liquid
+  # content comes only from product metafield custom.tlpc_testimonials; decor/design stays in settings
+  assign mo = nil
+  if product
+    assign mo = product.metafields.custom.tlpc_testimonials.value
+  endif
+
+  assign tst_title = ''
+  if mo.title.value != blank
+    assign tst_title = mo.title | metafield_tag
+  endif
+  assign reviews = mo.reviews.value
+
+  assign has_content = false
+  if tst_title != blank or reviews.size > 0
+    assign has_content = true
+  endif
+-%}
+{%- if has_content or request.design_mode -%}
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --pad-t: {{ section.settings.padding_top }}px;
+    --pad-b: {{ section.settings.padding_bottom }}px;
+    --pad-t-m: {{ section.settings.mobile_padding_top }}px;
+    --pad-b-m: {{ section.settings.mobile_padding_bottom }}px;
+    {% if section.settings.color_text != blank %}--c-text: {{ section.settings.color_text }};{% endif %}
+    {% if section.settings.color_background != blank %}--c-bg: {{ section.settings.color_background }};{% endif %}
+    --tst-card: url('{{ 'tbrb-tst-card.svg' | asset_url }}');
+    --tst-star: url('{{ 'tbrb-pdp-star.svg' | asset_url }}');
+        margin-top: -30px;
+  }
+
+  .tbrb-tst { display: block; position: relative; overflow: clip; color: var(--c-text, #fbfaf8); }
+  .tbrb-tst * { box-sizing: border-box; }
+  .tbrb-tst__edge{
+        margin-bottom: -1px;
+        margin-top: -1px;
+  }
+  .tbrb-tst__edge img { display: block; width: 100%; height: auto; }
+  .tbrb-tst__inner { background: var(--c-bg, transparent);padding: var(--pad-t) 16px var(--pad-b); }
+  @media only screen and (min-width: 768px) {
+    .tbrb-tst__inner { padding: var(--pad-t) 50px var(--pad-b); }
+  }
+  .tbrb-tst__head { display: grid; justify-items: center; text-align: center; }
+  .tbrb-tst__title { margin: 0; font: 400 clamp(28px, 1rem + 2.1vw, 56px)/1.3 'Gotham Book', var(--heading-font-family), sans-serif; letter-spacing: -.03em; color: inherit; }
+  .tbrb-tst__title p { margin: 0; }
+  .tbrb-tst__title strong { font-family: 'Gotham Bold', var(--heading-font-family), sans-serif; font-weight: 700; }
+  .tbrb-tst__underline { width: clamp(209px, 21.6vw, 415px); margin-top: clamp(4px, .5vw, 10px); translate: clamp(0px, 13vw, 255px) 0;}
+  .tbrb-tst__underline img { display: block; width: 100%; height: auto; }
+
+  .tbrb-tst__slider { --gap: clamp(16px, 1.25vw, 24px); max-width: 1488px; margin: clamp(24px, 1.5vw, 40px) auto 0; overflow: visible; }
+  .tbrb-tst .swiper-wrapper { display: flex; align-items: stretch; }
+  .tbrb-tst .swiper-slide { flex-shrink: 0; width: calc((100% - 2 * var(--gap)) / 3); height: auto; }
+
+  .tbrb-tst__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: clamp(292px, 25.4vw, 488px);
+    padding: clamp(20px, 2.5vw, 48px);
+    color: #2a431c;
+    background: var(--tst-card) center / 100% 100% no-repeat;
+  }
+  .tbrb-tst__card { margin: 0; }
+  .tbrb-tst__quote::before, .tbrb-tst__quote::after { content: none; }
+  .tbrb-tst__quote { padding: 0; border: 0; color: inherit; text-align: left; font-style: normal; quotes: none; margin: 0 0 clamp(20px, 2vw, 40px); font: 400 clamp(16px, .75rem + .78vw, 24px)/1.5 'Gotham Book', var(--text-font-family), sans-serif; }
+  .tbrb-tst__quote p { margin: 0; }
+  .tbrb-tst__author { display: flex; align-items: center; gap: clamp(16px, 1.05vw, 20px); margin-top: auto; padding-top: clamp(20px, 1.05vw, 20px); border-top: 1px solid rgba(80, 44, 30, .2); }
+  .tbrb-tst__avatar { flex: none; width: clamp(60px, 4.2vw, 80px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #e9dfc9; display: grid; place-items: center; font: 700 clamp(18px, 1.2vw, 24px)/1 'Gotham Bold', sans-serif; }
+  .tbrb-tst__avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tbrb-tst__meta { display: grid; gap: 6px; min-width: 0; }
+  .tbrb-tst__name { margin: 0; font: 700 clamp(16px, .9rem + .15vw, 18px)/1.2 'Gotham Bold', var(--text-font-family), sans-serif; }
+  .tbrb-tst__stars {
+    --s: clamp(18px, 1.2vw, 23px);
+    width: calc(var(--s) * 5);
+    height: var(--s);
+    background: linear-gradient(90deg, #f4870c var(--pct), rgba(244, 135, 12, .25) var(--pct));
+    -webkit-mask: var(--tst-star) 0 0 / var(--s) var(--s) repeat-x;
+    mask: var(--tst-star) 0 0 / var(--s) var(--s) repeat-x;
+  }
+
+  .tbrb-tst .tbrb-tst__dots { position: static; display: flex; justify-content: center; gap: 8px; width: auto; margin-top: 24px; }
+  .tbrb-tst .tbrb-tst__dots .swiper-pagination-bullet { width: 8px; height: 8px; margin: 0; background: currentColor; opacity: .35; transition: opacity .2s, width .2s; }
+  .tbrb-tst .tbrb-tst__dots .swiper-pagination-bullet-active { width: 24px; border-radius: 4px; opacity: 1; }
+  .tbrb-tst .tbrb-tst__dots.swiper-pagination-lock { display: none; }
+
+  /* hidden states only exist once JS adds --anim */
+  .tbrb-tst--anim [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; transition-delay: min(calc(var(--i, 0) * 100ms), 480ms); }
+  .tbrb-tst--anim.is-visible [data-reveal] { opacity: 1; transform: none; }
+
+  @media only screen and (max-width: 1024px) {
+    .tbrb-tst .swiper-slide { width: calc((100% - var(--gap)) / 2.2); }
+  }
+
+  @media only screen and (max-width: 767px) {
+    .tbrb-tst__inner { padding-top: var(--pad-t-m); padding-bottom: var(--pad-b-m); }
+    .tbrb-tst__title strong { display: block; }
+    .tbrb-tst__underline { translate: none; }
+    .tbrb-tst .swiper-slide { width: min(296px, 79vw); }
+    .tbrb-tst__card { background: #fcf9f0; border: 1px solid rgba(80, 44, 30, .2); border-radius: 12px; }
+    .tbrb-tst__quote { line-height: 1.4; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tbrb-tst--anim [data-reveal] { transition: none; }
+  }
+{% endstyle %}
+
+
+<tbrb-testimonials class="tbrb-tst">
+  {%- if section.settings.top_edge != blank -%}
+    <div class="tbrb-tst__edge" aria-hidden="true">
+      {{ section.settings.top_edge | image_url: width: 2400 | image_tag: sizes: '100vw', widths: '750, 1200, 1800, 2400', loading: 'lazy', alt: '' }}
+    </div>
+  {%- endif -%}
+
+  <div class="tbrb-tst__inner">
+    {%- if tst_title != blank -%}
+      <div class="tbrb-tst__head" data-reveal>
+        <h2 class="tbrb-tst__title">{{ tst_title }}</h2>
+        {%- if section.settings.underline != blank -%}
+          <div class="tbrb-tst__underline" aria-hidden="true">
+            {{ section.settings.underline | image_url: width: 830 | image_tag: sizes: '(max-width: 767px) 209px, 415px', loading: 'lazy', alt: '' }}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if reviews.size > 0 -%}
+      <div class="swiper tbrb-tst__slider" data-reveal style="--i: 1">
+        <div class="swiper-wrapper">
+          {%- for review in reviews -%}
+            {%- liquid
+              assign r_quote = ''
+              if review.quote.value != blank
+                assign r_quote = review.quote | metafield_tag
+              endif
+              assign r_name = review.name.value
+              assign r_avatar = review.avatar.value
+              assign r_rating = review.rating.value | default: 5
+              assign pct = r_rating | divided_by: 5.0 | times: 100
+            -%}
+            <div class="swiper-slide">
+              <figure class="tbrb-tst__card">
+                <div class="tbrb-tst__quote">{{ r_quote }}</div>
+                <figcaption class="tbrb-tst__author">
+                  <span class="tbrb-tst__avatar" aria-hidden="true">
+                    {%- if r_avatar != blank -%}
+                      {{ r_avatar | image_url: width: 160, height: 160, crop: 'center' | image_tag: loading: 'lazy', alt: '' }}
+                    {%- else -%}
+                      {{- r_name | slice: 0 -}}
+                    {%- endif -%}
+                  </span>
+                  <span class="tbrb-tst__meta">
+                    <span class="tbrb-tst__name">{{ r_name }}</span>
+                    <span class="tbrb-tst__stars" style="--pct: {{ pct }}%;" role="img" aria-label="{{ r_rating }} out of 5 stars"></span>
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
+          {%- endfor -%}
+        </div>
+        <div class="swiper-pagination tbrb-tst__dots"></div>
+      </div>
+    {%- endif -%}
+    {%- unless has_content -%}
+      <p style="margin: 0; text-align: center; font-size: 14px; opacity: .6;">Set product metafield custom.tlpc_testimonials to show this section.</p>
+    {%- endunless -%}
+  </div>
+
+  {%- if section.settings.bottom_edge != blank -%}
+    <div class="tbrb-tst__edge" aria-hidden="true">
+      {{ section.settings.bottom_edge | image_url: width: 2400 | image_tag: sizes: '100vw', widths: '750, 1200, 1800, 2400', loading: 'lazy', alt: '' }}
+    </div>
+  {%- endif -%}
+</tbrb-testimonials>
+
+<script>
+  (function () {
+    if (customElements.get('tbrb-testimonials')) return;
+
+    class TbrbTestimonials extends HTMLElement {
+      connectedCallback() {
+        this.slider = this.querySelector('.swiper');
+        if (this.slider) {
+          // Swiper is loaded from layout/theme.liquid; wait up to ~3s in case it is late
+          let tries = 0;
+          const start = () => {
+            if (typeof Swiper !== 'undefined') return this.initSwiper();
+            if (++tries > 60) return;
+            this.poll = setTimeout(start, 50);
+          };
+          start();
+        }
+
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        this.classList.add('tbrb-tst--anim');
+        this.observer = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          this.classList.add('is-visible');
+          this.observer.disconnect();
+        }, { threshold: 0, rootMargin: '0px 0px -35% 0px' });
+        this.observer.observe(this);
+      }
+
+      initSwiper() {
+        const gap = parseFloat(getComputedStyle(this.slider).getPropertyValue('--gap')) || 24;
+        this.swiper = new Swiper(this.slider, {
+          slidesPerView: 'auto',
+          spaceBetween: gap,
+          watchOverflow: true,
+          grabCursor: true,
+          pagination: { el: this.querySelector('.tbrb-tst__dots'), clickable: true },
+          on: { beforeResize: (s) => { s.params.spaceBetween = parseFloat(getComputedStyle(this.slider).getPropertyValue('--gap')) || gap; } }
+        });
+      }
+
+      disconnectedCallback() {
+        clearTimeout(this.poll);
+        this.observer?.disconnect();
+        this.swiper?.destroy(true, true);
+        this.swiper = null;
+      }
+    }
+
+    customElements.define('tbrb-testimonials', TbrbTestimonials);
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "TBRB Testimonials",
+  "tag": "section",
+  "class": "tbrb-tst-section",
+  "settings": [
+    { "type": "paragraph", "content": "Content comes from product metafield custom.tlpc_testimonials." },
+    { "type": "image_picker", "id": "underline", "label": "Heading underline image" },
+    { "type": "image_picker", "id": "top_edge", "label": "Top edge image", "info": "Full-width torn-paper edge." },
+    { "type": "image_picker", "id": "bottom_edge", "label": "Bottom edge image" },
+    { "type": "header", "content": "Spacing & colours" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 220, "step": 4, "unit": "px", "label": "Desktop Padding Top", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 220, "step": 4, "unit": "px", "label": "Desktop Padding Btm", "default": 72 },
+    { "type": "range", "id": "mobile_padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Mobile Padding Top", "default": 36 },
+    { "type": "range", "id": "mobile_padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Mobile Padding Btm", "default": 36 },
+    { "type": "color", "id": "color_text", "label": "Heading Color", "default": "#FBFAF8" },
+    { "type": "color", "id": "color_background", "label": "Background Color", "default": "#2A431C" }
+  ],
+  "presets": [
+    { "name": "TBRB Testimonials" }
+  ]
+}
+{% endschema %}

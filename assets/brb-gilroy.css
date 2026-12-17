@@ -1,0 +1,29 @@
+/* Gilroy faces for the ESG page (page.esg-2026). Loaded conditionally from layout/theme.liquid.
+   Relative URLs resolve to this theme's assets/ folder. */
+@font-face {
+  font-family: 'Gilroy-Bold';
+  src: url('Gilroy-Bold.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gilroy-Medium';
+  src: url('Gilroy-Medium.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gilroy-Light';
+  src: url('Gilroy-Light.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+    font-family: 'Gotham Book';
+    src: url('Gotham-Book.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}

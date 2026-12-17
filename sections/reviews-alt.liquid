@@ -1,0 +1,1204 @@
+{%- liquid
+  assign s = section.settings
+  assign uid = section.id
+
+  assign vis = s.visibility | default: 'both'
+  assign show_d = true
+  assign show_m = true
+  if vis == 'desktop'
+    assign show_m = false
+  elsif vis == 'mobile'
+    assign show_d = false
+  endif
+
+  assign spv_d = s.spv_d | default: '2.5'
+  assign spv_m = s.spv_m | default: '1.05'
+  assign spv_d_num = spv_d | plus: 0.0
+  assign loop_ok = false
+  if section.blocks.size > spv_d_num
+    assign loop_ok = true
+  endif
+
+  assign cdn_widths = '300,450,600,750,900,1100,1300,1600,2000,2400' | split: ','
+-%}
+
+{%- if section.blocks.size > 0 -%}
+{% style %}
+  .rva-{{ uid }} {
+    padding: {{ s.pt_d }}px {{ s.pr_d }}px {{ s.pb_d }}px {{ s.pl_d }}px;
+    {% if s.bg != blank %}background: {{ s.bg }};{% endif %}
+    overflow: hidden;
+  }
+  .rva-{{ uid }} .rva-i {
+    {% if s.full_d %}max-width: 100%;{% else %}max-width: {{ s.maxw_d }}px;{% endif %}
+    {% if s.ml_d == 0 and s.mr_d == 0 %}
+      margin: {{ s.mt_d }}px auto {{ s.mb_d }}px auto;
+    {% else %}
+      margin: {{ s.mt_d }}px {{ s.mr_d }}px {{ s.mb_d }}px {{ s.ml_d }}px;
+    {% endif %}
+    position: relative;
+  }
+  {%- unless show_m %}
+  @media (max-width: 767px) {
+    .rva-{{ uid }} {
+      display: none !important;
+    }
+  }
+  {%- endunless %}
+  {%- unless show_d %}
+  @media (min-width: 768px) {
+    .rva-{{ uid }} {
+      display: none !important;
+    }
+  }
+  {%- endunless %}
+
+  /* pre-init: hold the final shape so nothing flashes full width */
+  .rva-{{ uid }} .swiper:not(.swiper-initialized) .swiper-wrapper {
+    display: flex;
+    gap: {{ s.gap_d }}px;
+  }
+  .rva-{{ uid }} .swiper:not(.swiper-initialized) .swiper-slide {
+    flex: 0 0 calc((100% - ({{ s.gap_d }}px * ({{ spv_d }} - 1))) / {{ spv_d }});
+  }
+  .rva-{{ uid }} .swiper-slide {
+    height: auto;
+  }
+
+  .rva-{{ uid }} .rva-card {
+    height: 100%;
+    display: flex;
+    flex-direction: {% if s.img_side == 'left' %}row-reverse{% else %}row{% endif %};
+    align-items: stretch;
+    gap: {{ s.card_gap }}px;
+    background: {{ s.card_bg }};
+    border-radius: {{ s.card_radius }}px;
+    padding: {{ s.card_py }}px {{ s.card_px }}px;
+    {% if s.card_border_w > 0 %}border: {{ s.card_border_w }}px solid {{ s.card_border }};{% endif %}
+  }
+  .rva-{{ uid }} .rva-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .rva-{{ uid }} .rva-stars {
+    display: flex;
+    gap: {{ s.star_gap }}px;
+    color: {{ s.star_color }};
+    margin-bottom: {{ s.star_space }}px;
+  }
+  .rva-{{ uid }} .rva-stars svg {
+    width: {{ s.star_size }}px;
+    height: {{ s.star_size }}px;
+    flex: none;
+  }
+  .rva-{{ uid }} .rva-quote {
+    font-family: 'Gotham Book', system-ui, sans-serif;
+    font-size: {{ s.quote_size_d }}px;
+    line-height: 1.38;
+    color: {{ s.quote_color }};
+    margin: 0;
+  }
+  .rva-{{ uid }} .rva-quote > *:first-child {
+    margin-top: 0;
+  }
+  .rva-{{ uid }} .rva-quote > *:last-child {
+    margin-bottom: 0;
+  }
+  .rva-{{ uid }} .rva-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: {{ s.meta_gap }}px;
+    margin-top: {{ s.meta_space }}px;
+  }
+  .rva-{{ uid }} .rva-name {
+    font-family: 'Gotham Bold', 'Gotham Book', system-ui, sans-serif;
+    font-size: {{ s.name_size_d }}px;
+    line-height: 1.3;
+    color: {{ s.name_color }};
+    margin: 0;
+  }
+  .rva-{{ uid }} .rva-pos {
+    font-family: 'Gotham Book', system-ui, sans-serif;
+    font-size: {{ s.pos_size_d }}px;
+    line-height: 1.3;
+    color: {{ s.pos_color }};
+    margin: 0;
+  }
+  .rva-{{ uid }} .rva-media {
+    flex: 0 0 {{ s.img_w }}%;
+    max-width: {{ s.img_w }}%;
+  }
+  .rva-{{ uid }} .rva-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: {{ s.img_radius }}px;
+    {% if s.img_ratio != 'auto' %}aspect-ratio: {{ s.img_ratio }};{% endif %}
+  }
+  {%- if s.dim_inactive %}
+  .rva-{{ uid }} .swiper-slide {
+    opacity: {{ s.dim_amount | divided_by: 100.0 }};
+    transition: opacity .35s ease;
+  }
+  .rva-{{ uid }} .swiper-slide-active {
+    opacity: 1;
+  }
+  {%- endif %}
+
+  .rva-{{ uid }} .rva-arrow {
+    width: {{ s.arrow_size }}px;
+    height: {{ s.arrow_size }}px;
+    border: {% if s.arrow_border_w > 0 %}{{ s.arrow_border_w }}px solid {{ s.arrow_border }}{% else %}0{% endif %};
+    border-radius: 50%;
+    background: {{ s.arrow_bg }};
+    color: {{ s.arrow_color }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    z-index: 3;
+  }
+  .rva-{{ uid }} .rva-arrow svg {
+    width: 38%;
+    height: 38%;
+  }
+  .rva-{{ uid }} .rva-arrow.swiper-button-disabled {
+    opacity: .35;
+    pointer-events: none;
+  }
+  {%- if s.arrow_pos == 'sides' %}
+  .rva-{{ uid }} .rva-nav {
+    position: static;
+  }
+  .rva-{{ uid }} .rva-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .rva-{{ uid }} .rva-arrow--prev {
+    left: {{ s.arrow_offset }}px;
+  }
+  .rva-{{ uid }} .rva-arrow--next {
+    right: {{ s.arrow_offset }}px;
+  }
+  {%- else %}
+  .rva-{{ uid }} .rva-nav {
+    display: flex;
+    align-items: center;
+    justify-content: {{ s.arrow_align }};
+    gap: {{ s.arrow_gap }}px;
+    margin-top: {{ s.arrow_space }}px;
+  }
+  {%- endif %}
+
+  @media (max-width: 767px) {
+    .rva-{{ uid }} {
+      padding: {{ s.pt_m }}px {{ s.pr_m }}px {{ s.pb_m }}px {{ s.pl_m }}px;
+    }
+    .rva-{{ uid }} .rva-i {
+      {% if s.full_m %}max-width: 100%;{% else %}max-width: {{ s.maxw_m }}px;{% endif %}
+      {% if s.ml_m == 0 and s.mr_m == 0 %}
+        margin: {{ s.mt_m }}px auto {{ s.mb_m }}px auto;
+      {% else %}
+        margin: {{ s.mt_m }}px {{ s.mr_m }}px {{ s.mb_m }}px {{ s.ml_m }}px;
+      {% endif %}
+    }
+    .rva-{{ uid }} .swiper:not(.swiper-initialized) .swiper-wrapper {
+      gap: {{ s.gap_m }}px;
+    }
+    .rva-{{ uid }} .swiper:not(.swiper-initialized) .swiper-slide {
+      flex: 0 0 calc((100% - ({{ s.gap_m }}px * ({{ spv_m }} - 1))) / {{ spv_m }});
+    }
+    .rva-{{ uid }} .rva-card {
+      flex-direction: {% if s.img_pos_m == 'bottom' %}column{% else %}column-reverse{% endif %};
+      gap: {{ s.card_gap_m }}px;
+      padding: {{ s.card_py_m }}px {{ s.card_px_m }}px;
+      border-radius: {{ s.card_radius_m }}px;
+    }
+    .rva-{{ uid }} .rva-media {
+      flex: 0 0 auto;
+      max-width: 100%;
+      {% if s.img_pos_m == 'hidden' %}display: none;{% endif %}
+    }
+    .rva-{{ uid }} .rva-media img {
+      height: auto;
+      {% if s.img_ratio_m != 'auto' %}aspect-ratio: {{ s.img_ratio_m }};{% endif %}
+    }
+    .rva-{{ uid }} .rva-quote {
+      font-size: {{ s.quote_size_m }}px;
+    }
+    .rva-{{ uid }} .rva-name {
+      font-size: {{ s.name_size_m }}px;
+    }
+    .rva-{{ uid }} .rva-pos {
+      font-size: {{ s.pos_size_m }}px;
+    }
+    {%- if s.arrow_pos == 'sides' %}
+    .rva-{{ uid }} .rva-arrow--prev {
+      left: {{ s.arrow_offset_m }}px;
+    }
+    .rva-{{ uid }} .rva-arrow--next {
+      right: {{ s.arrow_offset_m }}px;
+    }
+    {%- endif %}
+    {%- unless s.arrows_mobile %}
+    .rva-{{ uid }} .rva-arrow {
+      display: none;
+    }
+    {%- endunless %}
+  }
+{% endstyle %}
+
+<rva-slider
+  class="rva rva-{{ uid }}"
+  data-spv-d="{{ spv_d }}"
+  data-spv-m="{{ spv_m }}"
+  data-gap-d="{{ s.gap_d }}"
+  data-gap-m="{{ s.gap_m }}"
+  data-loop="{% if loop_ok %}true{% else %}false{% endif %}"
+  data-autoplay="{% if s.autoplay %}{{ s.autoplay_delay | times: 1000 }}{% else %}0{% endif %}"
+>
+  <div class="rva-i">
+    <div class="swiper rva-swiper">
+      <div class="swiper-wrapper">
+        {%- for block in section.blocks -%}
+          {%- assign img = block.settings.img -%}
+          <div class="swiper-slide" {{ block.shopify_attributes }}>
+            <div class="rva-card">
+              <div class="rva-body">
+                {%- if block.settings.rating > 0 -%}
+                  <div class="rva-stars" role="img" aria-label="{{ block.settings.rating }} / 5">
+                    {%- for i in (1..block.settings.rating) -%}
+                      <svg viewBox="0 0 22.5 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M7.63495 6.63106L1.35046 7.55809L1.24012 7.5815C1.07232 7.62598 0.918315 7.71727 0.794188 7.84369C0.670061 7.9701 0.582713 8.12695 0.539039 8.29784C0.495364 8.46873 0.495364 8.65133 0.543636 8.82222C0.589609 8.99311 0.681554 9.14761 0.805681 9.27169L5.357 13.7851L4.28353 20.1596L4.26974 20.2696C4.26054 20.4475 4.29502 20.6231 4.37547 20.7823C4.45363 20.9415 4.57316 21.0749 4.72027 21.1709C4.86738 21.2669 5.03519 21.3231 5.20988 21.3301C5.38458 21.3371 5.55698 21.2973 5.71099 21.2154L11.3312 18.2072L16.9376 21.2154L17.0364 21.2622C17.1996 21.3277 17.3766 21.3465 17.549 21.3207C17.7214 21.2926 17.8846 21.2201 18.0202 21.1077C18.1558 20.9953 18.2593 20.8478 18.3213 20.6816C18.3834 20.5154 18.3995 20.3352 18.3696 20.1596L17.2962 13.7851L21.8498 9.27169L21.9256 9.18741C22.036 9.04929 22.1072 8.88543 22.1348 8.70985C22.1624 8.53428 22.1417 8.35636 22.0796 8.19015C22.0153 8.02394 21.9118 7.8788 21.7739 7.76878C21.6383 7.65875 21.4751 7.58618 21.3027 7.56277L15.0182 6.6334L12.2116 0.832444C12.1311 0.663893 12.0047 0.523434 11.8484 0.425113C11.6921 0.326792 11.5128 0.272949 11.3289 0.272949C11.145 0.272949 10.9657 0.324451 10.8094 0.425113C10.6531 0.523434 10.5266 0.666234 10.4462 0.832444L7.63725 6.63106H7.63495Z" fill="currentColor"/></svg>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+
+                {%- if block.settings.quote != blank -%}
+                  <div class="rva-quote">{{ block.settings.quote }}</div>
+                {%- endif -%}
+
+                {%- if block.settings.name != blank or block.settings.position != blank -%}
+                  <div class="rva-meta">
+                    {%- if block.settings.name != blank -%}
+                      <p class="rva-name">{{ block.settings.name | escape }}</p>
+                    {%- endif -%}
+                    {%- if block.settings.position != blank -%}
+                      <p class="rva-pos">{{ block.settings.position | escape }}</p>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+
+              {%- if img != blank -%}
+                {%- capture srcset -%}
+                  {%- for w in cdn_widths -%}
+                    {%- assign wn = w | plus: 0 -%}
+                    {%- if wn < img.width -%}{{ img | image_url: width: wn }} {{ wn }}w, {% endif -%}
+                  {%- endfor -%}
+                  {{ img | image_url }} {{ img.width }}w
+                {%- endcapture -%}
+                <div class="rva-media">
+                  <img
+                    src="{{ img | image_url: width: 900 }}"
+                    srcset="{{ srcset | strip_newlines | strip }}"
+                    sizes="(max-width: 767px) calc(100vw / {{ spv_m }}), calc({% if s.full_d %}100vw{% else %}min(100vw, {{ s.maxw_d }}px){% endif %} / {{ spv_d }} * {{ s.img_w }} / 100)"
+                    width="{{ img.width }}"
+                    height="{{ img.height }}"
+                    alt="{{ img.alt | default: block.settings.name | escape }}"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="rva-nav">
+      <button type="button" class="rva-arrow rva-arrow--prev" aria-label="Previous review">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="rva-arrow rva-arrow--next" aria-label="Next review">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</rva-slider>
+
+<script>
+  (function () {
+    if (customElements.get('rva-slider')) return;
+
+    class RvaSlider extends HTMLElement {
+      connectedCallback() {
+        this.tries = 0;
+        this.timer = setInterval(this.boot.bind(this), 100);
+        this.boot();
+      }
+
+      disconnectedCallback() {
+        clearInterval(this.timer);
+        if (this.swiper) {
+          this.swiper.destroy(true, true);
+          this.swiper = null;
+        }
+      }
+
+      boot() {
+        if (this.swiper) return;
+        this.tries += 1;
+        if (this.tries > 30) {
+          clearInterval(this.timer);
+          return;
+        }
+        if (typeof window.Swiper === 'undefined') return;
+        clearInterval(this.timer);
+
+        const el = this.querySelector('.rva-swiper');
+        if (!el) return;
+
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const delay = parseInt(this.dataset.autoplay, 10);
+        const opts = {
+          centeredSlides: true,
+          loop: this.dataset.loop === 'true',
+          watchOverflow: true,
+          slideToClickedSlide: true,
+          breakpoints: {
+            0: {
+              slidesPerView: parseFloat(this.dataset.spvM),
+              spaceBetween: parseInt(this.dataset.gapM, 10)
+            },
+            768: {
+              slidesPerView: parseFloat(this.dataset.spvD),
+              spaceBetween: parseInt(this.dataset.gapD, 10)
+            }
+          }
+        };
+
+        if (delay > 0 && !reduced) {
+          opts.autoplay = { delay: delay, disableOnInteraction: false, pauseOnMouseEnter: true };
+        }
+
+        const prev = this.querySelector('.rva-arrow--prev');
+        const next = this.querySelector('.rva-arrow--next');
+        if (prev && next) {
+          opts.navigation = { prevEl: prev, nextEl: next };
+        }
+
+        this.swiper = new window.Swiper(el, opts);
+      }
+    }
+
+    customElements.define('rva-slider', RvaSlider);
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Reviews (alt)",
+  "tag": "section",
+  "class": "index-section reviews-alt",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Centred slider, looping, arrows only — no dots. The active card sits in the middle with the previous and next cards part-visible on either side."
+    },
+    {
+      "type": "select",
+      "id": "visibility",
+      "label": "Show on",
+      "options": [
+        { "value": "both", "label": "Desktop and mobile" },
+        { "value": "desktop", "label": "Desktop only" },
+        { "value": "mobile", "label": "Mobile only" }
+      ],
+      "default": "both"
+    },
+    {
+      "type": "header",
+      "content": "Slider"
+    },
+    {
+      "type": "select",
+      "id": "spv_d",
+      "label": "Cards visible — desktop",
+      "options": [
+        { "value": "1.2", "label": "1.2 (narrow peek)" },
+        { "value": "1.5", "label": "1.5" },
+        { "value": "2", "label": "2 (exact half each side)" },
+        { "value": "2.5", "label": "2.5 (recommended)" },
+        { "value": "3", "label": "3" }
+      ],
+      "default": "2.5"
+    },
+    {
+      "type": "select",
+      "id": "spv_m",
+      "label": "Cards visible — mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "1.05", "label": "1.05 (edge peek)" },
+        { "value": "1.15", "label": "1.15" },
+        { "value": "1.3", "label": "1.3" }
+      ],
+      "default": "1.05"
+    },
+    {
+      "type": "range",
+      "id": "gap_d",
+      "label": "Gap between cards — desktop",
+      "unit": "px",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "gap_m",
+      "label": "Gap between cards — mobile",
+      "unit": "px",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "dim_inactive",
+      "label": "Fade the side cards",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "dim_amount",
+      "label": "Side card opacity",
+      "unit": "%",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 45
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_delay",
+      "label": "Autoplay delay",
+      "unit": "s",
+      "min": 2,
+      "max": 15,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "header",
+      "content": "Card"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card background",
+      "default": "#1E1E1E"
+    },
+    {
+      "type": "color",
+      "id": "card_border",
+      "label": "Card border"
+    },
+    {
+      "type": "range",
+      "id": "card_border_w",
+      "label": "Card border width",
+      "unit": "px",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card radius — desktop",
+      "unit": "px",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "card_radius_m",
+      "label": "Card radius — mobile",
+      "unit": "px",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "card_px",
+      "label": "Card side padding — desktop",
+      "unit": "px",
+      "min": 8,
+      "max": 100,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "card_py",
+      "label": "Card top/bottom padding — desktop",
+      "unit": "px",
+      "min": 8,
+      "max": 100,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "card_px_m",
+      "label": "Card side padding — mobile",
+      "unit": "px",
+      "min": 6,
+      "max": 60,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_py_m",
+      "label": "Card top/bottom padding — mobile",
+      "unit": "px",
+      "min": 6,
+      "max": 60,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Gap text / image — desktop",
+      "unit": "px",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "card_gap_m",
+      "label": "Gap text / image — mobile",
+      "unit": "px",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Card image"
+    },
+    {
+      "type": "select",
+      "id": "img_side",
+      "label": "Image side — desktop",
+      "options": [
+        { "value": "right", "label": "Right" },
+        { "value": "left", "label": "Left" }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "select",
+      "id": "img_pos_m",
+      "label": "Image position — mobile",
+      "options": [
+        { "value": "top", "label": "Above the text" },
+        { "value": "bottom", "label": "Below the text" },
+        { "value": "hidden", "label": "Hidden" }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "range",
+      "id": "img_w",
+      "label": "Image width — desktop",
+      "unit": "%",
+      "min": 20,
+      "max": 60,
+      "step": 1,
+      "default": 38
+    },
+    {
+      "type": "select",
+      "id": "img_ratio",
+      "label": "Image shape — desktop",
+      "options": [
+        { "value": "auto", "label": "Fill the card height" },
+        { "value": "1 / 1", "label": "Square" },
+        { "value": "4 / 5", "label": "Portrait 4:5" },
+        { "value": "3 / 4", "label": "Portrait 3:4" },
+        { "value": "4 / 3", "label": "Landscape 4:3" }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "select",
+      "id": "img_ratio_m",
+      "label": "Image shape — mobile",
+      "options": [
+        { "value": "auto", "label": "Original proportions" },
+        { "value": "1 / 1", "label": "Square" },
+        { "value": "4 / 5", "label": "Portrait 4:5" },
+        { "value": "16 / 9", "label": "Landscape 16:9" }
+      ],
+      "default": "1 / 1"
+    },
+    {
+      "type": "range",
+      "id": "img_radius",
+      "label": "Image radius",
+      "unit": "px",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "color",
+      "id": "quote_color",
+      "label": "Review text",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "name_color",
+      "label": "Name",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "pos_color",
+      "label": "Position",
+      "default": "#A1A1A1"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Stars",
+      "default": "#F9BD5E"
+    },
+    {
+      "type": "range",
+      "id": "quote_size_d",
+      "label": "Review size — desktop",
+      "unit": "px",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "quote_size_m",
+      "label": "Review size — mobile",
+      "unit": "px",
+      "min": 10,
+      "max": 26,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "name_size_d",
+      "label": "Name size — desktop",
+      "unit": "px",
+      "min": 10,
+      "max": 32,
+      "step": 1,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "name_size_m",
+      "label": "Name size — mobile",
+      "unit": "px",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "pos_size_d",
+      "label": "Position size — desktop",
+      "unit": "px",
+      "min": 8,
+      "max": 28,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "pos_size_m",
+      "label": "Position size — mobile",
+      "unit": "px",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "star_size",
+      "label": "Star size",
+      "unit": "px",
+      "min": 8,
+      "max": 32,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "star_gap",
+      "label": "Gap between stars",
+      "unit": "px",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "star_space",
+      "label": "Space below stars",
+      "unit": "px",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "meta_space",
+      "label": "Space above name",
+      "unit": "px",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "meta_gap",
+      "label": "Gap name / position",
+      "unit": "px",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Arrows"
+    },
+    {
+      "type": "select",
+      "id": "arrow_pos",
+      "label": "Position",
+      "options": [
+        { "value": "sides", "label": "Over the slider, left and right" },
+        { "value": "below", "label": "Below the slider" }
+      ],
+      "default": "sides"
+    },
+    {
+      "type": "select",
+      "id": "arrow_align",
+      "label": "Alignment when below",
+      "options": [
+        { "value": "flex-start", "label": "Left" },
+        { "value": "center", "label": "Centre" },
+        { "value": "flex-end", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "checkbox",
+      "id": "arrows_mobile",
+      "label": "Show arrows on mobile",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "arrow_size",
+      "label": "Arrow size",
+      "unit": "px",
+      "min": 28,
+      "max": 80,
+      "step": 2,
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "arrow_offset",
+      "label": "Side offset — desktop",
+      "unit": "px",
+      "min": -60,
+      "max": 60,
+      "step": 2,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "arrow_offset_m",
+      "label": "Side offset — mobile",
+      "unit": "px",
+      "min": -30,
+      "max": 40,
+      "step": 2,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "arrow_gap",
+      "label": "Gap between arrows when below",
+      "unit": "px",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "arrow_space",
+      "label": "Space above arrows when below",
+      "unit": "px",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 28
+    },
+    {
+      "type": "color",
+      "id": "arrow_bg",
+      "label": "Arrow background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "arrow_color",
+      "label": "Arrow icon",
+      "default": "#1E1E1E"
+    },
+    {
+      "type": "color",
+      "id": "arrow_border",
+      "label": "Arrow border"
+    },
+    {
+      "type": "range",
+      "id": "arrow_border_w",
+      "label": "Arrow border width",
+      "unit": "px",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Desktop — size"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Section background"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_d",
+      "label": "Full width (edge to edge)",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "maxw_d",
+      "label": "Max width",
+      "unit": "px",
+      "min": 400,
+      "max": 2000,
+      "step": 20,
+      "default": 1700
+    },
+    {
+      "type": "header",
+      "content": "Desktop — padding (inside)"
+    },
+    {
+      "type": "range",
+      "id": "pt_d",
+      "label": "Padding top",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pb_d",
+      "label": "Padding bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pl_d",
+      "label": "Padding left",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "pr_d",
+      "label": "Padding right",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Desktop — margin (outside)",
+      "info": "Left and right both at 0 keeps the slider centred."
+    },
+    {
+      "type": "range",
+      "id": "mt_d",
+      "label": "Margin top",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mb_d",
+      "label": "Margin bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "ml_d",
+      "label": "Margin left",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mr_d",
+      "label": "Margin right",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile — size"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_m",
+      "label": "Full width (edge to edge)",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "maxw_m",
+      "label": "Max width",
+      "unit": "px",
+      "min": 240,
+      "max": 800,
+      "step": 10,
+      "default": 500
+    },
+    {
+      "type": "header",
+      "content": "Mobile — padding (inside)"
+    },
+    {
+      "type": "range",
+      "id": "pt_m",
+      "label": "Padding top",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pb_m",
+      "label": "Padding bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pl_m",
+      "label": "Padding left",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "pr_m",
+      "label": "Padding right",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Mobile — margin (outside)",
+      "info": "Left and right both at 0 keeps the slider centred."
+    },
+    {
+      "type": "range",
+      "id": "mt_m",
+      "label": "Margin top",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mb_m",
+      "label": "Margin bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "ml_m",
+      "label": "Margin left",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mr_m",
+      "label": "Margin right",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Stars",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "richtext",
+          "id": "quote",
+          "label": "Review",
+          "default": "<p>Add the review text here.</p>"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Daniel Kim"
+        },
+        {
+          "type": "text",
+          "id": "position",
+          "label": "Position",
+          "default": "CEO / Framify"
+        },
+        {
+          "type": "image_picker",
+          "id": "img",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reviews (alt)",
+      "blocks": [
+        { "type": "review" },
+        { "type": "review" },
+        { "type": "review" }
+      ]
+    }
+  ]
+}
+{% endschema %}

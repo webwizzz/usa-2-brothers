@@ -1,0 +1,119 @@
+{{ 'recipe-info.css' | asset_url | stylesheet_tag }}
+
+<div class="recipe-wrapper">
+  <div class="container">
+    <div class="recipe-content">
+      <div class="RecipeInfoSection_contentSection__jQq3N">
+        <div class="RecipeInfoSection_head__7lTke">
+          <div class="RecipeInfoSection_infoWrapper__QPrOU">
+            <div class="RecipeInfoSection_info__Wg4yG">
+              <div class="RecipeInfoSection_iconWrapper__IsFyw">
+                {%- assign tag_icon = section.settings.tag_icon -%}
+                {% if tag_icon != blank %}
+                  <div class="Image_wrapper__bkC8Y RecipeInfoSection_icon__2dxFb">
+                    {{ tag_icon | image_url: width: tag_icon.width | image_tag: class: 'icon-img', loading: 'lazy' }}
+                  </div>
+                {% endif %}
+              </div>
+              <div>
+                <p class="title body3-regular-m body2-regular-d">{{ article.tags }}</p>
+              </div>
+            </div>
+            <div class="RecipeInfoSection_info__Wg4yG">
+              <div class="RecipeInfoSection_iconWrapper__IsFyw">
+                {%- assign time_icon = section.settings.time_icon -%}
+                {% if time_icon != blank %}
+                  <div class="Image_wrapper__bkC8Y RecipeInfoSection_icon__2dxFb">
+                    {{ time_icon | image_url: width: time_icon.width | image_tag: class: 'icon-img', loading: 'lazy' }}
+                  </div>
+                {% endif %}
+              </div>
+              {% if article.metafields.custom.time_to_cook != blank %}
+              <div>
+                <p class="title body3-regular-m body2-regular-d">Time to cook</p>
+                <p class="text">{{ article.metafields.custom.time_to_cook }}</p>
+              </div>
+              {% endif %}
+               {% if article.metafields.custom.total_time != blank %}
+              <div>
+                <p class="title body3-regular-m body2-regular-d">Total time</p>
+                <p class="text">{{ article.metafields.custom.total_time }}</p>
+              </div>
+              {% endif %}
+            </div>
+            <div class="RecipeInfoSection_info__Wg4yG">
+              <div class="RecipeInfoSection_iconWrapper__IsFyw">
+                {%- assign difficulty_icon = section.settings.difficulty_icon -%}
+                {% if difficulty_icon != blank %}
+                  <div class="Image_wrapper__bkC8Y RecipeInfoSection_icon__2dxFb">
+                    {{
+                      difficulty_icon
+                      | image_url: width: difficulty_icon.width
+                      | image_tag: class: 'icon-img', loading: 'lazy'
+                    }}
+                  </div>
+                {% endif %}
+              </div>
+              <div>
+                <p class="title body3-regular-m body2-regular-d">Difficulty</p>
+                <p class="text">{{ article.metafields.custom.difficulty }}</p>
+              </div>
+            </div>
+            <div class="RecipeInfoSection_info__Wg4yG">
+              <div class="RecipeInfoSection_iconWrapper__IsFyw">
+                {%- assign serves_icon = section.settings.serves_icon -%}
+                {% if serves_icon != blank %}
+                  <div class="Image_wrapper__bkC8Y RecipeInfoSection_icon__2dxFb">
+                    {{
+                      serves_icon
+                      | image_url: width: serves_icon.width
+                      | image_tag: class: 'icon-img', loading: 'lazy'
+                    }}
+                  </div>
+                {% endif %}
+              </div>
+              <div>
+                <p class="title body3-regular-m body2-regular-d">Preparation time</p>
+                <p class="text">{{ article.metafields.custom.serves }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+  "name": "Recipe info",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "tag_icon",
+      "label": "Tag Icon"
+    },
+    {
+      "type": "image_picker",
+      "id": "time_icon",
+      "label": "Time Icon"
+    },
+    {
+      "type": "image_picker",
+      "id": "difficulty_icon",
+      "label": "Difficulty Icon"
+    },
+    {
+      "type": "image_picker",
+      "id": "serves_icon",
+      "label": "Serves Icon"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recipe info"
+    }
+  ]
+}
+{% endschema %}

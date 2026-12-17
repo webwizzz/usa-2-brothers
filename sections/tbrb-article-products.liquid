@@ -1,0 +1,202 @@
+{%- comment -%}
+  Shop this article: product cards under a blog post.
+  Source: article.metafields.custom.related_products (list.product_reference)
+  → products linked in the article body (/products/<handle>)
+  → products of collections linked in the body (/collections/<handle>)
+  → section "Fallback products" → hidden.
+  Adds carry properties[_source] = "Blog products" for order attribution.
+{%- endcomment -%}
+{%- liquid
+  assign limit = section.settings.limit
+  assign seen = ','
+  assign shown = 0
+  assign lookups = 0
+  assign body = article.content | default: ''
+-%}
+
+{%- capture cards -%}
+  {%- comment -%} 1. curated metafield {%- endcomment -%}
+  {%- for p in article.metafields.custom.related_products.value -%}
+    {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+    {%- assign key = p.id | append: ',' -%}
+    {%- if p.available == false or p.price == 0 or p.tags contains 'not-recommended' or seen contains key -%}{%- continue -%}{%- endif -%}
+    {%- assign seen = seen | append: key -%}{%- assign shown = shown | plus: 1 -%}
+    <div class="tbrb-ap__item">{% render 'tbrb-product-card', product: p, group: section.id, dropdown: true, atc: true, source: 'Blog products', sizes: '(max-width: 767px) 70vw, (max-width: 1024px) 34vw, 300px' %}</div>
+  {%- endfor -%}
+
+  {%- comment -%} 2. products linked in the body (all_products: 20 lookups/page, capped at 8 here) {%- endcomment -%}
+  {%- if shown < limit and body contains '/products/' -%}
+    {%- assign chunks = body | split: '/products/' -%}
+    {%- for chunk in chunks offset: 1 -%}
+      {%- if shown >= limit or lookups >= 8 -%}{%- break -%}{%- endif -%}
+      {%- assign h = chunk | split: '"' | first | split: "'" | first | split: '?' | first | split: '#' | first | split: '<' | first | strip -%}
+      {%- if h == blank or h contains '.' or h contains '/' or h contains ' ' -%}{%- continue -%}{%- endif -%}
+      {%- assign lookups = lookups | plus: 1 -%}
+      {%- assign p = all_products[h] -%}
+      {%- if p.id == blank -%}{%- continue -%}{%- endif -%}
+      {%- assign key = p.id | append: ',' -%}
+      {%- if p.available == false or p.price == 0 or p.tags contains 'not-recommended' or seen contains key -%}{%- continue -%}{%- endif -%}
+      {%- assign seen = seen | append: key -%}{%- assign shown = shown | plus: 1 -%}
+      <div class="tbrb-ap__item">{% render 'tbrb-product-card', product: p, group: section.id, dropdown: true, atc: true, source: 'Blog products', sizes: '(max-width: 767px) 70vw, (max-width: 1024px) 34vw, 300px' %}</div>
+    {%- endfor -%}
+  {%- endif -%}
+
+  {%- comment -%} 3. collections linked in the body {%- endcomment -%}
+  {%- if shown < limit and body contains '/collections/' -%}
+    {%- assign chunks = body | split: '/collections/' -%}
+    {%- for chunk in chunks offset: 1 -%}
+      {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+      {%- assign h = chunk | split: '"' | first | split: "'" | first | split: '?' | first | split: '#' | first | split: '/' | first | split: '<' | first | strip -%}
+      {%- if h == blank or h == 'all' or h contains '.' or h contains ' ' -%}{%- continue -%}{%- endif -%}
+      {%- for p in collections[h].products limit: 12 -%}
+        {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+        {%- assign key = p.id | append: ',' -%}
+        {%- if p.available == false or p.price == 0 or p.tags contains 'not-recommended' or seen contains key -%}{%- continue -%}{%- endif -%}
+        {%- assign seen = seen | append: key -%}{%- assign shown = shown | plus: 1 -%}
+        <div class="tbrb-ap__item">{% render 'tbrb-product-card', product: p, group: section.id, dropdown: true, atc: true, source: 'Blog products', sizes: '(max-width: 767px) 70vw, (max-width: 1024px) 34vw, 300px' %}</div>
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endif -%}
+
+  {%- comment -%} 4. section fallback {%- endcomment -%}
+  {%- for p in section.settings.products -%}
+    {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+    {%- assign key = p.id | append: ',' -%}
+    {%- if p.available == false or p.price == 0 or p.tags contains 'not-recommended' or seen contains key -%}{%- continue -%}{%- endif -%}
+    {%- assign seen = seen | append: key -%}{%- assign shown = shown | plus: 1 -%}
+    <div class="tbrb-ap__item">{% render 'tbrb-product-card', product: p, group: section.id, dropdown: true, atc: true, source: 'Blog products', sizes: '(max-width: 767px) 70vw, (max-width: 1024px) 34vw, 300px' %}</div>
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if shown > 0 -%}
+  {{ 'tbrb-product-card.css' | asset_url | stylesheet_tag }}
+  {% style %}
+    #shopify-section-{{ section.id }} {
+      --pad-t: {{ section.settings.padding_top }}px;
+      --pad-b: {{ section.settings.padding_bottom }}px;
+      --pad-t-m: {{ section.settings.mobile_padding_top }}px;
+      --pad-b-m: {{ section.settings.mobile_padding_bottom }}px;
+      {% if section.settings.color_text != blank %}--c-text: {{ section.settings.color_text }};{% endif %}
+      {% if section.settings.color_background != blank %}--c-bg: {{ section.settings.color_background }};{% endif %}
+    }
+    .tbrb-ap {
+      --tbrb-star: url('{{ 'tbrb-pdp-star.svg' | asset_url }}');
+      --gap: clamp(12px, 1.1vw, 20px);
+      display: block;
+      padding: var(--pad-t) 16px var(--pad-b);
+      color: var(--c-text, #422411);
+      background-color: var(--c-bg, transparent);
+    }
+    .tbrb-ap * { box-sizing: border-box; }
+    .tbrb-ap__inner { max-width: 1280px; margin-inline: auto; }
+    .tbrb-ap__title { margin: 0 0 clamp(16px, 1.7vw, 32px); text-align: center; font: 400 clamp(26px, 1rem + 1.4vw, 44px)/1.2 'Gotham Book', var(--text-font-family), sans-serif; letter-spacing: -.03em; }
+    .tbrb-ap__title p { margin: 0; }
+    .tbrb-ap__title strong, .tbrb-ap__title b { font-family: 'Gotham Bold', var(--text-font-family), sans-serif; font-weight: 700; }
+    .tbrb-ap__track { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 300px)); justify-content: center; gap: var(--gap); }
+    .tbrb-ap__item { display: flex; min-width: 0; }
+    .tbrb-ap__item > .tbrb-card { flex: 1; }
+    .tbrb-ap .tbrb-card__body { flex: 1; align-content: start; gap: 6px; }
+    .tbrb-ap .tbrb-card__title { font-size: clamp(15px, .75rem + .35vw, 19px); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+    .tbrb-ap .tbrb-card__opts { padding-top: 10px; }
+
+    /* reveal: hidden only once JS added --anim */
+    .tbrb-ap--anim .tbrb-ap__item { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; transition-delay: min(calc(var(--i, 0) * 80ms), 480ms); }
+    .tbrb-ap--anim.is-visible .tbrb-ap__item { opacity: 1; transform: none; }
+
+    @media only screen and (min-width: 1025px) {
+      .tbrb-ap { padding-inline: 50px; }
+    }
+    @media only screen and (max-width: 1024px) {
+      .tbrb-ap__track { display: flex; justify-content: flex-start; margin-inline: -16px; padding: 0 16px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; }
+      .tbrb-ap__track::-webkit-scrollbar { display: none; }
+      .tbrb-ap__item { flex: 0 0 clamp(230px, 34vw, 300px); scroll-snap-align: start; }
+    }
+    @media only screen and (max-width: 767px) {
+      .tbrb-ap { padding-top: var(--pad-t-m); padding-bottom: var(--pad-b-m); }
+      .tbrb-ap__item { flex-basis: min(70vw, 280px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tbrb-ap--anim .tbrb-ap__item { opacity: 1; transform: none; transition: none; }
+    }
+  {% endstyle %}
+
+  <tbrb-article-products class="tbrb-ap">
+    <div class="tbrb-ap__inner">
+      {%- if section.settings.title != blank -%}
+        <h2 class="tbrb-ap__title">{{ section.settings.title }}</h2>
+      {%- endif -%}
+      <div class="tbrb-ap__track">{{ cards }}</div>
+    </div>
+  </tbrb-article-products>
+
+  <script>
+    (function () {
+      if (customElements.get('tbrb-article-products')) return;
+
+      class TbrbArticleProducts extends HTMLElement {
+        connectedCallback() {
+          this.ac = new AbortController();
+          this.addEventListener('change', (e) => this.onChange(e), { signal: this.ac.signal });
+          this.querySelectorAll('.tbrb-ap__item').forEach((el, i) => el.style.setProperty('--i', i));
+          if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          this.classList.add('tbrb-ap--anim');
+          this.observer = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            this.classList.add('is-visible');
+            this.observer.disconnect();
+          }, { threshold: 0, rootMargin: '0px 0px -35% 0px' });
+          this.observer.observe(this);
+        }
+
+        disconnectedCallback() {
+          this.ac?.abort();
+          this.observer?.disconnect();
+        }
+
+        // variant dropdown → card's hidden id, price, sold-out state
+        onChange(e) {
+          if (!e.target.matches('[data-pill]')) return;
+          const card = e.target.closest('[data-card]');
+          const src = e.target.tagName === 'SELECT' ? e.target.selectedOptions[0] : e.target;
+          if (!card || !src) return;
+          const soldOut = src.hasAttribute('data-soldout');
+          card.dataset.variant = src.value;
+          card.toggleAttribute('data-soldout', soldOut);
+          card.querySelector('[data-card-price]').textContent = src.dataset.money;
+          const id = card.querySelector('[data-card-id]');
+          if (id) id.value = src.value;
+          const btn = card.querySelector('[data-card-atc]');
+          if (btn) {
+            btn.disabled = soldOut;
+            btn.textContent = soldOut ? btn.dataset.soldOut : btn.dataset.label;
+          }
+        }
+      }
+
+      customElements.define('tbrb-article-products', TbrbArticleProducts);
+    })();
+  </script>
+{%- elsif request.design_mode -%}
+  <p style="padding:40px 16px;text-align:center;font-size:13px;opacity:.6">No products: link products in the article, set article metafield custom.related_products, or pick fallback products.</p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Shop this article",
+  "tag": "section",
+  "class": "tbrb-ap-section",
+  "templates": ["article"],
+  "settings": [
+    { "type": "richtext", "id": "title", "label": "Title", "default": "<p>Shop <strong>this article</strong></p>" },
+    { "type": "range", "id": "limit", "min": 1, "max": 8, "step": 1, "label": "Max products", "default": 4 },
+    { "type": "product_list", "id": "products", "label": "Fallback products", "info": "Used when the article has no related_products metafield and links no products/collections.", "limit": 8 },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Desktop Padding Top", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Desktop Padding Btm", "default": 48 },
+    { "type": "range", "id": "mobile_padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Mobile Padding Top", "default": 32 },
+    { "type": "range", "id": "mobile_padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Mobile Padding Btm", "default": 32 },
+    { "type": "color", "id": "color_text", "label": "Text Color" },
+    { "type": "color", "id": "color_background", "label": "Background Color" }
+  ],
+  "presets": [{ "name": "Shop this article" }]
+}
+{% endschema %}

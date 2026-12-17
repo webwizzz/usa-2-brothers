@@ -1,0 +1,557 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "events_hero_pebw6F": {
+      "type": "events-hero",
+      "name": "Events hero",
+      "settings": {}
+    },
+    "new_index_hero_MaaJb6": {
+      "type": "new-index-hero",
+      "blocks": {
+        "slide_aLQBcz": {
+          "type": "slide",
+          "settings": {
+            "img": "shopify://shop_images/image_102.webp",
+            "l": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_aLQBcz"
+      ],
+      "name": "New hero",
+      "settings": {
+        "timg": "shopify://shop_images/New_web-30_jpg.webp",
+        "tl": "",
+        "tl2": "",
+        "tl3": "",
+        "tl4": "",
+        "bimg": "shopify://shop_images/Artboard_2_jpg.webp",
+        "bl": "",
+        "bl2": "",
+        "bl3": "",
+        "bl4": ""
+      }
+    },
+    "events_bg_zLKXGC": {
+      "type": "events-bg",
+      "name": "events bg",
+      "settings": {}
+    },
+    "anc_events_pMUB8i": {
+      "type": "anc-events",
+      "blocks": {
+        "new_event_3rXRYK": {
+          "type": "new_event",
+          "settings": {
+            "heading": "Spring Harvest Festival",
+            "date": "March 15, 2026",
+            "location": "Green Valley Farm, Portland",
+            "offer_text": "XX% Off ( If Any Offer )",
+            "popup_main_heading": "HEALTHLAND CLINIC'S NUTRI-FIESTA",
+            "rich_text": "<p><strong>HealthLand Clinic's Nutri-Fiesta</strong> </p><p>HealthLand Clinic, Whitefield, Bangalore | January 2025We partnered with HealthLand Clinic for Nutri-Fiesta 2025: \"Play, Eat, Grow!\", an event built around helping kids form healthy relationships with food. </p><p><strong>For us, it was a chance to talk to families and young children about why clean, organic ingredients matter, not in a preachy way, just through real conversations and real.</strong><br/><br/></p>",
+            "reg_link": "https://maps.app.goo.gl/qvGKowbpK1ZBAiz96"
+          }
+        },
+        "new_event_DUNaAG": {
+          "type": "new_event",
+          "settings": {
+            "heading": "Spring Harvest Festival",
+            "date": "March 15, 2026",
+            "location": "Green Valley Farm, Portland",
+            "offer_text": "XX% Off ( If Any Offer )",
+            "popup_main_heading": "HEALTHLAND CLINIC'S NUTRI-FIESTA",
+            "rich_text": "<p><strong>HealthLand Clinic's Nutri-Fiesta</strong> </p><p>HealthLand Clinic, Whitefield, Bangalore | January 2025We partnered with HealthLand Clinic for Nutri-Fiesta 2025: \"Play, Eat, Grow!\", an event built around helping kids form healthy relationships with food. </p><p><strong>For us, it was a chance to talk to families and young children about why clean, organic ingredients matter, not in a preachy way, just through real conversations and real.</strong><br/><br/></p>",
+            "reg_link": "https://maps.app.goo.gl/qvGKowbpK1ZBAiz96"
+          }
+        },
+        "new_event_xQ4MG7": {
+          "type": "new_event",
+          "settings": {
+            "heading": "Spring Harvest Festival",
+            "date": "March 15, 2026",
+            "location": "Green Valley Farm, Portland",
+            "offer_text": "",
+            "popup_main_heading": "HEALTHLAND CLINIC'S NUTRI-FIESTA",
+            "rich_text": "<p><strong>HealthLand Clinic's Nutri-Fiesta</strong> </p><p>HealthLand Clinic, Whitefield, Bangalore | January 2025We partnered with HealthLand Clinic for Nutri-Fiesta 2025: \"Play, Eat, Grow!\", an event built around helping kids form healthy relationships with food. </p><p><strong>For us, it was a chance to talk to families and young children about why clean, organic ingredients matter, not in a preachy way, just through real conversations and real.</strong><br/><br/></p>",
+            "reg_link": "https://maps.app.goo.gl/qvGKowbpK1ZBAiz96"
+          }
+        },
+        "new_event_dMqjdj": {
+          "type": "new_event",
+          "settings": {
+            "heading": "Spring Harvest Festival",
+            "date": "March 15, 2026",
+            "location": "Green Valley Farm, Portland",
+            "offer_text": "",
+            "popup_main_heading": "HEALTHLAND CLINIC'S NUTRI-FIESTA",
+            "rich_text": "<p><strong>HealthLand Clinic's Nutri-Fiesta</strong> </p><p>HealthLand Clinic, Whitefield, Bangalore | January 2025We partnered with HealthLand Clinic for Nutri-Fiesta 2025: \"Play, Eat, Grow!\", an event built around helping kids form healthy relationships with food. </p><p><strong>For us, it was a chance to talk to families and young children about why clean, organic ingredients matter, not in a preachy way, just through real conversations and real.</strong><br/><br/></p>",
+            "reg_link": "https://maps.app.goo.gl/qvGKowbpK1ZBAiz96"
+          }
+        }
+      },
+      "block_order": [
+        "new_event_3rXRYK",
+        "new_event_DUNaAG",
+        "new_event_xQ4MG7",
+        "new_event_dMqjdj"
+      ],
+      "disabled": true,
+      "name": "UPCOMING EVENTS",
+      "settings": {
+        "heading": "UPCOMING EVENTS"
+      }
+    },
+    "anc_events_8pEPTd": {
+      "type": "anc-events",
+      "blocks": {
+        "past_event_ejkiBJ": {
+          "type": "past_event",
+          "settings": {
+            "image": "shopify://shop_images/Anokhi_Garden_1.webp",
+            "heading": "The Sunshine Table - Mumbai",
+            "date": "February 16, 2025",
+            "location": "Anokhi Garden",
+            "popup_main_heading": "The Sunshine Table",
+            "rich_text": "<p><strong>A Community Lunch by Two Brothers Organic Farms </strong></p><p>Some events are just meals. This one felt like home.</p><p>We brought our ingredients to Anokhi Garden in Khar for The Sunshine Table, a curated five-course community lunch built entirely around what we grow and make. The menu wound its way through a Saffron Cauliflower Soup, Black Bean Hummus with Ragi Sourdough, Arbi and Guacamole Khapli Wheat Tacos, Finger Millet Turmeric Risotto, and a Vegan Carrot Cake to close. Our Saffron, Khapli Wheat Atta, Finger Millet, A2 Ghee, and Spicy Mango and Amla Pickles were at the heart of it all.</p><p>The room was filled with conscious eaters who paused between courses to ask where each ingredient came from and why it was chosen. That curiosity is exactly why we do what we do.</p><p>It was a good day for real food<br/><br/></p>",
+            "reg_link": "https://maps.app.goo.gl/dcGnBLA3aVqPNphr8"
+          }
+        },
+        "past_event_YfFLF8": {
+          "type": "past_event",
+          "settings": {
+            "image": "shopify://shop_images/Nishtha_Bijlani.webp",
+            "heading": "Yoga with Nishtha Bijlani - Mumbai",
+            "date": "March 09, 2025",
+            "location": "Anokhi Garden, Mumbai",
+            "popup_main_heading": "Yoga with Nishtha Bijlani",
+            "rich_text": "<p><strong>Yoga & Breakfast with Nishtha Bijlani<br/><br/>A Morning Well Spent | Anokhi Garden, Khar West </strong><br/><br/>Some mornings just stay with you.<br/><br/>We hosted a quiet morning yoga session with Nishtha Bijlani, bringing together a group of wellness enthusiasts. It was followed by a breakfast built entirely around Two Brothers ingredients. Nishtha led a practice that left the room grounded and present, and the conversation that followed felt easy and genuine.<br/><br/>Then came breakfast. Bajra Pancakes were the undeniable star of the morning, with almost everyone asking for the recipe before they left. Sattu Laddoos, Nutri Bars, and Filter Coffee rounded out a spread that felt nourishing in every sense. For many in the room, it was their first real encounter with our products, and watching that curiosity turn into genuine interest was everything.<br/><br/>Every guest went home with a hamper, and a different relationship with the food on their plate.</p>",
+            "reg_link": "https://maps.app.goo.gl/dcGnBLA3aVqPNphr8"
+          }
+        },
+        "past_event_iiLpjR": {
+          "type": "past_event",
+          "settings": {
+            "image": "shopify://shop_images/SPA_Awards.webp",
+            "heading": "Spa & Wellness Summit & Awards 2025",
+            "date": "June 14, 2025",
+            "location": "Mumbai",
+            "popup_main_heading": "Spa & Wellness Summit & Awards 2025",
+            "rich_text": "<p><strong>Spa & Wellness Summit & Awards 2025</strong><br/><br/>Some rooms just feel right to be in.<br/><br/>We were proud to be part of the Spa & Wellness Summit & Awards 2025 at Sofitel BKC, an evening that brought together the best of India's wellness industry. Our presence went beyond a stall, we co-created the special wellness dinner menu with Antar and the Sofitel culinary team, curated a branded kiosk on the floor, and put together hampers for all 41 award winners.<br/><br/>Satyajit took the stage during the evening, and the talk that followed, grounded, purposeful, and honest, resonated deeply with an audience that had gathered specifically to celebrate conscious wellness.<br/>Guests appreciated the authenticity and warmth our brand brought to the evening, and the kiosk, the menu, and the hampers all landed exactly as intended.<br/><br/>It was the kind of partnership that felt aligned from the start, and one we hope to build on.<br/><br/><br/></p>",
+            "reg_link": "https://maps.app.goo.gl/oobtKg5h9aLWwsU77"
+          }
+        },
+        "past_event_eQ6bDm": {
+          "type": "past_event",
+          "settings": {
+            "image": "shopify://shop_images/Yoga_Day__1.webp",
+            "heading": "International Yoga Day with Nishtha Bijlani",
+            "date": "June 21, 2025",
+            "location": "Eclipse Studio, Mumbai",
+            "popup_main_heading": "International Yoga Day with Nishtha Bijlani",
+            "rich_text": "<p><strong>International Yoga Day with Nishtha Bijlani</strong><br/><br/>There is no better day to show up for wellness than the one the world sets aside for it.<br/><br/>We partnered with Nishtha Bijlani for an International Yoga Day morning session at Eclipse Studio in Mumbai. After the practice, we set up our snacking and wellness range for tasting, giving the room a chance to come down slowly, eat something nourishing, and explore what we do.<br/><br/>The highlight was a Banana Bread made fresh with our Khapli Wheat Flour, warm, wholesome, and gone faster than expected. It was a quiet but lovely reminder of what good ingredients can do in the simplest of recipes.<br/><br/>A good morning, made a little more meaningful.<br/><br/></p>",
+            "reg_link": "https://maps.app.goo.gl/tbFqbLtV93RA8MD27"
+          }
+        },
+        "past_event_g9RbCz": {
+          "type": "past_event",
+          "settings": {
+            "image": "shopify://shop_images/Grocery_Rave_1.webp",
+            "heading": "Grocery Rave by Foodstories",
+            "date": "August 30, 2025",
+            "location": "Foodstories, Bangalore",
+            "popup_main_heading": "Grocery Rave by Foodstories",
+            "rich_text": "<p><strong>Off the Carts: A Grocery Rave by Foodstories</strong><br/><br/>Not your average weekend night.<br/><br/>Foodstories turned their Lavelle Road space into a Grocery Rave, a night of house music, curated tastings, and conscious shopping for people who genuinely love good food. The lights dropped, the shelves glowed, and Two Brothers had a table in the mix.<br/><br/>Our focus for the evening was our A2 Cultured Ghee, letting it speak for itself through a simple, honest tasting. We also served freshly made popcorn cooked in the same ghee, warm, buttery, and gone almost instantly. It was the kind of effortless product moment that says more than any description could.<br/><br/>A room full of food-curious people, good music, and a jar of ghee that held its own all night.<br/></p>",
+            "reg_link": "https://maps.app.goo.gl/QzodTzVJAr5V4A7q8"
+          }
+        },
+        "past_event_n4NTwk": {
+          "type": "past_event",
+          "settings": {
+            "image": "shopify://shop_images/Green_Mantis_1.webp",
+            "heading": "Community Dinner at Green Mantis",
+            "date": "September 25, 2025",
+            "location": "Khan Market, Delhi",
+            "popup_main_heading": "Community Dinner at Green Mantis",
+            "rich_text": "<p><strong>Green Mantis Restaurant Collaboration<br/></strong><br/>Good food has a way of telling the story without saying a word.<br/><br/>We partnered with Green Mantis in Khan Market for a community dinner that brought together food lovers around a thoughtfully crafted pan-Asian menu, with Two Brothers ingredients woven through every course.<br/><br/>Our Khapli Atta went into the Spinach Tofu Dimsum wrappers, Tofu Bao buns, and the Hotteok, Korean pancakes filled with our Jaggery and honey. Our Black Rice gave the Avocado Roll its signature stickiness, Khapli Vermicelli carried the Singapore Bee Hoon, and our Coconut Oil formed the slow-cooked base of both the Thai Green Curry and Jackfruit Rendang, served alongside Indrayani Rice.<br/><br/>Guests sat together, ate well, and experienced what our ingredients can do inside a kitchen that knew how to use them. No labels needed, just the food speaking for itself.<br/></p>",
+            "reg_link": "https://maps.app.goo.gl/GQwU6waJvPi4ngia9"
+          }
+        },
+        "past_event_PzcEQr": {
+          "type": "past_event",
+          "settings": {
+            "image": "shopify://shop_images/Mommy_Network_1.webp",
+            "heading": "Mommy Network Pop-Up - Mumbai",
+            "date": "September 27, 2025",
+            "location": "Taj Lands End, Mumbai",
+            "popup_main_heading": "Mommy Network Pop-Up",
+            "rich_text": "<p><strong>The Mommy Network Pop-Up<br/></strong><br/>Mothers are some of the most intentional shoppers there are. They read labels, ask questions, and think carefully about what comes into their home. The Mommy Network Pop-Up at Taj Lands End was built exactly for them.<br/><br/>Now in its 9th edition, the event brought together over 60 children's and maternity brands across fashion, furniture, toys, and personal care, drawing a community of mothers looking to discover brands they could genuinely trust. Two Brothers was proud to be among them.<br/><br/>It was a natural fit. Parents who care deeply about what their families eat, in a room designed for thoughtful discovery. Our products found their way to people who were already asking the right questions, and that is always where the best conversations begin.<br/></p>",
+            "reg_link": "https://maps.app.goo.gl/QXZ4BCEJUewHtQjq8"
+          }
+        },
+        "past_event_4NLQFT": {
+          "type": "past_event",
+          "settings": {
+            "image": "shopify://shop_images/Peaks8_1.webp",
+            "heading": "Peakst8 - Delhi, Mumbai, Bangalore & Hyderabad",
+            "date": "September 2025",
+            "location": "Multiple Cities",
+            "popup_main_heading": "Peakst8",
+            "rich_text": "<p><strong>Delhi, Mumbai, Bangalore & Hyderabad | September 2025</strong><br/><br/>If movement matters to you, this is the day to show up. We did, across four cities.<br/><br/>Two Brothers was part of the Peakst8 Festival 2025, one of India's premier wellness and fitness events, co-presented by Rainmatter by Zerodha and Fittr, built around community-driven movement and recovery. The festival brought together everyday athletes for instructor-led fitness classes, yoga, immersive running, and HYROX mini-challenges, the kind of crowd that takes what they put in their bodies as seriously as how they move them.<br/><br/>We set up a stall at every edition and distributed over 300 hampers across the circuit, putting our products directly into the hands of an engaged, health-conscious audience that was already in the right headspace to discover something new.<br/><br/>Real food for people who take their wellbeing seriously. That is exactly where Two Brothers belongs.<br/></p>",
+            "reg_link": ""
+          }
+        },
+        "past_event_JnkUiy": {
+          "type": "past_event",
+          "disabled": true,
+          "settings": {
+            "heading": "Spring Harvest Festival",
+            "date": "March 15, 2026",
+            "location": "Green Valley Farm, Portland",
+            "popup_main_heading": "HEALTHLAND CLINIC'S NUTRI-FIESTA",
+            "rich_text": "<p>We partnered with HealthLand Clinic...</p>",
+            "reg_link": ""
+          }
+        },
+        "past_event_Gf9LXJ": {
+          "type": "past_event",
+          "settings": {
+            "image": "shopify://shop_images/GFF_After_Party_1.webp",
+            "heading": "GFF After - Party (Mumbai)",
+            "date": "October 8, 2025",
+            "location": "WeWork BKC, Mumbai",
+            "popup_main_heading": "GFF After-Party",
+            "rich_text": "<p><strong>GFF After-Party with Indian Silicon Valley x WeWork</strong><br/><br/>Good food has a way of fitting into any room, even one full of founders and investors.<br/><br/>We came on board as the Nutrition Partner for the post-Global Founder Forum mixer hosted by Indian Silicon Valley and WeWork in BKC, an evening that brought together a curated gathering of founders, investors, and builders for great conversations in a relaxed setting.<br/><br/>Our role was simple and fitting. We served bite-sized snacks made from our own products through the evening, a natural, unforced way to put Two Brothers in people's hands. For many in the room, it was their first taste of what we make, and there is no better introduction than something delicious passed around mid-conversation.<br/><br/>It was a quieter kind of presence, but a meaningful one. The kind of room where the right people notice the right things.<br/></p>",
+            "reg_link": "https://maps.app.goo.gl/dZ1pUmMadjH7Dxy79"
+          }
+        },
+        "past_event_GaLFUx": {
+          "type": "past_event",
+          "settings": {
+            "image": "shopify://shop_images/Rootopia_1.webp",
+            "heading": "Rootopia - Paramparik Khel Utsav",
+            "date": "November 29, 2025",
+            "location": "Pune International Centre",
+            "popup_main_heading": "Rootopia - Paramparik Khel Utsav",
+            "rich_text": "<p><strong>Rootopia 2025 – Paramparik Khel Ustav</strong><br/><br/>Some partnerships just feel rooted in the right things.<br/><br/>Rootopia, Pune's only children, youth and nature festival, brought together families for an evening celebrating India's traditional games and playful heritage. From live Heritage Indian Game counters and a Vintage Games Exhibit to DIY Make Your Own Games workshops, the event was a beautiful reminder of how much joy exists in slowing down and playing together.<br/><br/>Two Brothers was proud to be the official partner for the evening. The values aligned naturally, a festival reconnecting children with their roots, and a brand that has always believed in going back to what is real, whether in food or in how we live.<br/><br/>It was a warm, grounded evening in the truest sense of the word.<br/></p>",
+            "reg_link": ""
+          }
+        },
+        "past_event_zVcBwn": {
+          "type": "past_event",
+          "settings": {
+            "image": "shopify://shop_images/Marzi_superstar_1.webp",
+            "heading": "Marzi Superstars - Bangalore",
+            "date": "December 20, 2025",
+            "location": "BHIVE Platinum, Bangalore",
+            "popup_main_heading": "Marzi Superstars",
+            "rich_text": "<p><strong>Marzi Superstars – Bangalore’s Biggest Talent Celebration for 50+</strong><br/><br/>Wellness and talent don't often share the same stage. At Marzi Superstars, they did.<br/><br/>We came on board as the Nutrition Partner for Marzi Carnival, Bangalore's biggest talent celebration for the 50+ community, an afternoon that brought together finalists, jury, and guests for a day of performance, recognition, and community.<br/><br/>We set up an experience and sampling booth on the floor, giving the 250-odd attendees a chance to taste and explore our products firsthand. Category winners and finalists each went home with a Two Brothers hamper, a small but considered way to end an evening built around celebrating people who show up fully for life.<br/><br/>The values aligned from the start. A community that believes in purposeful, healthy living, and a brand that believes food should support that. It felt like a natural fit.<br/></p>",
+            "reg_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "past_event_ejkiBJ",
+        "past_event_YfFLF8",
+        "past_event_iiLpjR",
+        "past_event_eQ6bDm",
+        "past_event_g9RbCz",
+        "past_event_n4NTwk",
+        "past_event_PzcEQr",
+        "past_event_4NLQFT",
+        "past_event_JnkUiy",
+        "past_event_Gf9LXJ",
+        "past_event_GaLFUx",
+        "past_event_zVcBwn"
+      ],
+      "name": "PAST EVENTS",
+      "settings": {
+        "heading": "EVENTS"
+      }
+    },
+    "collabs_3pD8W9": {
+      "type": "collabs",
+      "blocks": {
+        "collab_logo_7qj6Ut": {
+          "type": "collab_logo",
+          "settings": {
+            "logo": "shopify://shop_images/Bono_400x_576347bf-f270-4dbd-8ac8-2cbe3497d18e.jpg",
+            "heading": "Bono Boutique Ice cream",
+            "link": "",
+            "popup_main_heading": "HEALTHLAND CLINIC'S NUTRI-FIESTA",
+            "rich_text": "<p>We partnered with HealthLand Clinic...</p>",
+            "reg_link": ""
+          }
+        },
+        "collab_logo_VRUXgy": {
+          "type": "collab_logo",
+          "settings": {
+            "logo": "shopify://shop_images/foodstories_400x_e196bb0d-b8cb-4565-ba9f-ebb4c11f9549.jpg",
+            "heading": "Foodstories",
+            "link": "",
+            "popup_main_heading": "HEALTHLAND CLINIC'S NUTRI-FIESTA",
+            "rich_text": "<p>We partnered with HealthLand Clinic...</p>",
+            "reg_link": ""
+          }
+        },
+        "collab_logo_BkV6K9": {
+          "type": "collab_logo",
+          "settings": {
+            "logo": "shopify://shop_images/Jamba_400x_9c4a956e-7ccc-4f80-92dc-a7686507617d.jpg",
+            "heading": "Jamba",
+            "link": "",
+            "popup_main_heading": "HEALTHLAND CLINIC'S NUTRI-FIESTA",
+            "rich_text": "<p>We partnered with HealthLand Clinic...</p>",
+            "reg_link": ""
+          }
+        },
+        "collab_logo_FWCb4D": {
+          "type": "collab_logo",
+          "settings": {
+            "logo": "shopify://shop_images/Kari_Apla_400x_3b088d36-9aaf-45aa-8d9b-b231702a4a85.jpg",
+            "heading": "Kari Apla",
+            "link": "",
+            "popup_main_heading": "HEALTHLAND CLINIC'S NUTRI-FIESTA",
+            "rich_text": "<p>We partnered with HealthLand Clinic...</p>",
+            "reg_link": ""
+          }
+        },
+        "collab_logo_txeBpf": {
+          "type": "collab_logo",
+          "settings": {
+            "logo": "shopify://shop_images/Morii_400x_843d492b-9176-4a23-9d47-2372daf8fb5a.jpg",
+            "heading": "Morii",
+            "link": "",
+            "popup_main_heading": "HEALTHLAND CLINIC'S NUTRI-FIESTA",
+            "rich_text": "<p>We partnered with HealthLand Clinic...</p>",
+            "reg_link": ""
+          }
+        },
+        "collab_logo_ac6QbQ": {
+          "type": "collab_logo",
+          "settings": {
+            "logo": "shopify://shop_images/Namma_400x_73f6dd2f-56fb-4cc7-9077-d785d91a8cca.jpg",
+            "heading": "Namma",
+            "link": "",
+            "popup_main_heading": "HEALTHLAND CLINIC'S NUTRI-FIESTA",
+            "rich_text": "<p>We partnered with HealthLand Clinic...</p>",
+            "reg_link": ""
+          }
+        },
+        "collab_logo_UVHx3e": {
+          "type": "collab_logo",
+          "settings": {
+            "logo": "shopify://shop_images/project_hum_400x_516eeb1c-dcf3-40ef-a127-dcbacd8757c5.jpg",
+            "heading": "Project Hum",
+            "link": "",
+            "popup_main_heading": "HEALTHLAND CLINIC'S NUTRI-FIESTA",
+            "rich_text": "<p>We partnered with HealthLand Clinic...</p>",
+            "reg_link": ""
+          }
+        },
+        "collab_logo_hDHgXa": {
+          "type": "collab_logo",
+          "settings": {
+            "logo": "shopify://shop_images/sweat_400x_19319b54-38d4-4c72-aecb-60f364dc5cf2.jpg",
+            "heading": "Sweat",
+            "link": "",
+            "popup_main_heading": "HEALTHLAND CLINIC'S NUTRI-FIESTA",
+            "rich_text": "<p>We partnered with HealthLand Clinic...</p>",
+            "reg_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "collab_logo_7qj6Ut",
+        "collab_logo_VRUXgy",
+        "collab_logo_BkV6K9",
+        "collab_logo_FWCb4D",
+        "collab_logo_txeBpf",
+        "collab_logo_ac6QbQ",
+        "collab_logo_UVHx3e",
+        "collab_logo_hDHgXa"
+      ],
+      "name": "Collabs",
+      "settings": {
+        "heading": "COLLABS"
+      }
+    },
+    "anc_events_iE9bfr": {
+      "type": "anc-events",
+      "blocks": {
+        "event_LCYtEx": {
+          "type": "pop_event",
+          "settings": {
+            "image": "shopify://shop_images/Green_Umbrella_1.webp",
+            "heading": "Green Umbrella Exhibition - Pune",
+            "popup_main_heading": "Green Umbrella",
+            "rich_text": "<p><strong>Green Umbrella Exhibition</strong><br/><br/><strong>Pune's Eco-Friendly & Sustainable Lifestyle Show </strong><br/><br/>Pune was ready for a different kind of shopping experience, and we were glad to be part of it.<br/><br/>On 1st March, Two Brothers Organic Farms set up at Green Umbrella, Pune's first eco-friendly and sustainable lifestyle show, at the Boat Club. The room was filled with conscious consumers, curious shoppers, and people genuinely looking to make better choices, exactly the kind of crowd our products belong with.<br/><br/>Our stall brought a little bit of the farm to the city. Honey, Peanut Butter, Truemato Ketchup, Mathri Sticks, and Laddoos were laid out for people to touch, experience and know more about. Conversations flowed naturally, from how our ketchup is made without the usual additives, to why our millet-based snacks taste the way they do. <br/><br/>What made Green Umbrella feel right was the intent behind it. Every brand on the floor had been evaluated for its environmental and social impact. It was not just a market, it was a statement about the kind of future people in Pune are choosing to build. Being in that space, among like-minded brands and genuinely engaged people, felt like exactly where Two Brothers should be.<br/><br/><br/></p>",
+            "reg_link": "https://maps.app.goo.gl/7BMTKm6Vv3g74MRP8"
+          }
+        },
+        "event_gpDDQi": {
+          "type": "pop_event",
+          "settings": {
+            "image": "shopify://shop_images/Wellness_1.webp",
+            "heading": "The Wellness Carnival - Gurgaon",
+            "popup_main_heading": "The Wellness Carnival - Gurgaon",
+            "rich_text": "<p><strong>The Wellness Carnival by FindYourFit DLF Cyberhub, Gurugram </strong><br/><br/>The Wellness Carnival by FindYourFit took over DLF Cyberhub for a full day of fitness, food, and community. Thousands of urban professionals moved through fitness sessions, workshops, panel discussions, and a wellness bazaar, exactly the kind of crowd that reads ingredient labels and asks where their food comes from.<br/><br/>We set up a live counter where people could walk up, taste, and talk. Our Truemato Ketchup, Nut Butters, Laddoos, and Super Snacks drew consistent curiosity, and the conversations that followed were the kind we love.<br/><br/>It was a reminder that our products belong in these spaces, and that the more people experience them in person, the more the story starts to stick.</p>",
+            "reg_link": "https://maps.app.goo.gl/LParqKnF76FxXdNk8"
+          }
+        },
+        "event_a3exeY": {
+          "type": "pop_event",
+          "settings": {
+            "image": "shopify://shop_images/Healthland_1.webp",
+            "heading": "Healthland Clinic’s Nutri-Fiesta",
+            "popup_main_heading": "Healthland Clinic’s Nutri-Fiesta",
+            "rich_text": "<p><strong>Healthland Clinic – Nutri-Fiesta</strong><br/><br/><strong>Bangalore's Largest Nutrition Fest for Kids </strong><br/><br/>Whitefield was buzzing on 2nd February. Over 400 families, nutritionists, doctors, and influencers walked into Healthland Clinic's Nutri-Fiesta, and we at Two Brothers Organic Farms were right there in the middle of it all.<br/><br/>The space itself was something special, a clinic, a school, and a health café rolled into one, filled that day with the energy of 25+ brands, 10+ experts, and conversations that actually mattered. Workshops, cook-alongs, brand stalls, quizzes, there was something for everyone, and people were genuinely curious.<br/><br/>What stayed with us most was watching children and parents try our products, ask questions, and leave with a little more awareness about what they were putting on their plates. Over 250 trials happened that day, and every single one felt meaningful.<br/><br/>It was a great day to be in the business of real food.<br/><br/><br/></p>",
+            "reg_link": "https://maps.app.goo.gl/YfBnyXjhrqEpBV739"
+          }
+        },
+        "event_kxa7eD": {
+          "type": "pop_event",
+          "settings": {
+            "image": "shopify://shop_images/Star_Payaya_1.webp",
+            "heading": "Festival of Play - Hyderabad",
+            "popup_main_heading": "Festival of Play - Hyderabad",
+            "rich_text": "<p><strong>Festival of Play by Star Papaya<br/></strong><br/>Few things matter more to a parent than what their child eats. We showed up for exactly that.<br/><br/>The Festival of Play by Star Papaya was a two-day celebration built around screen-free, mindful family time, with parent-child workshops, storytelling, expert talks, performances, and a thoughtfully curated marketplace. The kind of event where every brand on the floor had been chosen with care.<br/><br/>Our stall was put together with families in mind. We brought products from our range that speak directly to how parents want to feed their children, better daily ingredients, wholesome snacks, and health boosters that fit naturally into a child's routine. Parents stopped, read labels, asked questions, and picked up things they felt genuinely good about putting on the table at home.<br/><br/>It was a warm, unhurried two days, and exactly the kind of community we want to be part of.</p>",
+            "reg_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "event_LCYtEx",
+        "event_gpDDQi",
+        "event_a3exeY",
+        "event_kxa7eD"
+      ],
+      "name": "CATCH US WEEKLY",
+      "settings": {
+        "heading": "CATCH US WEEKLY"
+      }
+    },
+    "anc_events_9nkwcq": {
+      "type": "anc-events",
+      "blocks": {
+        "pop_event_eBkDbt": {
+          "type": "pop_event",
+          "settings": {
+            "image": "shopify://shop_images/Kari_Apla_2.webp",
+            "heading": "Special TBOF menu at Kari Apla",
+            "popup_main_heading": "Special TBOF menu at Kari Apla",
+            "rich_text": "<p><strong>Old Gold, New Plate<br/><br/>Kari Apla x Two Brothers Organic Farms</strong><br/><br/>Old recipes, honest ingredients, one very good menu.<br/><br/>We collaborated with Kari Apla, the coastal kitchen in Khar West, for a limited-edition menu that brought traditional Indian ingredients and bold coastal cooking together on the same plate. The idea was simple and honest, take the flavours we grew up with and let them shine through ingredients grown the way they were meant to be.<br/><br/>The Farm Fresh Specials menu ran for just under a month and featured three dishes built around our products. A Foxtail Millet Salad with Kairi Achaar Grilled Prawns, zesty and bright with raw mango and crunch. A Moringa Podi Barnyard Millet Dosa with Chettinad Curry, crisp, smoky, and deeply flavoured. And a Coconut Pound Cake with Kaakvi Chikki and Vanilla Ice Cream, a dessert that felt like a grandmother's kitchen with considerably better plating.<br/><br/>It was a celebration of what was, and what good food can still be.<br/><br/><br/></p>",
+            "reg_link": ""
+          }
+        },
+        "pop_event_3txeQc": {
+          "type": "pop_event",
+          "settings": {
+            "image": "shopify://shop_images/Namma_2.webp",
+            "heading": "Farm Fresh Specials at Namma",
+            "popup_main_heading": "Farm Fresh Specials at Namma",
+            "rich_text": "<p><strong>Farm Fresh Specials at Namma<br/><br/>Namma x Two Brothers Organic Farms </strong><br/><br/>South Indian comfort food, made a little more honest.<br/><br/>We collaborated with Namma, Mumbai's beloved South Indian café, for a two-month Farm Fresh Specials menu that brought our ingredients into the heart of their kitchen. Three dishes, each one rooted in tradition and made better with what we grow.<br/><br/>The Golden Foam Latte brought together our Turmeric from Maharashtra, Saffron from Kashmir, and spices from Karnataka, sweetened with sugarcane jaggery and finished with cardamom. The Hulk Idlis used our Moringa to create a soft, green, nutrient-packed idli that was as comforting as it was nourishing. And the Payasam by Brothers, our favourite on the menu, was simmered with coconut milk, hand-roasted lentils, and a whisper of cardamom, every spoonful of warm nostalgia made with our A2 Ghee.<br/><br/>Real food, real roots, real taste. Exactly what the collaboration was about.<br/><br/><br/></p>",
+            "reg_link": ""
+          }
+        },
+        "pop_event_nMzfdi": {
+          "type": "pop_event",
+          "settings": {
+            "image": "shopify://shop_images/Bono_Ice_cream_1.webp",
+            "heading": "Bono - Ice cream (Mumbai)",
+            "popup_main_heading": "Bono - Ice cream (Mumbai)",
+            "rich_text": "<p><strong>Sesame Jaggery Swirl & Peanut Butter Jam</strong><br/><br/><strong>Bono Boutique Ice Cream x Two Brothers Organic Farms </strong><br/><br/>The best flavours come with memories. This summer, we put two of them in a tub.<br/><br/>We teamed up with Bono Boutique Ice Cream for a limited-edition seasonal collaboration, two flavours built around our ingredients, made available across Mumbai for just a few months.<br/><br/>Sesame Jaggery Swirl came first, nutty, earthy, a little toasty, and sweetened with our Jaggery. The kind of flavour that tastes like a til ka laddoo from your grandmother's kitchen, except colder and considerably more scoopable. Then came Peanut Butter Jam, gooey, jammy, and rich with our Peanut Butter, a tiffin-time classic reimagined as a dessert worth saving room for.<br/><br/>Both flavours were available on Zomato and Swiggy, farm to tub, for a limited time only. It was a sweet reminder that honest ingredients can show up anywhere, even in a scoop on a summer afternoon.<br/></p>",
+            "reg_link": ""
+          }
+        },
+        "pop_event_WDzt4L": {
+          "type": "pop_event",
+          "settings": {
+            "image": "shopify://shop_images/Morii_Cafe_1.webp",
+            "heading": "Morii Cafe Menu Collab (Mumbai)",
+            "popup_main_heading": "Morii Cafe Menu Collab",
+            "rich_text": "<p><strong>Farm Fresh Specials <br/>Morii Cafe x Two Brothers Organic Farms </strong><br/><br/>Some ingredients deserve a café that knows what to do with them.<br/><br/>We collaborated with Morii Cafe in Mumbai for a Farm Fresh Specials menu that wove our products naturally into their kitchen. Our Moringa found its way into a Strawberry Chia Bowl soaked in coconut and almond milk. Our Golden Milk Mix warmed up an oat milk Turmeric Latte sweetened with Jaggery. And our Khapli Bagels anchored three dishes, a Smashed Avocado Cucumber with pickled onions and feta, a Chipotle Cheddar loaded with cashew spread and fresh vegetables, and a Strawberry Almond with almond butter, compote, and coconut caramel.<br/><br/>Simple food, honest ingredients, and a café that let them speak for themselves. Exactly how it should be<br/><br/><br/></p>",
+            "reg_link": ""
+          }
+        },
+        "pop_event_7Tfzje": {
+          "type": "pop_event",
+          "settings": {
+            "image": "shopify://shop_images/Jamba_Juice_1.webp",
+            "heading": "Jamba Juice Smoothie (Mumbai)",
+            "popup_main_heading": "Jamba Juice Smoothie (Mumbai)",
+            "rich_text": "<p><strong>Tropical Moringa Twist<br/><br/>Jamba Juice x Two Brothers Organic Farms<br/></strong><br/>Sometimes the best way to introduce an ingredient is to hide it in something delicious.<br/><br/>We partnered with Jamba Juice for a limited special, the Tropical Moringa Twist, a smoothie that brought our Moringa into one of the most beloved smoothie formats around. Kiwi, Banana, Mango, and a boost of Two Brothers Moringa, bright, tropical, and quietly packed with goodness.<br/><br/>For many customers picking it up, it was their first encounter with Moringa, slipped naturally into something familiar and refreshing. That is exactly the kind of introduction we believe in.<br/></p>",
+            "reg_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "pop_event_eBkDbt",
+        "pop_event_3txeQc",
+        "pop_event_nMzfdi",
+        "pop_event_WDzt4L",
+        "pop_event_7Tfzje"
+      ],
+      "name": "CATCH US WEEKLY",
+      "settings": {
+        "heading": "Brand Collaboration"
+      }
+    },
+    "events_text_9RmL6X": {
+      "type": "events-text",
+      "name": "Events text",
+      "settings": {
+        "t1": "As a growing, curious brand- we are always looking for like-minded individuals, brands & organizations who can be a part of our mission:",
+        "t2": "“To bring real, chemical-free food back to the table by healing the soil, empowering farmers, and building honest connections between consumers and their nourishment”",
+        "t3": "Let us know what’s brewing in that beautiful magical brain of yours, we will get back to you at the earliest",
+        "t4": "(We will reply within 2 working days, notwithstanding the relevance to us at this stage, if your subject line starts with [Two Brothers Collab Enquiry])"
+      }
+    },
+    "contact_form_3_awhiHg": {
+      "type": "contact-form-3",
+      "name": "Contact form 3",
+      "settings": {
+        "title": "",
+        "content": "",
+        "text_1_heading": "",
+        "text_1_text": "",
+        "text_2_heading": "",
+        "text_2_text": "",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "events_hero_pebw6F",
+    "new_index_hero_MaaJb6",
+    "events_bg_zLKXGC",
+    "anc_events_pMUB8i",
+    "anc_events_8pEPTd",
+    "collabs_3pD8W9",
+    "anc_events_iE9bfr",
+    "anc_events_9nkwcq",
+    "events_text_9RmL6X",
+    "contact_form_3_awhiHg"
+  ]
+}

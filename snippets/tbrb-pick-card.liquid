@@ -1,0 +1,235 @@
+{% doc %}
+  Product card with variant dropdown and % off badge.
+  Styles + behaviour: assets/tbrb-pick-card.css + tbrb-pick-card.js, both loaded once in layout/theme.liquid.
+  The card is its own custom element, so it works in any grid, slider or AJAX-appended list.
+
+  @param {product} product - Product to render
+  @param {string} [sizes] - Image sizes attribute
+  @param {string} [atc_label] - Button label
+  @param {string} [sold_out_label] - Label when the selected variant is sold out
+  @param {number} [badge_pct] - Fixed badge %; when 0/blank falls back to Theme settings → Product card badge, then compare-at vs price
+
+  @example
+  {% render 'tbrb-pick-card', product: product, atc_label: 'Add To Cart' %}
+{% enddoc %}
+
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  # Judge.me badge first (same numbers the old cards showed), standard reviews.* metafields as fallback
+  assign rating_value = 0
+  assign rating_count = 0
+  assign jm_badge = product.metafields.judgeme.badge | append: ''
+  if jm_badge contains 'data-number-of-reviews='
+    assign rating_value = jm_badge | split: "data-average-rating='" | last | split: "'" | first | plus: 0
+    assign rating_count = jm_badge | split: "data-number-of-reviews='" | last | split: "'" | first | plus: 0
+  endif
+  if rating_count < 1 and product.metafields.reviews.rating.value != blank
+    assign rating_value = product.metafields.reviews.rating.value.rating | divided_by: product.metafields.reviews.rating.value.scale_max | times: 5.0
+    assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+  endif
+  assign subtitle = product.metafields.custom.card_subtitle.value
+  assign subtitle_bkl = product.metafields.custom.usp_benefits.value
+  assign img_sizes = sizes | default: '(max-width: 767px) 300px, (max-width: 1024px) 340px, 360px'
+  assign pct = 0
+  assign fixed_pct = badge_pct | default: 0
+  if fixed_pct < 1 and settings.card_badge_enable
+    assign fixed_pct = settings.card_badge_pct
+  endif
+  if fixed_pct > 0
+    assign pct = fixed_pct
+  elsif variant.compare_at_price > variant.price
+    assign pct = variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | round
+  endif
+  assign in_cart = 0
+  for item in cart.items
+    if item.variant_id == variant.id
+      assign in_cart = in_cart | plus: item.quantity
+    endif
+  endfor
+-%}
+
+<tbrb-pick-card class="tbrb-pick" data-pick data-handle="{{ product.handle }}">
+  {%- liquid
+    # card corner tag: first custom.badges value, else the 'Best Seller' tag (wishlist removed)
+    assign tag_text = ''
+    for custom_badge in product.metafields.custom.badges.value
+      assign tag_text = custom_badge
+      break
+    endfor
+    if tag_text == blank and product.tags contains 'Best Seller'
+      assign tag_text = 'Best Seller'
+    endif
+  -%}
+  
+  <div class="tbrb-pick__media">
+    {%- if tag_text != blank -%}
+      <span class="tbrb-pick__tag tbrb-pick__tag--{{ tag_text | handleize }}">{{ tag_text }}</span>
+    {%- endif -%}
+    <a href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+      {%- if product.featured_image -%}
+        {{ product.featured_image | image_url: width: 720 | image_tag: sizes: img_sizes, widths: '300, 400, 520, 720', loading: 'lazy', alt: '' }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag }}
+      {%- endif -%}
+    </a>
+        {%- capture product_tags -%}
+    {% assign uspa_tags = '' %}
+      {%- for tag in product.tags -%}
+        {%- if tag contains 'uspa_text__' -%}
+          {%- assign u_handle = tag | split: '__' | last -%}
+          {%- assign uspa_tags = uspa_tags | append: u_handle | append: ',' -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- assign uspa_tags = uspa_tags | split: ',' | uniq -%}  
+    {% if uspa_tags != blank %}
+      {%- for tag in uspa_tags limit: 1 -%}
+        <span class="uspa-tag">{{ tag }}</span>
+      {%- endfor -%}
+    {% endif %}  
+    
+  {%- endcapture -%}
+  {% capture product_special_label %}
+    {% for tag in product.tags %}
+      {% if tag contains "special__" %}
+        {%- assign tag_name = tag | split: '__' | last -%}
+        {% render 'icon' with 'modak' %}
+        <span class="special-product-label">{{ tag_name }}</span>
+      {% endif %}  
+    {% endfor %}  
+  {% endcapture %}
+
+  {% capture product_new_launched %}
+    {% for tag in product.tags %}
+      {% if tag contains "new-launch__" %}
+        {%- assign tag_name = tag | split: '__' | last -%}
+        {% render 'icon' with 'new-star' %}
+        <span class="product-label__new-launch">{{ tag_name }}</span>
+      {% endif %}  
+    {% endfor %}  
+  {% endcapture %}
+
+
+    
+   {% comment %}
+      {% if product_special_label != blank or product_new_launched != blank %}
+      <div class="product-label__label-new">
+        {% if product_special_label != blank %}
+          <div class="product-item__special-label">
+            {{ product_special_label }}
+          </div>
+        {% endif %}
+
+        {% if product_new_launched != blank %}
+          <div class="product-item__new-launched">
+            {{ product_new_launched }}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+   {% endcomment %}
+    
+
+    {%- if product_tags != blank and reduced_content != true -%}
+      <div class="product-item__uspa-tags uspa-tags-container">
+        {{- product_tags -}}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="tbrb-pick__body">
+    {%- if rating_value > 0 -%}
+      {%- assign stars = rating_value | divided_by: 5.0 | times: 100 -%}
+      <div class="tbrb-pick__rating">
+        <span class="tbrb-pick__stars" style="--pct: {{ stars }}%;" role="img" aria-label="{{ rating_value | round: 1 }} out of 5 stars"></span>
+        {%- if rating_count > 0 -%}
+          <span>
+            {%- if rating_count >= 1000 -%}
+              {{- rating_count | divided_by: 100 | divided_by: 10.0 | append: '' | remove: '.0' }}K
+            {%- else -%}
+              {{- rating_count -}}
+            {%- endif %} Reviews</span>
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      {%- comment -%} empty row keeps title/price/button level with rated cards {%- endcomment -%}
+      <div class="tbrb-pick__rating" aria-hidden="true"></div>
+    {%- endif -%}
+    <h3 class="tbrb-pick__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    {%- if subtitle != blank -%}
+      <p class="tbrb-pick__sub">{{ subtitle }}</p>
+    {%- elsif subtitle_bkl != blank -%}
+      <p class="tbrb-pick__sub">{{ subtitle_bkl }}</p>
+    {%- else -%}
+      <p class="tbrb-pick__sub" aria-hidden="true">&nbsp;</p>
+    {%- endif -%}
+    <p class="tbrb-pick__price">
+      <span data-pick-price>{{ variant.price | money }}</span>
+      <s class="tbrb-pick__compare" data-pick-compare {% unless variant.compare_at_price > variant.price %}hidden{% endunless %}>
+        {%- if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money }}{% endif -%}
+      </s>
+       <span class="tbrb-pick__badge" data-pick-badge {% if pct < 1 %}hidden{% endif %}>
+        <strong data-pick-pct>{{ pct }}%</strong>OFF
+      </span> 
+    </p>
+  </div>
+
+  <div class="tbrb-pick__foot">
+    {%- unless product.has_only_default_variant -%}
+      <select class="tbrb-pick__select" data-pick-select aria-label="Choose {{ product.title | escape }} size">
+        {%- for v in product.variants -%}
+          {%- liquid
+            assign v_pct = 0
+            if fixed_pct > 0
+              assign v_pct = fixed_pct
+            elsif v.compare_at_price > v.price
+              assign v_pct = v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round
+            endif
+          -%}
+          <option
+            value="{{ v.id }}"
+            data-money="{{ v.price | money | escape }}"
+            data-compare="{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | escape }}{% endif %}"
+            data-pct="{{ v_pct }}"
+            {% unless v.available %}data-soldout{% endunless %}
+            {% if v.id == variant.id %}selected{% endif %}
+          >
+            {{- v.title }}{% unless v.available %} (Sold out){% endunless -%}
+          </option>
+        {%- endfor -%}
+      </select>
+    {%- endunless -%}
+
+    {%- form 'product', product, is: 'product-form', novalidate: 'novalidate' -%}
+      <input type="hidden" name="id" value="{{ variant.id }}" data-pick-id>
+      <input type="hidden" name="quantity" value="1">
+      {%- comment -%} no STOQ hook classes on purpose: STOQ only fills the first card per product and never reacts to size changes, so tbrb-pick-card.js owns Notify me {%- endcomment -%}
+      <div class="tbrb-pick__cta">
+      <button
+        type="submit"
+        is="loader-button"
+        class="tbrb-pick__btn"
+        data-pick-atc
+        data-label="{{ atc_label | default: 'Add To Cart' | escape }}"
+        data-sold-out="{{ sold_out_label | default: 'Sold Out' | escape }}"
+        {% unless variant.available %}disabled{% endunless %}
+        {% if in_cart > 0 %}hidden{% endif %}
+      >
+        {%- if variant.available -%}{{ atc_label | default: 'Add To Cart' }}{%- else -%}{{ sold_out_label | default: 'Sold Out' }}{%- endif -%}
+      </button>
+      {%- comment -%} replaces the button once the selected variant is in the cart; synced by tbrb-pick-card.js {%- endcomment -%}
+      <div class="tbrb-pick__qty" data-pick-qty {% if in_cart < 1 %}hidden{% endif %}>
+        <button type="button" data-pick-step="-1" aria-label="Decrease quantity">&minus;</button>
+        <span data-pick-count aria-live="polite">{{ in_cart }}</span>
+        <span class="tbrb-pick__spin spinner" aria-hidden="true">
+          <svg focusable="false" width="24" height="24" class="icon icon--spinner" viewBox="25 25 50 50">
+            <circle cx="50" cy="50" r="20" fill="none" stroke="currentColor" stroke-width="5"></circle>
+          </svg>
+        </span>
+        <button type="button" data-pick-step="1" aria-label="Increase quantity">+</button>
+      </div>
+      </div>
+      {%- comment -%} shown by tbrb-pick-card.js when the selected variant is sold out and STOQ is loaded; opens STOQ's own popup {%- endcomment -%}
+      <button type="button" class="tbrb-pick__notify" data-pick-notify aria-haspopup="dialog" hidden>Notify me</button>
+    {%- endform -%}
+  </div>
+</tbrb-pick-card>

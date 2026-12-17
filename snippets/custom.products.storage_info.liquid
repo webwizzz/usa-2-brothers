@@ -1,0 +1,9 @@
+{% if product.metafields["custom"]["storage_info"] != blank %}
+  <div class="custom-field custom-field__storage-info custom-field__type--multi-line-text-field">
+    <h3 class="custom-field--title">Storage Info</h3>
+    <div class="custom-field--value">
+      {{ product.metafields["custom"]["storage_info"] }}
+
+    </div>
+  </div>
+{% endif %}

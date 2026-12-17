@@ -1,0 +1,778 @@
+{%- liquid
+  assign s = section.settings
+  assign uid = section.id
+
+  assign vis = s.visibility | default: 'both'
+  assign show_d = true
+  assign show_m = true
+  if vis == 'desktop'
+    assign show_m = false
+  elsif vis == 'mobile'
+    assign show_d = false
+  endif
+
+  assign spv_d = s.spv_d | default: '3'
+  assign spv_m = s.spv_m | default: '1.15'
+  assign spv_d_num = spv_d | plus: 0.0
+  assign loop_ok = false
+  if section.blocks.size > spv_d_num
+    assign loop_ok = true
+  endif
+
+  assign blank_px = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+  assign cdn_widths = '400,600,750,900,1100,1300,1500,1800,2100,2400,2800,3200,3800,4400,5000,5760' | split: ','
+-%}
+
+{%- capture sizes_attr -%}
+  {%- if show_m -%}(max-width: 767px) calc(100vw / {{ spv_m }}), {%- endif -%}
+  {%- if s.full_d -%}calc(100vw / {{ spv_d }}){%- else -%}calc(min(100vw, {{ s.maxw_d }}px) / {{ spv_d }}){%- endif -%}
+{%- endcapture -%}
+
+{%- if section.blocks.size > 0 -%}
+<style>
+  .cbs-{{ uid }} {
+    padding: {{ s.pt_d }}px {{ s.pr_d }}px {{ s.pb_d }}px {{ s.pl_d }}px;
+        display: flex;
+  }
+  .cbs-{{ uid }} .cbs-i {
+    {% if s.full_d %}max-width: 100%;{% else %}max-width: {{ s.maxw_d }}px;{% endif %}
+    {% if s.ml_d == 0 and s.mr_d == 0 %}
+      margin: {{ s.mt_d }}px auto {{ s.mb_d }}px auto;
+    {% else %}
+      margin: {{ s.mt_d }}px {{ s.mr_d }}px {{ s.mb_d }}px {{ s.ml_d }}px;
+    {% endif %}
+    position: relative;
+    width: 100%;
+  }
+  {%- unless show_m %}
+  @media (max-width: 767px) {
+    .cbs-{{ uid }} {
+      display: none !important;
+    }
+  }
+  {%- endunless %}
+  {%- unless show_d %}
+  @media (min-width: 768px) {
+    .cbs-{{ uid }} {
+      display: none !important;
+    }
+  }
+  {%- endunless %}
+  .cbs-{{ uid }} .swiper:not(.swiper-initialized) .swiper-wrapper {
+    display: flex;
+    gap: {{ s.gap_d }}px;
+    
+  }
+  .cbs-swiper .swiper-wrapper {
+    column-gap: 0px !important;
+  }
+  .cbs-{{ uid }} .swiper:not(.swiper-initialized) .swiper-slide {
+    flex: 0 0 calc((100% - ({{ s.gap_d }}px * ({{ spv_d }} - 1))) / {{ spv_d }});
+  }
+  .cbs-{{ uid }} .cbs-slide-inner {
+    display: block;
+    border-radius: {{ s.radius }}px;
+    {% comment %} overflow: hidden; {% endcomment %}
+    box-shadow: 0px 6.49px 9.74px -1.95px #0000001A;
+  }
+  .cbs-{{ uid }} img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+  .cbs-{{ uid }} .cbs-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: {{ s.dots_gap }}px;
+  }
+  .cbs-{{ uid }} .cbs-pagination .swiper-pagination-bullet {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: {{ s.dot_color }};
+    opacity: 1;
+    margin: 0 !important;
+    transition: width .25s ease;
+  }
+  .cbs-{{ uid }} .cbs-pagination .swiper-pagination-bullet-active {
+    width: 24px;
+    border-radius: 4px;
+    background: {{ s.dot_active_color }};
+  }
+  .cbs-{{ uid }} .cbs-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: {{ s.arrow_size }}px;
+    height: {{ s.arrow_size }}px;
+    border: 0;
+    border-radius: 50%;
+    background: {{ s.arrow_bg }};
+    color: {{ s.arrow_color }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .cbs-{{ uid }} .cbs-arrow svg {
+    width: 40%;
+    height: 40%;
+  }
+  .cbs-{{ uid }} .cbs-arrow--prev {
+    left: {{ s.arrow_offset }}px;
+  }
+  .cbs-{{ uid }} .cbs-arrow--next {
+    right: {{ s.arrow_offset }}px;
+  }
+  .cbs-{{ uid }} .cbs-arrow.swiper-button-disabled {
+    opacity: .35;
+    pointer-events: none;
+  }
+  @media (max-width: 767px) {
+    .cbs-{{ uid }} {
+      padding: {{ s.pt_m }}px {{ s.pr_m }}px {{ s.pb_m }}px {{ s.pl_m }}px;
+    }
+    .cbs-{{ uid }} .cbs-i {
+      {% if s.full_m %}max-width: 100%;{% else %}max-width: {{ s.maxw_m }}px;{% endif %}
+      {% if s.ml_m == 0 and s.mr_m == 0 %}
+        margin: {{ s.mt_m }}px auto {{ s.mb_m }}px auto;
+      {% else %}
+        margin: {{ s.mt_m }}px {{ s.mr_m }}px {{ s.mb_m }}px {{ s.ml_m }}px;
+      {% endif %}
+    }
+    .cbs-{{ uid }} .swiper:not(.swiper-initialized) .swiper-wrapper {
+      gap: {{ s.gap_m }}px;
+    }
+    .cbs-{{ uid }} .swiper:not(.swiper-initialized) .swiper-slide {
+      flex: 0 0 calc((100% - ({{ s.gap_m }}px * ({{ spv_m }} - 1))) / {{ spv_m }});
+    }
+    {%- unless s.arrows_mobile %}
+    .cbs-{{ uid }} .cbs-arrow {
+      display: none;
+    }
+    {%- endunless %}
+  }
+</style>
+
+<cbs-slider
+  class="cbs cbs-{{ uid }}"
+  data-spv-d="{{ spv_d }}"
+  data-spv-m="{{ spv_m }}"
+  data-gap-d="{{ s.gap_d }}"
+  data-gap-m="{{ s.gap_m }}"
+  data-loop="{% if s.loop and loop_ok %}true{% else %}false{% endif %}"
+  data-autoplay="{% if s.autoplay %}{{ s.autoplay_delay | times: 1000 }}{% else %}0{% endif %}"
+  data-centered="{% if s.centered %}true{% else %}false{% endif %}"
+>
+  <div class="cbs-i">
+    <div class="swiper cbs-swiper">
+      <div class="swiper-wrapper">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign img_d = block.settings.img_d | default: block.settings.img_m
+            assign img_m = block.settings.img_m | default: block.settings.img_d
+            unless show_d
+              assign img_d = nil
+            endunless
+            unless show_m
+              assign img_m = nil
+            endunless
+          -%}
+          {%- if img_d != blank or img_m != blank -%}
+            {%- capture srcset_d -%}
+              {%- if img_d != blank -%}
+                {%- for w in cdn_widths -%}
+                  {%- assign wn = w | plus: 0 -%}
+                  {%- if wn < img_d.width -%}{{ img_d | image_url: width: wn }} {{ wn }}w, {% endif -%}
+                {%- endfor -%}
+                {{ img_d | image_url }} {{ img_d.width }}w
+              {%- endif -%}
+            {%- endcapture -%}
+            {%- capture srcset_m -%}
+              {%- if img_m != blank -%}
+                {%- for w in cdn_widths -%}
+                  {%- assign wn = w | plus: 0 -%}
+                  {%- if wn < img_m.width -%}{{ img_m | image_url: width: wn }} {{ wn }}w, {% endif -%}
+                {%- endfor -%}
+                {{ img_m | image_url }} {{ img_m.width }}w
+              {%- endif -%}
+            {%- endcapture -%}
+            {%- assign alt_text = block.settings.alt | default: img_d.alt | default: img_m.alt | default: shop.name | escape -%}
+            <div class="swiper-slide" {{ block.shopify_attributes }}>
+              {%- if block.settings.link != blank -%}
+                <a class="cbs-slide-inner" href="{{ block.settings.link }}">
+              {%- else -%}
+                <div class="cbs-slide-inner">
+              {%- endif -%}
+                <picture>
+                  {%- if img_m != blank -%}
+                    <source media="(max-width: 767px)" srcset="{{ srcset_m | strip_newlines | strip }}" width="{{ img_m.width }}" height="{{ img_m.height }}">
+                  {%- endif -%}
+                  {%- if img_d != blank -%}
+                    <source {% unless show_m %}media="(min-width: 768px)"{% endunless %} srcset="{{ srcset_d | strip_newlines | strip }}" width="{{ img_d.width }}" height="{{ img_d.height }}">
+                  {%- endif -%}
+                  <img
+                    src="{% if show_d and show_m %}{{ img_d | default: img_m | image_url: width: 1200 }}{% else %}{{ blank_px }}{% endif %}"
+                    sizes="{{ sizes_attr | strip_newlines | strip }}"
+                    width="{{ img_d.width | default: img_m.width }}"
+                    height="{{ img_d.height | default: img_m.height }}"
+                    alt="{{ alt_text }}"
+                    {% if forloop.first and s.eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy" fetchpriority="auto"{% endif %}
+                    decoding="async"
+                  >
+                </picture>
+              {%- if block.settings.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- if s.arrows -%}
+      <button type="button" class="cbs-arrow cbs-arrow--prev" aria-label="{{ 'general.slider.previous' | t | default: 'Previous slide' }}">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="cbs-arrow cbs-arrow--next" aria-label="{{ 'general.slider.next' | t | default: 'Next slide' }}">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    {%- endif -%}
+
+    {%- if s.dots -%}
+      <div class="cbs-pagination"></div>
+    {%- endif -%}
+  </div>
+</cbs-slider>
+
+<script>
+  (function () {
+    if (customElements.get('cbs-slider')) return;
+
+    class CbsSlider extends HTMLElement {
+      connectedCallback() {
+        this.tries = 0;
+        this.timer = setInterval(this.boot.bind(this), 100);
+        this.boot();
+      }
+
+      disconnectedCallback() {
+        clearInterval(this.timer);
+        if (this.swiper) {
+          this.swiper.destroy(true, true);
+          this.swiper = null;
+        }
+      }
+
+      boot() {
+        if (this.swiper) return;
+        this.tries += 1;
+        if (this.tries > 30) {
+          clearInterval(this.timer);
+          return;
+        }
+        if (typeof window.Swiper === 'undefined') return;
+        clearInterval(this.timer);
+
+        const el = this.querySelector('.cbs-swiper');
+        if (!el) return;
+
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const delay = parseInt(this.dataset.autoplay, 10);
+        const opts = {
+          loop: this.dataset.loop === 'true',
+          centeredSlides: this.dataset.centered === 'true',
+          watchOverflow: true,
+          breakpoints: {
+            0: {
+              slidesPerView: parseFloat(this.dataset.spvM),
+              spaceBetween: parseInt(this.dataset.gapM, 10)
+            },
+            768: {
+              slidesPerView: parseFloat(this.dataset.spvD),
+              spaceBetween: parseInt(this.dataset.gapD, 10)
+            }
+          }
+        };
+
+        if (delay > 0 && !reduced) {
+          opts.autoplay = { delay: delay, disableOnInteraction: false, pauseOnMouseEnter: true };
+        }
+
+        const pagination = this.querySelector('.cbs-pagination');
+        if (pagination) {
+          opts.pagination = { el: pagination, clickable: true };
+        }
+
+        const prev = this.querySelector('.cbs-arrow--prev');
+        const next = this.querySelector('.cbs-arrow--next');
+        if (prev && next) {
+          opts.navigation = { prevEl: prev, nextEl: next };
+        }
+
+        this.swiper = new window.Swiper(el, opts);
+      }
+    }
+
+    customElements.define('cbs-slider', CbsSlider);
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Image slider",
+  "tag": "section",
+  "class": "index-section custom-image-slider",
+  "settings": [
+    {
+      "type": "select",
+      "id": "visibility",
+      "label": "Show on",
+      "options": [
+        { "value": "both", "label": "Desktop and mobile" },
+        { "value": "desktop", "label": "Desktop only" },
+        { "value": "mobile", "label": "Mobile only" }
+      ],
+      "default": "both",
+      "info": "Switches at 767px. The hidden version downloads no images at all."
+    },
+    {
+      "type": "checkbox",
+      "id": "eager",
+      "label": "Load first slide immediately",
+      "default": false,
+      "info": "Turn on only when this slider is at the top of the page."
+    },
+    {
+      "type": "header",
+      "content": "Slider"
+    },
+    {
+      "type": "select",
+      "id": "spv_d",
+      "label": "Slides per view — desktop",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "1.5", "label": "1.5" },
+        { "value": "2", "label": "2" },
+        { "value": "2.5", "label": "2.5" },
+        { "value": "3", "label": "3" },
+        { "value": "3.5", "label": "3.5" },
+        { "value": "4", "label": "4" },
+        { "value": "5", "label": "5" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "spv_m",
+      "label": "Slides per view — mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "1.15", "label": "1.15 (peek)" },
+        { "value": "1.3", "label": "1.3 (peek)" },
+        { "value": "1.5", "label": "1.5" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "1.15"
+    },
+    {
+      "type": "range",
+      "id": "gap_d",
+      "label": "Gap — desktop",
+      "unit": "px",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "gap_m",
+      "label": "Gap — mobile",
+      "unit": "px",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Corner radius",
+      "unit": "px",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "label": "Loop",
+      "default": true,
+      "info": "Ignored when there are not more slides than fit on screen."
+    },
+    {
+      "type": "checkbox",
+      "id": "centered",
+      "label": "Centre the active slide",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_delay",
+      "label": "Autoplay delay",
+      "unit": "s",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Dots and arrows"
+    },
+    {
+      "type": "checkbox",
+      "id": "dots",
+      "label": "Show dots",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "dots_gap",
+      "label": "Space above dots",
+      "unit": "px",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "dot_color",
+      "label": "Dot",
+      "default": "#FFD6A8"
+    },
+    {
+      "type": "color",
+      "id": "dot_active_color",
+      "label": "Dot — active",
+      "default": "#E0641E"
+    },
+    {
+      "type": "checkbox",
+      "id": "arrows",
+      "label": "Show arrows",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "arrows_mobile",
+      "label": "Show arrows on mobile",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "arrow_size",
+      "label": "Arrow size",
+      "unit": "px",
+      "min": 28,
+      "max": 72,
+      "step": 2,
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "arrow_offset",
+      "label": "Arrow offset from edge",
+      "unit": "px",
+      "min": -40,
+      "max": 60,
+      "step": 2,
+      "default": -22
+    },
+    {
+      "type": "color",
+      "id": "arrow_bg",
+      "label": "Arrow background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "arrow_color",
+      "label": "Arrow icon",
+      "default": "#E0641E"
+    },
+    {
+      "type": "header",
+      "content": "Desktop — size"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_d",
+      "label": "Full width (edge to edge)",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "maxw_d",
+      "label": "Max width",
+      "unit": "px",
+      "min": 400,
+      "max": 2000,
+      "step": 20,
+      "default": 1700
+    },
+    {
+      "type": "header",
+      "content": "Desktop — padding (inside)"
+    },
+    {
+      "type": "range",
+      "id": "pt_d",
+      "label": "Padding top",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pb_d",
+      "label": "Padding bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pl_d",
+      "label": "Padding left",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pr_d",
+      "label": "Padding right",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Desktop — margin (outside)",
+      "info": "Left and right both at 0 keeps the slider centred."
+    },
+    {
+      "type": "range",
+      "id": "mt_d",
+      "label": "Margin top",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "mb_d",
+      "label": "Margin bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "ml_d",
+      "label": "Margin left",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mr_d",
+      "label": "Margin right",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile — size"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_m",
+      "label": "Full width (edge to edge)",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "maxw_m",
+      "label": "Max width",
+      "unit": "px",
+      "min": 240,
+      "max": 800,
+      "step": 10,
+      "default": 500
+    },
+    {
+      "type": "header",
+      "content": "Mobile — padding (inside)"
+    },
+    {
+      "type": "range",
+      "id": "pt_m",
+      "label": "Padding top",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pb_m",
+      "label": "Padding bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pl_m",
+      "label": "Padding left",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "pr_m",
+      "label": "Padding right",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Mobile — margin (outside)",
+      "info": "Left and right both at 0 keeps the slider centred."
+    },
+    {
+      "type": "range",
+      "id": "mt_m",
+      "label": "Margin top",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mb_m",
+      "label": "Margin bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "ml_m",
+      "label": "Margin left",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mr_m",
+      "label": "Margin right",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "img_d",
+          "label": "Desktop image",
+          "info": "Served at full resolution with smaller copies for small screens."
+        },
+        {
+          "type": "image_picker",
+          "id": "img_m",
+          "label": "Mobile image",
+          "info": "Leave empty to reuse the desktop image."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Slide link"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image slider",
+      "blocks": [
+        { "type": "slide" },
+        { "type": "slide" },
+        { "type": "slide" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,208 @@
+{% style %}
+  .carrers{
+    margin:auto;
+      max-width:90%;
+      padding:80px 0;
+      background:#fff;
+  }
+   .carrers h2{
+        font-family: "Playfair Display", serif;
+        font-optical-sizing: auto;
+        font-weight: 700;
+           line-height: 100%;
+        font-size: 82px;
+          color:rgba(42, 93, 69, 1);
+        font-style: normal;
+          text-align:center;
+          margin-bottom: 45px;
+        }
+          .carrers>p {
+    color: rgba(18, 28, 13, 1);
+    font-size: 28px;
+    font-family: 'Gotham Book';
+    margin-bottom:50px;
+    text-align: center;
+}
+
+.job{
+    background: rgba(250, 252, 247, 1);
+    margin-bottom:12px;
+    padding:12px 20px;
+    border-radius:5px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+.job_left h3{
+    color:rgba(18, 28, 13, 1);
+    font-size:29px;
+}
+.job_left p{
+    font-size:22px;
+    font-family: 'Gotham Book';
+    color:rgba(102, 150, 79, 1)
+}
+.job_right a{
+    background: rgba(235, 242, 232, 1);
+    border-radius:10px;
+    color:rgba(18, 28, 13, 1);
+    font-size:26px;
+    padding: 12px 20px;
+    transition: all 0.3s ease;
+}
+.job_right a:hover{
+    color: rgba(235, 242, 232, 1);
+    background:rgba(18, 28, 13, 1);
+}
+.carrers .cbt {
+    margin: 0;
+    color: rgba(102, 150, 79, 1);
+    margin-top: 36px;
+}
+
+@media(max-width:1600px){
+  .job_left h3{
+    font-size:22px;
+}
+.job_left p,.job_right a {
+    font-size: 20px;
+    line-height: 1;
+} .carrers h2 {
+     font-size: 64px;
+    margin-bottom: 33px;
+}
+.carrers>p{
+   font-size: 21px;
+   margin-bottom: 41px;
+   line-height: 18px;
+}
+.carrers{
+  padding:60px 0;
+}
+}
+
+
+@media(max-width:1300px){
+  .job_left h3{
+    font-size:18px;
+}
+.job_left p,.job_right a {
+    font-size: 16px;
+    line-height: 1;
+} .carrers h2 {
+     font-size: 50px;
+    margin-bottom: 25px;
+}
+.carrers>p{
+   font-size: 18px;
+   margin-bottom: 31px;
+   line-height: 22px;
+}
+.carrers{
+  padding:40px 0;
+}
+}
+@media(max-width:999px){
+    .carrers h2 {
+    font-size: 26px;
+    margin-bottom: 18px;
+}
+    .carrers>p {
+    font-size: 14px;
+    margin-bottom: 18px;
+}.job_left h3 {
+    font-size: 16px;
+    line-height: 19px;
+}.job_left p {
+    font-size: 14px;
+}.job_right a {
+    font-size: 15px;
+    border-radius: 7px;
+    padding: 8px 14px;
+}
+.carrers{
+    padding:35px 0;
+    width:calc(100% - 40px);
+}
+}
+{% endstyle %}
+
+
+<div class="carrers">
+<h2>{{section.settings.t1}}</h2>
+    <p>{{section.settings.t2}}</p>
+    <div class="jpos">
+        {% for block in section.blocks %}
+            <div class="job">
+                <div class="job_left">
+                    <h3>{{ block.settings.t1 }}</h3>
+                    <p>{{ block.settings.t2 }}</p>
+                </div>
+                <div class="job_right">
+                    <a href="{{ block.settings.u }}">
+                        Apply
+                        </a>
+                </div>
+            </div>
+        {% endfor %}    
+    </div>
+    <p class="cbt">{{ section.settings.bt }}</p>
+</div>
+
+{% schema %}
+{
+  "name": "Career",
+  "settings": [
+    {
+      "type": "text",
+      "id": "t1",
+      "label": "Text 1",
+      "default": "Career"
+    },
+    {
+      "type": "text",
+      "id": "t2",
+      "label": "Text 2",
+      "default": "Explore current job openings and find your place in our growing team. "
+    },
+    {
+        "type": "liquid",
+        "id": "bt",
+        "label": "below text",
+        "default":"To Apply, send in your applications and CV to <a href='mailto:hr@twobrothersindia.com'>hr@twobrothersindia.com</a> and cc <a href='mailto:vidisha@twobrothersindia.com'>vidisha@twobrothersindia.com</a>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "job",
+      "name": "job",
+      "settings": [
+        {
+          "type": "text",
+          "id": "t1",
+          "label": "Title",
+          "default": "Farm Manager"
+        },
+        {
+          "type": "text",
+          "id": "t2",
+          "label": "location",
+          "default":"Pune"
+        },
+        {
+          "type": "url",
+          "id": "u",
+          "label": "link",
+        }
+        
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Career"
+    }
+  ]
+}
+{% endschema %}

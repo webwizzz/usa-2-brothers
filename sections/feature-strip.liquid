@@ -1,0 +1,594 @@
+{%- liquid
+  assign s = section.settings
+  assign uid = section.id
+
+  # copies of the item set: mobile marquee needs the track wider than the viewport
+  assign copies = 2
+  case section.blocks.size
+    when 1
+      assign copies = 8
+    when 2
+      assign copies = 4
+    when 3
+      assign copies = 3
+  endcase
+-%}
+
+{%- if section.blocks.size > 0 -%}
+<style>
+  .fs-{{ uid }} {
+    background: {{ s.bg }};
+    padding: {{ s.pt_d }}px 0 {{ s.pb_d }}px;
+    {% if s.ml_d == 0 and s.mr_d == 0 %}
+      margin: {{ s.mt_d }}px auto {{ s.mb_d }}px auto;
+    {% else %}
+      margin: {{ s.mt_d }}px {{ s.mr_d }}px {{ s.mb_d }}px {{ s.ml_d }}px;
+    {% endif %}
+    overflow: hidden;
+  }
+  .fs-{{ uid }} .fs-inner {
+    max-width: {{ s.maxw_d }}px;
+    margin-inline: auto;
+    padding-inline: {{ s.px_d }}px;
+  }
+  .fs-{{ uid }} .fs-viewport {
+    overflow: hidden;
+  }
+  .fs-{{ uid }} .fs-track {
+    display: flex;
+    align-items: center;
+  }
+  .fs-{{ uid }} .fs-set {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px {{ s.gap_d }}px;
+  }
+  .fs-{{ uid }} .fs-set + .fs-set {
+    display: none;
+  }
+  .fs-{{ uid }} .fs-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: none;
+  }
+  .fs-{{ uid }} .fs-badge {
+    flex: none;
+    width: {{ s.circle_d }}px;
+    height: {{ s.circle_d }}px;
+    border-radius: 50%;
+    background: {{ s.circle_color }};
+    color: {{ s.icon_color }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .fs-{{ uid }} .fs-badge svg {
+    width: 42.86%;
+    height: 42.86%;
+    display: block;
+  }
+  .fs-{{ uid }} .fs-badge img {
+    width: 42.86%;
+    height: 42.86%;
+    object-fit: contain;
+    display: block;
+  }
+  .fs-{{ uid }} .fs-text {
+    display: flex;
+    flex-direction: column;
+  }
+  .fs-{{ uid }} .fs-title {
+    font-family: 'Gotham Book', 'Gotham Medium', system-ui, sans-serif;
+    font-size: {{ s.title_size_d }}px;
+    line-height: 1.5;
+    letter-spacing: 0.0875px;
+    text-transform: uppercase;
+    color: {{ s.title_color }};
+    margin: 0;
+    white-space: nowrap;
+  }
+  .fs-{{ uid }} .fs-sub {
+    font-family: 'Gotham Book', system-ui, sans-serif;
+    font-size: {{ s.sub_size_d }}px;
+    line-height: 1.43;
+    letter-spacing: -0.15px;
+    color: {{ s.sub_color }};
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  @media only screen and (max-width: {{ s.breakpoint }}px) {
+    .fs-{{ uid }} {
+      padding: {{ s.pt_m }}px 0 {{ s.pb_m }}px;
+      {% if s.ml_m == 0 and s.mr_m == 0 %}
+        margin: {{ s.mt_m }}px auto {{ s.mb_m }}px auto;
+      {% else %}
+        margin: {{ s.mt_m }}px {{ s.mr_m }}px {{ s.mb_m }}px {{ s.ml_m }}px;
+      {% endif %}
+    }
+    .fs-{{ uid }} .fs-inner {
+      padding-inline: 0;
+      max-width: 100%;
+    }
+    .fs-{{ uid }} .fs-track {
+      width: max-content;
+      animation: fs-scroll-{{ uid }} {{ s.speed }}s linear infinite;
+      will-change: transform;
+    }
+    .fs-{{ uid }} .fs-set {
+      flex: none;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      gap: {{ s.gap_m }}px;
+      padding-right: {{ s.gap_m }}px;
+    }
+    .fs-{{ uid }} .fs-set + .fs-set {
+      display: flex;
+    }
+    .fs-{{ uid }} .fs-item {
+      gap: {{ s.gap_m | divided_by: 2 }}px;
+    }
+    .fs-{{ uid }} .fs-badge {
+      width: {{ s.circle_m }}px;
+      height: {{ s.circle_m }}px;
+    }
+    .fs-{{ uid }} .fs-title {
+      font-size: {{ s.title_size_m }}px;
+    }
+    .fs-{{ uid }} .fs-sub {
+      font-size: {{ s.sub_size_m }}px;
+    }
+  }
+
+  @keyframes fs-scroll-{{ uid }} {
+    from { transform: translateX(0); }
+    to { transform: translateX(-{{ 100.0 | divided_by: copies }}%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fs-{{ uid }} .fs-track {
+      animation: none;
+    }
+    .fs-{{ uid }} .fs-viewport {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .fs-{{ uid }} .fs-viewport::-webkit-scrollbar {
+      display: none;
+    }
+  }
+</style>
+
+{%- capture item_set -%}
+  {%- for block in section.blocks -%}
+    <div class="fs-item" {{ block.shopify_attributes }}>
+      <div class="fs-badge">
+        {%- if block.settings.icon == 'custom' and block.settings.icon_img != blank -%}
+          <img src="{{ block.settings.icon_img | image_url: width: 160 }}" alt="{{ block.settings.icon_img.alt | default: block.settings.title | escape }}" width="160" height="160" loading="lazy" decoding="async">
+        {%- else -%}
+          {%- case block.settings.icon -%}
+            {%- when 'secure' -%}
+              <svg viewBox="0 0 27.4286 27.4286" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M22.858 14.857C22.858 20.5713 18.858 23.4284 14.1037 25.0856C13.8547 25.17 13.5843 25.1659 13.338 25.0742C8.57227 23.4284 4.57227 20.5713 4.57227 14.857V6.85702C4.57227 6.55391 4.69267 6.26322 4.907 6.0489C5.12133 5.83457 5.41202 5.71416 5.71512 5.71416C8.00084 5.71416 10.858 4.34273 12.8466 2.60559C13.0887 2.39873 13.3967 2.28508 13.7151 2.28508C14.0336 2.28508 14.3416 2.39873 14.5837 2.60559C16.5837 4.35416 19.4294 5.71416 21.7151 5.71416C22.0182 5.71416 22.3089 5.83457 22.5232 6.0489C22.7376 6.26322 22.858 6.55391 22.858 6.85702V14.857Z" stroke="currentColor" stroke-width="2.28571" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {%- when 'farmer' -%}
+              <svg viewBox="0 0 27.4286 27.4286" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M18.2858 24V21.7143C18.2858 20.5019 17.8042 19.3391 16.9468 18.4818C16.0895 17.6245 14.9268 17.1429 13.7144 17.1429H6.85721C5.6448 17.1429 4.48203 17.6245 3.62473 18.4818C2.76742 19.3391 2.28579 20.5019 2.28579 21.7143V24" stroke="currentColor" stroke-width="2.28571" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.2858 3.5748C19.2661 3.82894 20.1342 4.40139 20.754 5.2023C21.3737 6.00321 21.71 6.98724 21.71 7.99994C21.71 9.01264 21.3737 9.99667 20.754 10.7976C20.1342 11.5985 19.2661 12.1709 18.2858 12.4251" stroke="currentColor" stroke-width="2.28571" stroke-linecap="round" stroke-linejoin="round"/><path d="M25.1423 24V21.7143C25.1416 20.7014 24.8044 19.7175 24.1839 18.9169C23.5633 18.1164 22.6945 17.5447 21.7138 17.2914" stroke="currentColor" stroke-width="2.28571" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.2852 12.5713C12.8099 12.5713 14.8566 10.5246 14.8566 7.99991C14.8566 5.47518 12.8099 3.42848 10.2852 3.42848C7.76045 3.42848 5.71375 5.47518 5.71375 7.99991C5.71375 10.5246 7.76045 12.5713 10.2852 12.5713Z" stroke="currentColor" stroke-width="2.28571" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {%- when 'cod' -%}
+              <svg viewBox="0 0 27.4286 27.4286" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M12.5726 24.8342C12.92 25.0348 13.3142 25.1404 13.7154 25.1404C14.1167 25.1404 14.5108 25.0348 14.8583 24.8342L22.8583 20.2628C23.2054 20.0624 23.4937 19.7742 23.6943 19.4272C23.8949 19.0801 24.0007 18.6865 24.0011 18.2856V9.14279C24.0007 8.74196 23.8949 8.34828 23.6943 8.00126C23.4937 7.65423 23.2054 7.36606 22.8583 7.16564L14.8583 2.59422C14.5108 2.3936 14.1167 2.28799 13.7154 2.28799C13.3142 2.28799 12.92 2.3936 12.5726 2.59422L4.57258 7.16564C4.22545 7.36606 3.93713 7.65423 3.73653 8.00126C3.53594 8.34828 3.43013 8.74196 3.42972 9.14279V18.2856C3.43013 18.6865 3.53594 19.0801 3.73653 19.4272C3.93713 19.7742 4.22545 20.0624 4.57258 20.2628L12.5726 24.8342Z" stroke="currentColor" stroke-width="2.28571" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.7157 25.1428V13.7142" stroke="currentColor" stroke-width="2.28571" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.76023 7.99999L13.7145 13.7143L23.6688 7.99999" stroke="currentColor" stroke-width="2.28571" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.57167 4.88002L18.8574 10.7657" stroke="currentColor" stroke-width="2.28571" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {%- else -%}
+              <svg viewBox="0 0 27.4286 27.4286" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M16.0012 20.5714V6.85707C16.0012 6.25086 15.7603 5.66948 15.3317 5.24083C14.903 4.81217 14.3217 4.57136 13.7154 4.57136H4.57259C3.96638 4.57136 3.385 4.81217 2.95635 5.24083C2.52769 5.66948 2.28688 6.25086 2.28688 6.85707V19.4285C2.28688 19.7316 2.40729 20.0223 2.62161 20.2366C2.83594 20.451 3.12663 20.5714 3.42973 20.5714H5.71545" stroke="currentColor" stroke-width="2.28571" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.144 20.5714H10.2869" stroke="currentColor" stroke-width="2.28571" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.7151 20.5714H24.0009C24.304 20.5714 24.5947 20.451 24.809 20.2367C25.0233 20.0224 25.1437 19.7317 25.1437 19.4286V15.2571C25.1433 14.9978 25.0546 14.7463 24.8923 14.544L20.9151 9.57258C20.8083 9.43872 20.6727 9.33061 20.5184 9.25623C20.3641 9.18185 20.195 9.14311 20.0237 9.14286H16.0009" stroke="currentColor" stroke-width="2.28571" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.4285 22.857C20.6909 22.857 21.7142 21.8337 21.7142 20.5713C21.7142 19.309 20.6909 18.2856 19.4285 18.2856C18.1662 18.2856 17.1428 19.309 17.1428 20.5713C17.1428 21.8337 18.1662 22.857 19.4285 22.857Z" stroke="currentColor" stroke-width="2.28571" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.00056 22.857C9.26292 22.857 10.2863 21.8337 10.2863 20.5713C10.2863 19.309 9.26292 18.2856 8.00056 18.2856C6.73819 18.2856 5.71484 19.309 5.71484 20.5713C5.71484 21.8337 6.73819 22.857 8.00056 22.857Z" stroke="currentColor" stroke-width="2.28571" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          {%- endcase -%}
+        {%- endif -%}
+      </div>
+      <div class="fs-text">
+        {%- if block.settings.title != blank -%}<p class="fs-title">{{ block.settings.title | escape }}</p>{%- endif -%}
+        {%- if block.settings.subtitle != blank -%}<p class="fs-sub">{{ block.settings.subtitle | escape }}</p>{%- endif -%}
+      </div>
+    </div>
+  {%- endfor -%}
+{%- endcapture -%}
+
+<div class="fs fs-{{ uid }}">
+  <div class="fs-inner">
+    <div class="fs-viewport">
+      <div class="fs-track">
+        <div class="fs-set">{{ item_set }}</div>
+        {%- for i in (2..copies) -%}
+          <div class="fs-set" aria-hidden="true">{{ item_set }}</div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Feature strip",
+  "tag": "section",
+  "class": "index-section feature-strip",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Static row on desktop. Below the breakpoint it becomes a continuous marquee."
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#EFFFEC"
+    },
+    {
+      "type": "color",
+      "id": "circle_color",
+      "label": "Icon circle",
+      "default": "#185E37"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title",
+      "default": "#2A431C"
+    },
+    {
+      "type": "color",
+      "id": "sub_color",
+      "label": "Subtitle",
+      "default": "#6B6B6B"
+    },
+    {
+      "type": "header",
+      "content": "Marquee (mobile)"
+    },
+    {
+      "type": "range",
+      "id": "breakpoint",
+      "label": "Marquee below",
+      "unit": "px",
+      "min": 480,
+      "max": 1200,
+      "step": 12,
+      "default": 768
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Speed (seconds per pass)",
+      "unit": "s",
+      "min": 5,
+      "max": 90,
+      "step": 1,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Desktop"
+    },
+    {
+      "type": "range",
+      "id": "maxw_d",
+      "label": "Max width",
+      "unit": "px",
+      "min": 800,
+      "max": 2000,
+      "step": 20,
+      "default": 1700
+    },
+    {
+      "type": "range",
+      "id": "px_d",
+      "label": "Side padding",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "pt_d",
+      "label": "Padding top",
+      "unit": "px",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "pb_d",
+      "label": "Padding bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "gap_d",
+      "label": "Gap between items",
+      "unit": "px",
+      "min": 12,
+      "max": 120,
+      "step": 4,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "circle_d",
+      "label": "Icon circle size",
+      "unit": "px",
+      "min": 32,
+      "max": 88,
+      "step": 2,
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "title_size_d",
+      "label": "Title size",
+      "unit": "px",
+      "min": 10,
+      "max": 28,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "sub_size_d",
+      "label": "Subtitle size",
+      "unit": "px",
+      "min": 8,
+      "max": 24,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Desktop — margin (outside)",
+      "info": "Applies to the coloured strip itself. Left and right both at 0 keeps it full width."
+    },
+    {
+      "type": "range",
+      "id": "mt_d",
+      "label": "Margin top",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mb_d",
+      "label": "Margin bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "ml_d",
+      "label": "Margin left",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mr_d",
+      "label": "Margin right",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile"
+    },
+    {
+      "type": "range",
+      "id": "pt_m",
+      "label": "Padding top",
+      "unit": "px",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "pb_m",
+      "label": "Padding bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "gap_m",
+      "label": "Gap between items",
+      "unit": "px",
+      "min": 8,
+      "max": 80,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "circle_m",
+      "label": "Icon circle size",
+      "unit": "px",
+      "min": 24,
+      "max": 64,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "title_size_m",
+      "label": "Title size",
+      "unit": "px",
+      "min": 8,
+      "max": 22,
+      "step": 1,
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "sub_size_m",
+      "label": "Subtitle size",
+      "unit": "px",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "default": 11
+    },
+    {
+      "type": "header",
+      "content": "Mobile — margin (outside)",
+      "info": "Applies to the coloured strip itself. Left and right both at 0 keeps it full width."
+    },
+    {
+      "type": "range",
+      "id": "mt_m",
+      "label": "Margin top",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mb_m",
+      "label": "Margin bottom",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "ml_m",
+      "label": "Margin left",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mr_m",
+      "label": "Margin right",
+      "unit": "px",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "shipping", "label": "Shipping (truck)" },
+            { "value": "secure", "label": "Secure (shield)" },
+            { "value": "farmer", "label": "Farmer (people)" },
+            { "value": "cod", "label": "COD (box)" },
+            { "value": "custom", "label": "Custom image" }
+          ],
+          "default": "shipping"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_img",
+          "label": "Custom icon",
+          "info": "Used only when Icon is set to Custom image. Upload a white icon on a transparent background."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Free Shipping"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Above ₹499"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feature strip",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "icon": "shipping",
+            "title": "Free Shipping",
+            "subtitle": "Above ₹499"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "secure",
+            "title": "Secure Payments",
+            "subtitle": "100% Protected"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "farmer",
+            "title": "Farmer Empowerment",
+            "subtitle": "Direct Support"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "cod",
+            "title": "COD Available",
+            "subtitle": "Easy Returns"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

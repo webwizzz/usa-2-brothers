@@ -1,0 +1,1234 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": {
+    "icon_stroke_width": 1.1,
+    "button_border_radius": 4,
+    "block_border_radius": "none",
+    "vertical_spacing": "small",
+    "show_snowflex": false,
+    "snow_time": 25,
+    "snow_effect": "https://cdn.shopify.com/s/files/1/0662/0073/1832/files/candel.svg?v=1734935495",
+    "heading_color": "#2a431c",
+    "text_color": "#282828",
+    "background": "#fcfaf8",
+    "secondary_background": "#f9edd5",
+    "success_color": "#2e9e7b",
+    "error_color": "#de2a2a",
+    "header_background": "#fcfaf8",
+    "header_text_color": "#2a431c",
+    "footer_background": "#ffffff",
+    "footer_text_color": "#2a431c",
+    "primary_button_background": "#2a431c",
+    "primary_button_text_color": "#ffffff",
+    "secondary_button_background": "#f1daaf",
+    "secondary_button_text_color": "#224416",
+    "product_on_sale_accent": "#4f8165",
+    "product_custom_label_background": "#405de6",
+    "product_custom_label_2_background": "#f3ff34",
+    "product_in_stock_text_color": "#2e9e7b",
+    "product_low_stock_text_color": "#de2a2a",
+    "custom_font": true,
+    "heading_font": "montserrat_n6",
+    "heading_font_size": "small",
+    "heading_text_transform": "normal",
+    "text_font": "inter_n5",
+    "text_font_size": 12,
+    "currency_code_enabled": false,
+    "show_image_zoom": false,
+    "stagger_products_apparition": false,
+    "stagger_blog_posts_apparition": false,
+    "reveal_product_media": false,
+    "round_color_swatches": false,
+    "show_vendor": false,
+    "show_secondary_image": true,
+    "show_product_price": true,
+    "show_product_rating": false,
+    "tag1": "label_daily_essentials",
+    "tag_image1": "shopify://shop_images/Daily_Essential.svg",
+    "tag2": "label_immunity_booster",
+    "tag_image2": "shopify://shop_images/Immunity_booster.svg",
+    "tag3": "label_daily_essentials2",
+    "tag_image3": "shopify://shop_images/Daily_Essential.svg",
+    "tag4": "label_immunity_booster2",
+    "tag_image4": "shopify://shop_images/Immunity_booster.svg",
+    "color_tag1": "color_natural_sweetener",
+    "color_tag1_display": "NATURAL SWEETENER",
+    "color_tag_color1": "#ffd49c",
+    "color_tag_text_color1": "#b54100",
+    "color_tag2": "color_daily_essential",
+    "color_tag2_display": "DAILY ESSENTIAL",
+    "color_tag_color2": "#fff18f",
+    "color_tag_text_color2": "#9b8100",
+    "color_tag3": "color_farmer's_special",
+    "color_tag3_display": "FARMER'S SPECIAL",
+    "color_tag_color3": "#ffdcff",
+    "color_tag_text_color3": "#5e1d60",
+    "color_tag4": "color_season's_special",
+    "color_tag4_display": "SEASON'S SPECIAL",
+    "color_tag_color4": "#ffb4ae",
+    "color_tag_text_color4": "#8c120c",
+    "color_tag5": "color_newly_launched",
+    "color_tag5_display": "NEWLY LAUNCHED",
+    "color_tag_color5": "#d30056",
+    "color_tag_text_color5": "#ffe1ef",
+    "color_tag6": "color_breakfast_special",
+    "color_tag6_display": "BREAKFAST SPECIAL",
+    "color_tag_color6": "#d4e1ff",
+    "color_tag_text_color6": "#233d75",
+    "color_tag7": "color_exclusive_launch",
+    "color_tag7_display": "EXCLUSIVE LAUNCH",
+    "color_tag_color7": "#38a093",
+    "color_tag_text_color7": "#dff7f3",
+    "color_tag8": "color_immunity_booster",
+    "color_tag8_display": "IMMUNITY BOOSTER",
+    "color_tag_color8": "#e4efb6",
+    "color_tag_text_color8": "#627206",
+    "color_tag9": "color_limited_edition",
+    "color_tag9_display": "LIMITED EDITION",
+    "color_tag_color9": "#c7bef4",
+    "color_tag_text_color9": "#2e266b",
+    "discount_mode": "percentage",
+    "product_color_display": "hide",
+    "product_image_size": "square",
+    "cart_type": "drawer",
+    "cart_icon": "tote_bag",
+    "cart_show_free_shipping_threshold": true,
+    "cart_free_shipping_threshold": "IN:2999,US:99",
+    "social_facebook": "https://www.facebook.com/twobrothersorganicfarms/",
+    "social_twitter": "",
+    "social_instagram": "https://www.instagram.com/twobrothersorganicfarms?igsh=MWhxNGl6amNudTk0cA==",
+    "social_youtube": "https://www.youtube.com/channel/UCA0vf7vasw1D1PvUPVYDGOA",
+    "social_linkedin": "https://www.linkedin.com/company/two-brothers-organic-farms/?originalSubdomain=in&original_referer=",
+    "favicon": "shopify://shop_images/Thumb-Logo_Green96x96_85cff960-1d05-49c6-a0ff-df0ce001c50e.svg",
+    "mid": "",
+    "envType": "production",
+    "hideFlow": false,
+    "btnTxt": false,
+    "fbpixel": "",
+    "priClr": "#2a431c",
+    "secClr": "#fcfaf8",
+    "goEnable": true,
+    "main-titile": "CHECKOUT",
+    "goBuynowEnable": false,
+    "wizzy_is_lazy_init": "true",
+    "wizzy_is_lazy_init_enabled": "true",
+    "wizzy_beta_frontend_js": "",
+    "shipping_bar": 7,
+    "checkout_logo_image": "shopify://shop_images/TBOF_Logos_1080x1080_Print-04_copy.png",
+    "checkout_logo_position": "left",
+    "checkout_logo_size": "medium",
+    "checkout_body_background_color": "#fff8e9",
+    "checkout_input_background_color_mode": "white",
+    "checkout_sidebar_background_color": "#691a17",
+    "checkout_accent_color": "#2a431c",
+    "checkout_button_color": "#2a431c",
+    "checkout_error_color": "#de2a2a",
+    "mlvedaACS_roundDecimal": false,
+    "mlvedaACS_autoSwitch": false,
+    "mlvedaACS_messageContent": "<<shop.name>> process all orders in <<shop.currency>>. While the content of your cart is currently displayed in <<shop.selected_currency>>, you will checkout using <<shop.currency>> at the most current exchange rate.",
+    "mlvedaACS_os2": true,
+    "mlvedaACS_positionTop": "10px",
+    "mlvedaACS_isCustomized": true,
+    "mlvedaACS_positionRight": "10px",
+    "mlvedaACS_borderLook": false,
+    "mlvedaACS_positionLeft": "10px",
+    "mlvedaACS_defaultCurrency": "INR",
+    "mlvedaACS_textColor": "inherit",
+    "mlvedaACS_flagStyle": "circle",
+    "accent_color": "#405de6",
+    "mlvedaACS_isMessageDisplay": true,
+    "mlvedaACS_positionBottom": "10px",
+    "mlvedaACS_messageBackgroundColor": "inherit",
+    "mlvedaACS_roundDecimalValue": 1,
+    "mlvedaACS_backgroundColor": "inherit",
+    "mlvedaACS_position": "inline",
+    "mlvedaACS_messageColor": "inherit",
+    "mlvedaACS_textHoverColor": "inherit",
+    "mlvedaACS_enable": true,
+    "mlvedaACS_supportedCurrencies": "INR USD GBP EUR CAD AUD JPY AED AFN ALL AMD ANG AOA ARS AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BRL BSD BTN BWP BYN BYR BZD CDF CHF CLP CNY COP CRC CUC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB FJD FKP GEL GGP GHS GIP GMD GNF GTQ GYD HKD HNL HRK HTG HUF IDR ILS IMP IQD IRR ISK JEP JMD JOD KES KGS KHR KMF KPW KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRO MRU MUR MVR MWK MXN MYR MZN NAD NGN NIO NOK NPR NTD NZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLL SOS SPL SRD STD STN SVC SYP SZL THB TJS TMM TMT TND TOP TRY TTD TVD TWD TZS UAH UGX UYU UZS VEF VES VND VUV WST XAF XAG XAU XBT XCD XDR XOF XPD XPF XPT YER ZAR ZMK ZMW ZWD",
+    "mlvedaACS_hideDecimal": false,
+    "mlvedaACS_hoverBackgroundColor": "inherit",
+    "mlvedaACS_currencyFormat": "money_with_currency_format",
+    "mlvedaACS_borderLineColor": "inherit",
+    "mlvedaACS_displayFlag": false,
+    "sections": {
+      "popup": {
+        "type": "popup",
+        "settings": {
+          "enable": false,
+          "apparition_delay": 5,
+          "show_only_on_index": true,
+          "show_only_for_visitors": true,
+          "show_only_once": true
+        }
+      },
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "blocks": {
+          "message_aqRmgm": {
+            "type": "message",
+            "disabled": true,
+            "settings": {
+              "text": "Get 10% Off on all Snacking Range. Use Code: SNACK10",
+              "learn_more_text": "",
+              "title": "",
+              "content": "",
+              "button_text": "",
+              "button_link": "shopify://collections/healthy-snacking"
+            }
+          },
+          "f3e2fd70-3dac-499b-afc4-9f4864652779": {
+            "type": "message",
+            "settings": {
+              "text": "For ANY SUPPORT please WhatsApp on +1 (341) 217-2425",
+              "learn_more_text": "",
+              "title": "",
+              "content": "",
+              "button_text": "",
+              "button_link": ""
+            }
+          }
+        },
+        "block_order": [
+          "message_aqRmgm",
+          "f3e2fd70-3dac-499b-afc4-9f4864652779"
+        ],
+        "settings": {
+          "announcement_bar_position": "non_sticky",
+          "announcement_text_size": "normal",
+          "autoplay": true,
+          "cycle_speed": 6,
+          "enable_button": false,
+          "background": "#2a431c",
+          "text_color": "#ffffff",
+          "button_background": "#fcfaf8",
+          "button_text_color": "#2a431c"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "blocks": {
+          "social_media": {
+            "type": "social_media",
+            "settings": {
+              "social_logo": "shopify://shop_images/LOGO_US.png",
+              "title": "",
+              "content": ""
+            }
+          },
+          "newsletter": {
+            "type": "newsletter",
+            "settings": {
+              "title": "",
+              "content": "<h2>Real Food, Thoughtfully Made</h2><p>Subscribe for special offers, newsletters and become a part of our movement</p>",
+              "app_link1": "https://play.google.com/store/apps/details?id=com.organic.farms",
+              "app_img1": "shopify://shop_images/Layer_1_1_3ba65b0d-405f-4dec-a147-ed3438e6b24b.svg",
+              "app_link2": "https://apps.apple.com/in/app/two-brothers-organic-farms/id1438107285",
+              "app_img2": "shopify://shop_images/Layer_1_2_b370d368-acf3-4b0a-ba69-e589383a981c.svg"
+            }
+          },
+          "links": {
+            "type": "links",
+            "settings": {
+              "show_heading": true,
+              "menu": "footer-2"
+            }
+          },
+          "dbc59a5b-441d-48d7-93af-25914663e923": {
+            "type": "links",
+            "settings": {
+              "show_heading": true,
+              "menu": "policies"
+            }
+          },
+          "links_Pze6aP": {
+            "type": "links",
+            "settings": {
+              "show_heading": true,
+              "menu": "connect"
+            }
+          },
+          "text": {
+            "type": "text",
+            "settings": {
+              "title": "",
+              "content": "<p>New Jersey<br/>United States Of America.<strong><br/><br/>Email ID: </strong><a href=\"mailto:care@twobrothersfood.com\" target=\"_blank\" title=\"mailto:care@twobrothersfood.com\"><strong>care@twobrothersfood.com</strong></a></p>"
+            }
+          }
+        },
+        "block_order": [
+          "social_media",
+          "newsletter",
+          "links",
+          "dbc59a5b-441d-48d7-93af-25914663e923",
+          "links_Pze6aP",
+          "text"
+        ],
+        "custom_css": [],
+        "settings": {
+          "show_payment_icons": false,
+          "show_powered_by": false,
+          "show_mobile_app": false,
+          "show_country_selector": false,
+          "show_locale_selector": false,
+          "show_cookie_bar": false,
+          "cookie_bar_title": "Cookie policy",
+          "cookie_bar_content": "<p>I agree to the processing of my data in accordance with the conditions set out in the policy of Privacy.</p>",
+          "seo_content": "<h2><strong>TBOF - Where Farm Fresh Flavor Meets Sustainable Practices</strong></h2><p>At TBOF, you'll only find pure, delicious food prepared using 100% naturally grown ingredients. Inspired by ancient wisdom and sustainable organic farming, we are committed to providing organic food free from:<br/><br/><strong>1). Preservatives: </strong>We say no to chemicals that extend shelf life at the expense of taste and health.<br/><strong>2). Artificial Flavors:</strong> We let the natural flavors of our fruits and vegetables shine through.<br/><strong>3). Additives: </strong>We don't need them! Our produce is bursting with its own goodness.<br/><strong>4). Synthetic Fillers or Binders: </strong>You won't find any unnecessary ingredients bulking up our products.<br/><br/>Our dedication goes beyond just what's on your plate. We are committed to sustainable farming methods that:<br/><br/>1). Nurture the soil: We build healthy soil that nourishes our crops and promotes biodiversity.</p><p>2). Protect water resources: We use responsible irrigation practices to conserve this precious resource.</p><p>3). Minimize our environmental impact: We strive to leave the land better than we found it.<br/><br/>When you choose TBOF, you're not just choosing delicious food, you're choosing a commitment to quality, health, and sustainability. Experience the vibrant flavors and rich textures that come from food grown in harmony with nature.</p>"
+        }
+      },
+      "searchtap": {
+        "type": "searchtap",
+        "settings": {}
+      },
+      "mini-cart": {
+        "type": "mini-cart",
+        "blocks": {
+          "cart_shipping_bar_cMh4dn": {
+            "type": "cart-shipping-bar",
+            "disabled": true,
+            "settings": {
+              "shipping_threshold": 99,
+              "shipping_threshold_us": 0,
+              "conversion_rate": 0,
+              "gif_movable_icon": "",
+              "svg_path_free_shipping": "",
+              "svg_path_free_shipping_after": "",
+              "pre_arrival_message": "<p>You're $ away from <strong>FREE  Shipping!</strong></p>",
+              "post_arrival_message": "<p>🎉 Hooray! You’ve Unlocked <strong>FREE Shipping!</strong></p>",
+              "post_arrival_message_non_indian": "<p>🎉 Hooray! You’ve Unlocked <strong>FREE Shipping!</strong></p>",
+              "sample_shipping_threshold": 0,
+              "US_sample_shipping_threshold": 0,
+              "svg_path_one": "",
+              "svg_path_one_after": "",
+              "free_sample_message": "",
+              "free_gift_shipping_threshold": 0,
+              "svg_path_two": "",
+              "svg_path_two_after": "",
+              "free_gift_message": ""
+            }
+          }
+        },
+        "block_order": [
+          "cart_shipping_bar_cMh4dn"
+        ],
+        "custom_css": [
+          ".shipping-progress-bar__gif {top: -25px;}"
+        ],
+        "settings": {
+          "tt1": "FREE Shipping on all orders above USD 99 🎉",
+          "tt2": "Enjoy Ghar Jaisa Khana in UK",
+          "tt3": "Fresh Ghar Jaisa Khana now in Canada",
+          "tt4": "Taste Ghar Jaisa Khana in Australia",
+          "tt5": "Authentic Ghar Jaisa Khana in Singapore",
+          "tt6": "Get Ghar Jaisa Khana in UAE",
+          "speed": 2,
+          "show_order_note": false,
+          "show_checkout_button": true,
+          "empty_button_link": "shopify://collections/all",
+          "show_recommendations": false,
+          "recommendations_title": "Recommendations for you"
+        }
+      },
+      "static-text-with-icons": {
+        "type": "static-text-with-icons",
+        "blocks": {
+          "static-text-with-icons-0": {
+            "type": "item",
+            "settings": {
+              "icon": "picto-box",
+              "custom_icon_width": 50,
+              "title": "Free shipping",
+              "content": "<p>Free worldwide shipping and returns - customs and duties taxes included</p>"
+            }
+          },
+          "static-text-with-icons-1": {
+            "type": "item",
+            "settings": {
+              "icon": "picto-phone",
+              "custom_icon_width": 50,
+              "title": "Customer service",
+              "content": "<p>We are available from monday to friday to answer your questions.</p>"
+            }
+          },
+          "static-text-with-icons-2": {
+            "type": "item",
+            "settings": {
+              "icon": "picto-lock",
+              "custom_icon_width": 50,
+              "title": "Secure payment",
+              "content": "<p>Your payment information is processed securely.</p>"
+            }
+          },
+          "static-text-with-icons-3": {
+            "type": "item",
+            "settings": {
+              "icon": "picto-email",
+              "custom_icon_width": 50,
+              "title": "Contact us",
+              "content": "<p>Need to contact us ? Just send us an e-mail at info@yourstore.com</p>"
+            }
+          }
+        },
+        "block_order": [
+          "static-text-with-icons-0",
+          "static-text-with-icons-1",
+          "static-text-with-icons-2",
+          "static-text-with-icons-3"
+        ],
+        "settings": {
+          "show_section": false,
+          "background": "rgba(0,0,0,0)",
+          "text_color": "rgba(0,0,0,0)"
+        }
+      },
+      "header": {
+        "type": "header",
+        "blocks": {
+          "5517017b-21e8-4c3f-9254-29a1ce806f25": {
+            "type": "mega_menu",
+            "settings": {
+              "menu_item": "Shop",
+              "images_position": "right",
+              "image_1_heading": "Super Savers",
+              "image_1_text": "Buy Now",
+              "image_1_link": "shopify://collections/monthly-saver-combos",
+              "image_2_heading": "Farm Fresh Gifting",
+              "image_2_text": "Buy Now",
+              "image_2_link": "shopify://pages/corporate-gifting",
+              "image_3": "shopify://shop_images/Screenshot_2023-04-13_at_12.32.14_PM.png",
+              "image_3_heading": "Millet Year 2024",
+              "image_3_text": "Buy Now",
+              "image_3_link": "shopify://collections/millets",
+              "image_4_heading": "",
+              "image_4_text": "",
+              "image_4_link": "",
+              "image_5_heading": "",
+              "image_5_text": "",
+              "image_5_link": "",
+              "image_6_heading": "",
+              "image_6_text": "",
+              "image_6_link": ""
+            }
+          }
+        },
+        "block_order": [
+          "5517017b-21e8-4c3f-9254-29a1ce806f25"
+        ],
+        "settings": {
+          "enable_sticky_header": true,
+          "logo": "shopify://shop_images/logo_ded77990-6054-4dff-92f4-b023af0fde02.png",
+          "logo_max_width": 115,
+          "mobile_logo_max_width": 90,
+          "navigation_menu": "header",
+          "sidebar_navigation_menu": "header",
+          "app_link1": "",
+          "app_link2": "",
+          "header_layout": "logo_center_navigation_inline",
+          "show_icons": true,
+          "reduce_desktop_padding": true,
+          "show_locale_selector": false,
+          "show_country_selector": false,
+          "enable_transparent_header": false,
+          "transparent_header_text_color": "#ffffff",
+          "search_menu": "header"
+        }
+      },
+      "static-newsletter": {
+        "type": "static-newsletter",
+        "settings": {
+          "show_section": false,
+          "reveal_on_scroll": true,
+          "subheading": "Subscribe to our newsletter",
+          "content": "<p>Promotions, new products and sales. Directly to your inbox.</p>",
+          "text_position": "right",
+          "text_alignment": "left",
+          "text_background": "rgba(0,0,0,0)",
+          "text_color": "rgba(0,0,0,0)",
+          "button_background": "rgba(0,0,0,0)",
+          "button_text_color": "rgba(0,0,0,0)"
+        }
+      },
+      "custom_coll_banner": {
+        "type": "custom_coll_banner",
+        "blocks": {
+          "e26a323c-2d6a-426e-9fbc-7f4e1572bc5b": {
+            "type": "image",
+            "settings": {
+              "text_position": "middle_center",
+              "subheading": "Tell your story",
+              "title": "Slide title",
+              "button_1_text": "",
+              "button_1_link": "",
+              "button_2_text": "",
+              "button_2_link": "",
+              "text_color": "#ffffff",
+              "button_background": "#ffffff",
+              "button_text_color": "#000000",
+              "overlay_color": "#000000",
+              "overlay_opacity": 30
+            }
+          },
+          "ff9e02ef-aa11-435f-a59c-c4b80b6ea0ed": {
+            "type": "image",
+            "settings": {
+              "text_position": "middle_center",
+              "subheading": "Tell your story",
+              "title": "Slide title",
+              "button_1_text": "",
+              "button_1_link": "",
+              "button_2_text": "",
+              "button_2_link": "",
+              "text_color": "#ffffff",
+              "button_background": "#ffffff",
+              "button_text_color": "#000000",
+              "overlay_color": "#000000",
+              "overlay_opacity": 30
+            }
+          }
+        },
+        "block_order": [
+          "ff9e02ef-aa11-435f-a59c-c4b80b6ea0ed",
+          "e26a323c-2d6a-426e-9fbc-7f4e1572bc5b"
+        ],
+        "settings": {
+          "section_height": "auto",
+          "transition_type": "sweep",
+          "autoplay": true,
+          "cycle_speed": 5,
+          "background": "rgba(0,0,0,0)"
+        }
+      },
+      "whatsapp": {
+        "type": "whatsapp",
+        "settings": {
+          "hide": false
+        }
+      },
+      "tbrb-cart-drawer": {
+        "type": "tbrb-cart-drawer",
+        "blocks": {
+          "tbrb-cart-drawer-0": {
+            "type": "notice",
+            "settings": {
+              "markets": "us",
+              "text": "FREE Shipping on all orders above <strong>$99</strong> 🎉"
+            }
+          },
+          "notice_tbrbGB": {
+            "type": "notice",
+            "settings": {
+              "markets": "GB",
+              "text": "🚚 Get FREE Shipping on orders over <strong>£75</strong>!"
+            }
+          },
+          "notice_tbrbAU": {
+            "type": "notice",
+            "settings": {
+              "markets": "AU",
+              "text": "🚚 FREE Shipping on orders above <strong>AUD 149</strong>!"
+            }
+          },
+          "tbrb-cart-drawer-1": {
+            "type": "milestone",
+            "disabled": true,
+            "settings": {
+              "markets": "us",
+              "threshold": 99,
+              "label": "FREE Shipping",
+              "icon": "shipping",
+              "gift": "",
+              "gift_qty": 1,
+              "gift_2": "",
+              "gift_qty_2": 1,
+              "gift_3": "",
+              "gift_qty_3": 1,
+              "message": "Add <strong>[remaining]</strong> more for <strong>FREE Shipping</strong>"
+            }
+          },
+          "milestone_RLHgRY": {
+            "type": "milestone",
+            "settings": {
+              "markets": "us",
+              "threshold": 100,
+              "label": "1 FREEBIE",
+              "icon": "gift",
+              "gift": "rose-petal-jam-gulkand-copy-2",
+              "gift_qty": 1,
+              "gift_2": "",
+              "gift_qty_2": 1,
+              "gift_3": "",
+              "gift_qty_3": 1,
+              "worth": 15,
+              "message": "Add <strong>[remaining]</strong> more to unlock<strong> FREE SURPRISE GIFT WORTH $15</strong>"
+            }
+          },
+          "milestone_NXK4fL": {
+            "type": "milestone",
+            "settings": {
+              "markets": "us",
+              "threshold": 150,
+              "label": "3 FREEBIES",
+              "icon": "gift",
+              "gift": "khapli-wheat-flour-1kg",
+              "gift_qty": 1,
+              "gift_2": "a2-cow-cultured-ghee-100ml",
+              "gift_qty_2": 1,
+              "gift_3": "",
+              "gift_qty_3": 1,
+              "worth": 42,
+              "message": "&nbsp;Add <strong>[remaining]</strong> more to unlock<strong> FREE SURPRISE GIFT WORTH $42</strong>"
+            }
+          },
+          "milestone_jdLyCg": {
+            "type": "milestone",
+            "settings": {
+              "markets": "us",
+              "threshold": 200,
+              "label": "4 FREEBIE",
+              "icon": "gift",
+              "gift": "multigrain-flour-1kg",
+              "gift_qty": 1,
+              "gift_2": "",
+              "gift_qty_2": 1,
+              "gift_3": "",
+              "gift_qty_3": 1,
+              "worth": 57,
+              "message": "&nbsp; Add <strong>[remaining]</strong> more to unlock<strong> FREE SURPRISE GIFT WORTH $57</strong>"
+            }
+          },
+          "milestone_tbrbGB": {
+            "type": "milestone",
+            "settings": {
+              "markets": "GB",
+              "threshold": 75,
+              "label": "FREE Shipping",
+              "icon": "shipping",
+              "gift": "",
+              "gift_qty": 1,
+              "gift_2": "",
+              "gift_qty_2": 1,
+              "gift_3": "",
+              "gift_qty_3": 1,
+              "message": "Add <strong>[remaining]</strong> more for <strong>FREE Shipping</strong>"
+            }
+          },
+          "milestone_tbrbAU": {
+            "type": "milestone",
+            "settings": {
+              "markets": "AU",
+              "threshold": 145,
+              "label": "FREE Shipping",
+              "icon": "shipping",
+              "gift": "",
+              "gift_qty": 1,
+              "gift_2": "",
+              "gift_qty_2": 1,
+              "gift_3": "",
+              "gift_qty_3": 1,
+              "message": "Add <strong>[remaining]</strong> more for <strong>FREE Shipping</strong>"
+            }
+          },
+          "pair_m6mNdm": {
+            "type": "pair",
+            "settings": {
+              "markets": "",
+              "triggers": [],
+              "products": [],
+              "title": ""
+            }
+          },
+          "upsell_bpRLeF": {
+            "type": "upsell",
+            "settings": {
+              "markets": "",
+              "products": [],
+              "title": ""
+            }
+          },
+          "coupon_tbrbUS": {
+            "type": "coupon",
+            "disabled": true,
+            "settings": {
+              "markets": "us",
+              "code": "",
+              "message": ""
+            }
+          }
+        },
+        "block_order": [
+          "tbrb-cart-drawer-0",
+          "notice_tbrbGB",
+          "notice_tbrbAU",
+          "tbrb-cart-drawer-1",
+          "milestone_RLHgRY",
+          "milestone_NXK4fL",
+          "milestone_jdLyCg",
+          "milestone_tbrbGB",
+          "milestone_tbrbAU",
+          "pair_m6mNdm",
+          "upsell_bpRLeF",
+          "coupon_tbrbUS"
+        ],
+        "settings": {
+          "title": "Your Cart",
+          "complete_text": "<strong>Yay!</strong> You've unlocked <strong>FREE SURPRISE GIFT WORTH $57</strong>",
+          "empty_link": "",
+          "empty_title": "Customer Favourites",
+          "empty_products": [],
+          "empty_collection": "all",
+          "recs_title": "Great Choice Grab These Too",
+          "savings_label": "Savings",
+          "subtotal_label": "Subtotal",
+          "discount_label": "Discount",
+          "total_label": "Total",
+          "items_label": "Items",
+          "checkout_label": "Checkout",
+          "secure_text": "100% Secure Payment",
+          "gifts_text": "Surprise gifts unlocked: [count]",
+          "gifts_worth": "worth [worth]",
+          "show_coupon": false,
+          "coupon_placeholder": "Enter coupon code",
+          "coupon_apply": "Apply",
+          "coupon_error": "This code isn't valid for your cart.",
+          "coupon_success": "<strong>[code]</strong> applied — <strong>[amount]</strong> off this order at checkout",
+          "offers_link": "View offers",
+          "offers_title": "Available offers",
+          "offers_applied": "Applied"
+        }
+      },
+      "tbrb-utm-discount": {
+        "type": "tbrb-utm-discount",
+        "settings": {
+          "enable": true,
+          "code": "CRM5",
+          "utm_param": "utm_source",
+          "utm_value": "csm"
+        }
+      }
+    },
+    "content_for_index": [],
+    "blocks": {
+      "5149645339031002760": {
+        "type": "shopify://apps/order-limits-minmaxify/blocks/app-embed-block/3acfba32-89f3-4377-ae20-cbb9abc48475",
+        "disabled": true,
+        "settings": {}
+      },
+      "341186785192672687": {
+        "type": "shopify://apps/seal-subscriptions/blocks/subscription-script-append/13b25004-a140-4ab7-b5fe-29918f759699",
+        "disabled": true,
+        "settings": {}
+      },
+      "16548475241908962911": {
+        "type": "shopify://apps/oxi-social-login/blocks/social-login-embed/24ad60bc-8f09-42fa-807e-e5eda0fdae17",
+        "disabled": false,
+        "settings": {
+          "enabled_on_page": "all"
+        }
+      },
+      "9717370649079274736": {
+        "type": "shopify://apps/otp-login-notify/blocks/app-embed-block/c26b7b17-273d-4800-af62-8ec88ba18251",
+        "disabled": false,
+        "settings": {}
+      },
+      "7496264633453945898": {
+        "type": "shopify://apps/wizzy-search-filters/blocks/wizzy-head-assets/ae8fbc14-43c6-4ce2-b5bc-819d4b1052f6",
+        "disabled": false,
+        "settings": {}
+      },
+      "14254450603262595132": {
+        "type": "shopify://apps/wizzy-search-filters/blocks/wizzy-body-assets/ae8fbc14-43c6-4ce2-b5bc-819d4b1052f6",
+        "disabled": false,
+        "settings": {}
+      },
+      "776302416715791028": {
+        "type": "shopify://apps/bucks/blocks/app-embed/4f0a9b06-9da4-4a49-b378-2de9d23a3af3",
+        "disabled": false,
+        "settings": {}
+      },
+      "855628211100114053": {
+        "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/2632fe16-c075-4321-a88b-50b567f42507",
+        "disabled": false,
+        "settings": {}
+      },
+      "14198427981142892921": {
+        "type": "shopify://apps/se-wishlist-engine/blocks/app-embed/8f7c0857-8e71-463d-a168-8e133094753b",
+        "disabled": true,
+        "settings": {
+          "wishlist_unfill_icon": "",
+          "wishlist_fill_icon": ""
+        }
+      },
+      "14060646107696862457": {
+        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": false,
+        "settings": {}
+      },
+      "4015264832934714879": {
+        "type": "shopify://apps/trustoo-email-popups/blocks/app/a5670cf8-5705-4b01-ad9e-447033feae26",
+        "disabled": true,
+        "settings": {}
+      },
+      "8575045203812721982": {
+        "type": "shopify://apps/nector-loyalty-rewards/blocks/floating_widget/1c1144ea-67f0-4232-93c6-0d8fbb8c8d3a",
+        "disabled": false,
+        "settings": {}
+      },
+      "back-in-stock-restock-alerts-4bb73be2-b7c2-4870-949f-c528145452a3": {
+        "type": "shopify://apps/stoq/blocks/main/4bb73be2-b7c2-4870-949f-c528145452a3",
+        "disabled": false,
+        "settings": {}
+      },
+      "15248664582119306304": {
+        "type": "shopify://apps/verifast-ai-sales-agent/blocks/chat_bot/e8318cdf-ff4f-416b-b090-1fb4ad1a937c",
+        "disabled": false,
+        "settings": {}
+      }
+    }
+  },
+  "presets": {
+    "Ivory": {
+      "block_border_radius": "small",
+      "text_font": "avenir_next_n4",
+      "footer_background": "#56112a",
+      "product_color_display": "count",
+      "heading_color": "#1a1a1a",
+      "heading_font": "itc_caslon_no_224_n5",
+      "round_color_swatches": true,
+      "checkout_sidebar_background_color": "#f6f3ed",
+      "cart_type": "drawer",
+      "button_border_radius": 4,
+      "product_low_stock_text_color": "#de2a2a",
+      "product_on_sale_accent": "#913b59",
+      "text_font_size": 15,
+      "accent_color": "#405de6",
+      "footer_text_color": "#ffffff",
+      "product_in_stock_text_color": "#2e9e7b",
+      "primary_button_text_color": "#ffffff",
+      "heading_font_size": "medium",
+      "show_secondary_image": true,
+      "checkout_error_color": "#de2a2a",
+      "product_custom_label_2_background": "#f3e5b6",
+      "primary_button_background": "#56112a",
+      "success_color": "#2e9e7b",
+      "heading_text_transform": "normal",
+      "product_image_size": "natural",
+      "secondary_background": "#f5f1ec",
+      "header_text_color": "#ffffff",
+      "secondary_button_background": "#f7aea6",
+      "checkout_accent_color": "#353535",
+      "stagger_products_apparition": true,
+      "sections": {
+        "announcement-bar": {
+          "settings": {
+            "button_background": "#56112a",
+            "button_text_color": "#ffffff",
+            "cycle_speed": 5,
+            "background": "#f7aea6",
+            "announcement_bar_position": "non_sticky",
+            "announcement_text_size": "small",
+            "text_color": "#56112a",
+            "autoplay": true
+          },
+          "blocks": {
+            "message-1": {
+              "settings": {},
+              "type": "message"
+            }
+          },
+          "type": "announcement-bar",
+          "block_order": [
+            "message-1"
+          ]
+        },
+        "footer": {
+          "settings": {},
+          "blocks": {
+            "newsletter": {
+              "settings": {},
+              "type": "newsletter"
+            },
+            "links": {
+              "settings": {
+                "menu": "footer"
+              },
+              "type": "links"
+            },
+            "text": {
+              "settings": {},
+              "type": "text"
+            },
+            "social_media": {
+              "settings": {},
+              "type": "social_media"
+            }
+          },
+          "type": "footer",
+          "block_order": [
+            "text",
+            "links",
+            "newsletter",
+            "social_media"
+          ]
+        },
+        "header": {
+          "settings": {
+            "enable_transparent_header": false,
+            "navigation_menu": "main-menu",
+            "header_layout": "logo_center_navigation_inline",
+            "enable_sticky_header": true,
+            "transparent_header_text_color": "#ffffff",
+            "show_icons": false,
+            "reduce_desktop_padding": false
+          },
+          "type": "header"
+        }
+      },
+      "show_vendor": false,
+      "product_custom_label_background": "#405de6",
+      "error_color": "#de2a2a",
+      "header_background": "#56112a",
+      "text_color": "#1a1a1a",
+      "checkout_button_color": "#353535",
+      "secondary_button_text_color": "#56112a"
+    },
+    "Sapphire": {
+      "block_border_radius": "none",
+      "text_font": "trade_gothic_n4",
+      "footer_background": "#0c1b54",
+      "product_color_display": "hide",
+      "icon_stroke_width": 1.2,
+      "heading_color": "#0c1b54",
+      "heading_font": "chong_modern_n4",
+      "round_color_swatches": true,
+      "checkout_sidebar_background_color": "#f5f5f5",
+      "cart_type": "message",
+      "button_border_radius": 0,
+      "product_low_stock_text_color": "#d2545a",
+      "product_on_sale_accent": "#d2545a",
+      "text_font_size": 15,
+      "accent_color": "#405de6",
+      "footer_text_color": "#ffffff",
+      "product_in_stock_text_color": "#2e9e7b",
+      "heading_font_size": "large",
+      "show_secondary_image": true,
+      "checkout_error_color": "#de2a2a",
+      "product_custom_label_2_background": "#f3ff34",
+      "primary_button_background": "#0c1b54",
+      "success_color": "#708a7d",
+      "heading_text_transform": "normal",
+      "product_image_size": "natural",
+      "secondary_background": "#f7f7f7",
+      "secondary_button_background": "#f7f7f7",
+      "checkout_accent_color": "#282828",
+      "show_product_rating": true,
+      "stagger_products_apparition": true,
+      "sections": {
+        "announcement-bar": {
+          "settings": {
+            "button_background": "#0c1b54",
+            "button_text_color": "#ffffff",
+            "cycle_speed": 5,
+            "background": "#ffe5db",
+            "announcement_bar_position": "non_sticky",
+            "announcement_text_size": "small",
+            "text_color": "#0c1b54",
+            "autoplay": true
+          },
+          "blocks": {
+            "message-1": {
+              "settings": {},
+              "type": "message"
+            }
+          },
+          "type": "announcement-bar",
+          "block_order": [
+            "message-1"
+          ]
+        },
+        "footer": {
+          "settings": {},
+          "blocks": {
+            "newsletter": {
+              "settings": {},
+              "type": "newsletter"
+            },
+            "links": {
+              "settings": {
+                "menu": "footer"
+              },
+              "type": "links"
+            },
+            "text": {
+              "settings": {},
+              "type": "text"
+            },
+            "social_media": {
+              "settings": {},
+              "type": "social_media"
+            }
+          },
+          "type": "footer",
+          "block_order": [
+            "text",
+            "links",
+            "newsletter",
+            "social_media"
+          ]
+        },
+        "header": {
+          "settings": {
+            "enable_transparent_header": true,
+            "navigation_menu": "main-menu",
+            "header_layout": "logo_center_navigation_inline",
+            "enable_sticky_header": true,
+            "transparent_header_text_color": "#ffffff",
+            "show_icons": true,
+            "reduce_desktop_padding": false
+          },
+          "type": "header"
+        }
+      },
+      "show_vendor": true,
+      "product_custom_label_background": "#405de6",
+      "background": "#ffffff",
+      "error_color": "#d2545a",
+      "header_background": "#0c1b54",
+      "text_color": "#0c1b54",
+      "checkout_button_color": "#405de6",
+      "product_rating_color": "#a48156",
+      "secondary_button_text_color": "#0c1b54"
+    },
+    "Quartz": {
+      "block_border_radius": "none",
+      "text_font": "din_next_n4",
+      "footer_background": "#ffffff",
+      "product_color_display": "hide",
+      "icon_stroke_width": 1.3,
+      "heading_color": "#0d0d0d",
+      "heading_font": "futura_n3",
+      "round_color_swatches": false,
+      "checkout_sidebar_background_color": "#f5f5f5",
+      "cart_type": "drawer",
+      "button_border_radius": 0,
+      "product_low_stock_text_color": "#de2b2b",
+      "product_on_sale_accent": "#de2b2b",
+      "text_font_size": 15,
+      "accent_color": "#405de6",
+      "footer_text_color": "#2e2e2e",
+      "product_in_stock_text_color": "#2e9e7b",
+      "cart_icon": "tote_bag",
+      "primary_button_text_color": "#ffffff",
+      "heading_font_size": "medium",
+      "show_secondary_image": true,
+      "checkout_error_color": "#de2a2a",
+      "product_custom_label_2_background": "#2e9e7b",
+      "primary_button_background": "#051e38",
+      "success_color": "#3c6e71",
+      "heading_text_transform": "uppercase",
+      "product_sold_out_accent": "#5b5b5b",
+      "product_image_size": "natural",
+      "secondary_background": "#f5f5f5",
+      "header_text_color": "#2e2e2e",
+      "secondary_button_background": "#dfdfdf",
+      "checkout_accent_color": "#051e38",
+      "vertical_spacing": "medium",
+      "stagger_products_apparition": true,
+      "sections": {
+        "announcement-bar": {
+          "settings": {
+            "button_background": "#ffffff",
+            "button_text_color": "#051e38",
+            "cycle_speed": 5,
+            "background": "#051e38",
+            "announcement_bar_position": "non_sticky",
+            "announcement_text_size": "small",
+            "text_color": "#ffffff",
+            "autoplay": true
+          },
+          "blocks": {
+            "message-1": {
+              "settings": {},
+              "type": "message"
+            }
+          },
+          "type": "announcement-bar",
+          "block_order": [
+            "message-1"
+          ]
+        },
+        "footer": {
+          "settings": {},
+          "blocks": {
+            "newsletter": {
+              "settings": {},
+              "type": "newsletter"
+            },
+            "links": {
+              "settings": {
+                "menu": "footer"
+              },
+              "type": "links"
+            },
+            "text": {
+              "settings": {},
+              "type": "text"
+            },
+            "social_media": {
+              "settings": {},
+              "type": "social_media"
+            }
+          },
+          "type": "footer",
+          "block_order": [
+            "text",
+            "links",
+            "newsletter",
+            "social_media"
+          ]
+        },
+        "header": {
+          "settings": {
+            "enable_transparent_header": true,
+            "navigation_menu": "main-menu",
+            "header_layout": "logo_center_navigation_inline",
+            "enable_sticky_header": true,
+            "transparent_header_text_color": "#ffffff",
+            "show_icons": true,
+            "reduce_desktop_padding": false
+          },
+          "type": "header"
+        }
+      },
+      "show_vendor": false,
+      "product_custom_label_background": "#051e38",
+      "background": "#ffffff",
+      "error_color": "#de2a2a",
+      "header_background": "#ffffff",
+      "text_color": "#2e2e2e",
+      "checkout_button_color": "#051e38",
+      "secondary_button_text_color": "#2e2e2e"
+    },
+    "Carbon": {
+      "block_border_radius": "none",
+      "text_font": "zurich_n4",
+      "footer_background": "#282828",
+      "currency_code_enabled": false,
+      "product_color_display": "count",
+      "heading_color": "#282828",
+      "heading_font": "zurich_extended_n8",
+      "round_color_swatches": false,
+      "checkout_sidebar_background_color": "#f5f5f5",
+      "cart_type": "message",
+      "button_border_radius": 0,
+      "product_low_stock_text_color": "#de2a2a",
+      "product_on_sale_accent": "#de2a2a",
+      "text_font_size": 15,
+      "accent_color": "#405de6",
+      "footer_text_color": "#ffffff",
+      "product_in_stock_text_color": "#2e9e7b",
+      "heading_font_size": "medium",
+      "show_secondary_image": true,
+      "checkout_error_color": "#de2a2a",
+      "product_custom_label_2_background": "#f3ff34",
+      "primary_button_background": "#058036",
+      "success_color": "#2e9e7b",
+      "heading_text_transform": "uppercase",
+      "product_image_size": "natural",
+      "secondary_background": "#f5f5f5",
+      "secondary_button_background": "#f3ff34",
+      "checkout_accent_color": "#282828",
+      "show_product_rating": false,
+      "stagger_products_apparition": true,
+      "sections": {
+        "announcement-bar": {
+          "settings": {
+            "button_background": "#282828",
+            "button_text_color": "#ffffff",
+            "cycle_speed": 5,
+            "background": "#f3ff34",
+            "announcement_bar_position": "non_sticky",
+            "announcement_text_size": "normal",
+            "text_color": "#282828",
+            "autoplay": true
+          },
+          "blocks": {
+            "message-1": {
+              "settings": {},
+              "type": "message"
+            }
+          },
+          "type": "announcement-bar",
+          "block_order": [
+            "message-1"
+          ]
+        },
+        "footer": {
+          "settings": {},
+          "blocks": {
+            "newsletter": {
+              "settings": {},
+              "type": "newsletter"
+            },
+            "links": {
+              "settings": {
+                "menu": "footer"
+              },
+              "type": "links"
+            },
+            "text": {
+              "settings": {},
+              "type": "text"
+            },
+            "social_media": {
+              "settings": {},
+              "type": "social_media"
+            }
+          },
+          "type": "footer",
+          "block_order": [
+            "text",
+            "links",
+            "newsletter",
+            "social_media"
+          ]
+        },
+        "header": {
+          "settings": {
+            "enable_transparent_header": false,
+            "navigation_menu": "main-menu",
+            "header_layout": "logo_left_navigation_center",
+            "enable_sticky_header": true,
+            "transparent_header_text_color": "#ffffff",
+            "show_icons": false,
+            "reduce_desktop_padding": false
+          },
+          "type": "header"
+        }
+      },
+      "show_vendor": false,
+      "product_custom_label_background": "#405de6",
+      "error_color": "#de2a2a",
+      "header_background": "#282828",
+      "text_color": "#282828",
+      "cart_show_free_shipping_threshold": true,
+      "checkout_button_color": "#405de6",
+      "secondary_button_text_color": "#282828"
+    }
+  },
+  "platform_customizations": {
+    "custom_css": [
+      ".wishlist-fix[data-position=\"right-center\"] {display: none;}",
+      ".product-item-meta__ratings-count {font-size: 12px; align-items: end !important; color: black !important;}",
+      "@media screen and (max-width: 749px) {.product-item-meta__ratings-count {font-size: 9px !important; } .product-item-meta__ratings span.product-item-meta__ratings-count span.product-rating {font-size: 8px; }}"
+    ]
+  }
+}

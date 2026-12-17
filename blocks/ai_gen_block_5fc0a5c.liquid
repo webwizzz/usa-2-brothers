@@ -1,0 +1,58 @@
+{% doc %}
+  @prompt
+    Create a full-width image section and do not display the section on the live site if no image is set., image size adopt from image
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% if block.settings.image %}
+  {% style %}
+    .ai-full-width-image-{{ ai_gen_id }} {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ai-full-width-image-wrapper-{{ ai_gen_id }} {
+      width: 100%;
+      display: block;
+      line-height: 0;
+    }
+
+    .ai-full-width-image-wrapper-{{ ai_gen_id }} img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  {% endstyle %}
+
+  <div class="ai-full-width-image-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+    <div class="ai-full-width-image-wrapper-{{ ai_gen_id }}">
+      <img
+        src="{{ block.settings.image | image_url: width: 3000 }}"
+        alt="{{ block.settings.image.alt | escape }}"
+        loading="lazy"
+        width="{{ block.settings.image.width }}"
+        height="{{ block.settings.image.height }}"
+      >
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Full width image",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Full width image"
+    }
+  ]
+}
+{% endschema %}

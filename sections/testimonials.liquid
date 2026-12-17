@@ -1,0 +1,291 @@
+{%- if section.settings.background != settings.background and section.settings.background != 'rgba(0,0,0,0)' -%}
+  {%- assign blends_with_background = false -%}
+{%- else -%}
+  {%- assign blends_with_background = true -%}
+{%- endif -%}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    {%- if section.settings.background == 'rgba(0,0,0,0)' -%}
+      {%- assign section_background = settings.background -%}
+    {%- else -%}
+      {%- assign section_background = section.settings.background -%}
+    {%- endif -%}
+
+    {%- if section.settings.text_color == 'rgba(0,0,0,0)' -%}
+      {%- assign heading_color = settings.heading_color -%}
+      {%- assign text_color = settings.text_color -%}
+    {%- else -%}
+      {%- assign heading_color = section.settings.text_color -%}
+      {%- assign text_color = section.settings.text_color -%}
+    {%- endif -%}
+
+    --heading-color: {{ heading_color.red }}, {{ heading_color.green }}, {{ heading_color.blue }};
+    --text-color: {{ text_color.red }}, {{ text_color.green }}, {{ text_color.blue }};
+    --prev-next-button-background: {{ section_background.red }}, {{ section_background.green }}, {{ section_background.blue }};
+    --prev-next-button-color: {{ text_color.red }}, {{ text_color.green }}, {{ text_color.blue }};
+
+    --section-background: {{ section_background.red }}, {{ section_background.green }}, {{ section_background.blue }};
+  }
+</style>
+
+<section class="section {% unless blends_with_background %}section--flush{% endunless %}">
+  <div class="custom section__color-wrapper {% unless blends_with_background %}vertical-breather vertical-breather--tight{% endunless %}">
+    <div class="testimonial_wrapper">
+      <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/TestGroup.png?v=1673567427" class="testi_left">
+      <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/Test1Group.png?v=1673567426" class="testi_right">
+      <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/test2Vector.png?v=1673567427"  class="testi_bottom">
+      <img src="https://cdn.shopify.com/s/files/1/2598/1404/files/111Vector.png?v=1678438688" class="testi_bottom_left">
+      {%- if section.settings.subheading != blank or section.settings.title != blank -%}
+        <header class="section__header text-container">
+          {%- if section.settings.subheading != blank -%}
+            <h2 class="heading heading--small">{{ section.settings.subheading | escape }}</h2>
+          {%- endif -%}
+
+          {%- if section.settings.title != blank -%}
+            <h3 class="{% if settings.custom_font == true %}custom_gotham_boldh3{% else %}heading h2{% endif %}">{{ section.settings.title | escape }}</h3>
+          {%- endif -%}
+        </header>
+      {%- endif -%}
+
+      <testimonial-list {% if section.settings.reveal_on_scroll %}reveal-on-scroll{% endif %} class="testimonial-list container">
+        <div class="testimonial-list__wrapper">
+          {%- for block in section.blocks -%}
+            <testimonial-item {% unless forloop.first %}hidden{% endunless %} id="block-{{ section.id }}-{{ block.id }}" class="testimonial text--center" {{ block.shopify_attributes }}>
+              <blockquote class="testimonial__content {% if section.settings.blackquote %}blockquote{%- endif -%}">
+                  {%- if block.settings.icon == '5-stars' -%}
+                    <span class="testimonial-stars">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 33" fill="none">
+                        <path d="M17.0075 0L22.2539 10.6202L33.9692 12.3266L25.4812 20.5871L27.4859 32.2598L17.0075 26.7435L6.52914 32.2598L8.51956 20.5871L0.0458984 12.3266L11.7612 10.6202L17.0075 0Z" fill="#FFBB01"/>
+                        </svg>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 33" fill="none">
+                        <path d="M17.0075 0L22.2539 10.6202L33.9692 12.3266L25.4812 20.5871L27.4859 32.2598L17.0075 26.7435L6.52914 32.2598L8.51956 20.5871L0.0458984 12.3266L11.7612 10.6202L17.0075 0Z" fill="#FFBB01"/>
+                        </svg>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 33" fill="none">
+                        <path d="M17.0075 0L22.2539 10.6202L33.9692 12.3266L25.4812 20.5871L27.4859 32.2598L17.0075 26.7435L6.52914 32.2598L8.51956 20.5871L0.0458984 12.3266L11.7612 10.6202L17.0075 0Z" fill="#FFBB01"/>
+                        </svg>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 33" fill="none">
+                        <path d="M17.0075 0L22.2539 10.6202L33.9692 12.3266L25.4812 20.5871L27.4859 32.2598L17.0075 26.7435L6.52914 32.2598L8.51956 20.5871L0.0458984 12.3266L11.7612 10.6202L17.0075 0Z" fill="#FFBB01"/>
+                        </svg>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 33" fill="none">
+                        <path d="M17.0075 0L22.2539 10.6202L33.9692 12.3266L25.4812 20.5871L27.4859 32.2598L17.0075 26.7435L6.52914 32.2598L8.51956 20.5871L0.0458984 12.3266L11.7612 10.6202L17.0075 0Z" fill="#FFBB01"/>
+                        </svg>
+                    </span>
+                  {%- elsif block.settings.icon == '4-stars' -%}
+                    <span class="testimonial-stars">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 33" fill="none">
+                        <path d="M17.0075 0L22.2539 10.6202L33.9692 12.3266L25.4812 20.5871L27.4859 32.2598L17.0075 26.7435L6.52914 32.2598L8.51956 20.5871L0.0458984 12.3266L11.7612 10.6202L17.0075 0Z" fill="#FFBB01"/>
+                        </svg>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 33" fill="none">
+                        <path d="M17.0075 0L22.2539 10.6202L33.9692 12.3266L25.4812 20.5871L27.4859 32.2598L17.0075 26.7435L6.52914 32.2598L8.51956 20.5871L0.0458984 12.3266L11.7612 10.6202L17.0075 0Z" fill="#FFBB01"/>
+                        </svg>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 33" fill="none">
+                        <path d="M17.0075 0L22.2539 10.6202L33.9692 12.3266L25.4812 20.5871L27.4859 32.2598L17.0075 26.7435L6.52914 32.2598L8.51956 20.5871L0.0458984 12.3266L11.7612 10.6202L17.0075 0Z" fill="#FFBB01"/>
+                        </svg>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 33" fill="none">
+                        <path d="M17.0075 0L22.2539 10.6202L33.9692 12.3266L25.4812 20.5871L27.4859 32.2598L17.0075 26.7435L6.52914 32.2598L8.51956 20.5871L0.0458984 12.3266L11.7612 10.6202L17.0075 0Z" fill="#FFBB01"/>
+                        </svg>
+                    </span>
+                  {%- elsif block.settings.icon == '3-stars' -%}
+                    <span class="testimonial-stars">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 33" fill="none">
+                        <path d="M17.0075 0L22.2539 10.6202L33.9692 12.3266L25.4812 20.5871L27.4859 32.2598L17.0075 26.7435L6.52914 32.2598L8.51956 20.5871L0.0458984 12.3266L11.7612 10.6202L17.0075 0Z" fill="#FFBB01"/>
+                        </svg>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 33" fill="none">
+                        <path d="M17.0075 0L22.2539 10.6202L33.9692 12.3266L25.4812 20.5871L27.4859 32.2598L17.0075 26.7435L6.52914 32.2598L8.51956 20.5871L0.0458984 12.3266L11.7612 10.6202L17.0075 0Z" fill="#FFBB01"/>
+                        </svg>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 33" fill="none">
+                        <path d="M17.0075 0L22.2539 10.6202L33.9692 12.3266L25.4812 20.5871L27.4859 32.2598L17.0075 26.7435L6.52914 32.2598L8.51956 20.5871L0.0458984 12.3266L11.7612 10.6202L17.0075 0Z" fill="#FFBB01"/>
+                        </svg>
+                    </span>
+                  {%- elsif block.settings.icon == '2-stars' -%}
+                    <span class="testimonial-stars">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 33" fill="none">
+                        <path d="M17.0075 0L22.2539 10.6202L33.9692 12.3266L25.4812 20.5871L27.4859 32.2598L17.0075 26.7435L6.52914 32.2598L8.51956 20.5871L0.0458984 12.3266L11.7612 10.6202L17.0075 0Z" fill="#FFBB01"/>
+                        </svg>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 33" fill="none">
+                        <path d="M17.0075 0L22.2539 10.6202L33.9692 12.3266L25.4812 20.5871L27.4859 32.2598L17.0075 26.7435L6.52914 32.2598L8.51956 20.5871L0.0458984 12.3266L11.7612 10.6202L17.0075 0Z" fill="#FFBB01"/>
+                        </svg>
+                    </span>
+                  {%- elsif block.settings.icon == '1-star' -%}
+                    <span class="testimonial-stars">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 33" fill="none">
+                        <path d="M17.0075 0L22.2539 10.6202L33.9692 12.3266L25.4812 20.5871L27.4859 32.2598L17.0075 26.7435L6.52914 32.2598L8.51956 20.5871L0.0458984 12.3266L11.7612 10.6202L17.0075 0Z" fill="#FFBB01"/>
+                        </svg>
+                    </span>
+                  {%- endif -%}
+            
+                <div class="testimonial_content {% if settings.custom_font == true %}custom_gotham_medium_para{% endif %}">{{ block.settings.content }}</div>
+              </blockquote>
+
+                {%- if block.settings.image != blank -%}
+                  <div
+                    class="image-wrap testimonail-image">
+                    <img src="{{  block.settings.image | img_url: 'small' }}">
+                  </div>
+                {%- endif -%}
+            
+              {%- if block.settings.author != blank -%}
+                <p {% if section.settings.reveal_on_scroll or forloop.first == false %}reveal-visibility{% endif %} class="testimonial__author {% if settings.custom_font == true %}custom_gotham_mediumh5{% endif %} uppercase">{{ block.settings.author | escape }}</p>
+              {%- endif -%}
+
+              {%- if block.settings.author_info != blank -%}
+                <p {% if section.settings.reveal_on_scroll or forloop.first == false %}reveal-visibility{% endif %} class="testimonial__author {% if settings.custom_font == true %}custom_gotham_regular_small{% endif %}">{{ block.settings.author_info | escape }}</p>
+              {%- endif -%}
+            </testimonial-item>
+          {%- endfor -%}
+        </div>
+
+        {%- if section.blocks.size > 1 -%}
+          <div class="testimonial-list__nav">
+            <prev-next-buttons class="testimonial-list__prev-next-buttons prev-next-buttons prev-next-buttons--row ">
+              <button class="testimonial-list__arrow prev-next-button prev-next-button--prev">
+                <span class="visually-hidden">{{ 'general.accessibility.previous' | t }}</span>
+                {%- include 'icon' with 'background-right-arrow', direction_aware: true -%}
+              </button>
+
+              <button class="testimonial-list__arrow prev-next-button prev-next-button--next">
+                <span class="visually-hidden">{{ 'general.accessibility.next' | t }}</span>
+                {%- include 'icon' with 'background-left-arrow', direction_aware: true -%}
+              </button>
+            </prev-next-buttons>
+
+            {% comment %}
+            <page-dots class="testimonial-list__dots dots-nav hidden-tablet-and-up">
+              {%- for block in section.blocks -%}
+                <button class="dots-nav__item tap-area" {% if forloop.first %}aria-current="true"{% endif %}">
+                  <span class="visually-hidden">{{ 'general.accessibility.go_to_slide' | t: num: forloop.index }}</span>
+                </button>
+              {%- endfor -%}
+            </page-dots>
+          {% endcomment %}
+          </div>
+        {%- endif -%}
+      </testimonial-list>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "class": "shopify-section--testimonials",
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+          {
+            "type": "select",
+            "id": "icon",
+            "label": "Icon",
+            "default": "5-stars",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "5-stars",
+                "label": "5 stars"
+              },
+              {
+                "value": "4-stars",
+                "label": "4 stars"
+              },
+              {
+                "value": "3-stars",
+                "label": "3 stars"
+              },
+              {
+                "value": "2-stars",
+                "label": "2 stars"
+              },
+              {
+                "value": "1-star",
+                "label": "1 star"
+              }
+            ]
+          },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Write some content about what they are saying about your store.</p>",
+          "info": "Section size will adjust to the tallest content. Try to keep each testimonial a similar size."
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Author's image"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "John S."
+        },
+        {
+          "type": "text",
+          "id": "author_info",
+          "label": "Author info",
+          "default": "Los Angeles, CA"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "reveal_on_scroll",
+      "label": "Reveal on scroll",
+      "info": "Show animation when section becomes visible.",
+      "default": true
+    },    
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Color",
+      "default": "rgba(0,0,0,0)"
+    },
+     {
+      "type": "checkbox",
+      "id": "blackquote",
+      "label": "Show Blackquote"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        }
+      ],
+      "settings": {}
+    }
+  ]
+}
+{% endschema %}

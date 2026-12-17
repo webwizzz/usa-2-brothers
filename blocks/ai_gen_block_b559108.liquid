@@ -1,0 +1,389 @@
+{% doc %}
+  @prompt
+    Create an  full width image section where the image is fetched from a metafield. If there’s no image in the metafield, the section should not be displayed at all
+    , Create a full-width image section and do not display the section on the live site if no image is set., image size adopt from image, Create an  full width image section where the image is fetched from a metafield. If there’s no image in the metafield, the section should not be displayed at all
+    , Create a full-width image section and do not display the section on the live site if no image is set., image size adopt from image and all controll option show in custmiser 
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% liquid
+  assign metafield_image = null
+  
+  if block.settings.metafield_namespace != blank and block.settings.metafield_key != blank
+    case block.settings.metafield_source
+      when 'product'
+        if product
+          assign metafield_image = product.metafields[block.settings.metafield_namespace][block.settings.metafield_key]
+        endif
+      when 'collection'
+        if collection
+          assign metafield_image = collection.metafields[block.settings.metafield_namespace][block.settings.metafield_key]
+        endif
+      when 'page'
+        if page
+          assign metafield_image = page.metafields[block.settings.metafield_namespace][block.settings.metafield_key]
+        endif
+      when 'article'
+        if article
+          assign metafield_image = article.metafields[block.settings.metafield_namespace][block.settings.metafield_key]
+        endif
+    endcase
+  endif
+%}
+
+{% if metafield_image != blank or request.design_mode %}
+  {% style %}
+    .ai-metafield-image-{{ ai_gen_id }} {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      {% if block.settings.section_padding_top > 0 or block.settings.section_padding_bottom > 0 %}
+        padding-top: {{ block.settings.section_padding_top }}px;
+        padding-bottom: {{ block.settings.section_padding_bottom }}px;
+      {% endif %}
+      background-color: {{ block.settings.background_color }};
+    }
+
+    .ai-metafield-image-container-{{ ai_gen_id }} {
+      {% if block.settings.enable_container %}
+        max-width: {{ block.settings.container_width }}px;
+        margin: 0 auto;
+        padding-left: 20px;
+        padding-right: 20px;
+      {% else %}
+        width: 100%;
+      {% endif %}
+    }
+
+    .ai-metafield-image-wrapper-{{ ai_gen_id }} {
+      width: 100%;
+      display: block;
+      position: relative;
+      overflow: hidden;
+      {% if block.settings.image_border_radius > 0 %}
+        border-radius: {{ block.settings.image_border_radius }}px;
+      {% endif %}
+      {% if block.settings.enable_shadow %}
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      {% endif %}
+      {% if block.settings.max_height > 0 %}
+        max-height: {{ block.settings.max_height }}px;
+      {% endif %}
+    }
+
+    .ai-metafield-image-img-{{ ai_gen_id }} {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: {{ block.settings.image_fit }};
+      {% if block.settings.max_height > 0 %}
+        max-height: {{ block.settings.max_height }}px;
+      {% endif %}
+      {% if block.settings.image_opacity < 100 %}
+        opacity: {{ block.settings.image_opacity | divided_by: 100.0 }};
+      {% endif %}
+    }
+
+    .ai-metafield-image-link-{{ ai_gen_id }} {
+      display: block;
+      width: 100%;
+    }
+
+    .ai-metafield-image-placeholder-{{ ai_gen_id }} {
+      width: 100%;
+      min-height: 400px;
+      background-color: #f4f4f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      {% if block.settings.image_border_radius > 0 %}
+        border-radius: {{ block.settings.image_border_radius }}px;
+      {% endif %}
+    }
+
+    .ai-metafield-image-placeholder-{{ ai_gen_id }} svg {
+      width: 100%;
+      height: 100%;
+      max-width: 500px;
+      max-height: 500px;
+    }
+
+    .ai-metafield-image-empty-state-{{ ai_gen_id }} {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 12px 20px;
+      font-size: 14px;
+      color: #666;
+      text-align: center;
+      pointer-events: none;
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 4px;
+    }
+
+    @media screen and (max-width: 749px) {
+      .ai-metafield-image-{{ ai_gen_id }} {
+        {% if block.settings.section_padding_top_mobile > 0 or block.settings.section_padding_bottom_mobile > 0 %}
+          padding-top: {{ block.settings.section_padding_top_mobile }}px;
+          padding-bottom: {{ block.settings.section_padding_bottom_mobile }}px;
+        {% endif %}
+      }
+
+      .ai-metafield-image-wrapper-{{ ai_gen_id }} {
+        {% if block.settings.max_height_mobile > 0 %}
+          max-height: {{ block.settings.max_height_mobile }}px;
+        {% endif %}
+      }
+
+      .ai-metafield-image-img-{{ ai_gen_id }} {
+        {% if block.settings.max_height_mobile > 0 %}
+          max-height: {{ block.settings.max_height_mobile }}px;
+        {% endif %}
+      }
+    }
+  {% endstyle %}
+
+  <div class="ai-metafield-image-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+    <div class="ai-metafield-image-container-{{ ai_gen_id }}">
+      <div class="ai-metafield-image-wrapper-{{ ai_gen_id }}">
+        {% if metafield_image != blank %}
+          {% if block.settings.image_link != blank %}
+            <a href="{{ block.settings.image_link }}" class="ai-metafield-image-link-{{ ai_gen_id }}">
+              <img
+                src="{{ metafield_image | image_url: width: 2000 }}"
+                alt="{{ metafield_image.alt | escape }}"
+                loading="lazy"
+                width="{{ metafield_image.width }}"
+                height="{{ metafield_image.height }}"
+                class="ai-metafield-image-img-{{ ai_gen_id }}"
+              >
+            </a>
+          {% else %}
+            <img
+              src="{{ metafield_image | image_url: width: 2000 }}"
+              alt="{{ metafield_image.alt | escape }}"
+              loading="lazy"
+              width="{{ metafield_image.width }}"
+              height="{{ metafield_image.height }}"
+              class="ai-metafield-image-img-{{ ai_gen_id }}"
+            >
+          {% endif %}
+        {% else %}
+          <div class="ai-metafield-image-placeholder-{{ ai_gen_id }}">
+            {{ 'image' | placeholder_svg_tag }}
+            <div class="ai-metafield-image-empty-state-{{ ai_gen_id }}">
+              Configure metafield settings to display an image
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Metafield image",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Metafield settings"
+    },
+    {
+      "type": "select",
+      "id": "metafield_source",
+      "label": "Metafield source",
+      "options": [
+        {
+          "value": "product",
+          "label": "Product"
+        },
+        {
+          "value": "collection",
+          "label": "Collection"
+        },
+        {
+          "value": "page",
+          "label": "Page"
+        },
+        {
+          "value": "article",
+          "label": "Article"
+        }
+      ],
+      "default": "product"
+    },
+    {
+      "type": "text",
+      "id": "metafield_namespace",
+      "label": "Metafield namespace",
+      "default": "custom"
+    },
+    {
+      "type": "text",
+      "id": "metafield_key",
+      "label": "Metafield key"
+    },
+    {
+      "type": "header",
+      "content": "Image settings"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        },
+        {
+          "value": "fill",
+          "label": "Fill"
+        },
+        {
+          "value": "scale-down",
+          "label": "Scale down"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "range",
+      "id": "max_height",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "unit": "px",
+      "label": "Maximum height (desktop)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "max_height_mobile",
+      "min": 0,
+      "max": 800,
+      "step": 50,
+      "unit": "px",
+      "label": "Maximum height (mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "image_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Image opacity",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_shadow",
+      "label": "Enable shadow",
+      "default": false
+    },
+    {
+      "type": "url",
+      "id": "image_link",
+      "label": "Image link"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_container",
+      "label": "Enable container",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 600,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Container width",
+      "default": 1200
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Spacing (desktop)"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Spacing (mobile)"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Metafield image"
+    }
+  ]
+}
+{% endschema %}

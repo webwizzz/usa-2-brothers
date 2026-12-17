@@ -1,0 +1,597 @@
+{{ 'tbrb-product-card.css' | asset_url | stylesheet_tag }}
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --pad-t: {{ section.settings.padding_top }}px;
+    --pad-b: {{ section.settings.padding_bottom }}px;
+    --pad-t-m: {{ section.settings.mobile_padding_top }}px;
+    --pad-b-m: {{ section.settings.mobile_padding_bottom }}px;
+    {% if section.settings.color_text != blank %}--c-text: {{ section.settings.color_text }};{% endif %}
+    {% if section.settings.color_background != blank %}--c-bg: {{ section.settings.color_background }};{% endif %}
+    --tbrb-star: url('{{ 'tbrb-pdp-star.svg' | asset_url }}');
+  }
+
+  .tbrb-byob {
+    --green: #2a431c;
+    --cream: #fcf9f0;
+    --line: rgba(80, 44, 30, .2);
+    --accent: #faa61a;
+    --save: #a4520a;
+    --radius: clamp(12px, .83vw, 16px);
+    --stick: calc(var(--header-height, 0px) * var(--enable-sticky-header, 0) + var(--announcement-bar-height, 0px) * var(--enable-sticky-announcement-bar, 0) + 20px);
+    display: block;
+    padding: var(--pad-t) 0 var(--pad-b);
+    color: var(--c-text, var(--green));
+    background: var(--c-bg, transparent);
+    font-family: 'Gotham Book', var(--text-font-family), sans-serif;
+  }
+  .tbrb-byob * { box-sizing: border-box; }
+  .tbrb-byob__wrap { max-width: 1648px; margin: 0 auto; padding-inline: 50px; }
+
+  .tbrb-byob__head { display: grid; justify-items: center; gap: clamp(8px, .63vw, 12px); max-width: 880px; margin: 0 auto; text-align: center; }
+  .tbrb-byob__eyebrow { margin: 0; color: var(--save); font: 700 clamp(12px, .83vw, 16px)/1.3 'Gotham Bold', var(--text-font-family), sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+  .tbrb-byob__title { margin: 0; color: inherit; font: 400 clamp(28px, 2.92vw, 56px)/1.2 'Gotham Book', var(--heading-font-family), sans-serif; letter-spacing: -.01em; }
+  .tbrb-byob__title p, .tbrb-byob__text p { margin: 0; }
+  .tbrb-byob__title strong { font-family: 'Gotham Bold', var(--heading-font-family), sans-serif; font-weight: 700; }
+  .tbrb-byob__text { font-size: clamp(14px, .94vw, 18px); line-height: 1.5; opacity: .8; }
+
+  /* pack picker */
+  .tbrb-byob__packs { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(10px, .83vw, 16px); margin: clamp(20px, 2.08vw, 40px) 0 clamp(24px, 2.5vw, 48px); }
+  .tbrb-byob__pack {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 12px;
+    min-width: clamp(150px, 12.5vw, 240px);
+    padding: clamp(10px, .83vw, 16px) clamp(14px, 1.25vw, 24px) clamp(10px, .83vw, 16px) clamp(10px, .83vw, 16px);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--cream);
+    color: var(--green);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .tbrb-byob__pack-n { grid-row: span 2; display: grid; place-items: center; width: clamp(40px, 2.6vw, 50px); aspect-ratio: 1; border-radius: 50%; background: var(--green); color: #fff; font: 700 clamp(18px, 1.25vw, 24px)/1 'Gotham Bold', var(--text-font-family), sans-serif; transition: background .2s, color .2s; }
+  .tbrb-byob__pack-label { font: 500 clamp(15px, .94vw, 18px)/1.2 'Gotham Medium', var(--text-font-family), sans-serif; }
+  .tbrb-byob__pack-save { color: var(--save); font: 700 clamp(12px, .73vw, 14px)/1.3 'Gotham Bold', var(--text-font-family), sans-serif; }
+  .tbrb-byob__pack[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: #fff; }
+  .tbrb-byob__pack[aria-pressed="true"] .tbrb-byob__pack-n { background: var(--accent); color: var(--green); }
+  .tbrb-byob__pack[aria-pressed="true"] .tbrb-byob__pack-save { color: var(--accent); }
+  .tbrb-byob__pack:focus-visible, .tbrb-byob__ctrl .tbrb-pick__qty button:focus-visible, .tbrb-byob__remove:focus-visible, .tbrb-byob__toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* grid + box */
+  .tbrb-byob__layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 21.88vw, 420px); gap: clamp(24px, 2.08vw, 40px); align-items: start; }
+  .tbrb-byob__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(150px, 13.54vw, 260px)), 1fr)); gap: clamp(12px, .83vw, 16px); }
+  .tbrb-byob__grid[hidden] { display: none; }
+  .tbrb-byob__empty { grid-column: 1 / -1; margin: 0; padding: 40px 16px; border: 1px dashed var(--line); border-radius: var(--radius); text-align: center; }
+
+  .tbrb-byob__item { display: flex; flex-direction: column; min-width: 0; }
+  /* card = theme product card (assets/tbrb-pick-card.css); add/qty sit at the bottom of its foot */
+  .tbrb-byob__item > .tbrb-pick { flex: 1; }
+  .tbrb-byob__ctrl { margin-top: auto; }
+  .tbrb-byob__ctrl .tbrb-pick__qty button[disabled] { opacity: .35; cursor: not-allowed; }
+
+  .tbrb-byob__box {
+    position: sticky;
+    top: var(--stick);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - var(--stick) - 20px);
+    border: 1px solid var(--line);
+    border-radius: clamp(14px, 1.04vw, 20px);
+    background: var(--cream);
+    color: var(--green);
+    overflow: hidden;
+  }
+  .tbrb-byob__box-head { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 12px; padding: clamp(16px, 1.04vw, 20px); }
+  .tbrb-byob__box-title { margin: 0; font: 700 clamp(18px, 1.25vw, 24px)/1.2 'Gotham Bold', var(--text-font-family), sans-serif; }
+  .tbrb-byob__progress { font-size: clamp(13px, .73vw, 14px); white-space: nowrap; }
+  .tbrb-byob__bar { grid-column: 1 / -1; height: 6px; border-radius: 6px; background: rgba(42, 67, 28, .12); overflow: hidden; }
+  .tbrb-byob__bar i { display: block; height: 100%; background: var(--accent); transform: scaleX(var(--p, 0)); transform-origin: left; transition: transform .3s ease; }
+  .tbrb-byob__toggle { display: none; }
+
+  .tbrb-byob__body { flex: 1; min-height: 0; padding: 0 clamp(16px, 1.04vw, 20px); overflow: auto; overscroll-behavior: contain; }
+  .tbrb-byob__slots { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .tbrb-byob__slot { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 68px; padding: 6px 8px 6px 6px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .tbrb-byob__slot.is-empty { border-style: dashed; background: transparent; color: rgba(42, 67, 28, .55); }
+  .tbrb-byob__thumb { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 8px; background: #f3ecdc; object-fit: cover; font: 700 16px/1 'Gotham Bold', var(--text-font-family), sans-serif; }
+  .tbrb-byob__slot-info { display: grid; gap: 2px; min-width: 0; font-size: 14px; line-height: 1.3; }
+  .tbrb-byob__slot-name { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .tbrb-byob__slot-opt { opacity: .6; font-size: 12px; }
+  .tbrb-byob__slot-price { font-family: 'Gotham Bold', var(--text-font-family), sans-serif; font-weight: 700; }
+  .tbrb-byob__remove { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: rgba(42, 67, 28, .08); color: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+
+  .tbrb-byob__sum { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 16px 0 0; font-size: 14px; }
+  .tbrb-byob__sum dt, .tbrb-byob__sum dd { margin: 0; }
+  .tbrb-byob__sum dd { text-align: right; }
+  .tbrb-byob__sum .is-save { color: var(--save); }
+  .tbrb-byob__sum .is-struck { opacity: .6; text-decoration: line-through; }
+  .tbrb-byob__sum .is-total { padding-top: 8px; border-top: 1px solid var(--line); font: 700 18px/1.3 'Gotham Bold', var(--text-font-family), sans-serif; }
+  .tbrb-byob__note { margin: 8px 0 0; font-size: 12px; opacity: .7; }
+  .tbrb-byob__error { margin: 8px 0 0; color: #b42318; font-size: 13px; }
+  .tbrb-byob__foot { padding: 16px clamp(16px, 1.04vw, 20px) clamp(16px, 1.04vw, 20px); }
+
+  /* hidden states only exist once JS adds --anim */
+  .tbrb-byob--anim [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; transition-delay: min(calc(var(--i, 0) * 80ms), 480ms); }
+  .tbrb-byob--anim.is-visible [data-reveal] { opacity: 1; transform: none; }
+
+  @media only screen and (max-width: 1024px) {
+    .tbrb-byob { padding-bottom: calc(var(--pad-b) + 150px); }
+    .tbrb-byob__layout { grid-template-columns: minmax(0, 1fr); }
+    .tbrb-byob__box {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 20;
+      max-height: 80vh;
+      padding-bottom: env(safe-area-inset-bottom);
+      border-width: 1px 0 0;
+      border-radius: 20px 20px 0 0;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, .12);
+      transition: transform .3s ease;
+    }
+    .tbrb-byob.is-away .tbrb-byob__box:not(.is-open) { transform: translateY(110%); }
+    .tbrb-byob__box:not(.is-open) .tbrb-byob__body { display: none; }
+    .tbrb-byob__box-head { grid-template-columns: 1fr auto auto; padding: 14px 16px 10px; }
+    .tbrb-byob__toggle { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+    .tbrb-byob__toggle::before { content: ''; position: absolute; inset: 0; }
+    .tbrb-byob__toggle svg { transition: transform .3s ease; }
+    .tbrb-byob__box.is-open .tbrb-byob__toggle svg { transform: rotate(180deg); }
+    .tbrb-byob__foot { padding: 0 16px 14px; }
+  }
+
+  @media only screen and (max-width: 767px) {
+    .tbrb-byob { padding-top: var(--pad-t-m); padding-bottom: calc(var(--pad-b-m) + 150px); }
+    .tbrb-byob__wrap { padding-inline: 16px; }
+    .tbrb-byob__pack { flex: 1 1 140px; min-width: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tbrb-byob--anim [data-reveal], .tbrb-byob__bar i, .tbrb-byob__box, .tbrb-byob__toggle svg, .tbrb-byob__pack, .tbrb-byob__pack-n { transition: none; }
+  }
+{% endstyle %}
+
+<tbrb-byob
+  class="tbrb-byob"
+  data-money="{{ 123456 | money | escape }}"
+  data-cta="{{ section.settings.cta_label | escape }}"
+  data-more="{{ section.settings.more_label | escape }}"
+>
+  <div class="tbrb-byob__wrap">
+    <div class="tbrb-byob__head" data-reveal>
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="tbrb-byob__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.title != blank -%}
+        <h1 class="tbrb-byob__title">{{ section.settings.title }}</h1>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="tbrb-byob__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="tbrb-byob__packs" role="group" aria-label="{{ section.settings.packs_label | escape }}" data-reveal style="--i: 1">
+        {%- for block in section.blocks -%}
+          {%- assign price_cents = block.settings.price | times: 100 | round -%}
+          <button
+            type="button"
+            class="tbrb-byob__pack"
+            data-pack="{{ block.id }}"
+            aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+            aria-controls="TbrbByobGrid-{{ block.id }}"
+            {{ block.shopify_attributes }}
+          >
+            <span class="tbrb-byob__pack-n" aria-hidden="true">{{ block.settings.size }}</span>
+            <span class="tbrb-byob__pack-label">{{ block.settings.label }}</span>
+            {%- if price_cents > 0 -%}
+              {%- capture price_html -%}<span data-price>{{ price_cents | money_without_trailing_zeros }}</span>{%- endcapture -%}
+              <span class="tbrb-byob__pack-save">{{ section.settings.pack_price_label | replace: '[count]', block.settings.size | replace: '[price]', price_html }}</span>
+            {%- endif -%}
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div class="tbrb-byob__layout" data-layout>
+      <div>
+        {%- for block in section.blocks -%}
+          {%- assign coll = block.settings.collection -%}
+          <div
+            class="tbrb-byob__grid"
+            id="TbrbByobGrid-{{ block.id }}"
+            data-grid="{{ block.id }}"
+            data-size="{{ block.settings.size }}"
+            data-price="{{ block.settings.price | times: 100 | round }}"
+            data-label="{{ block.settings.label | escape }}"
+            {% unless forloop.first %}hidden{% endunless %}
+          >
+            {%- assign shown = 0 -%}
+            {%- for item in coll.products limit: 50 -%}
+              {%- unless item.available -%}{%- continue -%}{%- endunless -%}
+              <div class="tbrb-byob__item" data-item data-product="{{ item.id }}" data-reveal style="--i: {{ shown | at_most: 6 | plus: 2 }}">
+                {%- render 'tbrb-byob-card',
+                  product: item,
+                  sizes: '(max-width: 767px) 45vw, (max-width: 1024px) 30vw, 260px',
+                  add_label: section.settings.add_label,
+                  full_label: section.settings.full_label,
+                  sold_out_label: section.settings.sold_out_label
+                -%}
+              </div>
+              {%- assign shown = shown | plus: 1 -%}
+            {%- endfor -%}
+            {%- if shown == 0 -%}
+              <p class="tbrb-byob__empty">
+                {%- if coll == blank and request.design_mode -%}Pick a collection for “{{ block.settings.label }}”.{%- else -%}{{ section.settings.empty_text }}{%- endif -%}
+              </p>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <aside class="tbrb-byob__box" data-box aria-label="{{ section.settings.box_title | escape }}">
+        <div class="tbrb-byob__box-head">
+          <h2 class="tbrb-byob__box-title">{{ section.settings.box_title }}</h2>
+          <span class="tbrb-byob__progress" data-progress aria-live="polite"></span>
+          <button type="button" class="tbrb-byob__toggle" data-toggle aria-expanded="false" aria-controls="TbrbByobBody-{{ section.id }}" aria-label="Show box">
+            <svg width="14" height="9" viewBox="0 0 14 9" fill="none" aria-hidden="true"><path d="M1 8l6-6 6 6" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <span class="tbrb-byob__bar" aria-hidden="true"><i data-bar></i></span>
+        </div>
+
+        <div class="tbrb-byob__body" id="TbrbByobBody-{{ section.id }}">
+          <ol class="tbrb-byob__slots" data-slots></ol>
+          <dl class="tbrb-byob__sum">
+            <dt>{{ section.settings.subtotal_label }}</dt>
+            <dd data-subtotal></dd>
+            <dt class="is-save" data-save-row hidden>{{ section.settings.saving_label }}</dt>
+            <dd class="is-save" data-save-row data-saving hidden></dd>
+            <dt class="is-total">{{ section.settings.total_label }}</dt>
+            <dd class="is-total" data-total></dd>
+          </dl>
+          {%- if section.settings.note != blank -%}
+            <p class="tbrb-byob__note">{{ section.settings.note }}</p>
+          {%- endif -%}
+        </div>
+
+        <div class="tbrb-byob__foot">
+          <button type="button" class="tbrb-card__btn" data-checkout disabled>{{ section.settings.cta_label }}</button>
+          <p class="tbrb-byob__error" data-error role="alert" hidden></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <template data-slot-tpl>
+    <li class="tbrb-byob__slot">
+      <img class="tbrb-byob__thumb" src="" alt="" width="56" height="56" loading="lazy">
+      <span class="tbrb-byob__slot-info">
+        <span class="tbrb-byob__slot-name"></span>
+        <span class="tbrb-byob__slot-opt"></span>
+        <span class="tbrb-byob__slot-price"></span>
+      </span>
+      <button type="button" class="tbrb-byob__remove" data-remove aria-label="Remove">&times;</button>
+    </li>
+  </template>
+</tbrb-byob>
+
+<script>
+  (function () {
+    if (customElements.get('tbrb-byob')) return;
+
+    class TbrbByob extends HTMLElement {
+      connectedCallback() {
+        const on = { signal: (this.ctrl = new AbortController()).signal };
+        this.grids = [...this.querySelectorAll('[data-grid]')];
+        this.tabs = [...this.querySelectorAll('[data-pack]')];
+        this.box = this.querySelector('[data-box]');
+        this.cta = this.querySelector('[data-checkout]');
+        this.err = this.querySelector('[data-error]');
+        this.mq = matchMedia('(max-width: 1024px)');
+        this.items = [];
+        this.initMoney();
+
+        /* Markets: box prices are set in store currency, shown at the market rate */
+        const rate = Number(window.Shopify?.currency?.rate) || 1;
+        this.grids.forEach((g) => { g.price = Math.round(Number(g.dataset.price || 0) * rate); });
+        if (rate !== 1) {
+          this.tabs.forEach((t) => {
+            const el = t.querySelector('[data-price]');
+            if (el) el.textContent = this.fmt(this.grid(t.dataset.pack).price);
+          });
+        }
+
+        this.addEventListener('click', (e) => this.onClick(e), on);
+        this.addEventListener('change', (e) => this.onChange(e), on);
+        this.addEventListener('keydown', (e) => { if (e.key === 'Escape') this.toggle(false); }, on);
+        this.mq.addEventListener('change', () => this.toggle(false), on);
+        /* back from checkout: bfcache restores the page with busy = true → unlock the button */
+        window.addEventListener('pageshow', (e) => {
+          if (!e.persisted) return;
+          this.busy = false;
+          this.cta.removeAttribute('aria-busy');
+        }, on);
+        this.setPack(this.grids[0]?.dataset.grid);
+
+        /* mobile bar only while the builder is on screen */
+        this.io = new IntersectionObserver(([e]) => this.classList.toggle('is-away', !e.isIntersecting));
+        this.io.observe(this.querySelector('[data-layout]'));
+
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        this.classList.add('tbrb-byob--anim');
+        this.reveal = new IntersectionObserver(([e]) => {
+          if (!e.isIntersecting) return;
+          this.classList.add('is-visible');
+          this.reveal.disconnect();
+        }, { threshold: 0, rootMargin: '0px 0px -35% 0px' });
+        this.reveal.observe(this);
+      }
+
+      disconnectedCallback() {
+        this.ctrl?.abort();
+        this.io?.disconnect();
+        this.reveal?.disconnect();
+      }
+
+      grid(id) {
+        return this.grids.find((g) => g.dataset.grid === id);
+      }
+
+      initMoney() {
+        const sample = this.dataset.money || '$1,234.56';
+        const num = (sample.match(/\d[\d.,'\s]*\d/) || ['1234.56'])[0];
+        const dec = /[.,]\d\d$/.test(num);
+        const intPart = dec ? num.slice(0, -3) : num;
+        this.money = { sample, num, dec, decSep: dec ? num.slice(-3, -2) : '', thouSep: intPart.replace(/\d/g, '').charAt(0) };
+      }
+
+      fmt(cents) {
+        const m = this.money;
+        const [int, frac] = (m.dec ? (cents / 100).toFixed(2) : String(Math.round(cents / 100))).split('.');
+        const out = int.replace(/\B(?=(\d{3})+(?!\d))/g, m.thouSep) + (m.dec ? m.decSep + frac : '');
+        return m.sample.replace(m.num, out);
+      }
+
+      setPack(id) {
+        const g = this.grid(id);
+        if (!g) return;
+        this.cur = g;
+        this.size = Number(g.dataset.size) || 1;
+        this.tabs.forEach((t) => t.setAttribute('aria-pressed', t.dataset.pack === id));
+        this.grids.forEach((x) => { x.hidden = x !== g; });
+        /* keep picks that exist in the new pack, trimmed to its size */
+        this.items = this.items.filter((it) => g.querySelector(`[data-product="${it.p}"]`)).slice(0, this.size);
+        this.err.hidden = true;
+        this.render();
+      }
+
+      onClick(e) {
+        const t = e.target.closest('[data-pack],[data-add],[data-inc],[data-dec],[data-remove],[data-toggle],[data-checkout]');
+        if (!t || t.disabled) return;
+        if (t.dataset.pack) return this.setPack(t.dataset.pack);
+        if (t.hasAttribute('data-toggle')) return this.toggle();
+        if (t.hasAttribute('data-checkout')) return this.checkout();
+        if (t.hasAttribute('data-remove')) {
+          this.items.splice(Number(t.dataset.remove), 1);
+          return this.render();
+        }
+        const item = t.closest('[data-item]');
+        const card = item.querySelector('[data-card]');
+        if (t.hasAttribute('data-dec')) {
+          const i = this.items.findLastIndex((it) => it.v === card.dataset.variant);
+          if (i > -1) this.items.splice(i, 1);
+        } else {
+          this.add(item, card);
+        }
+        this.render();
+      }
+
+      onChange(e) {
+        const pill = e.target.closest('[data-pill]');
+        if (!pill) return;
+        const card = pill.closest('[data-card]');
+        /* size dropdown keeps its data on the selected option */
+        const src = pill.selectedOptions?.[0] || pill;
+        card.dataset.variant = src.value;
+        card.dataset.cents = src.dataset.cents;
+        card.toggleAttribute('data-soldout', src.hasAttribute('data-soldout'));
+        const price = card.querySelector('[data-card-price]');
+        if (price) price.textContent = src.dataset.money;
+        const compare = card.querySelector('[data-card-compare]');
+        if (compare) {
+          compare.textContent = src.dataset.compare || '';
+          compare.hidden = !src.dataset.compare;
+        }
+        const badge = card.querySelector('[data-card-badge]');
+        if (badge) {
+          const pct = Number(src.dataset.pct) || 0;
+          badge.hidden = pct < 1;
+          badge.querySelector('[data-card-pct]').textContent = `${pct}%`;
+        }
+        this.syncItem(pill.closest('[data-item]'));
+      }
+
+      add(item, card) {
+        if (this.items.length >= this.size || card.hasAttribute('data-soldout')) return;
+        const sel = card.querySelector('select[data-pill]');
+        const img = card.querySelector('.tbrb-pick__media img');
+        this.items.push({
+          v: card.dataset.variant,
+          p: item.dataset.product,
+          cents: Number(card.dataset.cents) || 0,
+          name: card.querySelector('.tbrb-pick__title')?.textContent.trim() || '',
+          opt: sel ? sel.selectedOptions[0].textContent.trim() : '',
+          img: img ? img.currentSrc || img.src : '',
+        });
+      }
+
+      render() {
+        const n = this.items.length;
+        const full = n >= this.size;
+        this.querySelector('[data-progress]').textContent = `${n} / ${this.size}`;
+        this.querySelector('[data-bar]').style.setProperty('--p', Math.min(n / this.size, 1));
+
+        const tpl = this.querySelector('[data-slot-tpl]').content.firstElementChild;
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < this.size; i++) {
+          const it = this.items[i];
+          let li;
+          if (it) {
+            li = tpl.cloneNode(true);
+            const img = li.querySelector('img');
+            if (it.img) img.src = it.img;
+            else img.remove();
+            li.querySelector('.tbrb-byob__slot-name').textContent = it.name;
+            li.querySelector('.tbrb-byob__slot-opt').textContent = it.opt;
+            li.querySelector('.tbrb-byob__slot-price').textContent = this.fmt(it.cents);
+            const rm = li.querySelector('[data-remove]');
+            rm.dataset.remove = i;
+            rm.setAttribute('aria-label', `Remove ${it.name}`);
+          } else {
+            li = document.createElement('li');
+            li.className = 'tbrb-byob__slot is-empty';
+            li.innerHTML = `<span class="tbrb-byob__thumb">${i + 1}</span><span class="tbrb-byob__slot-info"></span>`;
+          }
+          frag.append(li);
+        }
+        this.querySelector('[data-slots]').replaceChildren(frag);
+
+        const sub = this.items.reduce((s, it) => s + it.cents, 0);
+        /* fixed box price: saving = items total - box price, only once the box is full */
+        const price = this.cur.price || 0;
+        const save = full && price ? Math.max(sub - price, 0) : 0;
+        const subEl = this.querySelector('[data-subtotal]');
+        subEl.textContent = this.fmt(sub);
+        subEl.classList.toggle('is-struck', save > 0);
+        this.querySelector('[data-saving]').textContent = `-${this.fmt(save)}`;
+        this.querySelectorAll('[data-save-row]').forEach((el) => { el.hidden = !save; });
+        this.querySelector('[data-total]').textContent = this.fmt(price ? (full ? sub - save : price) : sub);
+
+        this.cta.disabled = !full;
+        this.cta.textContent = full ? this.dataset.cta : this.dataset.more.replace('[count]', this.size - n);
+        this.cur.querySelectorAll('[data-item]').forEach((el) => this.syncItem(el));
+      }
+
+      syncItem(item) {
+        const card = item.querySelector('[data-card]');
+        const count = this.items.filter((it) => it.v === card.dataset.variant).length;
+        const full = this.items.length >= this.size;
+        const sold = card.hasAttribute('data-soldout');
+        const add = item.querySelector('[data-add]');
+        const qty = item.querySelector('[data-qty]');
+        add.hidden = count > 0;
+        qty.hidden = count === 0;
+        qty.querySelector('[data-count]').textContent = count;
+        qty.querySelector('[data-inc]').disabled = full;
+        add.disabled = full || sold;
+        add.textContent = sold ? add.dataset.soldOut : full ? add.dataset.full : add.dataset.label;
+      }
+
+      toggle(force) {
+        const open = force ?? (this.mq.matches && !this.box.classList.contains('is-open'));
+        this.box.classList.toggle('is-open', open);
+        this.querySelector('[data-toggle]').setAttribute('aria-expanded', open);
+      }
+
+      /* one box per cart: drop the old box, add the new one; the BYOB app discount prices it from `_byob` */
+      async checkout() {
+        if (this.busy || this.items.length < this.size) return;
+        this.busy = true;
+        this.cta.setAttribute('aria-busy', 'true');
+        this.err.hidden = true;
+
+        const root = window.Shopify?.routes?.root || '/';
+        const json = (r) => r.json().then((d) => {
+          if (!r.ok) throw new Error(d.description || d.message || 'Something went wrong. Please try again.');
+          return d;
+        });
+        const post = (url, body) => fetch(root + url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(body),
+        }).then(json);
+
+        try {
+          const cart = await fetch(root + 'cart.js', { headers: { Accept: 'application/json' } }).then(json);
+          const old = {};
+          cart.items.forEach((l) => { if (l.properties?._byob) old[l.key] = 0; });
+          if (Object.keys(old).length) await post('cart/update.js', { updates: old });
+
+          const qty = new Map();
+          this.items.forEach((it) => qty.set(it.v, (qty.get(it.v) || 0) + 1));
+          const tag = `${this.cur.dataset.label} · ${Date.now().toString(36)}`;
+          await post('cart/add.js', {
+            items: [...qty].map(([id, quantity]) => ({ id: Number(id), quantity, properties: { _byob: tag } })),
+          });
+
+          window.location.href = root + 'checkout';
+        } catch (error) {
+          this.err.textContent = error.message;
+          this.err.hidden = false;
+          this.busy = false;
+          this.cta.removeAttribute('aria-busy');
+        }
+      }
+    }
+
+    customElements.define('tbrb-byob', TbrbByob);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "TBRB Build Your Box",
+  "tag": "section",
+  "class": "tbrb-byob-section",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Build your own box" },
+    { "type": "richtext", "id": "title", "label": "Title", "default": "<p>Pick your favourites, <strong>save more</strong></p>" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Choose a box size, fill it with any products you love and pay one fixed box price.</p>" },
+    { "type": "text", "id": "packs_label", "label": "Box size group label (screen readers)", "default": "Choose your box size" },
+    { "type": "text", "id": "pack_price_label", "label": "Box price line", "default": "[count] for [price]", "info": "[count] = products in box, [price] = box price" },
+    { "type": "header", "content": "Product cards" },
+    { "type": "text", "id": "add_label", "label": "Add button", "default": "Add to box" },
+    { "type": "text", "id": "full_label", "label": "Button when box is full", "default": "Box is full" },
+    { "type": "text", "id": "sold_out_label", "label": "Sold out button", "default": "Sold out" },
+    { "type": "text", "id": "empty_text", "label": "No products text", "default": "No products available for this box right now." },
+    { "type": "header", "content": "Your box" },
+    { "type": "text", "id": "box_title", "label": "Box title", "default": "Your Box" },
+    { "type": "text", "id": "subtotal_label", "label": "Items total label", "default": "Items total" },
+    { "type": "text", "id": "saving_label", "label": "Saving label", "default": "You save" },
+    { "type": "text", "id": "total_label", "label": "Total label", "default": "Box total" },
+    { "type": "text", "id": "note", "label": "Note", "default": "Box price is applied at checkout." },
+    { "type": "text", "id": "more_label", "label": "Button while filling", "default": "Add [count] more to your box", "info": "[count] = items still needed" },
+    { "type": "text", "id": "cta_label", "label": "Button when full", "default": "Add box & checkout" },
+    { "type": "header", "content": "Spacing & colours" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 220, "step": 4, "unit": "px", "label": "Desktop Padding Top", "default": 60 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 220, "step": 4, "unit": "px", "label": "Desktop Padding Btm", "default": 80 },
+    { "type": "range", "id": "mobile_padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Mobile Padding Top", "default": 32 },
+    { "type": "range", "id": "mobile_padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Mobile Padding Btm", "default": 40 },
+    { "type": "color", "id": "color_text", "label": "Text Color" },
+    { "type": "color", "id": "color_background", "label": "Background Color" }
+  ],
+  "blocks": [
+    {
+      "type": "pack",
+      "name": "Box size",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Box of 3" },
+        { "type": "range", "id": "size", "min": 2, "max": 12, "step": 1, "label": "Products in box", "default": 3 },
+        { "type": "collection", "id": "collection", "label": "Products collection", "info": "Sold-out products are hidden. First 50 products are shown." },
+        { "type": "number", "id": "price", "label": "Box price (store currency)", "info": "Display only — must match the box price set in the BYOB app discount (Admin → Discounts), which is what checkout charges." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "TBRB Build Your Box",
+      "blocks": [
+        { "type": "pack", "settings": { "label": "Box of 3", "size": 3 } },
+        { "type": "pack", "settings": { "label": "Box of 5", "size": 5 } }
+      ]
+    }
+  ]
+}
+{% endschema %}

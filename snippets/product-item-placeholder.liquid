@@ -1,0 +1,631 @@
+{%- assign color_label_list = 'general.label.color' | t | replace: ', ', ',' | downcase | split: ',' -%}
+{%- assign color_white_label = 'general.label.white' | t | downcase -%}
+{%- assign quick_buy_icon_name = 'quick-buy-' | append: settings.cart_icon | replace: '_', '-' -%}
+
+{%- if product.url contains '?' -%}
+  {%- assign product_url_contains_query = true -%}
+{%- else -%}
+  {%- assign product_url_contains_query = false -%}
+{%- endif -%}
+<product-item class="new-collection-main  product-item {% unless product.available %}product-item--sold-out{% endunless %} {% if reveal %}reveal{% endif %} new-collection-template-container">
+  {%- capture product_tags -%}
+    {% assign uspa_tags = '' %}
+      {%- for tag in product.tags -%}
+        {%- if tag contains 'uspa_text__' -%}
+          {%- assign u_handle = tag | split: '__' | last -%}
+          {%- assign uspa_tags = uspa_tags | append: u_handle | append: ',' -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- assign uspa_tags = uspa_tags | split: ',' | uniq -%}  
+    {% if uspa_tags != blank %}
+      {%- for tag in uspa_tags limit: 1 -%}
+        <span class="uspa-tag">{{ tag }}</span>
+      {%- endfor -%}
+    {% endif %}  
+    
+  {%- endcapture -%}
+  {% capture product_special_label %}
+    {% for tag in product.tags %}
+      {% if tag contains "special__" %}
+        {%- assign tag_name = tag | split: '__' | last -%}
+        {% render 'icon' with 'modak' %}
+        <span class="special-product-label">{{ tag_name }}</span>
+      {% endif %}  
+    {% endfor %}  
+  {% endcapture %}
+
+  {% capture product_new_launched %}
+    {% for tag in product.tags %}
+      {% if tag contains "new-launch__" %}
+        {%- assign tag_name = tag | split: '__' | last -%}
+        {% render 'icon' with 'new-star' %}
+        <span class="product-label__new-launch">{{ tag_name }}</span>
+      {% endif %}  
+    {% endfor %}  
+  {% endcapture %}
+
+  {%- capture product_labels -%}
+    {%- for tag in product.tags -%}
+      {%- if tag contains 'Best Seller' -%}
+        <span class="label label--custom ">{{ tag | split: ':' | last }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+ 
+    {%- assign cheapest_variant = product.variants | sort: 'price' | first -%}
+
+    {%- if settings.show_discount and product.available and product.price < product.compare_at_price and cheapest_variant.compare_at_price != blank -%}
+      {%- if settings.discount_mode == 'percentage' -%}
+        {%- assign savings = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round | append: '%' -%}
+      {%- else -%}
+        {%- capture savings -%}
+          {{ product.compare_at_price | minus: product.price | money }}{%- endcapture -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endcapture -%}
+
+  <div class="product-item__image-wrapper {% if settings.show_secondary_image and product.media.size > 1 and hide_secondary_image != true %}product-item__image-wrapper--multiple{% endif %}">
+    
+    <div class="product-label__wishlist-container">
+      {%- if product_labels != blank and reduced_content != true -%}
+        <div class="product-item__label-list label-list">
+          {{- product_labels -}}
+        </div>
+      {% else %}
+        <div class="label-list__empty hidden"></div>
+      {%- endif -%}
+    </div>
+    {% if product_special_label != blank or product_new_launched != blank %}
+      <div class="product-label__label-new">
+        {% if product_special_label != blank %}
+          <div class="product-item__special-label">
+            {{ product_special_label }}
+          </div>
+        {% endif %}
+        {% if product_new_launched != blank %}
+          <div class="product-item__new-launched">
+            {{ product_new_launched }}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+    
+    {%- if product_tags != blank and reduced_content != true -%}
+      <div class="product-item__uspa-tags uspa-tags-container">
+        {{- product_tags -}}
+      </div>
+    {%- endif -%}
+    {%- if product.has_only_default_variant -%}
+      {%- if product.compare_at_price -%}
+        {% assign compare_at_price = product.compare_at_price %}
+        <div class="new-collection-main__discount">
+          {%- assign savings = compare_at_price
+            | minus: product.price
+            | times: 100.0
+            | divided_by: product.compare_at_price
+            | round
+          -%}
+          Save <span class="discount">{{ savings }}</span>%
+        </div>
+      {% elsif product.metafields.custom.product_saving != blank %}
+        <div class="new-collection-main__discount metafield-discount hidden">
+          {%- assign metafieldsSaving = product.metafields.custom.product_saving | plus: 0 -%}
+          {%- assign variantPrice = product.price | strip_html | divided_by: 100 -%}
+          {%- assign original_price = variantPrice | plus: metafieldsSaving | times: 1.0 -%}
+          {%- assign discount_percentage = metafieldsSaving | divided_by: original_price | times: 100 -%}
+          {%- assign rounded_discount_percentage = discount_percentage | round -%}
+          Save <span class="discount">{{ rounded_discount_percentage }}</span>%
+        </div>
+      {% else %}
+        <div class="new-collection-main__discount hidden">
+          {%- assign savings = compare_at_price
+            | minus: product.price
+            | times: 100.0
+            | divided_by: product.compare_at_price
+            | round
+          -%}
+          Save <span class="discount">0</span>%
+        </div>
+      {%- endif -%}
+    {%- else -%}
+      {%- if product.selected_or_first_available_variant.compare_at_price -%}
+        {% assign compare_at_price = product.selected_or_first_available_variant.compare_at_price %}
+        <div class="new-collection-main__discount">
+          {%- assign savings = compare_at_price
+            | minus: product.selected_or_first_available_variant.price
+            | times: 100.0
+            | divided_by: product.selected_or_first_available_variant.compare_at_price
+            | round
+          -%}
+          Save <span class="discount">{{ savings }}</span>%
+        </div>
+      {% elsif product.selected_or_first_available_variant.metafields.custom.saving_on_product != blank %}
+        {%- if localization.country.iso_code == 'IN' -%}
+          <div class="new-collection-main__discount metafield-discount">
+            {%- assign metafieldsSaving = product.selected_or_first_available_variant.metafields.custom.saving_on_product
+              | plus: 0
+            -%}
+            {%- assign variantPrice = product.selected_or_first_available_variant.price
+              | strip_html
+              | divided_by: 100
+            -%}
+            {%- assign original_price = variantPrice | plus: metafieldsSaving | times: 1.0 -%}
+            {%- assign discount_percentage = metafieldsSaving | divided_by: original_price | times: 100 -%}
+            {%- assign rounded_discount_percentage = discount_percentage | round -%}
+            Save <span class="discount">{{ rounded_discount_percentage }}</span>%
+          </div>
+        {%- endif -%}
+
+      {% else %}
+        <div class="new-collection-main__discount hidden">
+          {%- assign savings = compare_at_price
+            | minus: product.selected_or_first_available_variant.price
+            | times: 100.0
+            | divided_by: product.selected_or_first_available_variant.compare_at_price
+            | round
+          -%}
+          Save <span class="discount">0</span>%
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+
+    <a
+      href="{{ product.url }}"
+      class="product-item__aspect-ratio aspect-ratio {% if settings.product_image_size != 'natural' %}aspect-ratio--{{ settings.product_image_size }}{% endif %}"
+      style="padding-bottom: {{ 100.0 | divided_by: product.featured_media.preview_image.aspect_ratio }}%; --aspect-ratio: {{ product.featured_media.preview_image.aspect_ratio }}"
+    >
+      <img
+        class="product-item__primary-image"
+        loading="{% if forloop == 1 %}eager{% else %}lazy{% endif %}"
+        data-media-id="{{ product.featured_media.id | escape }}"
+        sizes="{{ sizes_attribute }}"
+        {% render 'image-attributes',
+          image: product.featured_media,
+          sizes: '200,300,400,500,600,700,800,900,1000,1100,1200'
+        %}
+      >
+
+      {%- if settings.product_color_display == 'swatch' -%}
+        {%- for color_label in color_label_list -%}
+          {%- if product.options_by_name[color_label] != blank -%}
+            {%- for color_option in product.options_by_name[color_label].values -%}
+              {%- for variant in product.variants -%}
+                {%- if variant.options contains color_option -%}
+                  {%- unless variant.featured_media == product.featured_media -%}
+                    <img
+                      class="product-item__primary-image"
+                      hidden
+                      data-media-id="{{ variant.featured_media.id | escape }}"
+                      loading="lazy"
+                      sizes="{{ sizes_attribute }}"
+                      {% render 'image-attributes',
+                        image: variant.featured_media,
+                        sizes: '200,300,400,500,600,700,800,900,1000,1100,1200'
+                      %}
+                    >
+                    {% break %}
+                  {%- endunless -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+
+      {%- if settings.show_secondary_image and product.media.size > 1 and hide_secondary_image != true -%}
+        {%- assign next_media = product.media[product.featured_media.position] | default: product.media[1] -%}
+        <img
+          class="product-item__secondary-image"
+          loading="lazy"
+          sizes="{{ sizes_attribute }}"
+          {% render 'image-attributes', image: next_media, sizes: '200,300,400,500,600,700,800,900,1000,1100,1200' %}
+        >
+      {%- endif -%}
+    </a>
+    {% for t in product.tags %}
+      {% if settings.color_tag1 != '' %}
+        {% if t contains tag1 %}
+          {% if settings.color_tag_color1 != '' %}
+            <div style="height: 30px; background: {{ settings.color_tag_color1 }}; color: {{ settings.color_tag_text_color1 }}; display: flex; justify-content: center;align-items: center;">
+              {{ settings.color_tag1_display }}
+            </div>
+          {% endif %}
+        {% endif %}
+      {% endif %}
+
+      {% if settings.color_tag2 != '' %}
+        {% if t contains tag2 %}
+          {% if settings.color_tag_color2 != '' %}
+            <div style="height: 30px; background: {{ settings.color_tag_color2 }}; color: {{ settings.color_tag_text_color2 }}; display: flex; justify-content: center;align-items: center;">
+              {{ settings.color_tag2_display }}
+            </div>
+          {% endif %}
+        {% endif %}
+      {% endif %}
+
+      {% if settings.color_tag3 != '' %}
+        {% if t contains tag3 %}
+          {% if settings.color_tag_color3 != '' %}
+            <div style="height: 30px; background: {{ settings.color_tag_color3 }}; color: {{ settings.color_tag_text_color3 }}; display: flex; justify-content: center;align-items: center;">
+              {{ settings.color_tag3_display }}
+            </div>
+          {% endif %}
+        {% endif %}
+      {% endif %}
+
+      {% if settings.color_tag4 != '' %}
+        {% if t contains tag4 %}
+          {% if settings.color_tag_color4 != '' %}
+            <div style="height: 30px; background: {{ settings.color_tag_color4 }}; color: {{ settings.color_tag_text_color4 }}; display: flex; justify-content: center;align-items: center;">
+              {{ settings.color_tag4_display }}
+            </div>
+          {% endif %}
+        {% endif %}
+      {% endif %}
+
+      {% if settings.color_tag5 != '' %}
+        {% if t contains tag5 %}
+          {% if settings.color_tag_color5 != '' %}
+            <div style="height: 30px; background: {{ settings.color_tag_color5 }}; color: {{ settings.color_tag_text_color5 }}; display: flex; justify-content: center;align-items: center;">
+              {{ settings.color_tag5_display }}
+            </div>
+          {% endif %}
+        {% endif %}
+      {% endif %}
+
+      {% if settings.color_tag6 != '' %}
+        {% if t contains tag6 %}
+          {% if settings.color_tag_color6 != '' %}
+            <div style="height: 30px; background: {{ settings.color_tag_color6 }}; color: {{ settings.color_tag_text_color6 }}; display: flex; justify-content: center;align-items: center;">
+              {{ settings.color_tag6_display }}
+            </div>
+          {% endif %}
+        {% endif %}
+      {% endif %}
+
+      {% if settings.color_tag7 != '' %}
+        {% if t contains tag7 %}
+          {% if settings.color_tag_color7 != '' %}
+            <div style="height: 30px; background: {{ settings.color_tag_color7 }}; color: {{ settings.color_tag_text_color7 }}; display: flex; justify-content: center;align-items: center;">
+              {{ settings.color_tag7_display }}
+            </div>
+          {% endif %}
+        {% endif %}
+      {% endif %}
+
+      {% if settings.color_tag8 != '' %}
+        {% if t contains tag8 %}
+          {% if settings.color_tag_color8 != '' %}
+            <div style="height: 30px; background: {{ settings.color_tag_color8 }}; color: {{ settings.color_tag_text_color8 }}; display: flex; justify-content: center;align-items: center;">
+              {{ settings.color_tag8_display }}
+            </div>
+          {% endif %}
+        {% endif %}
+      {% endif %}
+
+      {% if settings.color_tag9 != '' %}
+        {% if t contains tag9 %}
+          {% if settings.color_tag_color9 != '' %}
+            <div style="height: 30px; background: {{ settings.color_tag_color9 }}; color: {{ settings.color_tag_text_color9 }}; display: flex; justify-content: center;align-items: center;">
+              {{ settings.color_tag9_display }}
+            </div>
+          {% endif %}
+        {% endif %}
+      {% endif %}
+
+      {% if settings.color_tag10 != '' %}
+        {% if t contains tag10 %}
+          {% if settings.color_tag_color10 != '' %}
+            <div style="height: 30px; background: {{ settings.color_tag_color10 }}; color: {{ settings.color_tag_text_color10 }}; display: flex; justify-content: center;align-items: center;">
+              {{ settings.color_tag10_display }}
+            </div>
+          {% endif %}
+        {% endif %}
+      {% endif %}
+
+      {% if settings.color_tag11 != '' %}
+        {% if t contains tag11 %}
+          {% if settings.color_tag_color11 != '' %}
+            <div style="height: 30px; background: {{ settings.color_tag_color11 }}; color: {{ settings.color_tag_text_color11 }}; display: flex; justify-content: center;align-items: center;">
+              {{ settings.color_tag11_display }}
+            </div>
+          {% endif %}
+        {% endif %}
+      {% endif %}
+
+      {% if settings.color_tag12 != '' %}
+        {% if t contains tag12 %}
+          {% if settings.color_tag_color12 != '' %}
+            <div style="height: 30px; background: {{ settings.color_tag_color12 }}; color: {{ settings.color_tag_text_color12 }}; display: flex; justify-content: center;align-items: center;">
+              {{ settings.color_tag12_display }}
+            </div>
+          {% endif %}
+        {% endif %}
+      {% endif %}
+
+      {% if settings.color_tag13 != '' %}
+        {% if t contains tag13 %}
+          {% if settings.color_tag_color13 != '' %}
+            <div style="height: 30px; background: {{ settings.color_tag_color13 }}; color: {{ settings.color_tag_text_color13 }}; display: flex; justify-content: center;align-items: center;">
+              {{ settings.color_tag13_display }}
+            </div>
+          {% endif %}
+        {% endif %}
+      {% endif %}
+
+      {% if settings.color_tag14 != '' %}
+        {% if t contains tag14 %}
+          {% if settings.color_tag_color14 != '' %}
+            <div style="height: 30px; background: {{ settings.color_tag_color14 }}; color: {{ settings.color_tag_text_color14 }}; display: flex; justify-content: center;align-items: center;">
+              {{ settings.color_tag14_display }}
+            </div>
+          {% endif %}
+        {% endif %}
+      {% endif %}
+
+      {% if settings.color_tag15 != '' %}
+        {% if t contains tag15 %}
+          {% if settings.color_tag_color15 != '' %}
+            <div style="height: 30px; background: {{ settings.color_tag_color15 }}; color: {{ settings.color_tag_text_color15 }}; display: flex; justify-content: center;align-items: center;">
+              {{ settings.color_tag15_display }}
+            </div>
+          {% endif %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+
+    {%- if request.page_type != 'password'
+      and settings.product_add_to_cart
+      and product.available
+      and reduced_content != true
+      and show_cta != true
+    -%}
+      {%- if product.variants.size == 1 -%}
+        {%- capture form_id -%}product_form_{{ section.id }}_{{ block.id }}_{{ product.id }}_{% increment product_form_index %}{%- endcapture -%}
+        {%- form 'product', product, is: 'product-form', id: form_id, class: 'product-item__quick-form hidden'  -%}
+          <input
+            type="hidden"
+            name="quantity"
+            value="1"
+          >
+          <input
+            type="hidden"
+            name="id"
+            value="{{ product.first_available_variant.id }}"
+          >
+          <button
+            is="loader-button"
+            type="submit"
+            class="button button--outline button--text button--full {% if section.settings.desktop_products_per_row >= 5 %}button--small{% endif %} hidden-touch"
+          >
+            {{ 'collection.product.add_to_cart_short' | t }}
+          </button>
+          <button type="submit" class="product-item__quick-buy-button hidden-no-touch">
+            <span class="visually-hidden">{{ 'collection.product.add_to_cart_short' | t }}</span>
+            {%- render 'icon' with quick_buy_icon_name -%}
+          </button>
+        {%- endform -%}
+      {%- else -%}
+        {%- comment -%}
+          IMPLEMENTATION NOTE: Depending on the device we show a different icon or open a different mode (either popover or drawer)
+        {%- endcomment -%}
+
+        <div class="product-item__quick-form hidden">
+          <button
+            is="toggle-button"
+            loader
+            aria-controls="product-{{ section.id }}-{{ block.id }}-{{ product.id }}-drawer"
+            aria-expanded="false"
+            class="button button--outline button--text button--full {% if section.settings.desktop_products_per_row >= 5 %}button--small{% endif %} hidden-touch hidden-phone"
+          >
+            {{ 'collection.product.quick_view' | t }}
+          </button>
+          <button
+            is="toggle-button"
+            aria-controls="product-{{ section.id }}-{{ block.id }}-{{ product.id }}-drawer"
+            aria-expanded="false"
+            class="product-item__quick-buy-button hidden-no-touch hidden-phone"
+          >
+            <span class="visually-hidden">{{ 'collection.product.quick_view' | t }}</span>
+            {%- render 'icon' with quick_buy_icon_name -%}
+          </button>
+
+          <button
+            is="toggle-button"
+            aria-controls="product-{{ section.id }}-{{ block.id }}-{{ product.id }}-popover"
+            aria-expanded="false"
+            class="product-item__quick-buy-button hidden-tablet-and-up"
+          >
+            <span class="visually-hidden">{{ 'collection.product.quick_view' | t }}</span>
+            {%- render 'icon' with quick_buy_icon_name -%}
+          </button>
+        </div>
+
+        <quick-buy-popover
+          id="product-{{ section.id }}-{{ block.id }}-{{ product.id }}-popover"
+          href="{{ product.url }}{% if product_url_contains_query %}&{% else %}?{% endif %}view=quick-buy-popover"
+          class="popover popover--quick-buy hidden-tablet-and-up"
+        ></quick-buy-popover>
+        <quick-buy-drawer
+          id="product-{{ section.id }}-{{ block.id }}-{{ product.id }}-drawer"
+          href="{{ product.url }}{% if product_url_contains_query %}&{% else %}?{% endif %}view=quick-buy-drawer"
+          class="drawer drawer--large drawer--quick-buy hidden-phone"
+        ></quick-buy-drawer>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+
+  <div class="product-item__info {% if show_cta %}product-item__info--with-button{% endif %} {% if reduced_font_size %}text--small{% endif %}">
+    <div class="product-item-meta">
+      {%- if settings.show_vendor -%}
+        {%- assign vendor_handle = product.vendor | handle -%}
+        {%- assign collection_for_vendor = collections[vendor_handle] -%}
+
+        {%- unless collection_for_vendor.empty? -%}
+          <a class="product-item-meta__vendor heading heading--xsmall" href="{{ collection_for_vendor.url }}">
+            {{- product.vendor -}}
+          </a>
+        {%- else -%}
+          <a class="product-item-meta__vendor heading heading--xsmall" href="{{ product.vendor | url_for_vendor }}">
+            {{- product.vendor -}}
+          </a>
+        {%- endunless -%}
+      {%- endif -%}
+
+      <a
+        href="{{ product.url }}"
+        class="product-item-meta__title {% if settings.custom_font == true %}custom_medium_para{% endif %}"
+      >
+        {{- product.title -}}
+      </a>
+      {% assign productRatingCount = product.metafields.judgeme
+        | split: "data-number-of-reviews='"
+        | last
+        | split: "'"
+        | first
+        | plus: 0
+      %}
+      <div class="product-item-meta__ratings-container hidden-desktop {% if productRatingCount <= 0  %} visibility-hidden{% endif %}">
+        <span class="product-item-meta__ratings-container">
+          {% for item in (1..5) %}
+            <span class="product-item-meta__star-icon">{% render 'icon' with 'star' %}</span>
+          {% endfor %}
+        </span>
+        <span class="product-item-meta__ratings-count">{{ productRatingCount }} Reviews</span>
+      </div>
+
+      <div class="collection-product-form-container {% if product.has_only_default_variant %} no-sel {% endif %}">
+        {%- render 'new-collection-form', product: product, update_url: true -%}
+      </div>
+
+      {%- if settings.product_color_display != 'hide' and reduced_content != true -%}
+        {%- for color_label in color_label_list -%}
+          {%- if product.options_by_name[color_label] != blank -%}
+            {%- assign product_option = product.options_by_name[color_label] -%}
+
+            {%- case settings.product_color_display -%}
+              {%- when 'count' -%}
+                <p class="product-item-meta__color-count text--small text--subdued">
+                  {{- 'collection.product.available_colors_count' | t: count: product_option.values.size -}}
+                </p>
+
+              {%- when 'swatch' -%}
+                <div class="product-item-meta__swatch-list color-swatch-list color-swatch-list--mini">
+                  {%- assign variant_option = 'option' | append: product_option.position -%}
+                  {%- assign color_swatch_config = settings.color_swatch_config | newline_to_br | split: '<br />' -%}
+
+                  {%- capture color_name -%}
+                  {{ section.id }}-{{ block.id }}-{{ product.id }}{%- endcapture -%}
+
+                  {%- for value in product_option.values -%}
+                    {%- capture color_id -%}
+                    {{ color_name }}-{{ forloop.index }}{%- endcapture -%}
+                    {%- assign color_value_downcase = value | downcase -%}
+                    {%- assign variant_for_value = product.variants | where: variant_option, value | first -%}
+
+                    <div class="color-swatch {% if color_white_label == color_value_downcase %}color-swatch--white{% endif %}">
+                      <input
+                        class="color-swatch__radio visually-hidden"
+                        type="radio"
+                        name="{{ color_name }}"
+                        id="{{ color_id }}"
+                        value="{{ value | escape }}"
+                        {% if product_option.selected_value == value %}
+                          checked="checked"
+                        {% endif %}
+                        data-variant-id="{{ variant_for_value.id }}"
+                        {% if variant_for_value.featured_media %}
+                          data-variant-featured-media="{{ variant_for_value.featured_media.id }}"
+                        {% endif %}
+                      >
+                      <label
+                        class="color-swatch__item"
+                        for="{{ color_id }}"
+                        style="{% render 'color-swatch-style', color_swatch_config: color_swatch_config, value: value %}"
+                      >
+                        <span class="visually-hidden">{{ value }}</span>
+                      </label>
+                    </div>
+                  {%- endfor -%}
+                </div>
+            {%- endcase -%}
+
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {%- if product.available and reduced_content or show_cta -%}
+      <div class="product-item__cta-wrapper">
+        {%- if product.variants.size == 1 -%}
+          {%- capture form_id -%}product_form_{{ section.id }}_{{ block.id }}_{{ product.id }}_{% increment product_form_index %}{%- endcapture -%}
+          {%- form 'product', product, is: 'product-form', id: form_id -%}
+            <input
+              type="hidden"
+              name="quantity"
+              value="1"
+            >
+            <input
+              type="hidden"
+              name="id"
+              value="{{ product.first_available_variant.id }}"
+            >
+            <button
+              type="submit"
+              {% if show_cta %}
+                is="loader-button"
+              {% endif %}
+              class="{% if reduced_content %}product-item__link link text--subdued{% else %}product-item__cta button button--secondary{% endif %}"
+            >
+              {% if product.metafields.custom.direct_checkout -%}
+                <span>Pre-Order</span>
+              {%- else -%}
+                {{- 'collection.product.add_to_cart_short' | t -}}
+              {%- endif %}
+            </button>
+          {%- endform -%}
+        {%- else -%}
+          <button
+            type="button"
+            {% if show_cta %}
+              loader
+            {% endif %}
+            is="toggle-button"
+            aria-controls="product-{{ section.id }}-{{ block.id }}-{{ product.id }}-drawer"
+            aria-expanded="false"
+            class="{% if reduced_content %}product-item__link link text--subdued{% else %}product-item__cta button button--secondary{% endif %} hidden-phone"
+          >
+            {{ 'collection.product.add_to_cart_short' | t }}
+          </button>
+          <button
+            type="button"
+            {% if show_cta %}
+              loader
+            {% endif %}
+            is="toggle-button"
+            aria-controls="product-{{ section.id }}-{{ block.id }}-{{ product.id }}-popover"
+            aria-expanded="false"
+            class="{% if reduced_content %}product-item__link link text--subdued{% else %}product-item__cta button button--secondary{% endif %} hidden-tablet-and-up"
+          >
+            {{ 'collection.product.add_to_cart_short' | t }}
+          </button>
+
+          <quick-buy-popover
+            id="product-{{ section.id }}-{{ block.id }}-{{ product.id }}-popover"
+            href="{{ product.url }}{% if product_url_contains_query %}&{% else %}?{% endif %}view=quick-buy-popover"
+            class="popover popover--quick-buy hidden-tablet-and-up"
+          ></quick-buy-popover>
+          <quick-buy-drawer
+            id="product-{{ section.id }}-{{ block.id }}-{{ product.id }}-drawer"
+            href="{{ product.url }}{% if product_url_contains_query %}&{% else %}?{% endif %}view=quick-buy-drawer"
+            class="drawer drawer--large drawer--quick-buy hidden-phone"
+          ></quick-buy-drawer>
+        {%- endif -%}
+      </div>
+    {%- elsif reduced_content -%}
+      <div class="product-item__cta-wrapper">
+        <span class="product-item__link text--subdued">{{ 'collection.product.sold_out' | t }}</span>
+      </div>
+    {%- endif -%}
+  </div>
+</product-item>

@@ -1,0 +1,587 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "f26ff4a9-0373-420d-b5b8-fd22305d3d89": {
+      "type": "custom_video_hero",
+      "settings": {
+        "title": "",
+        "subheading": "",
+        "video_url": "https://cdn.shopify.com/videos/c/o/v/b7ce64c7330b47b1bad5b27c040925b0.mp4",
+        "background_type": "full_width",
+        "autoplay": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "c7428a16-9133-4bad-bcd7-a234958f6be1": {
+      "type": "custom_naturalworld",
+      "custom_css": [
+        "h1 {font-size: 28px; line-height: 1;}",
+        "@media screen and (min-width: 1000px) {.custom_verveine_regularh2 {font-size: 38px; }}"
+      ],
+      "settings": {
+        "bottom_wave": true,
+        "background": "rgba(0,0,0,0)",
+        "margin_top": -50,
+        "mobile_margin_top": -40,
+        "title": "FARMING & FOOD\nFOR YOUR & PLANET'S HEALTH",
+        "left_img": "shopify://shop_images/left_farmer.png",
+        "right_img": "shopify://shop_images/Group_1034.png",
+        "button_text": "",
+        "button_link": ""
+      }
+    },
+    "8907d824-31ea-4168-ad5b-8f4a4797513c": {
+      "type": "rich-text",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>As farmers, we constantly work at achieving health as a goal, as a way of life. The pandemic has forced many to make food choices finding alternative medicine through everyday ingredients and mixes in our kitchens. However, this trend of seeking medicinal value in foods is at the very core of the Indian philosophy that our ancestors lived by.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "567d0bd5-5a1c-442d-bfe9-8281f208b683": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": -70,
+        "mobile_margin_top": -30,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Variation_1_86b1a679-d3a7-42ea-8351-01201e432fa9.png",
+        "mobile_image": "shopify://shop_images/Variation_1_Mobile.png",
+        "subheading": "",
+        "title": "",
+        "content": "<p>As farmers, we constantly work at achieving health as a goal, as a way of life. The pandemic has forced many to make food choices finding alternative medicine through everyday ingredients and mixes in our kitchens. However, this trend of seeking medicinal value in foods is at the very core of the Indian philosophy that our ancestors lived by.</p>",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#282828",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "a5042d7d-1cf2-46c2-8c0c-c64baf69d713": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16121664700578__a5042d7d-1cf2-46c2-8c0c-c64baf69d713-16811963332c508bba-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": true,
+            "image": "shopify://shop_images/VIV0282_1.jpg",
+            "tab_label": "Item",
+            "subheading": "",
+            "title": "FARMING NATIVE & INDIGENOUS FOOD",
+            "content": "<p>Your food starts with a seed, Heirloom or Hybrid, choice is yours...<br/><br/>Heirloom and indigenous breeds are critical to sustainability. Plant breeds that are native or ‘indigenous’ to our region are most suited for local weather conditions. they are hardy; have developed disease-pest resistance, adapt very well to climate variation and the soil environment.</p>",
+            "button_text": "VISIT OUR FARMER'S MARKETS",
+            "button_link": "shopify://pages/farmers-markets",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16121664700578__a5042d7d-1cf2-46c2-8c0c-c64baf69d713-16811963332c508bba-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "#2a431c",
+        "button_text_color": "#ffffff"
+      }
+    },
+    "6cce329f-41d8-4e6c-ade3-a3a404a9f965": {
+      "type": "image-with-text",
+      "blocks": {
+        "c3599e6f-e44f-47c5-a875-00cafb83cced": {
+          "type": "item",
+          "settings": {
+            "blob_image": true,
+            "image": "shopify://shop_images/DSC00916_1.jpg",
+            "tab_label": "",
+            "subheading": "",
+            "title": "HANDCRAFTED GOODNESS :)",
+            "content": "<p>All food that we make is largely made by hand. We think handmade is beautiful, exquisite and a work of art! The skill of the hand, intuition and creative instinct of real people has never failed to fascinate us. When we use our hands to make food, we seize our finite time and transform the mundane to something special.</p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "c3599e6f-e44f-47c5-a875-00cafb83cced"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "right",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "#2a431c",
+        "button_text_color": "#ffffff"
+      }
+    },
+    "455aca57-22fe-400f-a101-297a80aa59e4": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "small",
+        "image": "shopify://shop_images/Untitled_design_9_b098ad6d-a413-411c-aead-2e9b19c018f3.jpg",
+        "mobile_image": "shopify://shop_images/image_20.png",
+        "subheading": "",
+        "title": "TAKE A STEP TOWARDS SUSTAINABILITY!",
+        "content": "",
+        "button_text": "Visit Our Farmer's Markets",
+        "button_link": "shopify://pages/farmers-markets",
+        "link_style": "button",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "60d08fa5-f92f-417e-8b68-1ba1e25ce9f7": {
+      "type": "custom_image_content_grid",
+      "disabled": true,
+      "custom_css": [
+        ".custom_gotham_mediumh5 {font-weight: 300; font-size: 16px; line-height: 22px;}"
+      ],
+      "settings": {
+        "background": "rgba(0,0,0,0)",
+        "image1": "shopify://shop_images/Tree_woman_1.png",
+        "title": "NATIVE. HEIRLOOM. INDIGENOUS.",
+        "content": "<p>Heirloom and indigenous breeds are critical to sustainability. Plant breeds that are native or ‘indigenous’ to our region are most suited for local weather conditions. they are hardy; have developed disease-pest resistance, adapt very well to climate variation and the soil environment.</p>"
+      }
+    },
+    "0792bd96-374d-41a0-8aa7-49ea32c64d4d": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Variation_Desktop.png",
+        "mobile_image": "shopify://shop_images/Variation_1.png",
+        "subheading": "",
+        "title": "LOCAL FOOD SYSTEMS",
+        "content": "<p>Cultivating heirloom, indigenous varieties will ensure food security even during drought or wide spread disease. They are nutrient dense and of superior taste.<br/><br/>Native, Indigenous Seeds can be preserved and re planted year after year by farmers without relying on industrial hybrid seeds that only last for one season resulting in corporate control of land and seed.</p>",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "middle_center",
+        "text_color": "#282828",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "2ff6579e-1085-4b17-97a6-0706041a5892": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16024068751522__2ff6579e-1085-4b17-97a6-0706041a5892-1669204575577360eb-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Mask_group-4.png",
+            "tab_label": "",
+            "subheading": "",
+            "title": "ANCIENT WISDOM IS OUR GOLD",
+            "content": "<p>We make food in small batches because we do not use preservatives and additives to increase shelf life. Natural food will age, mature and decay. This is the natural order of life. It is vulnerable to temperature fluctuations, storage conditions and cannot stay endlessly on the shelf; unlike factory produced commercial options.</p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": "#2a431c"
+          }
+        }
+      },
+      "block_order": [
+        "template--16024068751522__2ff6579e-1085-4b17-97a6-0706041a5892-1669204575577360eb-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "#f9f7f4",
+        "text_color": "#282828",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "449d6a09-0e5f-4964-8e6e-e6cc823aacc8": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16024068751522__449d6a09-0e5f-4964-8e6e-e6cc823aacc8-1669270002f4c28bd5-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/With_Bees.png",
+            "tab_label": "",
+            "subheading": "",
+            "title": "BEES FOR LIFE",
+            "content": "<p>We facilitate insect pollination and house 20 Bee-boxes currently. Our fruits are born from natural pollination by bees and other insects. We also support and work closely with Nomadic Beekeepers.</p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": "#2a431c"
+          }
+        }
+      },
+      "block_order": [
+        "template--16024068751522__449d6a09-0e5f-4964-8e6e-e6cc823aacc8-1669270002f4c28bd5-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "right",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "#f9f7f4",
+        "text_color": "#282828",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "0270d459-f9ed-41a6-a94e-fea289fd395f": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16024068751522__0270d459-f9ed-41a6-a94e-fea289fd395f-1669270269f3326eff-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Mask_group-1_cbe58799-e1b1-4b05-9516-b265396bb4b9.png",
+            "tab_label": "",
+            "subheading": "",
+            "title": "PACKAGING THAT CARES FOR ECOLOGY",
+            "content": "<p>We transitioned to ‘Raw Cotton pouches’ for our spice mixes and powders. Our glass containers can be reused or recycled. </p><p>Our glass containers are secured in strong cardboard fitment for shipping. Enabling us to fully replace plastic bubble wraps and plastic airbags.</p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16024068751522__0270d459-f9ed-41a6-a94e-fea289fd395f-1669270269f3326eff-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "#f9f7f4",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "73246a34-0d83-4e1e-8b2e-eb6f271cec04": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16024068751522__73246a34-0d83-4e1e-8b2e-eb6f271cec04-1669270269f3326eff-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": false,
+            "image": "shopify://shop_images/Mask_group_5ee019da-3efd-4945-978b-d23ff47f2f1e.png",
+            "tab_label": "",
+            "subheading": "",
+            "title": "MAYURI",
+            "content": "<p>We have a name for this beauty, Mayuri - our Electric Load carrier.</p><p>Eco Friendly, powered by electricity, Mayuri helps us transport milk to the kitchen from the cow shed daily! Harvesting more carbon into the soil than what we emit into the atmosphere</p>",
+            "button_text": "",
+            "button_link": "",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16024068751522__73246a34-0d83-4e1e-8b2e-eb6f271cec04-1669270269f3326eff-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "right",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "background": "#f9f7f4",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "ca44942b-1b8c-4562-a679-b99da5d0ac86": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Image_17-03-23_at_7_1.png",
+        "mobile_image": "shopify://shop_images/Image_17-03-23_at_7_3_Mobile.png",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "07b664ce-0559-4108-bddb-fa3e6afcec83": {
+      "type": "rich-text",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "HANDCRAFTED GOODNESS :)",
+        "content": "<p>All food that we make is largely made by hand. We think handmade is beautiful, exquisite and a work of art! The skill of the hand, intuition and creative instinct of real people has never failed to fascinate us. When we use our hands to make food, we seize our finite time and transform the mundane to something special.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "74478ec6-bc9b-475c-8499-2df0de0d8763": {
+      "type": "rich-text",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "WE ARE A CARBON POSITIVE BUSINESS.",
+        "content": "<p>As per a study done, we at TBOF, have sequestered 10,000 tons of carbon every year, which is 70,000 tons of carbon over the last 7 years. Everything that you buy from us looks like just good food at first encounter; but it is a piece of rebuilt Soil, replenished groundwater, recycled carbon.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "3021185c-371d-46e3-a7d9-f6c1da80f09a": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "medium",
+        "image": "shopify://shop_images/Untitled_design_10_d3c0d866-12c8-40b2-b3d4-09319a8ad295.jpg",
+        "mobile_image": "shopify://shop_images/Untitled_design_10_d3c0d866-12c8-40b2-b3d4-09319a8ad295_1.png",
+        "subheading": "",
+        "title": "Native Seed Bank",
+        "content": "<p>We save seeds from each harvest for the next season. We also sell these seeds to consumers and share them with our farmer friends in the village. We strive to free 'the seed' from corporate control and bring back the right of the farmer to save his seeds and cultivate only indigenous, heirloom breeds.</p>",
+        "button_text": "Visit Our Farmer's Markets",
+        "button_link": "shopify://pages/farmers-markets",
+        "link_style": "button",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "c1e546cb-cf55-43db-bfc9-8733f7164a47": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "medium",
+        "image": "shopify://shop_images/Untitled_design_11_2833244e-fbe0-4772-8eef-975301a025fa.jpg",
+        "mobile_image": "shopify://shop_images/Untitled_design_11_2833244e-fbe0-4772-8eef-975301a025fa_1.png",
+        "subheading": "",
+        "title": "RAIN WATER HARVESTING",
+        "content": "<p>The bund that we built to harvest rainwater, this year (2020) alone, has harvested four and a half crore litres of water. This is a ‘raw’ pit and is free of plastic lining, this helps to recharge the underground water and is also helpful for our neighbouring farms too.</p>",
+        "button_text": "VISIT OUR FARM",
+        "button_link": "shopify://pages/farm-visits",
+        "link_style": "button",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "0e62d4e6-593e-4658-8656-823c56acd1f9": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "top_arrow": false,
+        "margin_top": 0,
+        "mobile_margin_top": 0,
+        "section_height": "auto",
+        "image": "shopify://shop_images/Variation_6.png",
+        "mobile_image": "shopify://shop_images/Variation_6_Mobile.png",
+        "subheading": "",
+        "title": "FARMING WITH ZERO CARBON FOOTPRINT",
+        "content": "<p>As per a study done, we at TBOF, have sequestered 10,000 tons of carbon every year, which is 70,000 tons of carbon over the last 7 years. Everything that you buy from us looks like just good food at first encounter; but it is a piece of rebuilt Soil, replenished groundwater, recycled carbon.</p>",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "large",
+        "text_position": "middle_center",
+        "text_color": "#282828",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "f544dd53-e6d5-4e27-bfc3-b1c3296b7dc8": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16121664700578__f544dd53-e6d5-4e27-bfc3-b1c3296b7dc8-16811963332c508bba-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": true,
+            "image": "shopify://shop_images/VIV0328_cec391c9-135a-4f54-86c4-c57749b11190.jpg",
+            "tab_label": "Item",
+            "subheading": "",
+            "title": "LIFES SAVINGS! NATIVE SEED BANK",
+            "content": "<p>We save seeds from each harvest for the next season. We also sell these seeds to consumers and share them with our farmer friends in the village. We strive to free 'the seed' from corporate control and bring back the right of the farmer to save his seeds and cultivate only indigenous, heirloom breeds.</p>",
+            "button_text": "VISIT OUR FARMER'S MARKETS",
+            "button_link": "shopify://pages/farmers-markets",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16121664700578__f544dd53-e6d5-4e27-bfc3-b1c3296b7dc8-16811963332c508bba-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "left",
+        "text_alignment": "center",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "#2a431c",
+        "button_text_color": "#ffffff"
+      }
+    },
+    "e7295324-53be-4d26-838e-1d93dd2a8f19": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--16121664700578__e7295324-53be-4d26-838e-1d93dd2a8f19-16811963332c508bba-0": {
+          "type": "item",
+          "settings": {
+            "blob_image": true,
+            "image": "shopify://shop_images/DJI_0886-Edit_3e8331ff-c6c6-4cb2-ba92-98cf5a0ff60d.jpg",
+            "tab_label": "Item",
+            "subheading": "",
+            "title": "SAVING RAIN WATER THROUGH HARVESTING",
+            "content": "<p>The bund that we built to harvest rainwater, this year (2020) alone, has harvested four and a half crore litres of water. This is a ‘raw’ pit and is free of plastic lining, this helps to recharge the underground water and is also helpful for our neighbouring farms too.</p>",
+            "button_text": "VISIT OUR FARM",
+            "button_link": "shopify://pages/farm-visits",
+            "title_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16121664700578__e7295324-53be-4d26-838e-1d93dd2a8f19-16811963332c508bba-0"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "image_position": "right",
+        "text_alignment": "center",
+        "cycle_speed": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "#2a431c",
+        "button_text_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "f26ff4a9-0373-420d-b5b8-fd22305d3d89",
+    "c7428a16-9133-4bad-bcd7-a234958f6be1",
+    "8907d824-31ea-4168-ad5b-8f4a4797513c",
+    "567d0bd5-5a1c-442d-bfe9-8281f208b683",
+    "a5042d7d-1cf2-46c2-8c0c-c64baf69d713",
+    "6cce329f-41d8-4e6c-ade3-a3a404a9f965",
+    "455aca57-22fe-400f-a101-297a80aa59e4",
+    "60d08fa5-f92f-417e-8b68-1ba1e25ce9f7",
+    "0792bd96-374d-41a0-8aa7-49ea32c64d4d",
+    "2ff6579e-1085-4b17-97a6-0706041a5892",
+    "449d6a09-0e5f-4964-8e6e-e6cc823aacc8",
+    "0270d459-f9ed-41a6-a94e-fea289fd395f",
+    "73246a34-0d83-4e1e-8b2e-eb6f271cec04",
+    "ca44942b-1b8c-4562-a679-b99da5d0ac86",
+    "07b664ce-0559-4108-bddb-fa3e6afcec83",
+    "74478ec6-bc9b-475c-8499-2df0de0d8763",
+    "3021185c-371d-46e3-a7d9-f6c1da80f09a",
+    "c1e546cb-cf55-43db-bfc9-8733f7164a47",
+    "0e62d4e6-593e-4658-8656-823c56acd1f9",
+    "f544dd53-e6d5-4e27-bfc3-b1c3296b7dc8",
+    "e7295324-53be-4d26-838e-1d93dd2a8f19"
+  ]
+}

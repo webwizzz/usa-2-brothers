@@ -1,0 +1,360 @@
+{%- liquid
+  assign top_keys = 'timg,timg2,timg3,timg4' | split: ','
+  assign top_links = 'tl,tl2,tl3,tl4' | split: ','
+  assign bot_keys = 'bimg,bimg2,bimg3,bimg4' | split: ','
+  assign bot_links = 'bl,bl2,bl3,bl4' | split: ','
+
+  assign has_top = false
+  for k in top_keys
+    assign km = k | append: '_m'
+    if section.settings[k] != blank
+      assign has_top = true
+    endif
+    if section.settings[km] != blank
+      assign has_top = true
+    endif
+  endfor
+
+  assign has_bottom = false
+  for k in bot_keys
+    assign km = k | append: '_m'
+    if section.settings[k] != blank
+      assign has_bottom = true
+    endif
+    if section.settings[km] != blank
+      assign has_bottom = true
+    endif
+  endfor
+
+  assign has_right = false
+  if has_top
+    assign has_right = true
+  endif
+  if has_bottom
+    assign has_right = true
+  endif
+-%}
+{% capture asyncLoad %}
+{% style %}
+
+ .hero-Swiper .swiper-pagination-{{ section.id | split:'_' | last }} {
+    left: 50% !important;
+    transform: translateX(-50%);
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    bottom: 25px !important;
+}
+.nhero-i.is-full .nhleft {
+    width: 100%;
+}
+.nhr-i > .hbb:first-child {
+    margin-top: 0;
+}
+{% endstyle %}
+<div class="nhero">
+  <div class="nhero-i{% unless has_right %} is-full{% endunless %}">
+    <div class="nhleft">
+<div class="swiper hero-Swiper">
+  <div class="swiper-wrapper">
+    {%- for block in section.blocks -%}
+    {%- assign hd = block.settings.img | default: block.settings.img_m -%}
+    {%- assign hm = block.settings.img_m -%}
+    <div class="swiper-slide">
+    <a href="{{ block.settings.l }}">
+    <picture>
+      {%- if hm != blank -%}<source media="(max-width: 767px)" srcset="{{ hm | image_url: width: 1200 }}">{%- endif -%}
+      <img src="{{ hd | image_url: width: 2000 }}" alt="{{ hd.alt | default: 'hero slide image' }}">
+    </picture>
+    </a>
+    </div>
+    {%- endfor -%}
+  </div>
+  <div class="swiper-pagination-{{ section.id | split:'_' | last }}"></div>
+</div>  
+    </div>
+    {%- if has_right -%}
+    <div class="nright">
+      <div class="nhr-i">
+        {%- if has_top -%}
+        <div class="swiper htb htb-Swiper">
+  <div class="swiper-wrapper">
+    {%- for k in top_keys -%}
+      {%- liquid
+        assign km = k | append: '_m'
+        assign bd = section.settings[k] | default: section.settings[km]
+        assign bm = section.settings[km]
+        assign lk = top_links[forloop.index0]
+        assign href = section.settings[lk]
+      -%}
+      {%- if bd != blank -%}
+        <div class="swiper-slide">
+        <a href="{{ href }}">
+        <picture>
+          {%- if bm != blank -%}<source media="(max-width: 767px)" srcset="{{ bm | image_url: width: 800 }}">{%- endif -%}
+          <img src="{{ bd | image_url: width: 600 }}" alt="{{ bd.alt | default: 'hero slide image' }}">
+        </picture>
+        </a>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  <div class="swiper-pagination-htb"></div>
+</div>
+        {%- endif -%}
+        {%- if has_bottom -%}
+       <div class="swiper hbb hbb-Swiper">
+  <div class="swiper-wrapper">
+    {%- for k in bot_keys -%}
+      {%- liquid
+        assign km = k | append: '_m'
+        assign bd = section.settings[k] | default: section.settings[km]
+        assign bm = section.settings[km]
+        assign lk = bot_links[forloop.index0]
+        assign href = section.settings[lk]
+      -%}
+      {%- if bd != blank -%}
+        <div class="swiper-slide">
+        <a href="{{ href }}">
+        <picture>
+          {%- if bm != blank -%}<source media="(max-width: 767px)" srcset="{{ bm | image_url: width: 800 }}">{%- endif -%}
+          <img src="{{ bd | image_url: width: 600 }}" alt="{{ bd.alt | default: 'hero slide image' }}">
+        </picture>
+        </a>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  <div class="swiper-pagination-hbb"></div>
+</div>
+        {%- endif -%}
+      </div>
+    </div>
+    {%- endif -%}
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    new Swiper('.hero-Swiper', {
+      slidesPerView: 1,
+      spaceBetween: 20,
+      loop: true,
+      autoplay: {
+      delay: 5000, 
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true, 
+    },
+      pagination: {
+        el: '.swiper-pagination-{{ section.id | split:'_' | last }}',
+        clickable: true,
+      },
+      breakpoints: {
+        0: {
+          slidesPerView: 1,
+        },
+        768: {
+          slidesPerView: 1,
+        },
+      },
+    });
+    {%- if has_top -%}
+    new Swiper('.htb', {
+      slidesPerView: 1,
+      spaceBetween: 20,
+      loop: true,
+      autoplay: {
+      delay: 5000, 
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true, 
+    },
+      pagination: {
+        el: '.swiper-pagination-htb',
+        clickable: true,
+      },
+      breakpoints: {
+        0: {
+          slidesPerView: 1,
+        },
+        768: {
+          slidesPerView: 1,
+        },
+      },
+    });
+    {%- endif -%}
+    {%- if has_bottom -%}
+    new Swiper('.hbb', {
+      slidesPerView: 1,
+      spaceBetween: 20,
+      loop: true,
+      autoplay: {
+      delay: 5000, 
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true, 
+    },
+      pagination: {
+        el: '.swiper-pagination-hbb',
+        clickable: true,
+      },
+      breakpoints: {
+        0: {
+          slidesPerView: 1,
+        },
+        768: {
+          slidesPerView: 1,
+        },
+      },
+    });
+    {%- endif -%}
+  });
+</script>
+
+{% endcapture %}{{ asyncLoad }}
+
+{% schema %}
+  {
+    "name": "New hero",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "timg",
+        "label": "Right top banne image 1",
+      },{
+        "type": "image_picker",
+        "id": "timg_m",
+        "label": "Right top banne image 1 — mobile",
+        "info": "Optional. Shown at 767px and below; leave empty to reuse the desktop image."
+      },{
+        "type": "url",
+        "id": "tl",
+        "label": "Right top banner link 1"
+      },
+      {
+        "type": "image_picker",
+        "id": "timg2",
+        "label": "Right top banne image 2",
+      },{
+        "type": "image_picker",
+        "id": "timg2_m",
+        "label": "Right top banne image 2 — mobile",
+        "info": "Optional. Shown at 767px and below; leave empty to reuse the desktop image."
+      },{
+        "type": "url",
+        "id": "tl2",
+        "label": "Right top banner link 2"
+      },
+      {
+        "type": "image_picker",
+        "id": "timg3",
+        "label": "Right top banne image 3",
+      },{
+        "type": "image_picker",
+        "id": "timg3_m",
+        "label": "Right top banne image 3 — mobile",
+        "info": "Optional. Shown at 767px and below; leave empty to reuse the desktop image."
+      },{
+        "type": "url",
+        "id": "tl3",
+        "label": "Right top banner link 3"
+      },
+      {
+        "type": "image_picker",
+        "id": "timg4",
+        "label": "Right top banne image 4",
+      },{
+        "type": "image_picker",
+        "id": "timg4_m",
+        "label": "Right top banne image 4 — mobile",
+        "info": "Optional. Shown at 767px and below; leave empty to reuse the desktop image."
+      },{
+        "type": "url",
+        "id": "tl4",
+        "label": "Right top banner link 4"
+      },
+      {
+        "type": "image_picker",
+        "id": "bimg",
+        "label": "Right bottom banner image 1",
+      },{
+        "type": "image_picker",
+        "id": "bimg_m",
+        "label": "Right bottom banner image 1 — mobile",
+        "info": "Optional. Shown at 767px and below; leave empty to reuse the desktop image."
+      },{
+        "type": "url",
+        "id": "bl",
+        "label": "Right bottom banner link 1"
+      },
+      {
+        "type": "image_picker",
+        "id": "bimg2",
+        "label": "Right bottom banner image 2",
+      },{
+        "type": "image_picker",
+        "id": "bimg2_m",
+        "label": "Right bottom banner image 2 — mobile",
+        "info": "Optional. Shown at 767px and below; leave empty to reuse the desktop image."
+      },{
+        "type": "url",
+        "id": "bl2",
+        "label": "Right bottom banner link 2"
+      },
+      {
+        "type": "image_picker",
+        "id": "bimg3",
+        "label": "Right bottom banner image 3",
+      },{
+        "type": "image_picker",
+        "id": "bimg3_m",
+        "label": "Right bottom banner image 3 — mobile",
+        "info": "Optional. Shown at 767px and below; leave empty to reuse the desktop image."
+      },{
+        "type": "url",
+        "id": "bl3",
+        "label": "Right bottom banner link 3"
+      },
+      {
+        "type": "image_picker",
+        "id": "bimg4",
+        "label": "Right bottom banner image 4",
+      },{
+        "type": "image_picker",
+        "id": "bimg4_m",
+        "label": "Right bottom banner image 4 — mobile",
+        "info": "Optional. Shown at 767px and below; leave empty to reuse the desktop image."
+      },{
+        "type": "url",
+        "id": "bl4",
+        "label": "Right bottom banner link 4"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "slide",
+        "name":"slide",
+        "settings": [
+           {
+        "type": "image_picker",
+        "id": "img",
+        "label": "banner",
+      },{
+        "type": "image_picker",
+        "id": "img_m",
+        "label": "banner — mobile",
+        "info": "Optional. Shown at 767px and below; leave empty to reuse the desktop banner."
+      },{
+        "type": "url",
+        "id": "l",
+        "label": "banner link"
+      }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "New hero"
+      }
+    ]
+  }
+{% endschema %}

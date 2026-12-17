@@ -1,0 +1,178 @@
+{%- liquid
+  assign cb_show = true
+  assign cb_title = section.settings.title
+  assign cb_farmer = section.settings.farmer
+  assign cb_ground = section.settings.ground
+  if section.settings.use_product_metafield
+    assign cb_title = nil
+    assign cb_farmer = nil
+    assign cb_ground = nil
+    if product
+      assign cb_mo = product.metafields.custom.tlpc_cooks_banner.value
+      if cb_mo
+        if cb_mo.title.value != blank
+          assign cb_title = cb_mo.title | metafield_tag
+        endif
+        assign cb_farmer = cb_mo.farmer.value
+        assign cb_ground = cb_mo.ground.value
+      endif
+    endif
+    if cb_title == blank and cb_farmer == blank and cb_ground == blank
+      assign cb_show = false
+    endif
+  endif
+-%}
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --pad-t: {{ section.settings.padding_top }}px;
+    --pad-b: {{ section.settings.padding_bottom }}px;
+    --pad-t-m: {{ section.settings.mobile_padding_top }}px;
+    --pad-b-m: {{ section.settings.mobile_padding_bottom }}px;
+    {% if section.settings.color_text != blank %}--c-text: {{ section.settings.color_text }};{% endif %}
+    {% if section.settings.color_background != blank %}--c-bg: {{ section.settings.color_background }};{% endif %}
+    {% if section.settings.grass != blank %}--cb-grass: url('{{ section.settings.grass | image_url: height: 300 }}');{% endif %}
+
+  }
+
+  {%- if section.settings.change -%}
+    #shopify-section-{{ section.id }}  + .shopify-section--apps {
+        background: #F7F0DE;
+    }
+  {% endif %}
+  .tbrb-cb { display: block; position: relative; overflow: clip; padding-bottom: var(--pad-b); color: var(--c-text, #2a431c); background: var(--c-bg, transparent); }
+  .tbrb-cb * { box-sizing: border-box; }
+  .tbrb-cb__edge img { display: block; width: 100%; height: auto; }
+
+  .tbrb-cb__head { display: grid; justify-items: center; padding: var(--pad-t) 16px 0; text-align: center; }
+  .tbrb-cb__title { margin: 0; font: 400 clamp(28px, 1rem + 2.1vw, 56px)/1.2 'Gotham Book', var(--heading-font-family), sans-serif; letter-spacing: -.03em; color: inherit; }
+  .tbrb-cb__title p { margin: 0; }
+  .tbrb-cb__title strong { font-family: 'Gotham Bold', var(--heading-font-family), sans-serif; font-weight: 700; }
+  .tbrb-cb__underline { width:clamp(180px, 18.4vw, 320px); margin-top: clamp(4px, .4vw, 8px); translate: clamp(0px, 8.7vw, 155px) 0; }
+  .tbrb-cb__underline img { display: block; width: 100%; height: auto; }
+
+  /* stage keeps the Figma proportions; every layer is a % of it */
+  .tbrb-cb__stage { position: relative; aspect-ratio: 1920 / 384; margin-top: clamp(0px, .6vw, 12px); }
+  .tbrb-cb__grass { position: absolute; inset: 51.3% 0 auto; height: 39%; background: var(--cb-grass) center top / auto 100% repeat-x; }
+  .tbrb-cb__farmer { position: absolute; top: 0; right: 0; width: 28.75%; }
+  .tbrb-cb__farmer img, .tbrb-cb__ground img { display: block; width: 100%; height: auto; }
+  .tbrb-cb__ground { position: absolute; inset: auto 0 0; height: 18.9%; }
+  .tbrb-cb__ground img { height: 100%; object-fit: fill; }
+  /* no farmer: crop the empty sky, keep grass + ground (same pixel size) */
+  .tbrb-cb__stage--flat { aspect-ratio: 1920 / 187; }
+  .tbrb-cb__stage--flat .tbrb-cb__grass { top: 0; height: 80.1%; }
+  .tbrb-cb__stage--flat .tbrb-cb__ground { height: 38.8%; }
+
+  /* hidden states only exist once JS adds --anim */
+  .tbrb-cb--anim [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; transition-delay: calc(var(--i, 0) * 120ms); }
+  .tbrb-cb--anim .tbrb-cb__farmer[data-reveal] { transform: translateX(6%); }
+  .tbrb-cb--anim.is-visible [data-reveal] { opacity: 1; transform: none; }
+  @media only screen and (max-width: 767px) {
+    .tbrb-cb__head { padding-top: var(--pad-t-m); }
+    .tbrb-cb__title { line-height: 1.3; }
+    .tbrb-cb__title strong { display: block; }
+    .tbrb-cb__underline { translate: none; margin-top: 4px; }
+    .tbrb-cb__stage { aspect-ratio: 390 / 139; margin-top: 0; }
+    .tbrb-cb { padding-bottom: var(--pad-b-m); }
+    .tbrb-cb__grass { top: 68.1%; height: 26.1%; }
+    .tbrb-cb__farmer { right: auto; left: 23.33%; width: 53.15%; }
+    .tbrb-cb__ground { height: 12.95%; }
+    .tbrb-cb__stage--flat { aspect-ratio: 390 / 44; }
+    .tbrb-cb__stage--flat .tbrb-cb__grass { top: 0; height: 81.8%; }
+    .tbrb-cb__stage--flat .tbrb-cb__ground { height: 40.6%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tbrb-cb--anim [data-reveal] { transition: none; }
+  }
+{% endstyle %}
+
+{%- if cb_show -%}
+<tbrb-cooks-banner class="tbrb-cb">
+  {%- if section.settings.top_edge != blank -%}
+    <div class="tbrb-cb__edge" aria-hidden="true">
+      {{ section.settings.top_edge | image_url: width: 2400 | image_tag: sizes: '100vw', widths: '750, 1200, 1800, 2400', loading: 'lazy', alt: '' }}
+    </div>
+  {%- endif -%}
+
+  <div class="tbrb-cb__head" data-reveal>
+    {%- if cb_title != blank -%}
+      <h2 class="tbrb-cb__title">{{ cb_title }}</h2>
+    {%- endif -%}
+    {%- if section.settings.underline != blank -%}
+      <div class="tbrb-cb__underline" aria-hidden="true">
+        {{ section.settings.underline | image_url: width: 900 | image_tag: sizes: '(max-width: 767px) 235px, 450px', loading: 'lazy', alt: '' }}
+      </div>
+    {%- endif -%}
+  </div>
+{%- if section.settings.grass != blank or cb_farmer != blank or cb_ground != blank -%}
+  <div class="tbrb-cb__stage{% if cb_farmer == blank %} tbrb-cb__stage--flat{% endif %}" aria-hidden="true">
+    {%- if section.settings.grass != blank -%}<div class="tbrb-cb__grass"></div>{%- endif -%}
+    {%- if cb_farmer != blank -%}
+      <div class="tbrb-cb__farmer" data-reveal style="--i: 1">
+        {{ cb_farmer | image_url: width: 1104 | image_tag: sizes: '(max-width: 767px) 54vw, 29vw', widths: '300, 552, 800, 1104', loading: 'lazy', alt: '' }}
+      </div>
+    {%- endif -%}
+    {%- if cb_ground != blank -%}
+      <div class="tbrb-cb__ground">
+        {{ cb_ground | image_url: width: 2400 | image_tag: sizes: '100vw', widths: '750, 1200, 1800, 2400', loading: 'lazy', alt: '' }}
+      </div>
+    {%- endif -%}
+  </div>
+{%endif %}
+</tbrb-cooks-banner>
+{%- elsif request.design_mode -%}
+<div class="tbrb-cb"><p style="margin:0;padding:24px 16px;text-align:center;font-size:13px;opacity:.6">Set product metafield custom.tlpc_cooks_banner to show this section.</p></div>
+{%- endif -%}
+
+<script>
+  (function () {
+    if (customElements.get('tbrb-cooks-banner')) return;
+
+    class TbrbCooksBanner extends HTMLElement {
+      connectedCallback() {
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        this.classList.add('tbrb-cb--anim');
+        this.observer = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          this.classList.add('is-visible');
+          this.observer.disconnect();
+        }, { threshold: 0, rootMargin: '0px 0px -35% 0px' });
+        this.observer.observe(this);
+      }
+
+      disconnectedCallback() {
+        this.observer?.disconnect();
+      }
+    }
+
+    customElements.define('tbrb-cooks-banner', TbrbCooksBanner);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "TBRB Cooks Banner",
+  "tag": "section",
+  "class": "tbrb-cb-section",
+  "settings": [
+    { "type": "richtext", "id": "title", "label": "Heading", "info": "Bold text drops to its own line on mobile. Ignored when 'Use product metafield' is on (content then comes from custom.tlpc_cooks_banner).", "default": "<p>How America <strong>Cooks With Ghee</strong></p>" },
+    { "type": "image_picker", "id": "underline", "label": "Heading underline image" },
+    { "type": "image_picker", "id": "top_edge", "label": "Top edge image", "info": "Full-width torn-paper edge." },
+    { "type": "header", "content": "Illustration" },
+    { "type": "image_picker", "id": "grass", "label": "Grass tile", "info": "One tile (Figma 384×150); repeats across the width." },
+    { "type": "image_picker", "id": "farmer", "label": "Farmer & cow", "info": "Ignored when 'Use product metafield' is on (content then comes from custom.tlpc_cooks_banner)." },
+    { "type": "image_picker", "id": "ground", "label": "Ground strip", "info": "Full-width (Figma 1920×73). Ignored when 'Use product metafield' is on (content then comes from custom.tlpc_cooks_banner)." },
+    { "type": "header", "content": "Spacing & colours" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 220, "step": 4, "unit": "px", "label": "Desktop Padding Top", "default": 100 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 220, "step": 4, "unit": "px", "label": "Desktop Padding Btm", "default": 0 },
+    { "type": "range", "id": "mobile_padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Mobile Padding Top", "default": 40 },
+    { "type": "range", "id": "mobile_padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Mobile Padding Btm", "default": 0 },
+    { "type": "color", "id": "color_text", "label": "Heading Color", "default": "#2A431C" },
+    { "type": "color", "id": "color_background", "label": "Background Color" },
+    { "type": "checkbox", "id": "change", "label": "Change Color", "default": true },
+    { "type": "header", "content": "Product metafield" },
+    { "type": "checkbox", "id": "use_product_metafield", "label": "Use product metafield (custom.tlpc_cooks_banner)", "info": "When on, content (title, farmer, ground) comes ONLY from product metafield custom.tlpc_cooks_banner; empty fields hide, and the section hides when all are empty. Turn on for one instance per template only.", "default": false }
+  ],
+  "presets": [{ "name": "TBRB Cooks Banner" }]
+}
+{% endschema %}

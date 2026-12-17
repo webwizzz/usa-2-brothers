@@ -1,0 +1,392 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "index.json",
+  "context": {
+    "market": "us"
+  },
+  "sections": {
+    "top_badges_TMDddw": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {
+        "badge_WFb7Yr": {
+          "settings": {
+            "img": "shopify://shop_images/01-diwali-cooking.png",
+            "t": "DIWALI COOKING",
+            "l": "shopify://collections/diwali-special"
+          }
+        },
+        "badge_c96ixc": {
+          "settings": {
+            "img": "shopify://shop_images/06-festive-combo.png",
+            "t": "FESTIVE COMBO",
+            "l": "shopify://collections/combos"
+          }
+        },
+        "badge_TCRAqC": {
+          "settings": {
+            "img": "shopify://shop_images/most-loved.png",
+            "t": "MOST LOVED",
+            "l": "shopify://collections/our-best-sellers"
+          }
+        },
+        "badge_TyH7iR": {
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/all-products.png",
+            "t": "ALL PRODUCTS"
+          }
+        },
+        "badge_cFQnTi": {
+          "disabled": true,
+          "settings": {}
+        }
+      }
+    },
+    "new_index_hero_GHfRw4": {
+      "disabled": true,
+      "settings": {
+        "timg": "shopify://shop_images/DESKTOP_-05_c534f796-36a5-4599-a410-65f693c489ea.png",
+        "tl": "shopify://collections/ghee",
+        "tl2": ""
+      },
+      "blocks": {
+        "slide_JLdnq": {
+          "type": "slide",
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/website-new-CTA_22.jpg",
+            "img_m": null,
+            "l": "shopify://collections/all"
+          }
+        },
+        "slide_Ad7L6": {
+          "type": "slide",
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/Shavatari_Ghee_CTA_1920x654_d08af588-5faf-48f6-8303-9cbc678c312b.jpg",
+            "img_m": "shopify://shop_images/Shavatari_Ghee_CTA_1360x680_c861407a-5c0c-4c20-b990-8ead7415845d.jpg",
+            "l": "shopify://collections/ganpati-snacking-special"
+          }
+        },
+        "slide_V9VWi": {
+          "type": "slide",
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/Winter_collection_banner_1920_x_654-03.jpg",
+            "img_m": "shopify://shop_images/Winter_collection_banner_1360_x_680-01.jpg",
+            "l": "shopify://collections/winter-collection"
+          }
+        },
+        "slide_W7K8n": {
+          "type": "slide",
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/website-new-CTA_15.jpg",
+            "img_m": null,
+            "l": "shopify://products/high-protein-khapli-flour"
+          }
+        },
+        "slide_hdcCQ": {
+          "type": "slide",
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/Khapli_BIS_1920x654_e1f0164c-1181-42cb-bb76-22b4a21dc1fe.jpg",
+            "img_m": "shopify://shop_images/Khapli_BIS_1360x680_0fc668fc-150c-4b0c-af61-710e0d8ac960.jpg",
+            "l": "shopify://products/high-fibre-low-gluten-flour"
+          }
+        },
+        "slide_YBtwme": {
+          "disabled": true,
+          "settings": {
+            "img": "shopify://shop_images/Excess_ghee_banner_1184X654_copy_a43d6692-d29f-42c2-b5e8-f29f7016ad8c.jpg",
+            "l": "shopify://products/amorearth-desi-cow-a2-ghee"
+          }
+        },
+        "slide_6k6KL": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "img": "shopify://shop_images/Bogo_Static_3_Banner_Adapts_1184x654_c81efa23-6f54-4b28-9f74-622d56d65849.jpg",
+            "img_m": null,
+            "l": "shopify://collections/bogo-offer"
+          }
+        },
+        "slide_wwqe7": {
+          "type": "slide",
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/Amlaprash_1184x654_copy.jpg",
+            "img_m": null,
+            "l": "shopify://products/immunity-ehancing-herbal-mix-gooseberry"
+          }
+        },
+        "slide_73YJA": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "img": "shopify://shop_images/1184x654-CTA.png",
+            "img_m": null,
+            "l": "shopify://collections/all"
+          }
+        },
+        "slide_e47Q3": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "img": "shopify://shop_images/0_Tariff_Banner_1184x654_1b2664b5-751f-4bbf-96f3-201f02179b30.jpg",
+            "img_m": null,
+            "l": "shopify://collections/all"
+          }
+        },
+        "slide_QJLV4": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "img": "shopify://shop_images/website-NEW.jpg",
+            "img_m": null,
+            "l": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "slide_JLdnq",
+        "slide_Ad7L6",
+        "slide_V9VWi",
+        "slide_W7K8n",
+        "slide_hdcCQ",
+        "slide_YBtwme",
+        "slide_6k6KL",
+        "slide_wwqe7",
+        "slide_73YJA",
+        "slide_e47Q3",
+        "slide_QJLV4"
+      ]
+    },
+    "new_index_hero_eDhCUF": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {
+        "slide_PpeAh": {
+          "type": "slide",
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/AOV_holiday_banner_Desktop_Web_CTA.jpg",
+            "img_m": "shopify://shop_images/AOV_holiday_banner_WhatsApp_copy.jpg",
+            "l": "shopify://collections/all"
+          }
+        },
+        "slide_Lcft9": {
+          "type": "slide",
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/1920x654-with-cta.jpg",
+            "img_m": "shopify://shop_images/1360x680-with-cta.jpg",
+            "l": "shopify://collections/atta-festival"
+          }
+        },
+        "slide_ieYr9q": {
+          "disabled": false,
+          "settings": {
+            "img": "shopify://shop_images/1920x654-with-CTA_2.jpg",
+            "img_m": "shopify://shop_images/1360x680-with-CTA_1.jpg",
+            "l": "shopify://collections/winter-collection"
+          }
+        },
+        "slide_VqMn7": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "img": "shopify://shop_images/1920x654_withCTA.jpg",
+            "img_m": "shopify://shop_images/1360x680_withCTA.jpg",
+            "l": "shopify://collections/all"
+          }
+        },
+        "slide_hJTzXc": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "img": "shopify://shop_images/website-CTA_56.jpg",
+            "img_m": "shopify://shop_images/whatsapp-CTA_19.jpg",
+            "l": "shopify://products/amorearth-desi-cow-a2-ghee"
+          }
+        },
+        "slide_byyyE": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "img": "shopify://shop_images/website-CTA_55.jpg",
+            "img_m": "shopify://shop_images/whatsapp-CTA_18.jpg",
+            "l": "shopify://collections/flours"
+          }
+        },
+        "slide_fDfJ8": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "img": "shopify://shop_images/Winter_collection_banner_1920_x_654-03.jpg",
+            "img_m": "shopify://shop_images/Winter_collection_banner_1360_x_680-01.jpg",
+            "l": "shopify://collections/winter-collection"
+          }
+        },
+        "slide_ye7FL8": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "img": "shopify://shop_images/Shavatari_Ghee_CTA_1920x654_d08af588-5faf-48f6-8303-9cbc678c312b.jpg",
+            "img_m": "shopify://shop_images/Shavatari_Ghee_CTA_1360x680_c861407a-5c0c-4c20-b990-8ead7415845d.jpg",
+            "l": "shopify://products/women-wellness-shatavari-ghee"
+          }
+        },
+        "slide_npjwEa": {
+          "disabled": true,
+          "settings": {
+            "img": "shopify://shop_images/website-CTA_41.jpg",
+            "img_m": "shopify://shop_images/whatsapp-CTA_6.jpg",
+            "l": "shopify://products/high-protein-khapli-flour"
+          }
+        },
+        "slide_9xQjYc": {
+          "disabled": true,
+          "settings": {
+            "img": "shopify://shop_images/Khapli_BIS_1920x654_e1f0164c-1181-42cb-bb76-22b4a21dc1fe.jpg",
+            "img_m": "shopify://shop_images/Khapli_BIS_1360x680_0fc668fc-150c-4b0c-af61-710e0d8ac960.jpg",
+            "l": "shopify://products/high-fibre-low-gluten-flour"
+          }
+        }
+      },
+      "block_order": [
+        "slide_PpeAh",
+        "slide_Lcft9",
+        "slide_ieYr9q",
+        "slide_VqMn7",
+        "slide_hJTzXc",
+        "slide_byyyE",
+        "slide_fDfJ8",
+        "slide_ye7FL8",
+        "slide_npjwEa",
+        "slide_9xQjYc"
+      ]
+    },
+    "top_picks_cAfLBm": {
+      "custom_css": [
+        ".tp-head {display: flex; flex-direction: column; align-items: center;}",
+        ".swiper.tb-tabs-d-Swiper {width: 100%; display: flex; flex-direction: column; align-items: center;}",
+        ".tb-tabs .swiper-wrapper {width: max-content; display: flex; justify-content: center; align-items: center;}",
+        "@media (max-width: 999px) {.swiper.tb-tabs-m-Swiper {width: 100%; display: flex; flex-direction: column; align-items: center; }}"
+      ],
+      "settings": {},
+      "blocks": {
+        "tab_pqFmJD": {
+          "settings": {
+            "t": "Most Loved",
+            "vl": "",
+            "collection": "all",
+            "limit": 20
+          }
+        },
+        "tab_hkA8z8": {
+          "settings": {
+            "t": "WINTER SPECIAL",
+            "vl": "",
+            "textted": "",
+            "collection": "winter-collection",
+            "limit": 12
+          }
+        },
+        "tab_RRJkaX": {
+          "type": "tab",
+          "name": "Oil",
+          "disabled": false,
+          "settings": {
+            "t": "ATTA FESTIVAL",
+            "vl": "",
+            "textted": "",
+            "collection": "atta-festival",
+            "limit": 6
+          }
+        },
+        "tab_JFgnyf": {
+          "disabled": true,
+          "settings": {}
+        },
+        "tab_n7hdnM": {
+          "disabled": true,
+          "settings": {}
+        },
+        "tab_WcRL8a": {
+          "disabled": true,
+          "settings": {}
+        },
+        "tab_GK68MY": {
+          "disabled": true,
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "tab_pqFmJD",
+        "tab_hkA8z8",
+        "tab_RRJkaX",
+        "tab_JFgnyf",
+        "tab_n7hdnM",
+        "tab_WcRL8a",
+        "tab_GK68MY"
+      ]
+    },
+    "most_loved_NzmW3b": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "17782322000c9e0ae7": {
+      "custom_css": [
+        ".container.vertical-breather {padding-bottom: 0;}"
+      ],
+      "settings": {},
+      "blocks": {
+        "reelv_reels_block_TN8Qrz": {
+          "settings": {
+            "reelsPaddingBottom": 30
+          }
+        }
+      }
+    },
+    "top_concer_cAfLBm": {
+      "custom_css": [
+        ".swiper.concern-tabs-d-Swiper {display: flex; flex-direction: column; align-items: center;}",
+        ".swiper.concern-tabs-d-Swiper .swiper-wrapper {width: auto;}"
+      ],
+      "settings": {},
+      "blocks": {}
+    }
+  },
+  "order": [
+    "top_badges_TMDddw",
+    "new_index_hero_GHfRw4",
+    "new_index_hero_eDhCUF",
+    "featured_inn_t7RqmV",
+    "top_picks_cAfLBm",
+    "rich_text_7maXfw",
+    "most_loved_NzmW3b",
+    "17782322000c9e0ae7",
+    "1730298349a3be0463",
+    "deals_of_week_w3BWhm",
+    "index_video_KA3wJX",
+    "certificates_3UFC7T",
+    "top_concer_cAfLBm",
+    "spot_light_HMDipJ",
+    "1753809805f7b75244",
+    "reviews_UXyqTa",
+    "in_the_media_TKAkBB",
+    "custom_liquid_cGt9iF",
+    "home_read_more_3Vj7dh"
+  ]
+}

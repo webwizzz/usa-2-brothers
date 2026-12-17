@@ -1,0 +1,269 @@
+{%- comment -%}
+  BRB Quote Gallery: italic pull-quote + edge-to-edge photo slider (no gaps, autoplay, loop).
+  Figma: M19lXUqHCVKnvWfSXxKHeN, desktop 667:1062 (1920), mobile 667:1064 (320).
+  BEM prefix: .brb-qg · desktop: quote → 3-up slider · mobile: 1.42-up slider bleeding right → quote.
+  Uses the theme's Swiper 11 (layout/theme.liquid). Slides are rendered twice when there are too few
+  for Swiper's loop to engage; the copies carry no editor attributes.
+{%- endcomment -%}
+
+{%- liquid
+  assign slides = section.blocks | where: 'type', 'slide'
+  assign copies = 1
+  if slides.size > 0 and slides.size < 6
+    assign copies = 2
+  endif
+  if section.index <= 2
+    assign img_loading = 'eager'
+  else
+    assign img_loading = 'lazy'
+  endif
+-%}
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --brb-qg-pad-t: {{ section.settings.padding_top }}px;
+    --brb-qg-pad-b: {{ section.settings.padding_bottom }}px;
+    --brb-qg-pad-t-m: {{ section.settings.mobile_padding_top }}px;
+    --brb-qg-pad-b-m: {{ section.settings.mobile_padding_bottom }}px;
+    --brb-qg-text: {{ section.settings.color_text }};
+    {% if section.settings.color_background != blank %}--brb-qg-bg: {{ section.settings.color_background }};{% endif %}
+  }
+
+  .brb-qg {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 3.75vw, 72px);
+    padding-top: var(--brb-qg-pad-t);
+    padding-bottom: var(--brb-qg-pad-b);
+    background-color: var(--brb-qg-bg, transparent);
+  }
+  .brb-qg__quote {
+    width: min(970px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 20px 0 33px clamp(16px, 2.05vw, 39.4px);
+    border-left: clamp(3px, 0.3445vw, 6.614px) solid var(--brb-qg-text);
+    font-family: "Gotham Book", sans-serif;
+    font-style: italic;
+    font-size: clamp(20px, 2.0669vw, 39.684px);
+    line-height: 1.3333;
+    letter-spacing: 0.0029em;
+    color: var(--brb-qg-text);
+  }
+  .brb-qg__quote p { margin: 0; }
+  .brb-qg__slider {
+    width: min(1564px, calc(100% - 32px));
+    margin-inline: auto;
+  }
+  .brb-qg .brb-qg__swiper { padding-bottom: 8px; }
+  .brb-qg__slide {
+    aspect-ratio: 3 / 2;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    background-color: rgba(100, 116, 0, 0.08);
+  }
+  .brb-qg__slide img,
+  .brb-qg__slide svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--brb-qg-focal, center);
+  }
+
+  .brb-qg--anim [data-reveal] {
+    opacity: 0;
+    transition: opacity 0.6s ease calc(var(--i, 0) * 150ms);
+  }
+  .brb-qg--anim [data-reveal].is-visible { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .brb-qg--anim [data-reveal] { opacity: 1; transition: none; }
+  }
+
+  @media only screen and (max-width: 767px) {
+    .brb-qg {
+      gap: 15px;
+      padding-top: var(--brb-qg-pad-t-m);
+      padding-bottom: var(--brb-qg-pad-b-m);
+    }
+    .brb-qg__slider {
+      order: -1;
+      width: auto;
+      margin: 0 0 0 14px;
+    }
+    .brb-qg .brb-qg__swiper { padding-bottom: 4px; }
+    .brb-qg__slide { box-shadow: 0 1.47px 1.47px rgba(0, 0, 0, 0.25); }
+    .brb-qg__quote {
+      width: auto;
+      max-width: 290px;
+      margin: 0 auto 0 29px;
+      padding: 0 0 0 15.66px;
+      border-left-width: 2.169px;
+      font-size: 13px;
+    }
+  }
+{% endstyle %}
+
+<brb-quote-gallery
+  class="brb-qg"
+  data-delay="{{ section.settings.autoplay_delay | times: 1000 }}"
+>
+  {%- if section.settings.quote != blank -%}
+    <blockquote class="brb-qg__quote" data-reveal style="--i: 0">
+      <p>{{ section.settings.quote | newline_to_br }}</p>
+    </blockquote>
+  {%- endif -%}
+
+  {%- if slides.size > 0 -%}
+    <div class="brb-qg__slider" data-reveal style="--i: 1">
+      <div class="swiper brb-qg__swiper">
+        <div class="swiper-wrapper">
+          {%- for copy in (1..copies) -%}
+            {%- for block in slides -%}
+              {%- assign img = block.settings.image -%}
+              <div
+                class="swiper-slide brb-qg__slide"
+                {% if copy == 1 %}{{ block.shopify_attributes }}{% else %}aria-hidden="true"{% endif %}
+                {% if img != blank %}style="--brb-qg-focal: {{ img.presentation.focal_point }}"{% endif %}
+              >
+                {%- if img != blank -%}
+                  {%- liquid
+                    if copy == 1 and forloop.index <= 3
+                      assign slide_loading = img_loading
+                    else
+                      assign slide_loading = 'lazy'
+                    endif
+                    if copy == 1
+                      assign slide_alt = img.alt
+                    else
+                      assign slide_alt = ''
+                    endif
+                  -%}
+                  {{ img
+                    | image_url: width: 1100
+                    | image_tag:
+                      sizes: '(max-width: 767px) 68vw, min(522px, 33vw)',
+                      widths: '300, 450, 600, 800, 1100',
+                      loading: slide_loading,
+                      alt: slide_alt
+                  }}
+                {%- else -%}
+                  {{ 'image' | placeholder_svg_tag }}
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+</brb-quote-gallery>
+
+<script>
+  (function () {
+    if (customElements.get('brb-quote-gallery')) return;
+
+    class BrbQuoteGallery extends HTMLElement {
+      connectedCallback() {
+        this.reveal();
+        let tries = 0;
+        this.pollId = setInterval(() => {
+          if (typeof Swiper !== 'undefined') this.initSwiper();
+          if (typeof Swiper !== 'undefined' || ++tries > 60) {
+            clearInterval(this.pollId);
+            this.pollId = null;
+          }
+        }, 50);
+        this.onBlockSelect = (e) => {
+          if (!this.swiper) return;
+          const slide = e.target.closest('.swiper-slide');
+          if (!slide) return;
+          this.swiper.autoplay?.stop();
+          this.swiper.slideToLoop(Number(slide.dataset.swiperSlideIndex) || 0);
+        };
+        this.onBlockDeselect = () => this.swiper?.autoplay?.start();
+        this.addEventListener('shopify:block:select', this.onBlockSelect);
+        this.addEventListener('shopify:block:deselect', this.onBlockDeselect);
+      }
+
+      initSwiper() {
+        const el = this.querySelector('.brb-qg__swiper');
+        if (!el || this.swiper) return;
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.swiper = new Swiper(el, {
+          slidesPerView: 1.423,
+          spaceBetween: 0,
+          loop: true,
+          speed: 700,
+          autoplay: still ? false : {
+            delay: Number(this.dataset.delay) || 3000,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true
+          },
+          breakpoints: { 768: { slidesPerView: 3 } }
+        });
+      }
+
+      reveal() {
+        if (!('IntersectionObserver' in window)) return;
+        this.classList.add('brb-qg--anim');
+        this.observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            this.observer.unobserve(entry.target);
+          });
+        }, { threshold: 0, rootMargin: '0px 0px -35% 0px' });
+        this.querySelectorAll('[data-reveal]').forEach((el) => this.observer.observe(el));
+      }
+
+      disconnectedCallback() {
+        if (this.pollId) clearInterval(this.pollId);
+        this.pollId = null;
+        if (this.observer) this.observer.disconnect();
+        this.observer = null;
+        if (this.swiper) { this.swiper.destroy(true, true); this.swiper = null; }
+        this.removeEventListener('shopify:block:select', this.onBlockSelect);
+        this.removeEventListener('shopify:block:deselect', this.onBlockDeselect);
+      }
+    }
+
+    customElements.define('brb-quote-gallery', BrbQuoteGallery);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "BRB Quote Gallery",
+  "tag": "section",
+  "class": "brb-qg-section",
+  "settings": [
+    { "type": "textarea", "id": "quote", "label": "Quote", "default": "Agriculture is not a problem to be optimized. It is a relationship to be restored — with the soil, with water, and with the people who farm." },
+    { "type": "range", "id": "autoplay_delay", "min": 2, "max": 8, "step": 0.5, "unit": "s", "label": "Autoplay delay", "default": 3 },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Desktop Padding Top", "default": 54 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Desktop Padding Btm", "default": 140 },
+    { "type": "range", "id": "mobile_padding_top", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Mobile Padding Top", "default": 31 },
+    { "type": "range", "id": "mobile_padding_bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Mobile Padding Btm", "default": 40 },
+    { "type": "color", "id": "color_text", "label": "Text Color", "default": "#647400" },
+    { "type": "color", "id": "color_background", "label": "Background Color", "default": "#FFFBEB" }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "3:2 landscape. Recommended 1100 × 734." }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "BRB Quote Gallery",
+      "blocks": [
+        { "type": "slide" },
+        { "type": "slide" },
+        { "type": "slide" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,201 @@
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --pad-t: {{ section.settings.padding_top }}px;
+    --pad-b: {{ section.settings.padding_bottom }}px;
+    --pad-t-m: {{ section.settings.mobile_padding_top }}px;
+    --pad-b-m: {{ section.settings.mobile_padding_bottom }}px;
+    {% if section.settings.color_text != blank %}--c-text: {{ section.settings.color_text }};{% endif %}
+    {% if section.settings.color_background != blank %}--c-bg: {{ section.settings.color_background }};{% endif %}
+  }
+
+  .tbrb-rec { display: block; position: relative; overflow: clip; padding: var(--pad-t) 0 var(--pad-b); color: var(--c-text, #2a431c); background: var(--c-bg, transparent); }
+  .tbrb-rec * { box-sizing: border-box; }
+  .tbrb-rec[hidden] { display: none; }
+
+  .tbrb-rec__head { position: relative; display: grid; justify-items: center; padding-inline: 16px; text-align: center; }
+  .tbrb-rec__title { margin: 0; font: 400 clamp(28px, 1rem + 2.1vw, 56px)/1.2 'Gotham Book', var(--heading-font-family), sans-serif; letter-spacing: -.01em; color: inherit; }
+  .tbrb-rec__title p { margin: 0; }
+  .tbrb-rec__title strong { font-family: 'Gotham Bold', var(--heading-font-family), sans-serif; font-weight: 700; }
+  .tbrb-rec__underline { width: clamp(150px, 13.1vw, 252px); margin-top: clamp(4px, .5vw, 10px); translate: clamp(0px, 8.5vw, 125px) 0; }
+  .tbrb-rec__underline img { display: block; width: 100%; height: auto; }
+  .tbrb-rec__bee {     position: absolute;
+    top: clamp(20px, 24.5vw, 167px);
+    right: 5%;
+    width: clamp(60px, 6.8vw, 162px);
+    height: auto;
+    pointer-events: none; }
+
+  .tbrb-rec__track {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+    gap: 16px;
+    max-width: 1648px;
+    margin: clamp(18px, 2.6vw, 50px) auto 0;
+    padding-inline: 16px;
+  }
+  @media only screen and (min-width: 768px) {
+    .tbrb-rec__track { padding-inline: 50px;}
+  }
+  .tbrb-rec__track:empty { min-height: clamp(420px, 31vw, 604px); }
+
+  /* hidden states only exist once JS adds --anim */
+  .tbrb-rec--anim .tbrb-rec__head, .tbrb-rec--anim .tbrb-pick { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .tbrb-rec--anim .tbrb-pick { transition-delay: 90ms; }
+  .tbrb-rec--anim .tbrb-pick:nth-child(2) { transition-delay: 180ms; }
+  .tbrb-rec--anim .tbrb-pick:nth-child(3) { transition-delay: 270ms; }
+  .tbrb-rec--anim .tbrb-pick:nth-child(n + 4) { transition-delay: 360ms; }
+  .tbrb-rec--anim.is-visible .tbrb-rec__head, .tbrb-rec--anim.is-visible .tbrb-pick { opacity: 1; transform: none; }
+
+  @media only screen and (max-width: 1024px) {
+    .tbrb-rec__track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 16px;
+      scrollbar-width: none;
+    }
+    .tbrb-rec__track::-webkit-scrollbar { display: none; }
+    .tbrb-rec__track > .tbrb-pick { flex: 0 0 clamp(280px, 40vw, 340px); scroll-snap-align: start; }
+  }
+
+  @media only screen and (max-width: 767px) {
+    .tbrb-rec { padding-top: var(--pad-t-m); padding-bottom: var(--pad-b-m); }
+    .tbrb-rec__bee { display: none; }
+    .tbrb-rec__track > .tbrb-pick { flex-basis: min(316px, 81vw); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tbrb-rec--anim .tbrb-rec__head, .tbrb-rec--anim .tbrb-pick { transition: none; }
+  }
+{% endstyle %}
+
+{%- liquid
+  assign limit = section.settings.limit
+  assign source = section.settings.source
+  assign list = blank
+  if source == 'manual'
+    assign list = section.settings.products
+  elsif recommendations.performed?
+    assign list = recommendations.products
+  endif
+  assign fetch_url = ''
+  if source != 'manual' and recommendations.performed? == false and product
+    assign fetch_url = routes.product_recommendations_url | append: '?section_id=' | append: section.id | append: '&product_id=' | append: product.id | append: '&limit=' | append: limit | append: '&intent=' | append: source
+  endif
+-%}
+
+<tbrb-recommendations class="tbrb-rec" {% if fetch_url != '' %}data-url="{{ fetch_url }}"{% endif %}>
+  <div class="tbrb-rec__head">
+    {%- if section.settings.title != blank -%}
+      <h2 class="tbrb-rec__title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    {%- if section.settings.underline != blank -%}
+      <div class="tbrb-rec__underline" aria-hidden="true">
+        {{ section.settings.underline | image_url: width: 504 | image_tag: sizes: '252px', loading: 'lazy', alt: '' }}
+      </div>
+    {%- endif -%}
+  </div>
+  {%- if section.settings.show_bee -%}
+    <img class="tbrb-rec__bee" src="{{ 'tbrb-cmp-bee.svg' | asset_url }}" width="92" height="69" alt="" loading="lazy">
+  {%- endif -%}
+
+  <div class="tbrb-rec__track" data-track style="--cols: {{ limit | at_most: 4 }}">
+    {%- if list != blank -%}
+      {%- assign shown = 0 -%}
+      {%- for item in list -%}
+        {%- if item.id == product.id or item.available == false or item.tags contains 'not-recommended' or item.tags contains 'wizzy-ignore' or item.price == 0 -%}{%- continue -%}{%- endif -%}
+        {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+        {%- assign shown = shown | plus: 1 -%}
+        {%- render 'tbrb-pick-card',
+          product: item,
+          atc_label: section.settings.atc_label,
+          sizes: '(max-width: 767px) 300px, (max-width: 1024px) 340px, 360px'
+        -%}
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</tbrb-recommendations>
+
+<script>
+  (function () {
+    if (customElements.get('tbrb-recommendations')) return;
+
+    class TbrbRecommendations extends HTMLElement {
+      connectedCallback() {
+        this.track = this.querySelector('[data-track]');
+        this.ctrl = new AbortController();
+
+        if (this.dataset.url) this.load();
+        else if (!this.track.children.length && !window.Shopify?.designMode) this.hidden = true;
+
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        this.classList.add('tbrb-rec--anim');
+        this.observer = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          this.classList.add('is-visible');
+          this.observer.disconnect();
+        }, { threshold: 0, rootMargin: '0px 0px -35% 0px' });
+        this.observer.observe(this);
+      }
+
+      disconnectedCallback() {
+        this.ctrl?.abort();
+        this.observer?.disconnect();
+      }
+
+      // Shopify only fills `recommendations` when the section is requested from the recommendations endpoint
+      async load() {
+        try {
+          const res = await fetch(this.dataset.url, { signal: this.ctrl.signal });
+          const html = new DOMParser().parseFromString(await res.text(), 'text/html');
+          const track = html.querySelector('[data-track]');
+          if (track && track.children.length) {
+            this.track.replaceChildren(...document.adoptNode(track).children);
+          } else if (!window.Shopify?.designMode) {
+            this.hidden = true;
+          }
+        } catch (err) {
+          if (err.name !== 'AbortError' && !window.Shopify?.designMode) this.hidden = true;
+        }
+      }
+    }
+
+    customElements.define('tbrb-recommendations', TbrbRecommendations);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "TBRB Recommendations",
+  "tag": "section",
+  "class": "tbrb-rec-section",
+  "settings": [
+    { "type": "richtext", "id": "title", "label": "Heading", "default": "<p>More from <strong>Our Farm</strong></p>" },
+    { "type": "image_picker", "id": "underline", "label": "Heading underline image" },
+    { "type": "checkbox", "id": "show_bee", "label": "Show bee", "default": true },
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Products",
+      "options": [
+        { "value": "related", "label": "Shopify recommendations (related)" },
+        { "value": "complementary", "label": "Shopify recommendations (complementary)" },
+        { "value": "manual", "label": "Pick products" }
+      ],
+      "default": "related",
+      "info": "Complementary products are set in the Search & Discovery app."
+    },
+    { "type": "product_list", "id": "products", "label": "Products", "limit": 8, "info": "Used when 'Pick products' is selected." },
+    { "type": "range", "id": "limit", "min": 2, "max": 8, "step": 1, "label": "Number of products", "default": 4 },
+    { "type": "text", "id": "atc_label", "label": "Button label", "default": "Add To Cart" },
+    { "type": "header", "content": "Spacing & colours" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 220, "step": 4, "unit": "px", "label": "Desktop Padding Top", "default": 100 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 220, "step": 4, "unit": "px", "label": "Desktop Padding Btm", "default": 80 },
+    { "type": "range", "id": "mobile_padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Mobile Padding Top", "default": 64 },
+    { "type": "range", "id": "mobile_padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Mobile Padding Btm", "default": 40 },
+    { "type": "color", "id": "color_text", "label": "Heading Color", "default": "#2A431C" },
+    { "type": "color", "id": "color_background", "label": "Background Color", "default": "#F8F0DF" }
+  ],
+  "presets": [{ "name": "TBRB Recommendations" }]
+}
+{% endschema %}

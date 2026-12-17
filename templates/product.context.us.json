@@ -1,0 +1,50 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "product.json",
+  "context": {
+    "market": "us"
+  },
+  "sections": {
+    "main": {
+      "settings": {},
+      "blocks": {
+        "liquid_pdChq": {
+          "type": "liquid",
+          "disabled": false,
+          "settings": {
+            "liquid": "<span style=\"display:inline-block; margin-top:8px; background:#fdf6e3; \n             color:#92400e; border-radius:9999px; padding:4px 10px; font-size:13px;\">\n  Tariff (52%) applies at checkout\n</span>"
+          }
+        },
+        "image_tKzh7": {
+          "type": "image",
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/whatsapp_17.jpg",
+            "image_alignment": "left",
+            "image_width": 500
+          }
+        }
+      },
+      "block_order": [
+        "liquid_pdChq",
+        "nector_loyalty_rewards_earn_coins_ftANMk",
+        "judge_me_reviews_preview_badge_pfM3xP",
+        "variant_picker",
+        "seal_subscriptions_subscription_widget_VcTiew",
+        "special_offer_ptnVNd",
+        "image_tKzh7",
+        "product_usp_8nWb6k",
+        "text_kfgHa6",
+        "buy_buttons"
+      ]
+    }
+  }
+}
